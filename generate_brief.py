@@ -55,7 +55,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v6";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v7";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -300,7 +300,7 @@ def render_research_industry(chain: dict) -> str:
     default_node = resolve_default_chain_node(chain)
     default_opened = False
     stages = []
-    for stage in chain.get("stages", []):
+    for stage_index, stage in enumerate(chain.get("stages", []), start=1):
         nodes = []
         for node in stage.get("nodes", []):
             title = str(node.get("node_title", ""))
@@ -312,21 +312,21 @@ def render_research_industry(chain: dict) -> str:
             )
             nodes.append(
                 f"""
-              <details class="industry-node research-node"{" open" if is_default else ""}>
+              <details class="industry-node research-node node-item"{" open" if is_default else ""}>
                 <summary><span class="node-name">{escape(title, quote=True)}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
-                <div class="node-content">
-                  <div class="node-row"><span class="node-label">一句话角色</span><span>{escape(str(node.get("summary", "")), quote=True)}</span></div>
-                  <div class="node-row"><span class="node-label">商业模式</span><span>{escape(str(node.get("business_model", "")), quote=True)}</span></div>
-                  <div class="node-row"><span class="node-label is-power">护城河与议价权</span><span>{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
-                  <div class="node-row"><span class="node-label">代表性主体</span><span>{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
-                  <div class="node-row"><span class="node-label is-risk">新闻催化</span><span><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>{escape(catalyst_text, quote=True)}</span></div>
+                <div class="node-body">
+                  <div class="node-summary-quote">{escape(str(node.get("summary", "")), quote=True)}</div>
+                  <div class="detail-row"><span class="detail-label">商业模式</span><span class="detail-text">{escape(str(node.get("business_model", "")), quote=True)}</span></div>
+                  <div class="detail-row"><span class="detail-label is-moat">护城河与议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
+                  <div class="detail-row"><span class="detail-label is-players">代表性主体</span><span class="detail-text">{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
+                  <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>{escape(catalyst_text, quote=True)}</span></div>
                 </div>
               </details>"""
             )
         stages.append(
             f"""
-          <section class="industry-stage">
-            <h3>{escape(str(stage.get("stage_name", "")), quote=True)}</h3>{"".join(nodes)}
+          <section class="stage-card">
+            <div class="stage-header"><span class="stage-index">{stage_index:02d}</span><span>{escape(str(stage.get("stage_name", "")), quote=True)}</span></div>{"".join(nodes)}
           </section>"""
         )
 
@@ -336,17 +336,17 @@ def render_research_industry(chain: dict) -> str:
       <section class="industry-card research-card" aria-label="每日产业链投研笔记">
         <p class="industry-kicker">每日产业链投研笔记 · 看利润如何分配</p>
         <h2>{escape(str(chain.get("chain_name", "")), quote=True)}</h2>
-        <div class="macro-overview">
-          <div class="macro-item"><span>产业阶段</span><p>{escape(str(macro.get("nature", "")), quote=True)}</p></div>
-          <div class="macro-item"><span>利润池</span><p>{escape(str(macro.get("profit_pool", "")), quote=True)}</p></div>
-          <div class="macro-item"><span>关键指标</span><p>{escape(str(macro.get("key_kpi", "")), quote=True)}</p></div>
-          <div class="macro-item"><span>预期差</span><p>{escape(str(macro.get("expectation_gap", "")), quote=True)}</p></div>
+        <div class="macro-panel">
+          <div class="macro-row"><span class="macro-label">产业阶段</span><span class="macro-value">{escape(str(macro.get("nature", "")), quote=True)}</span></div>
+          <div class="macro-row"><span class="macro-label">利润池</span><span class="macro-value">{escape(str(macro.get("profit_pool", "")), quote=True)}</span></div>
+          <div class="macro-row"><span class="macro-label">关键指标</span><span class="macro-value">{escape(str(macro.get("key_kpi", "")), quote=True)}</span></div>
+          <div class="macro-row macro-gap"><span class="macro-label">预期差</span><span class="macro-value">{escape(str(macro.get("expectation_gap", "")), quote=True)}</span></div>
         </div>
         <div class="industry-flow">{"".join(stages)}
         </div>
-        <div class="takeaway-card">
-          <strong>{escape(str(takeaway.get("tag", "")), quote=True)}</strong>
-          <p>{escape(str(takeaway.get("insight", "")), quote=True)}</p>
+        <div class="cognitive-box">
+          <button type="button" class="cognitive-tag" data-cognitive-tag="{escape(str(takeaway.get("tag", "")), quote=True)}" aria-pressed="false">{escape(str(takeaway.get("tag", "")), quote=True)}</button>
+          <p class="cognitive-insight">{escape(str(takeaway.get("insight", "")), quote=True)}</p>
         </div>
       </section>"""
 
@@ -566,30 +566,46 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .industry-card h2 {{ margin: 3px 0 6px; color: #fff; font-size: 22px; }}
     .industry-kicker {{ margin: 0; color: #9ed3d2; font-size: 12px; font-weight: 750; }}
     .industry-trigger {{ margin: 0 0 12px; color: rgba(255,255,255,.75); font-size: 13px; }}
-    .macro-overview {{
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px; margin: 12px 0 18px;
+    .macro-panel {{
+      display: grid; gap: 10px; margin: 16px 0 24px; padding: 16px;
+      border: 1px solid rgba(94,234,212,.2); border-radius: 12px;
+      background: rgba(255,255,255,.04);
     }}
-    .macro-item {{
-      padding: 10px; border: 1px solid rgba(255,255,255,.13);
-      border-radius: 9px; background: rgba(255,255,255,.055);
+    .macro-row {{
+      display: grid; grid-template-columns: 84px minmax(0, 1fr);
+      gap: 10px; font-size: 14px; line-height: 1.6;
     }}
-    .macro-item > span {{
-      display: block; margin-bottom: 4px; color: #9ed3d2;
-      font-size: 10px; font-weight: 750; letter-spacing: .04em;
-    }}
-    .macro-item p {{
-      margin: 0; color: rgba(255,255,255,.82);
-      font-size: 12.5px; line-height: 1.55;
-    }}
-    @media (max-width: 420px) {{
-      .macro-overview {{ grid-template-columns: 1fr; }}
+    .macro-label {{ color: #5eead4; font-size: 13px; font-weight: 600; }}
+    .macro-value {{ color: rgba(255,255,255,.9); }}
+    .macro-gap {{
+      margin-top: 4px; padding: 8px 12px; border-left: 3px solid #fbbf24;
+      border-radius: 4px; background: rgba(251,191,36,.08);
     }}
     .industry-flow {{ display: grid; gap: 22px; counter-reset: stage; }}
     .industry-stage {{
       position: relative; counter-increment: stage;
       padding: 10px; border: 1px solid rgba(255,255,255,.16);
       border-radius: 10px; background: rgba(255,255,255,.07);
+    }}
+    .stage-card {{
+      position: relative; padding: 14px; margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+      background: rgba(255,255,255,.03);
+    }}
+    .stage-card:last-child {{ margin-bottom: 0; }}
+    .stage-card:not(:last-child)::after {{
+      content: "↓"; position: absolute; left: 50%; bottom: -18px;
+      transform: translateX(-50%); color: rgba(158,211,210,.45);
+      font-size: 14px; line-height: 1;
+    }}
+    .stage-header {{
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px; color: #5eead4;
+      font-size: 14px; font-weight: 600;
+    }}
+    .stage-index {{
+      padding: 1px 6px; border-radius: 4px;
+      background: rgba(94,234,212,.15); font-size: 11px;
     }}
     .industry-stage:not(:last-child)::after {{
       content: "↓"; position: absolute; left: 50%; bottom: -18px;
@@ -609,10 +625,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .industry-node {{
       margin-top: 6px; border-radius: 8px; background: rgba(255,255,255,.1);
     }}
+    details.node-item {{
+      margin-top: 0; margin-bottom: 10px; padding: 12px 14px;
+      border-radius: 8px; background: rgba(255,255,255,.04);
+      transition: background .2s;
+    }}
+    details.node-item:last-child {{ margin-bottom: 0; }}
+    details.node-item:hover {{ background: rgba(255,255,255,.06); }}
     .industry-node summary {{
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 8px 9px; cursor: pointer; font-size: 13px; font-weight: 650;
       list-style: none; outline: none; -webkit-tap-highlight-color: transparent;
+    }}
+    details.node-item summary {{
+      padding: 0; color: #fff; font-size: 15px; font-weight: 600;
     }}
     .industry-node summary::-webkit-details-marker {{ display: none; }}
     .node-name {{ min-width: 0; overflow-wrap: anywhere; }}
@@ -621,6 +647,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       line-height: 1; transition: transform .18s ease;
     }}
     .industry-node[open] .node-chevron {{ transform: rotate(180deg); }}
+    details.node-item[open] .node-chevron {{
+      transform: rotate(180deg); color: #5eead4;
+    }}
     .industry-node summary:focus-visible {{
       outline: 2px solid rgba(94, 234, 212, 0.5);
       outline-offset: 2px; border-radius: 6px;
@@ -630,6 +659,22 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: grid; gap: 8px;
     }}
+    .node-body {{
+      display: grid; gap: 9px; margin-top: 12px; padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }}
+    .node-summary-quote {{
+      color: #e2e8f0; font-size: 14px; font-weight: 500; padding-bottom: 4px;
+    }}
+    .detail-row {{
+      display: grid; grid-template-columns: 76px minmax(0, 1fr);
+      gap: 10px; font-size: 13.5px; line-height: 1.65;
+    }}
+    .detail-label {{ color: rgba(255,255,255,.52); font-weight: 500; }}
+    .detail-label.is-moat {{ color: #fbbf24; }}
+    .detail-label.is-players {{ color: #93c5fd; }}
+    .detail-label.is-catalyst {{ color: #5eead4; }}
+    .detail-text {{ color: rgba(255,255,255,.88); min-width: 0; overflow-wrap: anywhere; }}
     .node-row {{
       display: grid; grid-template-columns: 72px 1fr; gap: 10px;
       color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.6;
@@ -646,12 +691,22 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .catalyst-badge.is-order {{ background: rgba(74, 222, 128, .16); color: #86efac; }}
     .catalyst-badge.is-forward {{ background: rgba(96, 165, 250, .17); color: #93c5fd; }}
     .catalyst-badge.is-neutral {{ background: rgba(255,255,255,.12); color: rgba(255,255,255,.75); }}
-    .takeaway-card {{
-      margin-top: 12px; padding: 12px; border-radius: 10px;
-      background: rgba(255,255,255,.95); color: var(--text);
+    .cognitive-box {{
+      display: flex; flex-direction: column; gap: 8px; margin-top: 20px;
+      padding: 14px 16px; border: 1px solid rgba(94,234,212,.22);
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(94,234,212,.08), rgba(59,130,246,.08));
     }}
-    .takeaway-card strong {{ color: var(--accent); font-size: 13px; }}
-    .takeaway-card p {{ margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }}
+    .cognitive-tag {{
+      align-self: flex-start; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid rgba(94,234,212,.35); background: rgba(94,234,212,.16);
+      color: #5eead4; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: background .15s, color .15s;
+    }}
+    .cognitive-tag:hover, .cognitive-tag.active {{
+      background: #5eead4; color: #0f292a;
+    }}
+    .cognitive-insight {{ margin: 0; color: #f1f5f9; font-size: 14px; line-height: 1.6; }}
     @media (max-width: 380px) {{
       .node-row {{ grid-template-columns: 64px 1fr; gap: 8px; }}
       .research-node .node-row {{ grid-template-columns: 78px minmax(0, 1fr); }}
@@ -821,6 +876,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}[c]));
 
       function getStorageKey(date) {{ return "brief_read_" + date; }}
+      function getCognitiveKey(date) {{ return "brief_cognitive_" + date; }}
       function loadCachedBrief() {{
         try {{
           const cached = JSON.parse(localStorage.getItem(BRIEF_CACHE_KEY) || "null");
@@ -850,6 +906,31 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           readSet = new Set();
         }}
         PruneReadHistory();
+      }}
+      function syncCognitiveTagUI() {{
+        let savedTag = "";
+        try {{
+          savedTag = localStorage.getItem(getCognitiveKey(currentData.date)) || "";
+        }} catch {{}}
+        document.querySelectorAll("[data-cognitive-tag]").forEach((button) => {{
+          const isActive = button.dataset.cognitiveTag === savedTag;
+          button.classList.toggle("active", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+        }});
+      }}
+      function toggleCognitiveTag(tag) {{
+        let savedTag = "";
+        try {{
+          savedTag = localStorage.getItem(getCognitiveKey(currentData.date)) || "";
+        }} catch {{}}
+        try {{
+          if (savedTag === tag) {{
+            localStorage.removeItem(getCognitiveKey(currentData.date));
+          }} else {{
+            localStorage.setItem(getCognitiveKey(currentData.date), tag);
+          }}
+        }} catch {{}}
+        syncCognitiveTagUI();
       }}
       function showLoadError(message) {{
         loadErrorText.textContent = message;
@@ -887,7 +968,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const macro = chain.macro_overview || {{}};
         const takeaway = chain.cognitive_takeaway || {{}};
         let firstNodeOpened = false;
-        const stages = (chain.stages || []).map((stage) => {{
+        const stages = (chain.stages || []).map((stage, stageIndex) => {{
           const nodes = (stage.nodes || []).map((node) => {{
             const isFirst = !firstNodeOpened;
             if (isFirst) firstNodeOpened = true;
@@ -905,20 +986,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
               catalystText = catalystRaw.replace("【技术验证/远期催化】", "").trim();
             }}
             return `
-              <details class="industry-node research-node"${{isFirst ? " open" : ""}}>
+              <details class="industry-node research-node node-item"${{isFirst ? " open" : ""}}>
                 <summary><span class="node-name">${{esc(node.node_title)}}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
-                <div class="node-content">
-                  <div class="node-row"><span class="node-label">一句话角色</span><span>${{esc(node.summary)}}</span></div>
-                  <div class="node-row"><span class="node-label">商业模式</span><span>${{esc(node.business_model)}}</span></div>
-                  <div class="node-row"><span class="node-label is-power">护城河与议价权</span><span>${{esc(node.moat_and_power)}}</span></div>
-                  <div class="node-row"><span class="node-label">代表性主体</span><span>${{esc(node.representative_players)}}</span></div>
-                  <div class="node-row"><span class="node-label is-risk">新闻催化</span><span><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>
+                <div class="node-body">
+                  <div class="node-summary-quote">${{esc(node.summary)}}</div>
+                  <div class="detail-row"><span class="detail-label">商业模式</span><span class="detail-text">${{esc(node.business_model)}}</span></div>
+                  <div class="detail-row"><span class="detail-label is-moat">护城河与议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
+                  <div class="detail-row"><span class="detail-label is-players">代表性主体</span><span class="detail-text">${{esc(node.representative_players)}}</span></div>
+                  <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>
                 </div>
               </details>`;
           }}).join("");
           return `
-          <section class="industry-stage">
-            <h3>${{esc(stage.stage_name)}}</h3>${{nodes}}
+          <section class="stage-card">
+            <div class="stage-header"><span class="stage-index">${{String(stageIndex + 1).padStart(2, "0")}}</span><span>${{esc(stage.stage_name)}}</span></div>${{nodes}}
           </section>`;
         }}).join("");
 
@@ -926,16 +1007,16 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           <section class="industry-card research-card" aria-label="每日产业链投研笔记">
             <p class="industry-kicker">每日产业链投研笔记 · 看利润如何分配</p>
             <h2>${{esc(chain.chain_name)}}</h2>
-            <div class="macro-overview">
-              <div class="macro-item"><span>产业阶段</span><p>${{esc(macro.nature)}}</p></div>
-              <div class="macro-item"><span>利润池</span><p>${{esc(macro.profit_pool)}}</p></div>
-              <div class="macro-item"><span>关键指标</span><p>${{esc(macro.key_kpi)}}</p></div>
-              <div class="macro-item"><span>预期差</span><p>${{esc(macro.expectation_gap)}}</p></div>
+            <div class="macro-panel">
+              <div class="macro-row"><span class="macro-label">产业阶段</span><span class="macro-value">${{esc(macro.nature)}}</span></div>
+              <div class="macro-row"><span class="macro-label">利润池</span><span class="macro-value">${{esc(macro.profit_pool)}}</span></div>
+              <div class="macro-row"><span class="macro-label">关键指标</span><span class="macro-value">${{esc(macro.key_kpi)}}</span></div>
+              <div class="macro-row macro-gap"><span class="macro-label">预期差</span><span class="macro-value">${{esc(macro.expectation_gap)}}</span></div>
             </div>
             <div class="industry-flow">${{stages}}</div>
-            <div class="takeaway-card">
-              <strong>${{esc(takeaway.tag)}}</strong>
-              <p>${{esc(takeaway.insight)}}</p>
+            <div class="cognitive-box">
+              <button type="button" class="cognitive-tag" data-cognitive-tag="${{esc(takeaway.tag)}}" aria-pressed="false">${{esc(takeaway.tag)}}</button>
+              <p class="cognitive-insight">${{esc(takeaway.insight)}}</p>
             </div>
           </section>`;
       }}
@@ -1012,6 +1093,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         document.getElementById("fullCount").textContent = `${{total}} 条`;
         document.getElementById("industryMount").innerHTML = renderIndustry(data.industry_chain);
         loadingSkeleton.hidden = true;
+        syncCognitiveTagUI();
 
         document.getElementById("focusMount").innerHTML = focusItems.length ? `
           <section class="focus-card" aria-label="今日优先阅读">
@@ -1151,6 +1233,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       document.addEventListener("click", (e) => {{
+        const cognitiveTag = e.target.closest("[data-cognitive-tag]");
+        if (cognitiveTag) {{
+          toggleCognitiveTag(cognitiveTag.dataset.cognitiveTag);
+          return;
+        }}
         const toggleBtn = e.target.closest("[data-toggle-read]");
         if (toggleBtn) {{
           const id = toggleBtn.dataset.toggleRead;
