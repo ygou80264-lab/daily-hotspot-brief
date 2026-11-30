@@ -13,6 +13,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
+from html import escape
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
@@ -54,7 +55,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v3";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v4";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -233,9 +234,119 @@ def clean_and_validate(data: dict, verify_https: bool = False) -> tuple[dict, li
     return data, warnings
 
 
+def get_focus_items(data: dict, limit: int = 5) -> list[dict]:
+    focus_items = data.get("focus_items")
+    if isinstance(focus_items, list) and focus_items:
+        return focus_items[:limit]
+
+    all_items = [
+        item
+        for section in data.get("sections", [])
+        for item in section.get("items", [])
+    ]
+    return all_items[:limit]
+
+
+def render_static_focus(focus_items: list[dict]) -> str:
+    if not focus_items:
+        return ""
+
+    items = "".join(
+        f"""
+        <article class="focus-item">
+          <span class="focus-rank">0{index} · {"重点" if index <= 3 else "跟进"}</span>
+          <h3>{escape(str(item.get("title", "")), quote=True)}</h3>
+          <p>{escape(str(item.get("summary", "")), quote=True)}</p>
+          {f'<p><strong>看点：</strong>{escape(str(item.get("impact", "")), quote=True)}</p>' if item.get("impact") else ""}
+          <a class="src-link" href="{escape(str(item.get("url", "")), quote=True)}"
+             rel="noopener noreferrer" target="_blank">查看{escape(str(item.get("source_name", "原文")), quote=True)}原文 ↗</a>
+        </article>"""
+        for index, item in enumerate(focus_items, start=1)
+    )
+    return f"""
+      <section class="focus-card" aria-label="今日优先阅读">
+        <div class="focus-label">先看这 {len(focus_items)} 条 · 其余新闻已折叠</div>
+        <div class="focus-list">{items}
+        </div>
+      </section>"""
+
+
+def render_static_industry(chain: dict | None) -> str:
+    if not chain or not isinstance(chain.get("stages"), list) or not chain["stages"]:
+        return ""
+
+    stages = []
+    for stage in chain["stages"]:
+        nodes = []
+        for item in stage.get("items", []):
+            nodes.append(
+                f"""
+              <details class="industry-node">
+                <summary>产业链节点解释 · {escape(str(item.get("name", "")), quote=True)} · 点击展开</summary>
+                <div class="node-content">
+                  <div class="node-row"><span class="node-label">它做什么</span><span>{escape(str(item.get("role", "")), quote=True)}</span></div>
+                  <div class="node-row"><span class="node-label">说白了</span><span>{escape(str(item.get("plain", "")), quote=True)}</span></div>
+                  <div class="node-row"><span class="node-label">典型角色</span><span>{escape("、".join(item.get("examples", [])), quote=True)}</span></div>
+                  <div class="node-row"><span class="node-label is-risk">可能卡点</span><span>{escape(str(item.get("bottleneck", "")), quote=True)}</span></div>
+                  <div class="node-row"><span class="node-label is-power">议价权</span><span>{escape(str(item.get("power", "")), quote=True)}</span></div>
+                </div>
+              </details>"""
+            )
+        stages.append(
+            f"""
+          <section class="industry-stage">
+            <h3>{escape(str(stage.get("layer", "")), quote=True)}</h3>{"".join(nodes)}
+          </section>"""
+        )
+
+    sources = "".join(
+        f'<a href="{escape(str(source.get("url", "")), quote=True)}" target="_blank" '
+        f'rel="noopener noreferrer">{escape(str(source.get("name", "原文")), quote=True)}原文 ↗</a>'
+        for source in chain.get("sources", [])
+    )
+    concepts = "".join(
+        f'<p><b>{escape(str(concept.get("term", "")), quote=True)}</b>：'
+        f'{escape(str(concept.get("plain", "")), quote=True)}</p>'
+        for concept in chain.get("concepts", [])
+    )
+    return f"""
+      <section class="industry-card" aria-label="每日产业链分析">
+        <p class="industry-kicker">每日产业链练习 · 今天换一条链</p>
+        <h2>{escape(str(chain.get("title", "")), quote=True)}</h2>
+        <p class="industry-trigger">{escape(str(chain.get("trigger", "")), quote=True)}</p>
+        <div class="industry-sources">{sources}</div>
+        <div class="industry-flow">{"".join(stages)}
+        </div>
+        <div class="industry-analysis">
+          <h3>变化点</h3><p>{escape(str(chain.get("change", "")), quote=True)}</p>
+          <h3>透过现象看本质</h3><p>{escape(str(chain.get("essence", "")), quote=True)}</p>
+          <h3>什么会推翻判断</h3><p>{escape(str(chain.get("counter_evidence", "")), quote=True)}</p>
+        </div>
+        <div class="industry-concepts"><h3>概念与白话</h3>{concepts}</div>
+        <div class="industry-question"><h3>轮到你判断</h3><p>{escape(str(chain.get("question", "")), quote=True)}</p></div>
+      </section>"""
+
+
 def render_html(data: dict, json_url: str = "./latest.json") -> str:
     initial_json = json.dumps(data, ensure_ascii=False).replace("</script>", "<\\/script>")
     json_url_js = json.dumps(json_url, ensure_ascii=False)
+    focus_items = get_focus_items(data)
+    sections = data.get("sections", [])
+    total_items = sum(len(section.get("items", [])) for section in sections)
+    static_focus = render_static_focus(focus_items)
+    static_industry = render_static_industry(data.get("industry_chain"))
+    page_date = str(data.get("date", ""))
+    page_title = f"{page_date} 每日热点简报"
+    page_updated = str(data.get("updated_at", ""))
+    headline_text = "；".join(
+        str(item.get("title", "")).strip()
+        for item in focus_items[:3]
+        if item.get("title")
+    )
+    share_description = f"{page_title}：{headline_text}"[:160]
+    page_url = "https://ygou80264-lab.github.io/daily-hotspot-brief/"
+    share_title = escape(page_title, quote=True)
+    share_description_attr = escape(share_description, quote=True)
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -245,9 +356,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="每日简报" />
+  <meta name="description" content="{share_description_attr}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="每日热点简报" />
+  <meta property="og:title" content="{share_title}" />
+  <meta property="og:description" content="{share_description_attr}" />
+  <meta property="og:url" content="{page_url}" />
+  <meta property="og:image" content="{page_url}icon-512.png" />
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{share_title}" />
+  <meta name="twitter:description" content="{share_description_attr}" />
+  <link rel="canonical" href="{page_url}" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>每日热点简报</title>
+  <title>{share_title}</title>
   <style>
     :root {{
       --bg: #f8f9fa; --card: #ffffff; --text: #1a1d21; --muted: #5c6672;
@@ -301,6 +423,41 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .install-hint {{
       margin: 7px 0 0; padding: 9px 11px; border-radius: 8px;
       background: var(--high-bg); color: var(--muted); font-size: 12px; line-height: 1.6;
+    }}
+    [hidden] {{ display: none !important; }}
+    .update-banner {{
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--accent);
+      border-radius: 9px; background: var(--high-bg); color: var(--text); font-size: 13px;
+    }}
+    .update-banner button, .load-error button {{
+      flex-shrink: 0; border: 1px solid var(--accent); border-radius: 6px;
+      background: var(--accent); color: #fff; padding: 5px 9px; cursor: pointer;
+      font-size: 12px; font-weight: 700;
+    }}
+    .load-error {{
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 0 0 14px; padding: 10px 12px; border: 1px solid #f59e0b;
+      border-radius: 9px; background: rgba(245, 158, 11, .1);
+      color: var(--text); font-size: 13px;
+    }}
+    .skeleton-list {{ display: grid; gap: 10px; margin-bottom: 16px; }}
+    .skeleton-line {{
+      height: 15px; border-radius: 5px;
+      background: linear-gradient(90deg, var(--border) 25%, var(--high-bg) 50%, var(--border) 75%);
+      background-size: 200% 100%; animation: skeleton-shimmer 1.4s linear infinite;
+    }}
+    .skeleton-line.short {{ width: 45%; }}
+    .skeleton-card {{
+      padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card); display: grid; gap: 9px;
+    }}
+    @keyframes skeleton-shimmer {{
+      from {{ background-position: 200% 0; }}
+      to {{ background-position: -200% 0; }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .skeleton-line {{ animation: none; }}
     }}
     .focus-card {{
       background: var(--high-bg); border: 1px solid var(--border);
@@ -430,45 +587,70 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
   <div class="wrap">
     <header>
       <div class="eyebrow">
-        <span id="liveStatus"><span class="live-dot"></span>更新于 --:--</span>
+        <span id="liveStatus"><span class="live-dot"></span>更新于 {escape(page_updated or "--:--", quote=True)}</span>
         <div class="toolbar">
-          <button type="button" class="tool-btn" id="refreshBtn">刷新</button>
+          <button type="button" class="tool-btn" id="refreshBtn">检查更新</button>
           <button type="button" class="tool-btn" id="copyBtn">复制</button>
           <button type="button" class="tool-btn" id="themeBtn">主题</button>
         </div>
       </div>
-      <h1 id="pageTitle">每日热点简报</h1>
+      <h1 id="pageTitle">{share_title}</h1>
       <p class="meta">
-        <span id="metaCount">加载中...</span>
-        <span id="progressText">已读 0/0</span>
+        <span id="metaCount">今天先看 {len(focus_items)} 条 · 共 {total_items} 条</span>
+        <span id="progressText" hidden>已读 0/0</span>
       </p>
-      <button type="button" class="install-btn" id="installBtn">安装到桌面</button>
+      <button type="button" class="install-btn" id="installBtn" hidden>安装到桌面</button>
       <p class="install-hint" id="installHint" hidden></p>
     </header>
 
-    <div id="industryMount"></div>
-    <div id="focusMount"></div>
+    <div class="update-banner" id="updateBanner" role="status" hidden>
+      <span>发现新简报，当前内容不会自动替换。</span>
+      <button type="button" id="applyUpdateBtn">点击刷新</button>
+    </div>
+    <div class="load-error" id="loadError" role="alert" hidden>
+      <span id="loadErrorText">更新失败，正在显示上次内容。</span>
+      <button type="button" id="retryBtn">点击重试</button>
+    </div>
+    <div class="skeleton-list" id="loadingSkeleton" aria-label="正在加载简报" hidden>
+      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div>
+      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
+    </div>
+
+    <div id="industryMount">{static_industry}
+    </div>
+    <div id="focusMount">{static_focus}
+    </div>
     <details class="full-brief" id="fullBrief">
-      <summary>展开全部新闻 <span class="full-count" id="fullCount"></span></summary>
+      <summary>展开全部新闻 <span class="full-count" id="fullCount">{total_items} 条</span></summary>
       <nav class="cat-nav" id="navMount" aria-label="分类导航"></nav>
       <main id="mainMount"></main>
     </details>
 
     <footer>
-      来源链接均已清洗核验 · 每 5 分钟自动检查更新 · <a href="#top">返回顶部 ↑</a>
+      来源链接均已清洗核验 · 打开页面时检查更新 · <a href="#top">返回顶部 ↑</a>
     </footer>
   </div>
 
   <script>
     (function () {{
       const DATA_URL = {json_url_js};
-      const POLL_MS = 5 * 60 * 1000;
+      const UPDATE_TIMEOUT_MS = 8000;
+      const BRIEF_CACHE_KEY = "brief_cache_v1";
+      const KEEP_READ_DAYS = 7;
       let currentData = {initial_json};
       let readSet = new Set();
       let deferredInstallPrompt = null;
+      let pendingData = null;
+      let updateInFlight = false;
 
       const installBtn = document.getElementById("installBtn");
-      const installHint = document.getElementById("installHint");
+      const progressText = document.getElementById("progressText");
+      const loadingSkeleton = document.getElementById("loadingSkeleton");
+      const loadError = document.getElementById("loadError");
+      const loadErrorText = document.getElementById("loadErrorText");
+      const updateBanner = document.getElementById("updateBanner");
       if (window.matchMedia("(display-mode: standalone)").matches) {{
         installBtn.hidden = true;
       }}
@@ -476,23 +658,14 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         event.preventDefault();
         deferredInstallPrompt = event;
         installBtn.textContent = "安装应用";
+        installBtn.hidden = false;
       }});
       installBtn.addEventListener("click", async () => {{
-        if (deferredInstallPrompt) {{
-          deferredInstallPrompt.prompt();
-          await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          return;
-        }}
-        const ua = navigator.userAgent;
-        installHint.hidden = false;
-        if (/MicroMessenger/i.test(ua)) {{
-          installHint.textContent = "微信内置浏览器不能安装。请点右上角“…” → 在浏览器打开，再用 Chrome 安装。";
-        }} else if (/Chrome/i.test(ua)) {{
-          installHint.textContent = "请刷新页面并等待几秒，再点 Chrome 右上角“⋮” → 安装应用或添加到主屏幕。";
-        }} else {{
-          installHint.textContent = "请复制本页网址到 Chrome 打开，然后点击右上角菜单添加到主屏幕。";
-        }}
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBtn.hidden = true;
       }});
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({{
@@ -500,8 +673,48 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}[c]));
 
       function getStorageKey(date) {{ return "brief_read_" + date; }}
+      function loadCachedBrief() {{
+        try {{
+          const cached = JSON.parse(localStorage.getItem(BRIEF_CACHE_KEY) || "null");
+          return cached?.data && Array.isArray(cached.data.sections) ? cached.data : null;
+        }} catch {{
+          return null;
+        }}
+      }}
+      function saveCachedBrief(data) {{
+        try {{
+          localStorage.setItem(BRIEF_CACHE_KEY, JSON.stringify({{ cached_at: Date.now(), data }}));
+        }} catch {{}}
+      }}
+      function PruneReadHistory() {{
+        try {{
+          const readKeys = Object.keys(localStorage)
+            .filter((key) => key.startsWith("brief_read_"))
+            .sort()
+            .reverse();
+          readKeys.slice(KEEP_READ_DAYS).forEach((key) => localStorage.removeItem(key));
+        }} catch {{}}
+      }}
       function loadReadSet(date) {{
-        readSet = new Set(JSON.parse(localStorage.getItem(getStorageKey(date)) || "[]"));
+        try {{
+          readSet = new Set(JSON.parse(localStorage.getItem(getStorageKey(date)) || "[]"));
+        }} catch {{
+          readSet = new Set();
+        }}
+        PruneReadHistory();
+      }}
+      function showLoadError(message) {{
+        loadErrorText.textContent = message;
+        loadError.hidden = false;
+      }}
+      function hideLoadError() {{
+        loadError.hidden = true;
+      }}
+      function hasReadableContent(data) {{
+        return Boolean(data && (
+          (data.sections || []).some((section) => (section.items || []).length) ||
+          (data.industry_chain?.stages || []).length
+        ));
       }}
 
       function syncReadUI() {{
@@ -513,8 +726,13 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const btn = card.querySelector(".read-btn");
           if (btn) btn.textContent = isRead ? "已读" : "未读";
         }});
-        document.getElementById("progressText").textContent = `已读 ${{readSet.size}}/${{cards.length}}`;
-        localStorage.setItem(getStorageKey(currentData.date), JSON.stringify([...readSet]));
+        progressText.textContent = `已读 ${{readSet.size}}/${{cards.length}}`;
+        progressText.hidden = false;
+        if (currentData.date) {{
+          try {{
+            localStorage.setItem(getStorageKey(currentData.date), JSON.stringify([...readSet]));
+          }} catch {{}}
+        }}
       }}
 
       function renderIndustry(chain) {{
@@ -562,6 +780,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
       function renderBrief(data) {{
         currentData = data;
+        saveCachedBrief(data);
+        hideLoadError();
         loadReadSet(data.date);
         const sections = data.sections || [];
         const total = sections.reduce((sum, s) => sum + (s.items || []).length, 0);
@@ -576,6 +796,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           `今天先看 ${{focusItems.length}} 条 · 共 ${{total}} 条`;
         document.getElementById("fullCount").textContent = `${{total}} 条`;
         document.getElementById("industryMount").innerHTML = renderIndustry(data.industry_chain);
+        loadingSkeleton.hidden = true;
 
         document.getElementById("focusMount").innerHTML = focusItems.length ? `
           <section class="focus-card" aria-label="今日优先阅读">
@@ -650,24 +871,67 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       const refreshBtn = document.getElementById("refreshBtn");
-      async function checkUpdate(manual = false) {{
-        if (location.protocol === "file:") return;
-        if (manual) refreshBtn.textContent = "检查中...";
+      const applyUpdateBtn = document.getElementById("applyUpdateBtn");
+      const retryBtn = document.getElementById("retryBtn");
+
+      async function requestLatest() {{
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), UPDATE_TIMEOUT_MS);
         try {{
-          const res = await fetch(`${{DATA_URL}}?t=${{Date.now()}}`, {{ cache: "no-store" }});
+          const res = await fetch(`${{DATA_URL}}?t=${{Date.now()}}`, {{
+            cache: "no-store",
+            signal: controller.signal
+          }});
           if (!res.ok) throw new Error("HTTP " + res.status);
-          const fresh = await res.json();
-          const changed = fresh.version !== currentData.version || fresh.updated_at !== currentData.updated_at;
-          if (changed) {{
-            renderBrief(fresh);
-            if (manual) refreshBtn.textContent = "已更新 ✓";
-          }} else if (manual) {{
-            refreshBtn.textContent = "已是最新";
-          }}
-        }} catch {{
-          if (manual) refreshBtn.textContent = "失败";
+          return await res.json();
         }} finally {{
-          if (manual) setTimeout(() => (refreshBtn.textContent = "刷新"), 1600);
+          clearTimeout(timeoutId);
+        }}
+      }}
+
+      function applyPendingUpdate() {{
+        if (!pendingData) return;
+        renderBrief(pendingData);
+        pendingData = null;
+        updateBanner.hidden = true;
+      }}
+
+      async function checkUpdate(mode = "background") {{
+        if (location.protocol === "file:" || updateInFlight) return;
+        updateInFlight = true;
+        const manual = mode === "manual";
+        if (manual) refreshBtn.textContent = "检查中...";
+        if (!hasReadableContent(currentData)) {{
+          loadingSkeleton.hidden = false;
+          progressText.hidden = true;
+        }}
+
+        try {{
+          const fresh = await requestLatest();
+          const changed = fresh.version !== currentData.version ||
+            fresh.updated_at !== currentData.updated_at;
+          hideLoadError();
+          if (changed && manual) {{
+            renderBrief(fresh);
+            pendingData = null;
+            updateBanner.hidden = true;
+          }} else if (changed) {{
+            pendingData = fresh;
+            updateBanner.hidden = false;
+          }}
+          if (manual) refreshBtn.textContent = changed ? "已更新 ✓" : "已是最新";
+        }} catch (error) {{
+          const message = error?.name === "AbortError"
+            ? "请求超时，请检查网络后点击重试。"
+            : (hasReadableContent(currentData)
+              ? "更新失败，正在显示上次内容。"
+              : "简报加载失败，请检查网络后重试。");
+          showLoadError(message);
+          if (manual) refreshBtn.textContent = "更新失败";
+        }} finally {{
+          updateInFlight = false;
+          loadingSkeleton.hidden = true;
+          if (manual) setTimeout(() => (refreshBtn.textContent = "检查更新"), 1600);
         }}
       }}
 
@@ -686,11 +950,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}
       }});
 
-      refreshBtn.addEventListener("click", () => checkUpdate(true));
+      refreshBtn.addEventListener("click", () => checkUpdate("manual"));
+      applyUpdateBtn.addEventListener("click", applyPendingUpdate);
+      retryBtn.addEventListener("click", () => checkUpdate("manual"));
       document.addEventListener("visibilitychange", () => {{
-        if (document.visibilityState === "visible") checkUpdate(false);
+        if (document.visibilityState === "visible") checkUpdate("background");
       }});
-      setInterval(() => checkUpdate(false), POLL_MS);
 
       const root = document.documentElement;
       const savedTheme = localStorage.getItem("brief_theme");
@@ -720,8 +985,18 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }});
       }}
 
-      renderBrief(currentData);
-      checkUpdate(false);
+      const cachedData = loadCachedBrief();
+      const startupData = cachedData &&
+        Number(cachedData.version || 0) > Number(currentData.version || 0)
+        ? cachedData
+        : currentData;
+      if (hasReadableContent(startupData)) {{
+        renderBrief(startupData);
+      }} else {{
+        loadingSkeleton.hidden = false;
+        progressText.hidden = true;
+      }}
+      checkUpdate("background");
     }})();
   </script>
 </body>
