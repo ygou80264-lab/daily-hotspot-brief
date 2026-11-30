@@ -55,7 +55,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v5";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v6";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -274,23 +274,88 @@ def render_static_focus(focus_items: list[dict]) -> str:
 def resolve_default_chain_node(chain: dict | None) -> str:
     if not chain:
         return ""
-    items = [
-        item
-        for stage in chain.get("stages", [])
-        for item in stage.get("items", [])
-    ]
-    if not items:
-        return ""
+    for stage in chain.get("stages", []):
+        nodes = stage.get("nodes", [])
+        if nodes:
+            return str(nodes[0].get("node_title", ""))
+        items = stage.get("items", [])
+        if items:
+            return str(items[0].get("name", ""))
+    return ""
 
-    preferred = str(chain.get("default_open", "")).strip()
-    if preferred and any(item.get("name") == preferred for item in items):
-        return preferred
-    return str(items[0].get("name", ""))
+
+def split_catalyst(text: str) -> tuple[str, str, str]:
+    value = str(text or "").strip()
+    classifications = (
+        ("【业绩/订单驱动】", "is-order", "业绩/订单驱动"),
+        ("【技术验证/远期催化】", "is-forward", "技术验证/远期催化"),
+    )
+    for marker, css_class, label in classifications:
+        if marker in value:
+            return css_class, label, value.replace(marker, "", 1).strip()
+    return "is-neutral", "事件催化", value
+
+
+def render_research_industry(chain: dict) -> str:
+    default_node = resolve_default_chain_node(chain)
+    default_opened = False
+    stages = []
+    for stage in chain.get("stages", []):
+        nodes = []
+        for node in stage.get("nodes", []):
+            title = str(node.get("node_title", ""))
+            is_default = not default_opened and title == default_node
+            if is_default:
+                default_opened = True
+            catalyst_class, catalyst_label, catalyst_text = split_catalyst(
+                str(node.get("news_catalyst", ""))
+            )
+            nodes.append(
+                f"""
+              <details class="industry-node research-node"{" open" if is_default else ""}>
+                <summary><span class="node-name">{escape(title, quote=True)}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="node-content">
+                  <div class="node-row"><span class="node-label">一句话角色</span><span>{escape(str(node.get("summary", "")), quote=True)}</span></div>
+                  <div class="node-row"><span class="node-label">商业模式</span><span>{escape(str(node.get("business_model", "")), quote=True)}</span></div>
+                  <div class="node-row"><span class="node-label is-power">护城河与议价权</span><span>{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
+                  <div class="node-row"><span class="node-label">代表性主体</span><span>{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
+                  <div class="node-row"><span class="node-label is-risk">新闻催化</span><span><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>{escape(catalyst_text, quote=True)}</span></div>
+                </div>
+              </details>"""
+            )
+        stages.append(
+            f"""
+          <section class="industry-stage">
+            <h3>{escape(str(stage.get("stage_name", "")), quote=True)}</h3>{"".join(nodes)}
+          </section>"""
+        )
+
+    macro = chain.get("macro_overview", {})
+    takeaway = chain.get("cognitive_takeaway", {})
+    return f"""
+      <section class="industry-card research-card" aria-label="每日产业链投研笔记">
+        <p class="industry-kicker">每日产业链投研笔记 · 看利润如何分配</p>
+        <h2>{escape(str(chain.get("chain_name", "")), quote=True)}</h2>
+        <div class="macro-overview">
+          <div class="macro-item"><span>产业阶段</span><p>{escape(str(macro.get("nature", "")), quote=True)}</p></div>
+          <div class="macro-item"><span>利润池</span><p>{escape(str(macro.get("profit_pool", "")), quote=True)}</p></div>
+          <div class="macro-item"><span>关键指标</span><p>{escape(str(macro.get("key_kpi", "")), quote=True)}</p></div>
+          <div class="macro-item"><span>预期差</span><p>{escape(str(macro.get("expectation_gap", "")), quote=True)}</p></div>
+        </div>
+        <div class="industry-flow">{"".join(stages)}
+        </div>
+        <div class="takeaway-card">
+          <strong>{escape(str(takeaway.get("tag", "")), quote=True)}</strong>
+          <p>{escape(str(takeaway.get("insight", "")), quote=True)}</p>
+        </div>
+      </section>"""
 
 
 def render_static_industry(chain: dict | None) -> str:
     if not chain or not isinstance(chain.get("stages"), list) or not chain["stages"]:
         return ""
+    if chain.get("chain_name") or chain.get("macro_overview"):
+        return render_research_industry(chain)
 
     default_node = resolve_default_chain_node(chain)
     default_opened = False
@@ -501,6 +566,25 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .industry-card h2 {{ margin: 3px 0 6px; color: #fff; font-size: 22px; }}
     .industry-kicker {{ margin: 0; color: #9ed3d2; font-size: 12px; font-weight: 750; }}
     .industry-trigger {{ margin: 0 0 12px; color: rgba(255,255,255,.75); font-size: 13px; }}
+    .macro-overview {{
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; margin: 12px 0 18px;
+    }}
+    .macro-item {{
+      padding: 10px; border: 1px solid rgba(255,255,255,.13);
+      border-radius: 9px; background: rgba(255,255,255,.055);
+    }}
+    .macro-item > span {{
+      display: block; margin-bottom: 4px; color: #9ed3d2;
+      font-size: 10px; font-weight: 750; letter-spacing: .04em;
+    }}
+    .macro-item p {{
+      margin: 0; color: rgba(255,255,255,.82);
+      font-size: 12.5px; line-height: 1.55;
+    }}
+    @media (max-width: 420px) {{
+      .macro-overview {{ grid-template-columns: 1fr; }}
+    }}
     .industry-flow {{ display: grid; gap: 22px; counter-reset: stage; }}
     .industry-stage {{
       position: relative; counter-increment: stage;
@@ -554,8 +638,23 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .node-label {{ color: rgba(255, 255, 255, 0.55); font-weight: 500; }}
     .node-label.is-risk {{ color: #fbbf24; }}
     .node-label.is-power {{ color: #5eead4; }}
+    .research-node .node-row {{ grid-template-columns: 92px minmax(0, 1fr); }}
+    .catalyst-badge {{
+      display: inline-block; margin-right: 7px; padding: 1px 6px;
+      border-radius: 4px; font-size: 10px; font-weight: 750; vertical-align: 1px;
+    }}
+    .catalyst-badge.is-order {{ background: rgba(74, 222, 128, .16); color: #86efac; }}
+    .catalyst-badge.is-forward {{ background: rgba(96, 165, 250, .17); color: #93c5fd; }}
+    .catalyst-badge.is-neutral {{ background: rgba(255,255,255,.12); color: rgba(255,255,255,.75); }}
+    .takeaway-card {{
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: rgba(255,255,255,.95); color: var(--text);
+    }}
+    .takeaway-card strong {{ color: var(--accent); font-size: 13px; }}
+    .takeaway-card p {{ margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }}
     @media (max-width: 380px) {{
       .node-row {{ grid-template-columns: 64px 1fr; gap: 8px; }}
+      .research-node .node-row {{ grid-template-columns: 78px minmax(0, 1fr); }}
     }}
     .industry-analysis, .industry-concepts, .industry-question {{
       margin-top: 10px; padding: 12px; border-radius: 10px;
@@ -784,8 +883,66 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}
       }}
 
+      function renderResearchIndustry(chain) {{
+        const macro = chain.macro_overview || {{}};
+        const takeaway = chain.cognitive_takeaway || {{}};
+        let firstNodeOpened = false;
+        const stages = (chain.stages || []).map((stage) => {{
+          const nodes = (stage.nodes || []).map((node) => {{
+            const isFirst = !firstNodeOpened;
+            if (isFirst) firstNodeOpened = true;
+            const catalystRaw = String(node.news_catalyst || "");
+            let catalystClass = "is-neutral";
+            let catalystLabel = "事件催化";
+            let catalystText = catalystRaw;
+            if (catalystRaw.includes("【业绩/订单驱动】")) {{
+              catalystClass = "is-order";
+              catalystLabel = "业绩/订单驱动";
+              catalystText = catalystRaw.replace("【业绩/订单驱动】", "").trim();
+            }} else if (catalystRaw.includes("【技术验证/远期催化】")) {{
+              catalystClass = "is-forward";
+              catalystLabel = "技术验证/远期催化";
+              catalystText = catalystRaw.replace("【技术验证/远期催化】", "").trim();
+            }}
+            return `
+              <details class="industry-node research-node"${{isFirst ? " open" : ""}}>
+                <summary><span class="node-name">${{esc(node.node_title)}}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="node-content">
+                  <div class="node-row"><span class="node-label">一句话角色</span><span>${{esc(node.summary)}}</span></div>
+                  <div class="node-row"><span class="node-label">商业模式</span><span>${{esc(node.business_model)}}</span></div>
+                  <div class="node-row"><span class="node-label is-power">护城河与议价权</span><span>${{esc(node.moat_and_power)}}</span></div>
+                  <div class="node-row"><span class="node-label">代表性主体</span><span>${{esc(node.representative_players)}}</span></div>
+                  <div class="node-row"><span class="node-label is-risk">新闻催化</span><span><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>
+                </div>
+              </details>`;
+          }}).join("");
+          return `
+          <section class="industry-stage">
+            <h3>${{esc(stage.stage_name)}}</h3>${{nodes}}
+          </section>`;
+        }}).join("");
+
+        return `
+          <section class="industry-card research-card" aria-label="每日产业链投研笔记">
+            <p class="industry-kicker">每日产业链投研笔记 · 看利润如何分配</p>
+            <h2>${{esc(chain.chain_name)}}</h2>
+            <div class="macro-overview">
+              <div class="macro-item"><span>产业阶段</span><p>${{esc(macro.nature)}}</p></div>
+              <div class="macro-item"><span>利润池</span><p>${{esc(macro.profit_pool)}}</p></div>
+              <div class="macro-item"><span>关键指标</span><p>${{esc(macro.key_kpi)}}</p></div>
+              <div class="macro-item"><span>预期差</span><p>${{esc(macro.expectation_gap)}}</p></div>
+            </div>
+            <div class="industry-flow">${{stages}}</div>
+            <div class="takeaway-card">
+              <strong>${{esc(takeaway.tag)}}</strong>
+              <p>${{esc(takeaway.insight)}}</p>
+            </div>
+          </section>`;
+      }}
+
       function renderIndustry(chain) {{
         if (!chain || !Array.isArray(chain.stages) || !chain.stages.length) return "";
+        if (chain.chain_name || chain.macro_overview) return renderResearchIndustry(chain);
         const chainNodes = chain.stages.flatMap((stage) => stage.items || []);
         const preferredNode = String(chain.default_open || "").trim();
         const defaultNode = preferredNode && chainNodes.some((item) => item.name === preferredNode)
@@ -1067,72 +1224,71 @@ SAMPLE_DATA = {
         {"ref_id": "world-01", "headline": "示例：配置 DEEPSEEK_API_KEY 后将自动抓取每日真实热点"},
     ],
     "industry_chain": {
-        "title": "AI芯片与算力产业链",
-        "trigger": "示例：用AI模型调用增长和免费额度收紧，练习判断算力供给与需求。",
-        "default_open": "云平台与模型推理",
-        "sources": [{"name": "GitHub", "url": "https://github.com"}],
+        "chain_name": "AI芯片与算力产业链",
+        "macro_overview": {
+            "nature": "算力需求扩张与供应链约束并存",
+            "profit_pool": "超额利润集中于先进芯片、制造设备和高端服务器环节",
+            "key_kpi": "云端AI资本开支、先进制程产能利用率",
+            "expectation_gap": "大众看模型热度，机构更看订单兑现和算力成本",
+        },
         "stages": [
             {
-                "layer": "上游",
-                "items": [
+                "stage_name": "上游",
+                "nodes": [
                     {
-                        "name": "芯片与设备",
-                        "role": "提供算力芯片和制造设备",
-                        "plain": "这是AI运行需要的发动机和生产线。",
-                        "examples": ["芯片设计公司", "半导体设备公司"],
-                        "bottleneck": "先进芯片与设备供给",
-                        "power": "越难替代，议价权越强",
+                        "node_title": "半导体设备",
+                        "summary": "提供制造先进芯片所需设备",
+                        "business_model": "高单价设备销售，验收确认收入，现金流受晶圆厂资本开支周期影响",
+                        "moat_and_power": "先进设备技术壁垒高，合格供应商少，对晶圆厂议价权较强",
+                        "representative_players": "应用材料覆盖沉积刻蚀设备，ASML主导高端光刻机",
+                        "news_catalyst": "【技术验证/远期催化】算力扩张提升设备需求，但收入取决于扩产落地",
                     }
                 ],
             },
             {
-                "layer": "中游",
-                "items": [
+                "stage_name": "中游",
+                "nodes": [
                     {
-                        "name": "云平台与模型推理",
-                        "role": "把芯片变成可调用的模型服务",
-                        "plain": "企业按使用量租算力、调用模型。",
-                        "examples": ["云服务商", "模型API平台"],
-                        "bottleneck": "推理成本和稳定性",
-                        "power": "规模与客户入口带来优势",
+                        "node_title": "AI芯片设计",
+                        "summary": "设计训练与推理所需的算力芯片",
+                        "business_model": "芯片销售与平台生态并行，研发投入高，规模量产后现金流改善",
+                        "moat_and_power": "软件生态和先进制程供应形成壁垒，龙头对下游议价权强",
+                        "representative_players": "英伟达掌握训练芯片生态，AMD提供通用GPU替代方案",
+                        "news_catalyst": "【业绩/订单驱动】云厂商资本开支增加可直接转化为高端芯片订单",
                     }
                 ],
             },
             {
-                "layer": "下游",
-                "items": [
+                "stage_name": "下游",
+                "nodes": [
                     {
-                        "name": "AI应用",
-                        "role": "把模型能力装入办公、编程和行业工具",
-                        "plain": "用户看到的是能完成任务的软件。",
-                        "examples": ["办公工具", "编程工具"],
-                        "bottleneck": "可靠性和付费意愿",
-                        "power": "掌握用户入口与行业数据更重要",
+                        "node_title": "云数据中心",
+                        "summary": "采购服务器并向企业出租算力",
+                        "business_model": "按算力使用量收费，前期资本开支重，回款周期取决于企业续费",
+                        "moat_and_power": "规模、能源和客户入口形成壁垒，超大云厂商对芯片商有采购议价权",
+                        "representative_players": "亚马逊AWS和微软Azure均为全球头部云基础设施提供方",
+                        "news_catalyst": "【业绩/订单驱动】企业AI需求提升可推动云收入和服务器采购同步增长",
                     }
                 ],
             },
             {
-                "layer": "最终用户",
-                "items": [
+                "stage_name": "终端应用",
+                "nodes": [
                     {
-                        "name": "个人与企业",
-                        "role": "使用AI服务并决定是否付费",
-                        "plain": "需求大小最终决定上游投入能否收回。",
-                        "examples": ["学生", "企业客户"],
-                        "bottleneck": "信任、价格和实际效果",
-                        "power": "用户可以切换或停止使用",
+                        "node_title": "企业AI应用",
+                        "summary": "把模型能力嵌入业务流程",
+                        "business_model": "软件订阅与项目交付并行，毛利取决于标准化程度和获客成本",
+                        "moat_and_power": "行业数据和工作流嵌入形成粘性，应用商对上游模型议价权偏弱",
+                        "representative_players": "微软将模型能力嵌入企业软件体系，行业软件商负责垂直场景交付",
+                        "news_catalyst": "【技术验证/远期催化】模型能力提升打开场景，但付费意愿仍需订单验证",
                     }
                 ],
             },
         ],
-        "change": "模型调用增加会推高算力需求，但仅凭限流不能断定瓶颈一定在芯片。",
-        "essence": "需求增长不代表每一环都赚钱，价值通常流向更稀缺、更难替代的环节。",
-        "counter_evidence": "若供应充足、服务快速降价且平台利润稳定，供给瓶颈判断就不成立。",
-        "question": "如果AI用户翻倍，你认为最先紧张的是芯片、电力、云平台还是应用公司现金？",
-        "concepts": [
-            {"term": "上游议价权", "plain": "少数公司掌握关键供给时，更容易涨价。"},
-            {"term": "算力成本", "plain": "AI回答越多、越长，消耗的芯片、电力与时间越多。"},
-        ],
+        "cognitive_takeaway": {
+            "tag": "#卖水人逻辑",
+            "insight": "需求扩张时，越难替代且先收钱的环节越容易沉淀利润",
+        },
     },
     "sections": [
         {
