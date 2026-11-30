@@ -333,11 +333,28 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     }}
     .industry-node summary {{
       padding: 8px 9px; cursor: pointer; font-size: 13px; font-weight: 650;
-      list-style-position: inside;
+      list-style: none; outline: none; -webkit-tap-highlight-color: transparent;
     }}
-    .industry-node p {{
-      margin: 0; padding: 0 9px 8px; color: rgba(255,255,255,.82);
-      font-size: 12.5px; line-height: 1.6;
+    .industry-node summary::-webkit-details-marker {{ display: none; }}
+    .industry-node summary:focus-visible {{
+      outline: 2px solid rgba(94, 234, 212, 0.5);
+      outline-offset: 2px; border-radius: 6px;
+    }}
+    .node-content {{
+      margin-top: 10px; padding: 12px 9px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid; gap: 8px;
+    }}
+    .node-row {{
+      display: grid; grid-template-columns: 72px 1fr; gap: 10px;
+      color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.6;
+    }}
+    .node-row > span:last-child {{ min-width: 0; overflow-wrap: anywhere; }}
+    .node-label {{ color: rgba(255, 255, 255, 0.55); font-weight: 500; }}
+    .node-label.is-risk {{ color: #fbbf24; }}
+    .node-label.is-power {{ color: #5eead4; }}
+    @media (max-width: 380px) {{
+      .node-row {{ grid-template-columns: 64px 1fr; gap: 8px; }}
     }}
     .industry-analysis, .industry-concepts, .industry-question {{
       margin-top: 10px; padding: 12px; border-radius: 10px;
@@ -508,11 +525,13 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             ${{(stage.items || []).map((item) => `
               <details class="industry-node">
                 <summary>产业链节点解释 · ${{esc(item.name)}} · 点击展开</summary>
-                <p><b>它做什么：</b>${{esc(item.role)}}</p>
-                <p><b>说白了：</b>${{esc(item.plain)}}</p>
-                <p><b>典型角色：</b>${{esc((item.examples || []).join("、"))}}</p>
-                <p><b>可能卡点：</b>${{esc(item.bottleneck)}}</p>
-                <p><b>议价权：</b>${{esc(item.power)}}</p>
+                <div class="node-content">
+                  <div class="node-row"><span class="node-label">它做什么</span><span>${{esc(item.role)}}</span></div>
+                  <div class="node-row"><span class="node-label">说白了</span><span>${{esc(item.plain)}}</span></div>
+                  <div class="node-row"><span class="node-label">典型角色</span><span>${{esc((item.examples || []).join("、"))}}</span></div>
+                  <div class="node-row"><span class="node-label is-risk">可能卡点</span><span>${{esc(item.bottleneck)}}</span></div>
+                  <div class="node-row"><span class="node-label is-power">议价权</span><span>${{esc(item.power)}}</span></div>
+                </div>
               </details>
             `).join("")}}
           </section>
