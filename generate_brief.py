@@ -55,7 +55,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v4";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v5";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -271,18 +271,40 @@ def render_static_focus(focus_items: list[dict]) -> str:
       </section>"""
 
 
+def resolve_default_chain_node(chain: dict | None) -> str:
+    if not chain:
+        return ""
+    items = [
+        item
+        for stage in chain.get("stages", [])
+        for item in stage.get("items", [])
+    ]
+    if not items:
+        return ""
+
+    preferred = str(chain.get("default_open", "")).strip()
+    if preferred and any(item.get("name") == preferred for item in items):
+        return preferred
+    return str(items[0].get("name", ""))
+
+
 def render_static_industry(chain: dict | None) -> str:
     if not chain or not isinstance(chain.get("stages"), list) or not chain["stages"]:
         return ""
 
+    default_node = resolve_default_chain_node(chain)
+    default_opened = False
     stages = []
     for stage in chain["stages"]:
         nodes = []
         for item in stage.get("items", []):
+            is_default = not default_opened and item.get("name") == default_node
+            if is_default:
+                default_opened = True
             nodes.append(
                 f"""
-              <details class="industry-node">
-                <summary>产业链节点解释 · {escape(str(item.get("name", "")), quote=True)} · 点击展开</summary>
+              <details class="industry-node"{" open" if is_default else ""}>
+                <summary><span class="node-name">{escape(str(item.get("name", "")), quote=True)}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="node-content">
                   <div class="node-row"><span class="node-label">它做什么</span><span>{escape(str(item.get("role", "")), quote=True)}</span></div>
                   <div class="node-row"><span class="node-label">说白了</span><span>{escape(str(item.get("plain", "")), quote=True)}</span></div>
@@ -479,20 +501,42 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .industry-card h2 {{ margin: 3px 0 6px; color: #fff; font-size: 22px; }}
     .industry-kicker {{ margin: 0; color: #9ed3d2; font-size: 12px; font-weight: 750; }}
     .industry-trigger {{ margin: 0 0 12px; color: rgba(255,255,255,.75); font-size: 13px; }}
-    .industry-flow {{ display: grid; gap: 8px; }}
+    .industry-flow {{ display: grid; gap: 22px; counter-reset: stage; }}
     .industry-stage {{
+      position: relative; counter-increment: stage;
       padding: 10px; border: 1px solid rgba(255,255,255,.16);
       border-radius: 10px; background: rgba(255,255,255,.07);
     }}
-    .industry-stage h3 {{ margin: 0 0 7px; color: #9ed3d2; font-size: 13px; }}
+    .industry-stage:not(:last-child)::after {{
+      content: "↓"; position: absolute; left: 50%; bottom: -18px;
+      transform: translateX(-50%); color: rgba(158, 211, 210, .5);
+      font-size: 14px; line-height: 1;
+    }}
+    .industry-stage h3 {{
+      display: flex; align-items: center; gap: 8px;
+      margin: 0 0 7px; color: #9ed3d2; font-size: 13px;
+    }}
+    .industry-stage h3::before {{
+      content: counter(stage, decimal-leading-zero);
+      color: rgba(158, 211, 210, .55); font-size: 10px;
+      font-weight: 750; letter-spacing: .06em;
+      font-variant-numeric: tabular-nums;
+    }}
     .industry-node {{
       margin-top: 6px; border-radius: 8px; background: rgba(255,255,255,.1);
     }}
     .industry-node summary {{
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 8px 9px; cursor: pointer; font-size: 13px; font-weight: 650;
       list-style: none; outline: none; -webkit-tap-highlight-color: transparent;
     }}
     .industry-node summary::-webkit-details-marker {{ display: none; }}
+    .node-name {{ min-width: 0; overflow-wrap: anywhere; }}
+    .node-chevron {{
+      flex: 0 0 auto; color: rgba(255,255,255,.55); font-size: 16px;
+      line-height: 1; transition: transform .18s ease;
+    }}
+    .industry-node[open] .node-chevron {{ transform: rotate(180deg); }}
     .industry-node summary:focus-visible {{
       outline: 2px solid rgba(94, 234, 212, 0.5);
       outline-offset: 2px; border-radius: 6px;
@@ -523,8 +567,13 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .industry-analysis p, .industry-concepts p, .industry-question p {{
       margin: 4px 0; color: var(--muted); font-size: 13px; line-height: 1.65;
     }}
-    .industry-sources {{ margin: 8px 0 0; font-size: 12px; }}
-    .industry-sources a {{ color: #bfe9e6; margin-right: 10px; }}
+    .industry-sources {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; font-size: 12px; }}
+    .industry-sources a {{
+      display: inline-flex; align-items: center; padding: 4px 9px;
+      border: 1px solid rgba(191,233,230,.3); border-radius: 999px;
+      color: #bfe9e6; text-decoration: none; background: rgba(255,255,255,.04);
+    }}
+    .industry-sources a:hover {{ border-color: rgba(191,233,230,.65); }}
     .full-brief {{ margin: 18px 0 0; }}
     .full-brief > summary {{
       cursor: pointer; padding: 12px 14px; border: 1px solid var(--border);
@@ -737,12 +786,21 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
       function renderIndustry(chain) {{
         if (!chain || !Array.isArray(chain.stages) || !chain.stages.length) return "";
+        const chainNodes = chain.stages.flatMap((stage) => stage.items || []);
+        const preferredNode = String(chain.default_open || "").trim();
+        const defaultNode = preferredNode && chainNodes.some((item) => item.name === preferredNode)
+          ? preferredNode
+          : (chainNodes[0]?.name || "");
+        let defaultOpened = false;
         const stages = chain.stages.map((stage) => `
           <section class="industry-stage">
             <h3>${{esc(stage.layer)}}</h3>
-            ${{(stage.items || []).map((item) => `
-              <details class="industry-node">
-                <summary>产业链节点解释 · ${{esc(item.name)}} · 点击展开</summary>
+            ${{(stage.items || []).map((item) => {{
+              const isDefault = !defaultOpened && item.name === defaultNode;
+              if (isDefault) defaultOpened = true;
+              return `
+              <details class="industry-node"${{isDefault ? " open" : ""}}>
+                <summary><span class="node-name">${{esc(item.name)}}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="node-content">
                   <div class="node-row"><span class="node-label">它做什么</span><span>${{esc(item.role)}}</span></div>
                   <div class="node-row"><span class="node-label">说白了</span><span>${{esc(item.plain)}}</span></div>
@@ -750,8 +808,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                   <div class="node-row"><span class="node-label is-risk">可能卡点</span><span>${{esc(item.bottleneck)}}</span></div>
                   <div class="node-row"><span class="node-label is-power">议价权</span><span>${{esc(item.power)}}</span></div>
                 </div>
-              </details>
-            `).join("")}}
+              </details>`;
+            }}).join("")}}
           </section>
         `).join("");
         const sources = (chain.sources || []).map((source) =>
@@ -1011,6 +1069,7 @@ SAMPLE_DATA = {
     "industry_chain": {
         "title": "AI芯片与算力产业链",
         "trigger": "示例：用AI模型调用增长和免费额度收紧，练习判断算力供给与需求。",
+        "default_open": "云平台与模型推理",
         "sources": [{"name": "GitHub", "url": "https://github.com"}],
         "stages": [
             {
