@@ -192,10 +192,18 @@ def find_chain_trigger_item(chain: dict, focus_items: list[dict], all_items: lis
     chain_name = str(chain.get("chain_name") or chain.get("title") or "").lower()
     terms = set(re.findall(r"[a-z0-9]{2,}", chain_name))
     chinese_text = re.sub(r"(产业链|供应链|产业|链|与|和|及|的)", " ", chain_name)
-    terms.update(
+    chinese_parts = [
         part for part in re.split(r"[\s/、，,。.·-]+", chinese_text)
         if len(part) >= 2
-    )
+    ]
+    terms.update(chinese_parts)
+    for part in chinese_parts:
+        if re.fullmatch(r"[\u4e00-\u9fff]{2,}", part):
+            for size in (2, 3):
+                terms.update(
+                    part[index:index + size]
+                    for index in range(len(part) - size + 1)
+                )
 
     focus_ids = {item.get("id") for item in focus_items}
     candidates = list(focus_items) + [
