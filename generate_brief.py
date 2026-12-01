@@ -17,17 +17,16 @@ from html import escape
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
+from content_schema import CATEGORIES
+
 TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
     "spm", "from", "isappinstalled", "share_token", "vd_source",
 }
 
 CANONICAL_SECTIONS = {
-    "domestic": "国内时政/社会",
-    "world": "国际动态",
-    "tech": "科技/互联网",
-    "ai": "AI与政策",
-    "business": "财经/商业",
+    item["id"]: item["name"]
+    for item in CATEGORIES
 }
 
 PWA_ICON_SIZES = (192, 512)
@@ -55,7 +54,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v11";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v12";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -333,7 +332,7 @@ def render_static_focus(focus_items: list[dict]) -> str:
           <h3>{escape(str(item.get("title", "")), quote=True)}</h3>
           <p>{escape(str(item.get("summary", "")), quote=True)}</p>
           {f'<p><strong>看点：</strong>{escape(str(item.get("impact", "")), quote=True)}</p>' if item.get("impact") else ""}
-          <a class="src-link" href="{escape(str(item.get("url", "")), quote=True)}"
+          <a class="src-link" href="{escape(str(item.get("url") or item.get("source_url", "")), quote=True)}"
              rel="noopener noreferrer" target="_blank">查看{escape(str(item.get("source_name", "原文")), quote=True)}原文 ↗</a>
         </article>"""
         for index, item in enumerate(focus_items, start=1)
@@ -343,6 +342,124 @@ def render_static_focus(focus_items: list[dict]) -> str:
         <div class="focus-label">先看这 {len(focus_items)} 条 · 其余新闻已折叠</div>
         <div class="focus-list">{items}
         </div>
+      </section>"""
+
+
+SCORE_LABELS = {
+    "news_importance": "新闻重要性",
+    "reliability": "信息可靠性",
+    "long_term_impact": "长期影响力",
+    "business_value": "商业价值",
+    "follow_up_value": "后续关注价值",
+}
+
+CONTENT_LABELS = {
+    "facts": "事实",
+    "inferences": "推断",
+    "forecasts": "预测",
+    "unverified": "无法核实",
+}
+
+
+def _json_display(value) -> str:
+    if isinstance(value, str):
+        text = value
+    else:
+        text = json.dumps(value, ensure_ascii=False, indent=2)
+    return escape(text, quote=True).replace("\n", "<br>")
+
+
+def render_static_deep_reports(data: dict) -> str:
+    reports = data.get("deep_reports", [])
+    if not reports:
+        return ""
+    cards = []
+    for index, report in enumerate(reports, start=1):
+        title = escape(str(report.get("title", f"重点新闻 {index}")), quote=True)
+        source_url = escape(str(report.get("source_url", "")), quote=True)
+        source_name = escape(str(report.get("source_name", "原文")), quote=True)
+        if report.get("status") == "failed":
+            body = (
+                '<p class="deep-failure">本期深度分析生成失败，'
+                f'{escape(str(report.get("error", "原因未知")), quote=True)}</p>'
+            )
+        else:
+            fields = (
+                ("事件解读", "event_explanation"),
+                ("背景分析", "background"),
+                ("核心逻辑", "core_logic"),
+                ("产业链分析", "industry_chain"),
+                ("受益方与受冲击方", "winners_losers"),
+                ("商业价值", "business_value"),
+                ("市场预期差", "expectation_gap"),
+                ("风险分析", "risks"),
+                ("未来趋势", "trends"),
+                ("后续观察指标", "watch_metrics"),
+                ("AI 独立判断", "independent_judgment"),
+            )
+            body = "".join(
+                f'<section><h4>{label}</h4><div>{_json_display(report.get(key, ""))}</div></section>'
+                for label, key in fields
+            )
+        source_link = (
+            f'<a class="src-link" href="{source_url}" target="_blank" '
+            f'rel="noopener noreferrer">查看{source_name}原文 ↗</a>'
+            if source_url else ""
+        )
+        cards.append(
+            f"""
+            <details class="deep-report">
+              <summary><span>{index:02d} · {title}</span><span class="node-chevron">⌄</span></summary>
+              <div class="deep-report-body">{body}{source_link}</div>
+            </details>"""
+        )
+    return f"""
+      <section class="deep-section" aria-label="五条重点深度分析">
+        <div class="deep-heading"><h2>重点深度分析</h2><span>{len(reports)} 份</span></div>
+        {''.join(cards)}
+      </section>"""
+
+
+def render_history_followups(data: dict) -> str:
+    followups = data.get("history_followups", [])
+    if not followups:
+        return ""
+    cards = []
+    for item in followups:
+        result = {
+            "hit": "判断命中",
+            "miss": "判断偏差",
+            "unclear": "证据不足",
+        }.get(item.get("result"), "证据不足")
+        cards.append(
+            f"""
+            <article class="history-followup">
+              <strong>{result}</strong>
+              <p><b>此前判断</b>{_json_display(item.get("prior_claim", ""))}</p>
+              <p><b>新增事实</b>{_json_display(item.get("new_fact", ""))}</p>
+              <p><b>复盘说明</b>{_json_display(item.get("explanation", ""))}</p>
+            </article>"""
+        )
+    return f"""
+      <section class="history-section">
+        <h2>今日判断复盘</h2>
+        {''.join(cards)}
+      </section>"""
+
+
+def render_history_index(data: dict) -> str:
+    dates = data.get("history_index", {}).get("dates", [])
+    if not dates:
+        return ""
+    links = "".join(
+        f'<a href="./history/{escape(str(entry.get("date", "")), quote=True)}.html">'
+        f'{escape(str(entry.get("date", "")), quote=True)}</a>'
+        for entry in dates[:30]
+    )
+    return f"""
+      <section class="history-index">
+        <h2>历史简报</h2>
+        <div class="history-links">{links}</div>
       </section>"""
 
 
@@ -523,6 +640,15 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     total_items = sum(len(section.get("items", [])) for section in sections)
     static_focus = render_static_focus(focus_items)
     static_industry = render_static_industry(data.get("industry_chain"))
+    static_deep_reports = render_static_deep_reports(data)
+    static_history_followups = render_history_followups(data)
+    static_history_index = render_history_index(data)
+    category_buttons = "".join(
+        f'<button type="button" class="category-filter" '
+        f'data-category-filter="{escape(item["id"], quote=True)}" '
+        f'aria-pressed="false">{escape(item["name"], quote=True)}</button>'
+        for item in CATEGORIES
+    )
     page_date = str(data.get("date", ""))
     page_title = f"{page_date} 每日热点简报"
     page_updated = str(data.get("updated_at", ""))
@@ -875,11 +1001,14 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       backdrop-filter: blur(8px); padding: 10px 0; margin: 0 -4px 18px;
       display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--border);
     }}
-    nav.cat-nav a {{
+    nav.cat-nav a, .category-filter {{
       white-space: nowrap; font-size: 13px; color: var(--muted); text-decoration: none;
       padding: 4px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--border);
     }}
-    nav.cat-nav a:hover {{ color: var(--accent); border-color: var(--accent); }}
+    nav.cat-nav a:hover, .category-filter:hover,
+    .category-filter.active {{
+      color: var(--accent); border-color: var(--accent); cursor: pointer;
+    }}
     .news-section {{ margin-bottom: 28px; scroll-margin-top: 64px; }}
     .sec-head {{
       display: flex; justify-content: space-between; align-items: baseline;
@@ -896,6 +1025,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .card-head {{ display: flex; align-items: flex-start; gap: 8px; }}
     .idx {{ font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }}
     .card-head h3 {{ margin: 0; font-size: 15.5px; line-height: 1.4; flex: 1; }}
+    .news-meta {{ margin: 6px 0 0 24px; color: var(--muted); font-size: 11.5px; }}
     .badge-high {{
       display: inline-block; margin-left: 6px; padding: 1px 6px; font-size: 11px;
       border-radius: 4px; background: var(--badge-bg); color: var(--badge-text); vertical-align: 1px;
@@ -911,6 +1041,37 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       background: var(--high-bg); padding: 4px 8px; border-radius: 6px;
     }}
     .card-foot {{ margin: 8px 0 0 24px; }}
+    .news-background, .score-rationale {{
+      margin: 6px 0 0 24px; color: var(--muted); font-size: 13px;
+    }}
+    .score-grid, .content-labels {{
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0 24px;
+    }}
+    .score-grid span, .content-labels span {{
+      padding: 3px 7px; border-radius: 5px; background: var(--high-bg);
+      color: var(--muted); font-size: 11px;
+    }}
+    .deep-section, .history-section, .history-index {{
+      margin: 20px 0; padding: 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--card);
+    }}
+    .deep-heading, .history-index {{ display: flex; justify-content: space-between; gap: 10px; }}
+    .deep-heading h2, .history-section h2, .history-index h2 {{ margin: 0; font-size: 18px; }}
+    .deep-report {{ margin-top: 10px; border-radius: 9px; background: var(--high-bg); }}
+    .deep-report summary {{
+      display: flex; justify-content: space-between; gap: 10px; padding: 11px 12px;
+      cursor: pointer; font-weight: 700; list-style: none;
+    }}
+    .deep-report summary::-webkit-details-marker {{ display: none; }}
+    .deep-report-body {{ padding: 0 12px 12px; }}
+    .deep-report-body section {{ margin-top: 12px; }}
+    .deep-report-body h4 {{ margin: 0 0 4px; color: var(--accent); font-size: 13px; }}
+    .deep-report-body div {{ font-size: 13px; line-height: 1.7; color: var(--text); }}
+    .deep-failure {{ color: #b45309; }}
+    .history-followup {{ margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--high-bg); }}
+    .history-followup p {{ margin: 6px 0 0; font-size: 13px; color: var(--muted); }}
+    .history-links {{ display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }}
+    .history-links a {{ color: var(--accent); font-size: 12px; }}
     .src-link {{ font-size: 12.5px; color: var(--accent); text-decoration: none; }}
     .src-link:hover {{ text-decoration: underline; }}
     footer {{
@@ -959,9 +1120,18 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     </div>
     <div id="focusMount">{static_focus}
     </div>
+    <div id="deepReportsMount">{static_deep_reports}
+    </div>
+    <div id="historyFollowupsMount">{static_history_followups}
+    </div>
+    <div id="historyIndexMount">{static_history_index}
+    </div>
     <details class="full-brief" id="fullBrief">
       <summary>展开全部新闻 <span class="full-count" id="fullCount">{total_items} 条</span></summary>
-      <nav class="cat-nav" id="navMount" aria-label="分类导航"></nav>
+      <nav class="cat-nav" id="navMount" aria-label="分类筛选">
+        <button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部</button>
+        {category_buttons}
+      </nav>
       <main id="mainMount"></main>
     </details>
 
@@ -973,6 +1143,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
   <script>
     (function () {{
       const DATA_URL = {json_url_js};
+      const CATEGORY_DEFINITIONS = {json.dumps(CATEGORIES, ensure_ascii=False)};
       const UPDATE_TIMEOUT_MS = 8000;
       const BRIEF_CACHE_KEY = "brief_cache_v1";
       const KEEP_READ_DAYS = 7;
@@ -1254,6 +1425,70 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           </section>`;
       }}
 
+      const SCORE_LABELS = {{
+        news_importance: "新闻重要性",
+        reliability: "信息可靠性",
+        long_term_impact: "长期影响力",
+        business_value: "商业价值",
+        follow_up_value: "后续关注价值"
+      }};
+      const CONTENT_LABELS = {{
+        facts: "事实",
+        inferences: "推断",
+        forecasts: "预测",
+        unverified: "无法核实"
+      }};
+      const displayValue = (value) => esc(
+        typeof value === "string" ? value : JSON.stringify(value, null, 2)
+      ).replace(/\\n/g, "<br>");
+
+      function renderDeepReports(data) {{
+        const reports = data.deep_reports || [];
+        if (!reports.length) return "";
+        const cards = reports.map((report, index) => {{
+          if (report.status === "failed") {{
+            return `<details class="deep-report"><summary><span>${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body"><p class="deep-failure">本期深度分析生成失败，${{esc(report.error || "原因未知")}}</p></div></details>`;
+          }}
+          const fields = [
+            ["事件解读", "event_explanation"],
+            ["背景分析", "background"],
+            ["核心逻辑", "core_logic"],
+            ["产业链分析", "industry_chain"],
+            ["受益方与受冲击方", "winners_losers"],
+            ["商业价值", "business_value"],
+            ["市场预期差", "expectation_gap"],
+            ["风险分析", "risks"],
+            ["未来趋势", "trends"],
+            ["后续观察指标", "watch_metrics"],
+            ["AI 独立判断", "independent_judgment"]
+          ];
+          const body = fields.map(([label, key]) =>
+            `<section><h4>${{label}}</h4><div>${{displayValue(report[key] || "")}}</div></section>`
+          ).join("");
+          const source = report.source_url
+            ? `<a class="src-link" href="${{esc(report.source_url)}}" target="_blank" rel="noopener noreferrer">查看${{esc(report.source_name || "原文")}}原文 ↗</a>`
+            : "";
+          return `<details class="deep-report"><summary><span>${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{body}}${{source}}</div></details>`;
+        }}).join("");
+        return `<section class="deep-section" aria-label="五条重点深度分析"><div class="deep-heading"><h2>重点深度分析</h2><span>${{reports.length}} 份</span></div>${{cards}}</section>`;
+      }}
+
+      function renderHistory(data) {{
+        const followups = data.history_followups || [];
+        const followupHTML = followups.length ? `
+          <section class="history-section"><h2>今日判断复盘</h2>
+          ${{followups.map((item) => {{
+            const label = {{hit: "判断命中", miss: "判断偏差", unclear: "证据不足"}}[item.result] || "证据不足";
+            return `<article class="history-followup"><strong>${{label}}</strong><p><b>此前判断</b>${{displayValue(item.prior_claim || "")}}</p><p><b>新增事实</b>${{displayValue(item.new_fact || "")}}</p><p><b>复盘说明</b>${{displayValue(item.explanation || "")}}</p></article>`;
+          }}).join("")}}</section>` : "";
+        const dates = data.history_index?.dates || [];
+        const indexHTML = dates.length ? `
+          <section class="history-index"><h2>历史简报</h2><div class="history-links">
+          ${{dates.slice(0,30).map((entry) => `<a href="./history/${{esc(entry.date)}}.html">${{esc(entry.date)}}</a>`).join("")}}
+          </div></section>` : "";
+        return followupHTML + indexHTML;
+      }}
+
       function renderBrief(data) {{
         currentData = data;
         saveCachedBrief(data);
@@ -1272,6 +1507,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           `今天先看 ${{focusItems.length}} 条 · 共 ${{total}} 条`;
         document.getElementById("fullCount").textContent = `${{total}} 条`;
         document.getElementById("industryMount").innerHTML = renderIndustry(data.industry_chain);
+        document.getElementById("deepReportsMount").innerHTML = renderDeepReports(data);
+        const historyHTML = renderHistory(data);
+        document.getElementById("historyFollowupsMount").innerHTML = historyHTML;
+        document.getElementById("historyIndexMount").innerHTML = "";
         loadingSkeleton.hidden = true;
         syncSpoilers();
         syncCognitiveTagUI();
@@ -1286,16 +1525,18 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                   <h3>${{esc(it.title)}}</h3>
                   <p>${{esc(it.summary)}}</p>
                   ${{it.impact ? `<p><strong>看点：</strong>${{esc(it.impact)}}</p>` : ""}}
-                  <a class="src-link" href="${{esc(it.url)}}" rel="noopener noreferrer"
+                  <a class="src-link" href="${{esc(it.url || it.source_url || "")}}" rel="noopener noreferrer"
                      target="_blank">查看${{esc(it.source_name)}}原文 ↗</a>
                 </article>
               `).join("")}}
             </div>
           </section>` : "";
 
-        document.getElementById("navMount").innerHTML = sections
-          .map((s) => `<a href="#sec-${{esc(s.id)}}">${{esc(s.name)}}</a>`)
-          .join("");
+        document.getElementById("navMount").innerHTML =
+          `<button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部</button>` +
+          CATEGORY_DEFINITIONS
+            .map((category) => `<button type="button" class="category-filter" data-category-filter="${{esc(category.id)}}" aria-pressed="false">${{esc(category.name)}}</button>`)
+            .join("");
 
         document.getElementById("mainMount").innerHTML = sections.map((s) => `
           <section class="news-section" id="sec-${{esc(s.id)}}">
@@ -1312,10 +1553,15 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                     <h3>${{esc(it.title)}}${{isHigh ? '<span class="badge-high">焦点</span>' : ""}}</h3>
                     <button type="button" class="read-btn" data-toggle-read="${{esc(it.id)}}">未读</button>
                   </div>
+                  <p class="news-meta">${{esc(it.category_name || s.name)}} · ${{esc(it.published_at_label || it.published_at || "发布时间未知")}} · ${{esc(it.source_name || "原文")}}</p>
                   <p class="summary">${{esc(it.summary)}}</p>
+                  ${{it.background ? `<p class="news-background"><b>背景</b> ${{esc(it.background)}}</p>` : ""}}
                   ${{it.impact ? `<p class="impact"><strong>看点：</strong>${{esc(it.impact)}}</p>` : ""}}
+                  ${{it.scores ? `<div class="score-grid">${{Object.entries(SCORE_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}
+                  ${{it.score_rationale ? `<p class="score-rationale"><b>评分依据</b> ${{esc(it.score_rationale)}}</p>` : ""}}
+                  ${{it.content_labels ? `<div class="content-labels">${{Object.entries(CONTENT_LABELS).map(([key, label]) => `<span>${{label}} ${{(it.content_labels[key] || []).length}}</span>`).join("")}}</div>` : ""}}
                   <div class="card-foot">
-                    <a class="src-link" href="${{esc(it.url)}}" data-mark-read="${{esc(it.id)}}" rel="noopener noreferrer" target="_blank">
+                    <a class="src-link" href="${{esc(it.url || it.source_url || "")}}" data-mark-read="${{esc(it.id)}}" rel="noopener noreferrer" target="_blank">
                       查看${{esc(it.source_name)}}原文 ↗
                     </a>
                   </div>
@@ -1414,6 +1660,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       document.addEventListener("click", (e) => {{
+        const categoryButton = e.target.closest("[data-category-filter]");
+        if (categoryButton) {{
+          const selected = categoryButton.dataset.categoryFilter;
+          document.querySelectorAll("[data-category-filter]").forEach((button) => {{
+            const active = button === categoryButton;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", String(active));
+          }});
+          document.querySelectorAll(".news-section").forEach((section) => {{
+            section.hidden = selected !== "all" && section.id !== `sec-${{selected}}`;
+          }});
+          document.getElementById("fullBrief").open = true;
+          return;
+        }}
         const spoiler = e.target.closest("[data-spoiler-key]");
         if (spoiler && !spoiler.classList.contains("revealed")) {{
           revealSpoiler(spoiler);
@@ -1499,6 +1759,26 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 </html>"""
 
 
+def write_history_pages(history_dir: Path, output_dir: Path) -> dict:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    index_path = history_dir / "index.json"
+    index = {"dates": []}
+    if index_path.exists():
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+    for path in history_dir.glob("*.json"):
+        if path.name == "index.json":
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["history_index"] = index
+        (output_dir / f"{path.stem}.html").write_text(
+            render_html(data, json_url="../latest.json"),
+            encoding="utf-8",
+        )
+    if index_path.exists():
+        shutil.copy2(index_path, output_dir / "index.json")
+    return index
+
+
 SAMPLE_DATA = {
     "date": "2026-11-21",
     "top_3": [
@@ -1571,17 +1851,28 @@ def main():
     parser.add_argument("-i", "--input", help="输入的 JSON 文件路径（不传则使用内置示例）")
     parser.add_argument("-o", "--output", default="index.html", help="输出的 HTML 文件路径")
     parser.add_argument("--json-out", default="latest.json", help="供前端实时拉取的 JSON 路径")
+    parser.add_argument("--history-dir", default="history", help="历史 JSON 文件目录")
+    parser.add_argument("--history-out", default="", help="历史网页输出目录")
     parser.add_argument("--verify-https", action="store_true", help="联网探活验证 http 升级 https")
     args = parser.parse_args()
 
     raw_data = json.loads(Path(args.input).read_text(encoding="utf-8")) if args.input else SAMPLE_DATA
     cleaned, warnings = clean_and_validate(raw_data, verify_https=args.verify_https)
+    history_dir = Path(args.history_dir)
+    if history_dir.exists():
+        index_path = history_dir / "index.json"
+        if index_path.exists():
+            cleaned["history_index"] = json.loads(
+                index_path.read_text(encoding="utf-8")
+            )
 
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
     write_pwa_assets(Path(args.output).parent)
     Path(args.json_out).write_text(json.dumps(cleaned, ensure_ascii=False, indent=2), encoding="utf-8")
     Path(args.output).write_text(render_html(cleaned, json_url=f"./{Path(args.json_out).name}"), encoding="utf-8")
+    if args.history_out:
+        write_history_pages(history_dir, Path(args.history_out))
 
     print(f"[{cleaned['updated_at']}] 已生成 {args.output} & {args.json_out}")
     for w in warnings:
