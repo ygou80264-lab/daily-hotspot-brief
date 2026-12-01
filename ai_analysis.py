@@ -62,7 +62,7 @@ def call_deepseek_json(
     raise RuntimeError(f"DeepSeek request failed: {last_error}")
 
 
-def build_news_prompt() -> str:
+def build_news_prompt(item_count: int = 5) -> str:
     category_lines = "\n".join(
         f'{item["id"]} -> {item["name"]}' for item in CATEGORIES
     )
@@ -73,7 +73,7 @@ def build_news_prompt() -> str:
 {category_lines}
 
 # Tasks
-1. 从素材中筛选 20 至 25 条不同事件。
+1. 从本次素材中筛选恰好 {item_count} 条不同事件。
 2. 每条保留真实标题、来源名称、原始 URL 和发布时间；无发布时间时写“发布时间未知”。
 3. summary 不超过 100 字，只写事实摘要。
 4. 每条提供 background、key_facts、importance_analysis、impact_scope、outlook。
@@ -81,8 +81,9 @@ def build_news_prompt() -> str:
 6. content_labels 必须区分 facts、inferences、forecasts、unverified。
 7. 对每条新闻给出 0 至 10 分的五个评分和 score_rationale，明确说明这只是编辑判断。
 8. 不得把所有新闻写成投资机会，不得提供荐股、买卖或收益预测。
-9. 输出 5 项 top_3 等关键报道引用；top_3 的 ref_id 必须存在于 news_items。
-10. 保留 industry_chain 字段，输出一条三节点产业链分析。
+9. 控制篇幅：background、importance_analysis、impact_scope、outlook 各不超过 140 字；
+   key_facts 最多 3 项；content_labels 每类最多 2 项；score_rationale 不超过 120 字。
+10. 不得在素材之外补充任何新闻。
 
 # Output JSON
 {{
@@ -123,52 +124,7 @@ def build_news_prompt() -> str:
         "unverified": []
       }}
     }}
-  ],
-  "top_3": [
-    {{"ref_id": "category-01", "headline": "一句话"}}
-  ],
-  "industry_chain": {{
-    "chain_name": "产业链名称",
-    "macro_overview": {{
-      "nature": "阶段定性",
-      "profit_pool": "利润池",
-      "key_kpi": "核心指标",
-      "expectation_gap": "预期差"
-    }},
-    "core_nodes": [
-      {{
-        "stage": "上游",
-        "node_title": "节点",
-        "summary": "定位",
-        "business_model": "商业属性",
-        "moat_and_power": "壁垒与议价权",
-        "representative_players": "1至2个确定主体",
-        "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】"
-      }},
-      {{
-        "stage": "中游",
-        "node_title": "节点",
-        "summary": "定位",
-        "business_model": "商业属性",
-        "moat_and_power": "壁垒与议价权",
-        "representative_players": "1至2个确定主体",
-        "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】"
-      }},
-      {{
-        "stage": "下游",
-        "node_title": "节点",
-        "summary": "定位",
-        "business_model": "商业属性",
-        "moat_and_power": "壁垒与议价权",
-        "representative_players": "1至2个确定主体",
-        "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】"
-      }}
-    ],
-    "cognitive_takeaway": {{
-      "tag": "#规律",
-      "insight": "可迁移商业规律"
-    }}
-  }}
+  ]
 }}"""
 
 
@@ -192,17 +148,148 @@ def format_raw_news(raw_items) -> str:
 
 
 def generate_structured_news(raw_items, today: str) -> dict:
-    result = call_deepseek_json(
-        [
-            {"role": "system", "content": build_news_prompt()},
-            {
-                "role": "user",
-                "content": f"日期 {today}\n\n仅根据以下素材生成 JSON：\n\n{format_raw_news(raw_items)}",
-            },
-        ]
+    items = []
+    seen_urls = set()
+    batches = [
+        list(raw_items[index:index + 8])
+        for index in range(0, len(raw_items), 8)
+    ]
+    for batch in batches:
+        result = call_deepseek_json(
+            [
+                {"role": "system", "content": build_news_prompt(item_count=5)},
+                {
+                    "role": "user",
+                    "content": (
+                        f"日期 {today}\n\n仅根据以下素材生成 JSON，"
+                        f"恰好返回 5 条新闻：\n\n{format_raw_news(batch)}"
+                    ),
+                },
+            ]
+        )
+        for item in result.get("news_items", []):
+            if not isinstance(item, dict):
+                continue
+            source_url = item.get("source_url") or item.get("url")
+            if not source_url or source_url in seen_urls:
+                continue
+            seen_urls.add(source_url)
+            items.append(item)
+            if len(items) == 25:
+                break
+        if len(items) == 25:
+            break
+    return {
+        "date": today,
+        "news_items": items[:25],
+    }
+
+
+def derive_top_3(news_items: list[dict]) -> list[dict]:
+    ranked = sorted(
+        news_items,
+        key=lambda item: sum(
+            value
+            for field in SCORE_FIELDS
+            if isinstance((value := item.get("scores", {}).get(field)), int)
+        ),
+        reverse=True,
     )
-    result["date"] = today
-    return result
+    return [
+        {
+            "ref_id": item.get("id", ""),
+            "headline": item.get("title", ""),
+        }
+        for item in ranked[:5]
+        if item.get("id") and item.get("title")
+    ]
+
+
+def build_industry_chain_prompt(news_items: list[dict]) -> str:
+    compact = json.dumps(
+        [
+            {
+                "id": item.get("id", ""),
+                "title": item.get("title", ""),
+                "summary": item.get("summary", ""),
+            }
+            for item in news_items
+        ],
+        ensure_ascii=False,
+    )
+    return f"""# Role
+你是严谨的产业研究员。只根据下面的当日新闻标题和事实摘要选择一条最适合讲清
+上下游关系的产业链。不得补造百分比、订单、企业关系或来源。
+
+# News
+{compact}
+
+# Output JSON
+{{
+  "industry_chain": {{
+    "chain_name": "根据新闻主体精准命名",
+    "macro_overview": {{
+      "nature": "驱动力与阶段定性",
+      "profit_pool": "超额利润集中在哪一环及原因",
+      "key_kpi": "1至2个核心量化指标",
+      "expectation_gap": "大众反应与底层逻辑的预期差"
+    }},
+    "core_nodes": [
+      {{
+        "stage": "上游",
+        "node_title": "节点名称",
+        "summary": "一句话定位",
+        "business_model": "盈利模式与商业属性",
+        "moat_and_power": "壁垒卡点与议价权",
+        "representative_players": "1至2个确定主体",
+        "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】及具体因果"
+      }},
+      {{
+        "stage": "中游",
+        "node_title": "节点名称",
+        "summary": "一句话定位",
+        "business_model": "盈利模式与商业属性",
+        "moat_and_power": "壁垒卡点与议价权",
+        "representative_players": "1至2个确定主体",
+        "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】及具体因果"
+      }},
+      {{
+        "stage": "下游",
+        "node_title": "节点名称",
+        "summary": "一句话定位",
+        "business_model": "盈利模式与商业属性",
+        "moat_and_power": "壁垒卡点与议价权",
+        "representative_players": "1至2个确定主体",
+        "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】及具体因果"
+      }}
+    ],
+    "cognitive_takeaway": {{
+      "tag": "#商业规律",
+      "insight": "可迁移到其他行业的底层规律"
+    }}
+  }}
+}}
+
+只能输出合法 JSON。"""
+
+
+def generate_industry_chain(news_items: list[dict]) -> dict:
+    try:
+        result = call_deepseek_json(
+            [
+                {
+                    "role": "system",
+                    "content": build_industry_chain_prompt(news_items),
+                },
+                {"role": "user", "content": "生成产业链 JSON。"},
+            ]
+        )
+        chain = result.get("industry_chain", {})
+        if isinstance(chain, dict) and chain.get("chain_name"):
+            return chain
+    except Exception:
+        pass
+    return {}
 
 
 def select_deep_news(news_items: list[dict], limit: int = 5) -> list[dict]:
