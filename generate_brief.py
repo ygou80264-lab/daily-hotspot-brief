@@ -55,7 +55,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v8";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v9";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -220,6 +220,13 @@ def find_chain_trigger_item(chain: dict, focus_items: list[dict], all_items: lis
     return best_item if best_score >= 2 else None
 
 
+def scrub_ratio_claims(value: str) -> str:
+    text = str(value or "")
+    text = re.sub(r"\d+(?:\.\d+)?\s*%", "具体比例未披露", text)
+    text = re.sub(r"百分之[0-9一二三四五六七八九十百千]+", "具体比例未披露", text)
+    return text
+
+
 def clean_and_validate(data: dict, verify_https: bool = False) -> tuple[dict, list[str]]:
     warnings = []
     top3_ids = {item.get("ref_id") for item in data.get("top_3", []) if item.get("ref_id")}
@@ -271,6 +278,29 @@ def clean_and_validate(data: dict, verify_https: bool = False) -> tuple[dict, li
 
     chain = data.get("industry_chain")
     if isinstance(chain, dict):
+        core_nodes = chain.get("core_nodes")
+        if isinstance(core_nodes, list):
+            chain["core_nodes"] = core_nodes[:3]
+            for node in chain["core_nodes"]:
+                for field in (
+                    "node_title", "summary", "business_model", "moat_and_power",
+                    "representative_players", "news_catalyst",
+                ):
+                    if field in node:
+                        node[field] = scrub_ratio_claims(node[field])
+
+        macro = chain.get("macro_overview")
+        if isinstance(macro, dict):
+            for field in ("nature", "profit_pool", "key_kpi", "expectation_gap"):
+                if field in macro:
+                    macro[field] = scrub_ratio_claims(macro[field])
+
+        takeaway = chain.get("cognitive_takeaway")
+        if isinstance(takeaway, dict):
+            for field in ("tag", "insight"):
+                if field in takeaway:
+                    takeaway[field] = scrub_ratio_claims(takeaway[field])
+
         trigger_item = find_chain_trigger_item(chain, data["focus_items"], all_items)
         if trigger_item:
             chain.setdefault("news_title", trigger_item.get("title", ""))
@@ -342,10 +372,18 @@ def split_catalyst(text: str) -> tuple[str, str, str]:
 
 
 def render_research_industry(chain: dict) -> str:
-    default_node = resolve_default_chain_node(chain)
+    stages_data = chain.get("stages")
+    if not isinstance(stages_data, list) or not stages_data:
+        stages_data = [
+            {"stage_name": node.get("stage", ""), "nodes": [node]}
+            for node in chain.get("core_nodes", [])
+        ]
+    chain_for_nodes = dict(chain)
+    chain_for_nodes["stages"] = stages_data
+    default_node = resolve_default_chain_node(chain_for_nodes)
     default_opened = False
     stages = []
-    for stage_index, stage in enumerate(chain.get("stages", []), start=1):
+    for stage_index, stage in enumerate(stages_data, start=1):
         nodes = []
         for node in stage.get("nodes", []):
             title = str(node.get("node_title", ""))
@@ -407,10 +445,12 @@ def render_research_industry(chain: dict) -> str:
 
 
 def render_static_industry(chain: dict | None) -> str:
-    if not chain or not isinstance(chain.get("stages"), list) or not chain["stages"]:
+    if not chain:
         return ""
     if chain.get("chain_name") or chain.get("macro_overview"):
         return render_research_industry(chain)
+    if not isinstance(chain.get("stages"), list) or not chain["stages"]:
+        return ""
 
     default_node = resolve_default_chain_node(chain)
     default_opened = False
@@ -1037,8 +1077,14 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const sourceLink = chain.source_url
           ? `<a class="source-link" href="${{esc(chain.source_url)}}" target="_blank" rel="noopener noreferrer">${{esc(chain.source_name || "原文")}}原文 ↗</a>`
           : "";
+        const stageData = Array.isArray(chain.stages) && chain.stages.length
+          ? chain.stages
+          : (chain.core_nodes || []).map((node) => ({{
+              stage_name: node.stage,
+              nodes: [node],
+            }}));
         let firstNodeOpened = false;
-        const stages = (chain.stages || []).map((stage, stageIndex) => {{
+        const stages = stageData.map((stage, stageIndex) => {{
           const nodes = (stage.nodes || []).map((node) => {{
             const isFirst = !firstNodeOpened;
             if (isFirst) firstNodeOpened = true;
@@ -1094,8 +1140,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       function renderIndustry(chain) {{
-        if (!chain || !Array.isArray(chain.stages) || !chain.stages.length) return "";
+        if (!chain) return "";
         if (chain.chain_name || chain.macro_overview) return renderResearchIndustry(chain);
+        if (!Array.isArray(chain.stages) || !chain.stages.length) return "";
         const chainNodes = chain.stages.flatMap((stage) => stage.items || []);
         const preferredNode = String(chain.default_open || "").trim();
         const defaultNode = preferredNode && chainNodes.some((item) => item.name === preferredNode)
@@ -1384,65 +1431,39 @@ SAMPLE_DATA = {
     ],
     "industry_chain": {
         "chain_name": "AI芯片与算力产业链",
-        "news_ref_id": "world-01",
         "macro_overview": {
             "nature": "算力需求扩张与供应链约束并存",
             "profit_pool": "超额利润集中于先进芯片、制造设备和高端服务器环节",
             "key_kpi": "云端AI资本开支、先进制程产能利用率",
             "expectation_gap": "大众看模型热度，机构更看订单兑现和算力成本",
         },
-        "stages": [
+        "core_nodes": [
             {
-                "stage_name": "上游",
-                "nodes": [
-                    {
-                        "node_title": "半导体设备",
-                        "summary": "提供制造先进芯片所需设备",
-                        "business_model": "高单价设备销售，验收确认收入，现金流受晶圆厂资本开支周期影响",
-                        "moat_and_power": "先进设备技术壁垒高，合格供应商少，对晶圆厂议价权较强",
-                        "representative_players": "应用材料覆盖沉积刻蚀设备，ASML主导高端光刻机",
-                        "news_catalyst": "【技术验证/远期催化】算力扩张提升设备需求，但收入取决于扩产落地",
-                    }
-                ],
+                "stage": "上游",
+                "node_title": "半导体设备",
+                "summary": "提供制造先进芯片所需设备",
+                "business_model": "高单价设备销售，验收确认收入，现金流受扩产周期影响",
+                "moat_and_power": "先进设备技术壁垒高，合格供应商少，对晶圆厂议价权较强",
+                "representative_players": "应用材料覆盖沉积刻蚀设备，ASML主导高端光刻机",
+                "news_catalyst": "【技术验证/远期催化】算力扩张提升设备需求，但收入取决于扩产落地",
             },
             {
-                "stage_name": "中游",
-                "nodes": [
-                    {
-                        "node_title": "AI芯片设计",
-                        "summary": "设计训练与推理所需的算力芯片",
-                        "business_model": "芯片销售与平台生态并行，研发投入高，规模量产后现金流改善",
-                        "moat_and_power": "软件生态和先进制程供应形成壁垒，龙头对下游议价权强",
-                        "representative_players": "英伟达掌握训练芯片生态，AMD提供通用GPU替代方案",
-                        "news_catalyst": "【业绩/订单驱动】云厂商资本开支增加可直接转化为高端芯片订单",
-                    }
-                ],
+                "stage": "中游",
+                "node_title": "AI芯片设计",
+                "summary": "设计训练与推理所需的算力芯片",
+                "business_model": "芯片销售与平台生态并行，研发投入高，规模量产后现金流改善",
+                "moat_and_power": "软件生态和先进制程供应形成壁垒，龙头对下游议价权强",
+                "representative_players": "英伟达掌握训练芯片生态，AMD提供通用GPU替代方案",
+                "news_catalyst": "【实质订单驱动】云厂商资本开支增加可直接转化为高端芯片订单",
             },
             {
-                "stage_name": "下游",
-                "nodes": [
-                    {
-                        "node_title": "云数据中心",
-                        "summary": "采购服务器并向企业出租算力",
-                        "business_model": "按算力使用量收费，前期资本开支重，回款周期取决于企业续费",
-                        "moat_and_power": "规模、能源和客户入口形成壁垒，超大云厂商对芯片商有采购议价权",
-                        "representative_players": "亚马逊AWS和微软Azure均为全球头部云基础设施提供方",
-                        "news_catalyst": "【业绩/订单驱动】企业AI需求提升可推动云收入和服务器采购同步增长",
-                    }
-                ],
-            },
-            {
-                "stage_name": "终端应用",
-                "nodes": [
-                    {
-                        "node_title": "企业AI应用",
-                        "summary": "把模型能力嵌入业务流程",
-                        "business_model": "软件订阅与项目交付并行，毛利取决于标准化程度和获客成本",
-                        "moat_and_power": "行业数据和工作流嵌入形成粘性，应用商对上游模型议价权偏弱",
-                        "representative_players": "微软将模型能力嵌入企业软件体系，行业软件商负责垂直场景交付",
-                        "news_catalyst": "【技术验证/远期催化】模型能力提升打开场景，但付费意愿仍需订单验证",
-                    }
-                ],
+                "stage": "下游",
+                "node_title": "云数据中心",
+                "summary": "采购服务器并向企业出租算力",
+                "business_model": "按算力使用量收费，前期资本开支重，回款取决于企业续费",
+                "moat_and_power": "规模、能源和客户入口形成壁垒，超大云厂商对芯片商有采购议价权",
+                "representative_players": "亚马逊AWS和微软Azure均为全球头部云基础设施提供方",
+                "news_catalyst": "【实质订单驱动】企业AI需求提升可推动云收入和服务器采购同步增长",
             },
         ],
         "cognitive_takeaway": {
