@@ -55,7 +55,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v9";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v10";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -385,7 +385,7 @@ def render_research_industry(chain: dict) -> str:
     stages = []
     for stage_index, stage in enumerate(stages_data, start=1):
         nodes = []
-        for node in stage.get("nodes", []):
+        for node_index, node in enumerate(stage.get("nodes", []), start=1):
             title = str(node.get("node_title", ""))
             is_default = not default_opened and title == default_node
             if is_default:
@@ -396,11 +396,14 @@ def render_research_industry(chain: dict) -> str:
             nodes.append(
                 f"""
               <details class="industry-node research-node node-item"{" open" if is_default else ""}>
-                <summary><span class="node-name">{escape(title, quote=True)}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="node-title-wrap"><span class="stage-badge">{escape(str(stage.get("stage_name", "")), quote=True)}</span><span class="node-name">{escape(title, quote=True)}</span></span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="node-body">
                   <div class="node-summary-quote">{escape(str(node.get("summary", "")), quote=True)}</div>
                   <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">{escape(str(node.get("business_model", "")), quote=True)}</span></div>
-                  <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
+                  <div class="spoiler-box" data-spoiler-key="moat-{stage_index}-{node_index}" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spoiler-content detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
+                    <div class="spoiler-mask">先判断，点击揭晓</div>
+                  </div>
                   <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>{escape(catalyst_text, quote=True)}</span></div>
                 </div>
@@ -439,7 +442,10 @@ def render_research_industry(chain: dict) -> str:
         </div>
         <div class="cognitive-box">
           <button type="button" class="cognitive-tag" data-cognitive-tag="{escape(str(takeaway.get("tag", "")), quote=True)}" aria-pressed="false">{escape(str(takeaway.get("tag", "")), quote=True)}</button>
-          <p class="cognitive-insight">{escape(str(takeaway.get("insight", "")), quote=True)}</p>
+          <div class="spoiler-box" data-spoiler-key="cognitive-insight" tabindex="0" role="button" aria-expanded="false">
+            <div class="spoiler-content"><p class="cognitive-insight">{escape(str(takeaway.get("insight", "")), quote=True)}</p></div>
+            <div class="spoiler-mask is-cognitive">先想本质，点击揭晓</div>
+          </div>
         </div>
       </section>"""
 
@@ -747,6 +753,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       padding: 0; color: #fff; font-size: 15px; font-weight: 600;
     }}
     .industry-node summary::-webkit-details-marker {{ display: none; }}
+    .node-title-wrap {{ display: flex; align-items: center; gap: 8px; min-width: 0; }}
+    .stage-badge {{
+      flex: 0 0 auto; padding: 2px 7px; border-radius: 4px;
+      background: rgba(94,234,212,.14); color: #5eead4;
+      font-size: 11px; font-weight: 600;
+    }}
     .node-name {{ min-width: 0; overflow-wrap: anywhere; }}
     .node-chevron {{
       flex: 0 0 auto; color: rgba(255,255,255,.55); font-size: 16px;
@@ -781,6 +793,21 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .detail-label.is-players {{ color: #93c5fd; }}
     .detail-label.is-catalyst {{ color: #5eead4; }}
     .detail-text {{ color: rgba(255,255,255,.88); min-width: 0; overflow-wrap: anywhere; }}
+    .spoiler-box {{ position: relative; cursor: pointer; border-radius: 6px; overflow: hidden; user-select: none; }}
+    .spoiler-box:not(.revealed) .spoiler-content {{
+      filter: blur(6px); opacity: .35; transition: all .25s ease;
+    }}
+    .spoiler-mask {{
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: center; gap: 6px; background: rgba(15,41,42,.55);
+      color: #fbbf24; font-size: 13px; font-weight: 600;
+      letter-spacing: .5px; transition: opacity .2s ease;
+    }}
+    .spoiler-mask.is-cognitive {{ color: #5eead4; }}
+    .spoiler-box.revealed {{ cursor: default; user-select: text; }}
+    .spoiler-box.revealed .spoiler-content {{ filter: none; opacity: 1; }}
+    .spoiler-box.revealed .spoiler-mask {{ opacity: 0; pointer-events: none; }}
+    .spoiler-box:focus-visible {{ outline: 2px solid rgba(94,234,212,.5); outline-offset: 2px; }}
     .node-row {{
       display: grid; grid-template-columns: 72px 1fr; gap: 10px;
       color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.6;
@@ -983,6 +1010,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
       function getStorageKey(date) {{ return "brief_read_" + date; }}
       function getCognitiveKey(date) {{ return "brief_cognitive_" + date; }}
+      function getSpoilerKey(date) {{ return "brief_spoiler_" + date; }}
       function loadCachedBrief() {{
         try {{
           const cached = JSON.parse(localStorage.getItem(BRIEF_CACHE_KEY) || "null");
@@ -1038,6 +1066,31 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }} catch {{}}
         syncCognitiveTagUI();
       }}
+      function loadSpoilerSet() {{
+        try {{
+          return new Set(JSON.parse(localStorage.getItem(getSpoilerKey(currentData.date)) || "[]"));
+        }} catch {{
+          return new Set();
+        }}
+      }}
+      function syncSpoilers() {{
+        const revealed = loadSpoilerSet();
+        document.querySelectorAll("[data-spoiler-key]").forEach((box) => {{
+          const isRevealed = revealed.has(box.dataset.spoilerKey);
+          box.classList.toggle("revealed", isRevealed);
+          box.setAttribute("aria-expanded", String(isRevealed));
+        }});
+      }}
+      function revealSpoiler(box) {{
+        if (!box || box.classList.contains("revealed")) return;
+        const revealed = loadSpoilerSet();
+        revealed.add(box.dataset.spoilerKey);
+        try {{
+          localStorage.setItem(getSpoilerKey(currentData.date), JSON.stringify([...revealed]));
+        }} catch {{}}
+        box.classList.add("revealed");
+        box.setAttribute("aria-expanded", "true");
+      }}
       function showLoadError(message) {{
         loadErrorText.textContent = message;
         loadError.hidden = false;
@@ -1085,7 +1138,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             }}));
         let firstNodeOpened = false;
         const stages = stageData.map((stage, stageIndex) => {{
-          const nodes = (stage.nodes || []).map((node) => {{
+          const nodes = (stage.nodes || []).map((node, nodeIndex) => {{
             const isFirst = !firstNodeOpened;
             if (isFirst) firstNodeOpened = true;
             const catalystRaw = String(node.news_catalyst || "");
@@ -1103,11 +1156,14 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             }}
             return `
               <details class="industry-node research-node node-item"${{isFirst ? " open" : ""}}>
-                <summary><span class="node-name">${{esc(node.node_title)}}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="node-title-wrap"><span class="stage-badge">${{esc(stage.stage_name)}}</span><span class="node-name">${{esc(node.node_title)}}</span></span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="node-body">
                   <div class="node-summary-quote">${{esc(node.summary)}}</div>
                   <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">${{esc(node.business_model)}}</span></div>
-                  <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
+                  <div class="spoiler-box" data-spoiler-key="moat-${{stageIndex + 1}}-${{nodeIndex + 1}}" tabindex="0" role="button" aria-expanded="false">
+                    <div class="spoiler-content detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
+                    <div class="spoiler-mask">先判断，点击揭晓</div>
+                  </div>
                   <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">${{esc(node.representative_players)}}</span></div>
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>
                 </div>
@@ -1134,7 +1190,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             <div class="industry-flow">${{stages}}</div>
             <div class="cognitive-box">
               <button type="button" class="cognitive-tag" data-cognitive-tag="${{esc(takeaway.tag)}}" aria-pressed="false">${{esc(takeaway.tag)}}</button>
-              <p class="cognitive-insight">${{esc(takeaway.insight)}}</p>
+              <div class="spoiler-box" data-spoiler-key="cognitive-insight" tabindex="0" role="button" aria-expanded="false">
+                <div class="spoiler-content"><p class="cognitive-insight">${{esc(takeaway.insight)}}</p></div>
+                <div class="spoiler-mask is-cognitive">先想本质，点击揭晓</div>
+              </div>
             </div>
           </section>`;
       }}
@@ -1212,6 +1271,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         document.getElementById("fullCount").textContent = `${{total}} 条`;
         document.getElementById("industryMount").innerHTML = renderIndustry(data.industry_chain);
         loadingSkeleton.hidden = true;
+        syncSpoilers();
         syncCognitiveTagUI();
 
         document.getElementById("focusMount").innerHTML = focusItems.length ? `
@@ -1352,6 +1412,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       document.addEventListener("click", (e) => {{
+        const spoiler = e.target.closest("[data-spoiler-key]");
+        if (spoiler) {{
+          revealSpoiler(spoiler);
+          return;
+        }}
         const cognitiveTag = e.target.closest("[data-cognitive-tag]");
         if (cognitiveTag) {{
           toggleCognitiveTag(cognitiveTag.dataset.cognitiveTag);
@@ -1369,6 +1434,14 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           readSet.add(link.dataset.markRead);
           syncReadUI();
         }}
+      }});
+
+      document.addEventListener("keydown", (e) => {{
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const spoiler = e.target.closest("[data-spoiler-key]");
+        if (!spoiler) return;
+        e.preventDefault();
+        revealSpoiler(spoiler);
       }});
 
       refreshBtn.addEventListener("click", () => checkUpdate("manual"));
