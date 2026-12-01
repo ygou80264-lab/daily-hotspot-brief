@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -147,8 +148,8 @@ def run_pipeline(
     industry_chain = ai_analysis.generate_industry_chain(news_items)
 
     selected = ai_analysis.select_deep_news(news_items, limit=5)
-    deep_reports = []
-    for item in selected:
+
+    def analyze_item(item):
         related = history_store.find_related_previous_news(history_dir, item)
         report = ai_analysis.generate_deep_report(
             item,
@@ -161,7 +162,10 @@ def run_pipeline(
                 "source_url": item.get("source_url", ""),
             }
         )
-        deep_reports.append(report)
+        return report
+
+    with ThreadPoolExecutor(max_workers=min(3, len(selected))) as executor:
+        deep_reports = list(executor.map(analyze_item, selected))
 
     history_followups = build_history_context(history_dir, deep_reports)
     focus_items = selected
