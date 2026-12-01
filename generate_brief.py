@@ -197,9 +197,13 @@ def find_chain_trigger_item(chain: dict, focus_items: list[dict], all_items: lis
         if len(part) >= 2
     )
 
+    focus_ids = {item.get("id") for item in focus_items}
+    candidates = list(focus_items) + [
+        item for item in all_items if item.get("id") not in focus_ids
+    ]
     best_item = None
     best_score = 0
-    for item in focus_items:
+    for item in candidates:
         haystack = f"{item.get('title', '')} {item.get('summary', '')}".lower()
         score = sum(len(term) for term in terms if term in haystack)
         if score > best_score:
