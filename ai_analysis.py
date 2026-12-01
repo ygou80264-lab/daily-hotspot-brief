@@ -8,6 +8,7 @@ import json
 import os
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 from content_schema import CATEGORIES, SCORE_FIELDS, validate_deep_report
 
@@ -154,8 +155,9 @@ def generate_structured_news(raw_items, today: str) -> dict:
         list(raw_items[index:index + 8])
         for index in range(0, len(raw_items), 8)
     ]
-    for batch in batches:
-        result = call_deepseek_json(
+
+    def analyze_batch(batch):
+        return call_deepseek_json(
             [
                 {"role": "system", "content": build_news_prompt(item_count=5)},
                 {
@@ -167,6 +169,11 @@ def generate_structured_news(raw_items, today: str) -> dict:
                 },
             ]
         )
+
+    with ThreadPoolExecutor(max_workers=min(3, len(batches))) as executor:
+        batch_results = list(executor.map(analyze_batch, batches))
+
+    for result in batch_results:
         for item in result.get("news_items", []):
             if not isinstance(item, dict):
                 continue
