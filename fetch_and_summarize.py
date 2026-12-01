@@ -144,6 +144,7 @@ def run_pipeline(
     )
     if provenance_errors:
         raise RuntimeError("; ".join(provenance_errors[:20]))
+    industry_chain = ai_analysis.generate_industry_chain(news_items)
 
     selected = ai_analysis.select_deep_news(news_items, limit=5)
     deep_reports = []
@@ -171,10 +172,10 @@ def run_pipeline(
         "news_items": news_items,
         "sections": compatibility_sections(news_items),
         "focus_items": focus_items,
-        "top_3": structured.get("top_3", []),
+        "top_3": ai_analysis.derive_top_3(news_items),
         "deep_reports": deep_reports,
         "history_followups": history_followups,
-        "industry_chain": structured.get("industry_chain", {}),
+        "industry_chain": industry_chain,
         "pipeline_health": {
             "source_attempts": collection.source_attempts,
             "source_failures": collection.source_failures,
