@@ -55,7 +55,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v10";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v11";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -400,10 +400,7 @@ def render_research_industry(chain: dict) -> str:
                 <div class="node-body">
                   <div class="node-summary-quote">{escape(str(node.get("summary", "")), quote=True)}</div>
                   <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">{escape(str(node.get("business_model", "")), quote=True)}</span></div>
-                  <div class="spoiler-box" data-spoiler-key="moat-{stage_index}-{node_index}" tabindex="0" role="button" aria-expanded="false">
-                    <div class="spoiler-content detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
-                    <div class="spoiler-mask">先判断，点击揭晓</div>
-                  </div>
+                  <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
                   <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>{escape(catalyst_text, quote=True)}</span></div>
                 </div>
@@ -436,15 +433,18 @@ def render_research_industry(chain: dict) -> str:
           <div class="macro-row"><span class="macro-label">产业链定性</span><span class="macro-value">{escape(str(macro.get("nature", "")), quote=True)}</span></div>
           <div class="macro-row"><span class="macro-label">利润池分布</span><span class="macro-value">{escape(str(macro.get("profit_pool", "")), quote=True)}</span></div>
           <div class="macro-row"><span class="macro-label">核心跟踪指标</span><span class="macro-value">{escape(str(macro.get("key_kpi", "")), quote=True)}</span></div>
-          <div class="macro-gap"><div class="macro-row"><span class="macro-label">市场预期差</span><span class="macro-value">{escape(str(macro.get("expectation_gap", "")), quote=True)}</span></div></div>
+          <div class="macro-gap spoiler-box" data-spoiler-key="expectation-gap" tabindex="0" role="button" aria-expanded="false" title="先在脑中推演 10 秒，再点击核对答案">
+            <div class="spoiler-mask">🤔 停 10 秒想一下市场预期差 · 点击揭晓</div>
+            <div class="macro-row spoiler-content"><span class="macro-label">市场预期差</span><span class="macro-value">{escape(str(macro.get("expectation_gap", "")), quote=True)}</span></div>
+          </div>
         </div>
         <div class="industry-flow">{"".join(stages)}
         </div>
-        <div class="cognitive-box">
-          <button type="button" class="cognitive-tag" data-cognitive-tag="{escape(str(takeaway.get("tag", "")), quote=True)}" aria-pressed="false">{escape(str(takeaway.get("tag", "")), quote=True)}</button>
-          <div class="spoiler-box" data-spoiler-key="cognitive-insight" tabindex="0" role="button" aria-expanded="false">
-            <div class="spoiler-content"><p class="cognitive-insight">{escape(str(takeaway.get("insight", "")), quote=True)}</p></div>
-            <div class="spoiler-mask is-cognitive">先想本质，点击揭晓</div>
+        <div class="cognitive-box spoiler-box" data-spoiler-key="cognitive-insight" tabindex="0" role="button" aria-expanded="false" title="先自己抽象底层规律，再点击揭晓">
+          <div class="spoiler-mask is-cognitive">💡 这条新闻背后是什么通用商业规律？点击揭晓</div>
+          <div class="spoiler-content cognitive-content">
+            <button type="button" class="cognitive-tag" data-cognitive-tag="{escape(str(takeaway.get("tag", "")), quote=True)}" aria-pressed="false">{escape(str(takeaway.get("tag", "")), quote=True)} · 标记本日规律</button>
+            <p class="cognitive-insight">{escape(str(takeaway.get("insight", "")), quote=True)}</p>
           </div>
         </div>
       </section>"""
@@ -808,6 +808,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .spoiler-box.revealed .spoiler-content {{ filter: none; opacity: 1; }}
     .spoiler-box.revealed .spoiler-mask {{ opacity: 0; pointer-events: none; }}
     .spoiler-box:focus-visible {{ outline: 2px solid rgba(94,234,212,.5); outline-offset: 2px; }}
+    .cognitive-content {{ display: flex; flex-direction: column; gap: 8px; }}
     .node-row {{
       display: grid; grid-template-columns: 72px 1fr; gap: 10px;
       color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.6;
@@ -1050,6 +1051,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const isActive = button.dataset.cognitiveTag === savedTag;
           button.classList.toggle("active", isActive);
           button.setAttribute("aria-pressed", String(isActive));
+          button.textContent = `${{button.dataset.cognitiveTag}} · ${{isActive ? "已标记" : "标记本日规律"}}`;
         }});
       }}
       function toggleCognitiveTag(tag) {{
@@ -1160,10 +1162,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                 <div class="node-body">
                   <div class="node-summary-quote">${{esc(node.summary)}}</div>
                   <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">${{esc(node.business_model)}}</span></div>
-                  <div class="spoiler-box" data-spoiler-key="moat-${{stageIndex + 1}}-${{nodeIndex + 1}}" tabindex="0" role="button" aria-expanded="false">
-                    <div class="spoiler-content detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
-                    <div class="spoiler-mask">先判断，点击揭晓</div>
-                  </div>
+                  <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
                   <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">${{esc(node.representative_players)}}</span></div>
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>
                 </div>
@@ -1185,14 +1184,17 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
               <div class="macro-row"><span class="macro-label">产业链定性</span><span class="macro-value">${{esc(macro.nature)}}</span></div>
               <div class="macro-row"><span class="macro-label">利润池分布</span><span class="macro-value">${{esc(macro.profit_pool)}}</span></div>
               <div class="macro-row"><span class="macro-label">核心跟踪指标</span><span class="macro-value">${{esc(macro.key_kpi)}}</span></div>
-              <div class="macro-gap"><div class="macro-row"><span class="macro-label">市场预期差</span><span class="macro-value">${{esc(macro.expectation_gap)}}</span></div></div>
+              <div class="macro-gap spoiler-box" data-spoiler-key="expectation-gap" tabindex="0" role="button" aria-expanded="false" title="先在脑中推演 10 秒，再点击核对答案">
+                <div class="spoiler-mask">🤔 停 10 秒想一下市场预期差 · 点击揭晓</div>
+                <div class="macro-row spoiler-content"><span class="macro-label">市场预期差</span><span class="macro-value">${{esc(macro.expectation_gap)}}</span></div>
+              </div>
             </div>
             <div class="industry-flow">${{stages}}</div>
-            <div class="cognitive-box">
-              <button type="button" class="cognitive-tag" data-cognitive-tag="${{esc(takeaway.tag)}}" aria-pressed="false">${{esc(takeaway.tag)}}</button>
-              <div class="spoiler-box" data-spoiler-key="cognitive-insight" tabindex="0" role="button" aria-expanded="false">
-                <div class="spoiler-content"><p class="cognitive-insight">${{esc(takeaway.insight)}}</p></div>
-                <div class="spoiler-mask is-cognitive">先想本质，点击揭晓</div>
+            <div class="cognitive-box spoiler-box" data-spoiler-key="cognitive-insight" tabindex="0" role="button" aria-expanded="false" title="先自己抽象底层规律，再点击揭晓">
+              <div class="spoiler-mask is-cognitive">💡 这条新闻背后是什么通用商业规律？点击揭晓</div>
+              <div class="spoiler-content cognitive-content">
+                <button type="button" class="cognitive-tag" data-cognitive-tag="${{esc(takeaway.tag)}}" aria-pressed="false">${{esc(takeaway.tag)}} · 标记本日规律</button>
+                <p class="cognitive-insight">${{esc(takeaway.insight)}}</p>
               </div>
             </div>
           </section>`;
@@ -1413,7 +1415,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
       document.addEventListener("click", (e) => {{
         const spoiler = e.target.closest("[data-spoiler-key]");
-        if (spoiler) {{
+        if (spoiler && !spoiler.classList.contains("revealed")) {{
           revealSpoiler(spoiler);
           return;
         }}
