@@ -55,7 +55,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v7";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v8";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -183,6 +183,31 @@ def build_focus_items(data: dict, limit: int = 5) -> list[dict]:
     return selected[:limit]
 
 
+def find_chain_trigger_item(chain: dict, focus_items: list[dict], all_items: list[dict]) -> dict | None:
+    by_id = {item.get("id"): item for item in all_items if item.get("id")}
+    referenced = by_id.get(chain.get("news_ref_id"))
+    if referenced:
+        return referenced
+
+    chain_name = str(chain.get("chain_name") or chain.get("title") or "").lower()
+    terms = set(re.findall(r"[a-z0-9]{2,}", chain_name))
+    chinese_text = re.sub(r"(产业链|供应链|产业|链|与|和|及|的)", " ", chain_name)
+    terms.update(
+        part for part in re.split(r"[\s/、，,。.·-]+", chinese_text)
+        if len(part) >= 2
+    )
+
+    best_item = None
+    best_score = 0
+    for item in focus_items:
+        haystack = f"{item.get('title', '')} {item.get('summary', '')}".lower()
+        score = sum(len(term) for term in terms if term in haystack)
+        if score > best_score:
+            best_item = item
+            best_score = score
+    return best_item if best_score >= 2 else None
+
+
 def clean_and_validate(data: dict, verify_https: bool = False) -> tuple[dict, list[str]]:
     warnings = []
     top3_ids = {item.get("ref_id") for item in data.get("top_3", []) if item.get("ref_id")}
@@ -231,6 +256,14 @@ def clean_and_validate(data: dict, verify_https: bool = False) -> tuple[dict, li
     data["updated_at"] = now_cn.strftime("%H:%M")
     data["version"] = int(time.time())
     data["focus_items"] = build_focus_items(data)
+
+    chain = data.get("industry_chain")
+    if isinstance(chain, dict):
+        trigger_item = find_chain_trigger_item(chain, data["focus_items"], all_items)
+        if trigger_item:
+            chain.setdefault("news_title", trigger_item.get("title", ""))
+            chain.setdefault("source_name", trigger_item.get("source_name", "原文"))
+            chain.setdefault("source_url", trigger_item.get("url", ""))
     return data, warnings
 
 
@@ -316,9 +349,9 @@ def render_research_industry(chain: dict) -> str:
                 <summary><span class="node-name">{escape(title, quote=True)}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="node-body">
                   <div class="node-summary-quote">{escape(str(node.get("summary", "")), quote=True)}</div>
-                  <div class="detail-row"><span class="detail-label">商业模式</span><span class="detail-text">{escape(str(node.get("business_model", "")), quote=True)}</span></div>
-                  <div class="detail-row"><span class="detail-label is-moat">护城河与议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
-                  <div class="detail-row"><span class="detail-label is-players">代表性主体</span><span class="detail-text">{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
+                  <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">{escape(str(node.get("business_model", "")), quote=True)}</span></div>
+                  <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
+                  <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>{escape(catalyst_text, quote=True)}</span></div>
                 </div>
               </details>"""
@@ -332,15 +365,25 @@ def render_research_industry(chain: dict) -> str:
 
     macro = chain.get("macro_overview", {})
     takeaway = chain.get("cognitive_takeaway", {})
+    news_title = escape(str(chain.get("news_title", "")), quote=True)
+    source_name = escape(str(chain.get("source_name", "原文")), quote=True)
+    source_url = escape(str(chain.get("source_url", "")), quote=True)
+    source_link = (
+        f'<a class="source-link" href="{source_url}" target="_blank" rel="noopener noreferrer">'
+        f'{source_name}原文 ↗</a>'
+        if source_url else ""
+    )
     return f"""
-      <section class="industry-card research-card" aria-label="每日产业链投研笔记">
+      <section class="industry-card research-card chain-container" aria-label="每日产业链投研笔记">
         <p class="industry-kicker">每日产业链投研笔记 · 看利润如何分配</p>
         <h2>{escape(str(chain.get("chain_name", "")), quote=True)}</h2>
+        {f'<p class="news-title">{news_title}</p>' if news_title else ""}
+        {source_link}
         <div class="macro-panel">
-          <div class="macro-row"><span class="macro-label">产业阶段</span><span class="macro-value">{escape(str(macro.get("nature", "")), quote=True)}</span></div>
-          <div class="macro-row"><span class="macro-label">利润池</span><span class="macro-value">{escape(str(macro.get("profit_pool", "")), quote=True)}</span></div>
-          <div class="macro-row"><span class="macro-label">关键指标</span><span class="macro-value">{escape(str(macro.get("key_kpi", "")), quote=True)}</span></div>
-          <div class="macro-row macro-gap"><span class="macro-label">预期差</span><span class="macro-value">{escape(str(macro.get("expectation_gap", "")), quote=True)}</span></div>
+          <div class="macro-row"><span class="macro-label">产业链定性</span><span class="macro-value">{escape(str(macro.get("nature", "")), quote=True)}</span></div>
+          <div class="macro-row"><span class="macro-label">利润池分布</span><span class="macro-value">{escape(str(macro.get("profit_pool", "")), quote=True)}</span></div>
+          <div class="macro-row"><span class="macro-label">核心跟踪指标</span><span class="macro-value">{escape(str(macro.get("key_kpi", "")), quote=True)}</span></div>
+          <div class="macro-gap"><div class="macro-row"><span class="macro-label">市场预期差</span><span class="macro-value">{escape(str(macro.get("expectation_gap", "")), quote=True)}</span></div></div>
         </div>
         <div class="industry-flow">{"".join(stages)}
         </div>
@@ -566,6 +609,16 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .industry-card h2 {{ margin: 3px 0 6px; color: #fff; font-size: 22px; }}
     .industry-kicker {{ margin: 0; color: #9ed3d2; font-size: 12px; font-weight: 750; }}
     .industry-trigger {{ margin: 0 0 12px; color: rgba(255,255,255,.75); font-size: 13px; }}
+    .news-title {{
+      margin: 5px 0 8px; color: rgba(255,255,255,.82);
+      font-size: 14px; line-height: 1.55;
+    }}
+    .source-link {{
+      display: inline-flex; margin-bottom: 12px; padding: 4px 9px;
+      border: 1px solid rgba(191,233,230,.3); border-radius: 999px;
+      color: #bfe9e6; font-size: 12px; text-decoration: none;
+    }}
+    .source-link:hover {{ border-color: rgba(191,233,230,.65); }}
     .macro-panel {{
       display: grid; gap: 10px; margin: 16px 0 24px; padding: 16px;
       border: 1px solid rgba(94,234,212,.2); border-radius: 12px;
@@ -581,6 +634,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       margin-top: 4px; padding: 8px 12px; border-left: 3px solid #fbbf24;
       border-radius: 4px; background: rgba(251,191,36,.08);
     }}
+    .macro-gap .macro-label {{ color: #fbbf24; }}
     .industry-flow {{ display: grid; gap: 22px; counter-reset: stage; }}
     .industry-stage {{
       position: relative; counter-increment: stage;
@@ -967,6 +1021,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       function renderResearchIndustry(chain) {{
         const macro = chain.macro_overview || {{}};
         const takeaway = chain.cognitive_takeaway || {{}};
+        const newsTitle = String(chain.news_title || "");
+        const sourceLink = chain.source_url
+          ? `<a class="source-link" href="${{esc(chain.source_url)}}" target="_blank" rel="noopener noreferrer">${{esc(chain.source_name || "原文")}}原文 ↗</a>`
+          : "";
         let firstNodeOpened = false;
         const stages = (chain.stages || []).map((stage, stageIndex) => {{
           const nodes = (stage.nodes || []).map((node) => {{
@@ -990,9 +1048,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                 <summary><span class="node-name">${{esc(node.node_title)}}</span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="node-body">
                   <div class="node-summary-quote">${{esc(node.summary)}}</div>
-                  <div class="detail-row"><span class="detail-label">商业模式</span><span class="detail-text">${{esc(node.business_model)}}</span></div>
-                  <div class="detail-row"><span class="detail-label is-moat">护城河与议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
-                  <div class="detail-row"><span class="detail-label is-players">代表性主体</span><span class="detail-text">${{esc(node.representative_players)}}</span></div>
+                  <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">${{esc(node.business_model)}}</span></div>
+                  <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
+                  <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">${{esc(node.representative_players)}}</span></div>
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>
                 </div>
               </details>`;
@@ -1004,14 +1062,16 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}).join("");
 
         return `
-          <section class="industry-card research-card" aria-label="每日产业链投研笔记">
+          <section class="industry-card research-card chain-container" aria-label="每日产业链投研笔记">
             <p class="industry-kicker">每日产业链投研笔记 · 看利润如何分配</p>
             <h2>${{esc(chain.chain_name)}}</h2>
+            ${{newsTitle ? `<p class="news-title">${{esc(newsTitle)}}</p>` : ""}}
+            ${{sourceLink}}
             <div class="macro-panel">
-              <div class="macro-row"><span class="macro-label">产业阶段</span><span class="macro-value">${{esc(macro.nature)}}</span></div>
-              <div class="macro-row"><span class="macro-label">利润池</span><span class="macro-value">${{esc(macro.profit_pool)}}</span></div>
-              <div class="macro-row"><span class="macro-label">关键指标</span><span class="macro-value">${{esc(macro.key_kpi)}}</span></div>
-              <div class="macro-row macro-gap"><span class="macro-label">预期差</span><span class="macro-value">${{esc(macro.expectation_gap)}}</span></div>
+              <div class="macro-row"><span class="macro-label">产业链定性</span><span class="macro-value">${{esc(macro.nature)}}</span></div>
+              <div class="macro-row"><span class="macro-label">利润池分布</span><span class="macro-value">${{esc(macro.profit_pool)}}</span></div>
+              <div class="macro-row"><span class="macro-label">核心跟踪指标</span><span class="macro-value">${{esc(macro.key_kpi)}}</span></div>
+              <div class="macro-gap"><div class="macro-row"><span class="macro-label">市场预期差</span><span class="macro-value">${{esc(macro.expectation_gap)}}</span></div></div>
             </div>
             <div class="industry-flow">${{stages}}</div>
             <div class="cognitive-box">
@@ -1312,6 +1372,7 @@ SAMPLE_DATA = {
     ],
     "industry_chain": {
         "chain_name": "AI芯片与算力产业链",
+        "news_ref_id": "world-01",
         "macro_overview": {
             "nature": "算力需求扩张与供应链约束并存",
             "profit_pool": "超额利润集中于先进芯片、制造设备和高端服务器环节",
