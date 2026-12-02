@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -84,7 +85,9 @@ def build_news_prompt(item_count: int = 5) -> str:
 8. 不得把所有新闻写成投资机会，不得提供荐股、买卖或收益预测。
 9. 控制篇幅：background、importance_analysis、impact_scope、outlook 各不超过 140 字；
    key_facts 最多 3 项；content_labels 每类最多 2 项；score_rationale 不超过 120 字。
-10. 不得在素材之外补充任何新闻。
+10. 每条提供 event_key，格式为主体+核心动作+对象，用来识别同一事件；
+    媒体转述、人物反应和不同标题不得改变 event_key。
+11. 不得在素材之外补充任何新闻。
 
 # Output JSON
 {{
@@ -98,6 +101,7 @@ def build_news_prompt(item_count: int = 5) -> str:
       "source_name": "来源",
       "source_url": "素材 URL",
       "published_at": "ISO时间或发布时间未知",
+      "event_key": "主体+核心动作+对象",
       "summary": "事实摘要",
       "background": "事件背景",
       "key_facts": [
@@ -159,12 +163,12 @@ def generate_structured_news(raw_items, today: str) -> dict:
     def analyze_batch(batch):
         return call_deepseek_json(
             [
-                {"role": "system", "content": build_news_prompt(item_count=5)},
+                {"role": "system", "content": build_news_prompt(item_count=6)},
                 {
                     "role": "user",
                     "content": (
                         f"日期 {today}\n\n仅根据以下素材生成 JSON，"
-                        f"恰好返回 5 条新闻：\n\n{format_raw_news(batch)}"
+                        f"恰好返回 6 条新闻：\n\n{format_raw_news(batch)}"
                     ),
                 },
             ]
@@ -182,14 +186,35 @@ def generate_structured_news(raw_items, today: str) -> dict:
                 continue
             seen_urls.add(source_url)
             items.append(item)
-            if len(items) == 25:
-                break
-        if len(items) == 25:
-            break
     return {
         "date": today,
-        "news_items": items[:25],
+        "news_items": deduplicate_structured_news(items)[:25],
     }
+
+
+def _normalize_event_text(value: str) -> str:
+    return re.sub(r"[\W_]+", "", value or "").lower()
+
+
+def deduplicate_structured_news(items: list[dict]) -> list[dict]:
+    def score(item):
+        return sum(
+            value
+            for field in SCORE_FIELDS
+            if isinstance((value := item.get("scores", {}).get(field)), int)
+        )
+
+    kept = []
+    for item in sorted(items, key=score, reverse=True):
+        event_key = _normalize_event_text(item.get("event_key", ""))
+        duplicate = any(
+            event_key
+            and event_key == _normalize_event_text(existing.get("event_key", ""))
+            for existing in kept
+        )
+        if not duplicate:
+            kept.append(item)
+    return kept
 
 
 def derive_top_3(news_items: list[dict]) -> list[dict]:
