@@ -20,6 +20,42 @@ from content_schema import (
     validate_industry_chain,
 )
 
+SIMPLIFIED_TERM_REPLACEMENTS = {
+    "晶片": "芯片",
+    "行动支付": "移动支付",
+    "伺服器": "服务器",
+    "软体": "软件",
+    "硬体": "硬件",
+    "网路": "网络",
+    "讯息": "信息",
+    "资讯": "信息",
+    "影音": "音视频",
+    "报导": "报道",
+    "连结": "链接",
+    "透过": "通过",
+    "布署": "部署",
+}
+
+
+def normalize_simplified_text(value) -> str:
+    text = str(value or "")
+    for traditional_term, mainland_term in SIMPLIFIED_TERM_REPLACEMENTS.items():
+        text = text.replace(traditional_term, mainland_term)
+    return text
+
+
+def _normalize_content_tree(value):
+    if isinstance(value, str):
+        return normalize_simplified_text(value)
+    if isinstance(value, list):
+        return [_normalize_content_tree(item) for item in value]
+    if isinstance(value, dict):
+        return {
+            key: _normalize_content_tree(item)
+            for key, item in value.items()
+        }
+    return value
+
 
 def parse_json_response(content: str) -> dict:
     text = (content or "").strip()
@@ -252,6 +288,28 @@ def generate_structured_news(raw_items, today: str) -> dict:
                     fact["source_url"] = fact_url
                 facts.append(fact)
             item["key_facts"] = facts
+            for field in (
+                "title",
+                "summary",
+                "background",
+                "importance_analysis",
+                "impact_scope",
+                "outlook",
+                "score_rationale",
+                "event_key",
+            ):
+                if field in item:
+                    item[field] = normalize_simplified_text(item[field])
+            item["key_facts"] = [
+                {
+                    **fact,
+                    "text": normalize_simplified_text(fact.get("text", "")),
+                }
+                for fact in item["key_facts"]
+            ]
+            item["content_labels"] = _normalize_content_tree(
+                item.get("content_labels", {})
+            )
             valid_items.append(item)
         return {"news_items": valid_items}
 
@@ -458,7 +516,7 @@ def generate_industry_chain(news_items: list[dict]) -> dict:
                 and chain.get("chain_name")
                 and not validate_industry_chain(chain, allowed_urls)
             ):
-                return chain
+                return _normalize_content_tree(chain)
         except Exception:
             continue
     return {}
@@ -816,7 +874,7 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
             }
         )
     normalized["enterprise_roles"] = normalized_roles
-    return normalized
+    return _normalize_content_tree(normalized)
 
 
 def generate_history_followup(previous: dict, current_news: dict) -> dict:
