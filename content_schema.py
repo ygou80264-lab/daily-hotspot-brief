@@ -41,7 +41,25 @@ DEEP_REPORT_FIELDS = (
     "trends",
     "watch_metrics",
     "independent_judgment",
+    "claim_evidence",
+    "counter_evidence",
+    "enterprise_roles",
 )
+
+CLAIM_CLASSIFICATIONS = {
+    "verified_fact",
+    "public_support",
+    "reasonable_inference",
+    "unverified",
+}
+
+ENTERPRISE_RELATIONSHIPS = {
+    "actual_business",
+    "concept_only",
+    "unclear",
+}
+
+FINANCIAL_STATUSES = {"supported", "not_available"}
 
 
 def _valid_http_url(value: str) -> bool:
@@ -76,6 +94,13 @@ def validate_news_item(item: dict) -> list[str]:
     for field in ("facts", "inferences", "forecasts", "unverified"):
         if not isinstance(labels.get(field, []), list):
             errors.append(f"content_labels.{field} must be a list")
+    if not isinstance(item.get("source_evidence", []), list):
+        errors.append("source_evidence must be a list")
+    if item.get("verification_status", "single_source") not in {
+        "single_source",
+        "multi_source",
+    }:
+        errors.append("verification_status is invalid")
     return errors
 
 
@@ -106,10 +131,21 @@ def validate_news_provenance(
                 errors.append(
                     f"{item_id}: key fact source_url is not present in collected sources"
                 )
+        for ref in item.get("source_evidence", []):
+            if not isinstance(ref, dict):
+                continue
+            evidence_url = str(ref.get("source_url", ""))
+            if evidence_url and evidence_url not in allowed_source_urls:
+                errors.append(
+                    f"{item_id}: source evidence URL is not present in collected sources"
+                )
     return errors
 
 
-def validate_deep_report(report: dict) -> list[str]:
+def validate_deep_report(
+    report: dict,
+    allowed_source_urls: set[str] | None = None,
+) -> list[str]:
     errors: list[str] = []
     for field in DEEP_REPORT_FIELDS:
         if field not in report:
@@ -140,23 +176,217 @@ def validate_deep_report(report: dict) -> list[str]:
                 errors.append(
                     f"{field.replace('_', '-')} uncertainty is required"
                 )
+
+    claims = report.get("claim_evidence", [])
+    if not isinstance(claims, list) or not claims:
+        errors.append("claim_evidence must be a non-empty list")
+    else:
+        for index, claim in enumerate(claims):
+            if not isinstance(claim, dict):
+                errors.append(f"claim_evidence[{index}] must be an object")
+                continue
+            if not claim.get("claim"):
+                errors.append(f"claim_evidence[{index}].claim is required")
+            classification = claim.get("classification")
+            if classification not in CLAIM_CLASSIFICATIONS:
+                errors.append(
+                    f"claim_evidence[{index}].classification is invalid"
+                )
+            evidence_urls = claim.get("evidence_urls", [])
+            if not isinstance(evidence_urls, list):
+                errors.append(
+                    f"claim_evidence[{index}].evidence_urls must be a list"
+                )
+                evidence_urls = []
+            if classification in {"verified_fact", "public_support"} and not evidence_urls:
+                errors.append(
+                    f"claim_evidence[{index}] requires evidence_urls"
+                )
+            errors.extend(
+                f"claim_evidence[{index}] evidence URL is not present in collected sources: {url}"
+                for url in evidence_urls
+                if allowed_source_urls is not None and str(url) not in allowed_source_urls
+            )
+
+    counter_evidence = report.get("counter_evidence", [])
+    if not isinstance(counter_evidence, list):
+        errors.append("counter_evidence must be a list")
+    else:
+        for index, item in enumerate(counter_evidence):
+            if not isinstance(item, dict):
+                errors.append(f"counter_evidence[{index}] must be an object")
+                continue
+            if not item.get("claim"):
+                errors.append(f"counter_evidence[{index}].claim is required")
+            if not item.get("explanation"):
+                errors.append(
+                    f"counter_evidence[{index}].explanation is required"
+                )
+            evidence_urls = item.get("evidence_urls", [])
+            if not isinstance(evidence_urls, list):
+                errors.append(
+                    f"counter_evidence[{index}].evidence_urls must be a list"
+                )
+                evidence_urls = []
+            errors.extend(
+                f"counter_evidence[{index}] evidence URL is not present in collected sources: {url}"
+                for url in evidence_urls
+                if allowed_source_urls is not None and str(url) not in allowed_source_urls
+            )
+
+    winners = report.get("winners_losers", [])
+    if isinstance(winners, list):
+        for index, item in enumerate(winners):
+            if not isinstance(item, dict):
+                errors.append(f"winners_losers[{index}] must be an object")
+                continue
+            evidence_urls = item.get("evidence_urls", [])
+            if not isinstance(evidence_urls, list):
+                errors.append(
+                    f"winners_losers[{index}].evidence_urls must be a list"
+                )
+                evidence_urls = []
+            errors.extend(
+                f"winner evidence URL is not present in collected sources: {url}"
+                for url in evidence_urls
+                if allowed_source_urls is not None and str(url) not in allowed_source_urls
+            )
+
+    roles = report.get("enterprise_roles", [])
+    if not isinstance(roles, list):
+        errors.append("enterprise_roles must be a list")
+    else:
+        for index, role in enumerate(roles):
+            if not isinstance(role, dict):
+                errors.append(f"enterprise_roles[{index}] must be an object")
+                continue
+            if not role.get("company"):
+                errors.append(f"enterprise_roles[{index}].company is required")
+            if role.get("relationship") not in ENTERPRISE_RELATIONSHIPS:
+                errors.append(
+                    f"enterprise_roles[{index}].relationship is invalid"
+                )
+            if role.get("financial_status") not in FINANCIAL_STATUSES:
+                errors.append(
+                    f"enterprise_roles[{index}].financial_status is invalid"
+                )
+            evidence_urls = role.get("evidence_urls", [])
+            if not isinstance(evidence_urls, list):
+                errors.append(
+                    f"enterprise_roles[{index}].evidence_urls must be a list"
+                )
+                evidence_urls = []
+            if role.get("relationship") == "actual_business" and not evidence_urls:
+                errors.append(
+                    f"enterprise_roles[{index}] actual_business requires evidence_urls"
+                )
+            errors.extend(
+                f"enterprise_roles[{index}] evidence URL is not present in collected sources: {url}"
+                for url in evidence_urls
+                if allowed_source_urls is not None and str(url) not in allowed_source_urls
+            )
+    return errors
+
+
+def validate_industry_chain(
+    chain: dict,
+    allowed_source_urls: set[str] | None = None,
+) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(chain, dict) or not chain:
+        return errors
+    if not chain.get("chain_name"):
+        errors.append("industry_chain.chain_name is required")
+    nodes = chain.get("core_nodes", [])
+    if not isinstance(nodes, list) or not nodes:
+        errors.append("industry_chain.core_nodes must be non-empty")
+        return errors
+    for index, node in enumerate(nodes):
+        if not isinstance(node, dict):
+            errors.append(f"industry_chain.core_nodes[{index}] must be an object")
+            continue
+        if not node.get("business_evidence"):
+            errors.append(
+                f"industry_chain.core_nodes[{index}].business_evidence is required"
+            )
+        urls = node.get("evidence_urls", [])
+        if not isinstance(urls, list):
+            errors.append(
+                f"industry_chain.core_nodes[{index}].evidence_urls must be a list"
+            )
+            continue
+        errors.extend(
+            f"industry_chain.core_nodes[{index}] evidence URL is not present in collected sources: {url}"
+            for url in urls
+            if allowed_source_urls is not None and str(url) not in allowed_source_urls
+        )
     return errors
 
 
 def validate_brief(data: dict) -> list[str]:
     errors: list[str] = []
+    if data.get("timezone") != "Asia/Shanghai":
+        errors.append("timezone must be Asia/Shanghai")
     news_items = data.get("news_items", [])
     if not isinstance(news_items, list):
         return ["news_items must be a list"]
-    if not 20 <= len(news_items) <= 25:
-        errors.append("news_items must contain 20-25 items")
+    if len(news_items) != 25:
+        errors.append("news_items must contain exactly 25 items")
     if len({item.get("source_url") for item in news_items}) != len(news_items):
         errors.append("news_items source URLs must be unique")
+    if len({item.get("id") for item in news_items}) != len(news_items):
+        errors.append("news item ids must be unique")
     for item in news_items:
         errors.extend(
             f"{item.get('id', 'unknown')}: {message}"
             for message in validate_news_item(item)
         )
+
+    sections = data.get("sections", [])
+    if not isinstance(sections, list):
+        errors.append("sections must be a list")
+    else:
+        section_items = []
+        for section in sections:
+            if not isinstance(section, dict):
+                errors.append("each section must be an object")
+                continue
+            if section.get("id") not in CATEGORY_BY_ID:
+                errors.append("section id is not canonical")
+            items = section.get("items", [])
+            if not isinstance(items, list):
+                errors.append("section items must be a list")
+                continue
+            section_items.extend(items)
+        if len(section_items) != len(news_items):
+            errors.append("section item count must match news_items")
+
+    allowed_by_news_id: dict[str, set[str]] = {}
+    all_allowed_urls: set[str] = set()
+    for item in news_items:
+        urls = {
+            str(item.get("source_url", "")),
+            *[
+                str(ref.get("source_url", ""))
+                for ref in item.get("source_evidence", [])
+                if isinstance(ref, dict)
+            ],
+            *[
+                str(fact.get("source_url", ""))
+                for fact in item.get("key_facts", [])
+                if isinstance(fact, dict)
+            ],
+        }
+        allowed_by_news_id[str(item.get("id", ""))] = {
+            url for url in urls if url
+        }
+        all_allowed_urls.update(urls)
+
+    chain_errors = validate_industry_chain(
+        data.get("industry_chain", {}),
+        all_allowed_urls,
+    )
+    errors.extend(chain_errors)
 
     deep_reports = data.get("deep_reports", [])
     if not isinstance(deep_reports, list) or len(deep_reports) != 5:
@@ -165,5 +395,9 @@ def validate_brief(data: dict) -> list[str]:
         for report in deep_reports:
             if report.get("status") == "failed":
                 continue
-            errors.extend(validate_deep_report(report))
+            allowed = allowed_by_news_id.get(
+                str(report.get("news_id", "")),
+                set(),
+            )
+            errors.extend(validate_deep_report(report, allowed))
     return errors
