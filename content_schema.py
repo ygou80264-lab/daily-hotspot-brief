@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """Canonical content contracts for the daily intelligence pipeline."""
 
+import re
 from urllib.parse import urlparse
 
 
@@ -73,6 +74,8 @@ def validate_news_item(item: dict) -> list[str]:
         errors.append("category_id is not canonical")
     if not item.get("title"):
         errors.append("title is required")
+    elif len(re.findall(r"[\u4e00-\u9fff]", str(item.get("title", "")))) < 2:
+        errors.append("title must be Simplified Chinese")
     if not item.get("source_name"):
         errors.append("source_name is required")
     if not _valid_http_url(item.get("source_url", "")):
