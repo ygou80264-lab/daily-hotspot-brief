@@ -188,9 +188,18 @@ def run_pipeline(
         raise RuntimeError(
             f"structured news count must be exactly 25, got {len(news_items)}"
         )
+    allowed_source_urls = {
+        url
+        for item in ranked
+        for url in [
+            item.source_url,
+            *[ref.source_url for ref in item.source_evidence],
+        ]
+        if url
+    }
     provenance_errors = validate_news_provenance(
         news_items,
-        {item.source_url for item in ranked},
+        allowed_source_urls,
     )
     if provenance_errors:
         raise RuntimeError("; ".join(provenance_errors[:20]))
