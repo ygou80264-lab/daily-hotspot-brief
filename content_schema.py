@@ -133,24 +133,61 @@ def determine_news_type(
     text = f"{title} {summary}".lower()
     if any(
         marker in text
-        for marker in ("外交", "制裁", "战争", "会谈", "峰会", "军事", "使馆")
-    ):
-        return "international"
-    if any(
-        marker in text
         for marker in ("国务院", "政策", "监管", "通知", "意见", "条例", "规划")
     ):
         return "policy"
     if any(
         marker in text
-        for marker in ("财报", "营收", "订单", "客户", "合作", "并购", "利润")
+        for marker in (
+            "巴菲特",
+            "股价",
+            "股市",
+            "基金",
+            "债券",
+            "收益率",
+            "利率",
+            "估值",
+            "投资界",
+        )
+    ):
+        return "finance"
+    if any(
+        marker in text
+        for marker in (
+            "财报",
+            "营收",
+            "订单",
+            "客户",
+            "合作",
+            "并购",
+            "利润",
+            "央企",
+            "集团",
+        )
     ):
         return "business"
     if any(
         marker in text
-        for marker in ("模型", "芯片", "卫星", "火箭", "算法", "机器人", "试验")
+        for marker in (
+            "模型",
+            "芯片",
+            "半导体",
+            "操作系统",
+            "卫星",
+            "火箭",
+            "算法",
+            "机器人",
+            "人工智能",
+            "技术",
+            "试验",
+        )
     ):
         return "technology"
+    if any(
+        marker in text
+        for marker in ("外交", "制裁", "战争", "会谈", "峰会", "军事", "使馆")
+    ):
+        return "international"
     return {
         "politics_policy": "policy",
         "world": "international",
