@@ -11,7 +11,12 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from content_schema import CATEGORIES, SCORE_FIELDS, validate_deep_report
+from content_schema import (
+    CATEGORIES,
+    SCORE_FIELDS,
+    validate_deep_report,
+    validate_industry_chain,
+)
 
 
 def parse_json_response(content: str) -> dict:
@@ -87,7 +92,9 @@ def build_news_prompt(item_count: int = 5) -> str:
    key_facts 最多 3 项；content_labels 每类最多 2 项；score_rationale 不超过 120 字。
 10. 每条提供 event_key，格式为主体+核心动作+对象，用来识别同一事件；
     媒体转述、人物反应和不同标题不得改变 event_key。
-11. 不得在素材之外补充任何新闻。
+11. 保留素材中的来源类型（官方公告、官方媒体、原创报道、转载）和交叉来源；
+    单一来源不能写成“多源证实”。
+12. 不得在素材之外补充任何新闻。
 
 # Output JSON
 {{
@@ -102,6 +109,8 @@ def build_news_prompt(item_count: int = 5) -> str:
       "source_url": "素材 URL",
       "published_at": "ISO时间或发布时间未知",
       "event_key": "主体+核心动作+对象",
+      "source_type": "official_announcement / official_media / original_report / repost",
+      "corroboration_count": 1,
       "summary": "事实摘要",
       "background": "事件背景",
       "key_facts": [
@@ -145,6 +154,13 @@ def format_raw_news(raw_items) -> str:
                     f"时间: {getattr(item, 'published_at', '发布时间未知')}",
                     f"链接: {getattr(item, 'source_url', '')}",
                     f"摘要: {getattr(item, 'summary', '')}",
+                    f"来源类型: {getattr(item, 'report_type', 'unknown')}",
+                    f"交叉来源: {len(getattr(item, 'source_evidence', ()) or ())}",
+                    "来源证据: "
+                    + " | ".join(
+                        f"{ref.source_name} {ref.report_type} {ref.source_url}"
+                        for ref in (getattr(item, "source_evidence", ()) or ())
+                    ),
                     f"公开正文节选: {getattr(item, 'content_text', '')[:4000]}",
                 )
             )
@@ -207,13 +223,27 @@ def deduplicate_structured_news(items: list[dict]) -> list[dict]:
     kept = []
     for item in sorted(items, key=score, reverse=True):
         event_key = _normalize_event_text(item.get("event_key", ""))
-        duplicate = any(
-            event_key
-            and event_key == _normalize_event_text(existing.get("event_key", ""))
-            for existing in kept
+        duplicate_index = next(
+            (
+                index
+                for index, existing in enumerate(kept)
+                if event_key
+                and event_key
+                == _normalize_event_text(existing.get("event_key", ""))
+            ),
+            None,
         )
-        if not duplicate:
+        item.setdefault("merged_source_urls", [])
+        if duplicate_index is None:
             kept.append(item)
+        else:
+            existing = kept[duplicate_index]
+            source_url = item.get("source_url") or item.get("url")
+            primary_url = existing.get("source_url") or existing.get("url")
+            if source_url and source_url != primary_url:
+                merged = existing.setdefault("merged_source_urls", [])
+                if source_url not in merged:
+                    merged.append(source_url)
     return kept
 
 
@@ -244,6 +274,9 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
                 "id": item.get("id", ""),
                 "title": item.get("title", ""),
                 "summary": item.get("summary", ""),
+                "source_url": item.get("source_url", ""),
+                "source_evidence": item.get("source_evidence", []),
+                "key_facts": item.get("key_facts", []),
             }
             for item in news_items
         ],
@@ -252,6 +285,9 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
     return f"""# Role
 你是严谨的产业研究员。只根据下面的当日新闻标题和事实摘要选择一条最适合讲清
 上下游关系的产业链。不得补造百分比、订单、企业关系或来源。
+企业只有在素材明确提到采购、供货、合作、订单或实际产品时才可写为真实业务关系；
+仅属同一行业但没有业务证据时，必须标注为“概念关联”，不得冒充供应商或客户。
+没有可核验数据时写“本次素材未提供可核验财务数据”，禁止编造利润率和利润分配比例。
 
 # News
 {compact}
@@ -274,6 +310,8 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
         "business_model": "盈利模式与商业属性",
         "moat_and_power": "壁垒卡点与议价权",
         "representative_players": "1至2个确定主体",
+        "business_evidence": "企业真实业务关系与公开依据，或概念关联说明",
+        "evidence_urls": ["素材中的来源链接"],
         "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】及具体因果"
       }},
       {{
@@ -283,6 +321,8 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
         "business_model": "盈利模式与商业属性",
         "moat_and_power": "壁垒卡点与议价权",
         "representative_players": "1至2个确定主体",
+        "business_evidence": "企业真实业务关系与公开依据，或概念关联说明",
+        "evidence_urls": ["素材中的来源链接"],
         "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】及具体因果"
       }},
       {{
@@ -292,6 +332,8 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
         "business_model": "盈利模式与商业属性",
         "moat_and_power": "壁垒卡点与议价权",
         "representative_players": "1至2个确定主体",
+        "business_evidence": "企业真实业务关系与公开依据，或概念关联说明",
+        "evidence_urls": ["素材中的来源链接"],
         "news_catalyst": "【实质订单驱动】或【技术验证/远期催化】及具体因果"
       }}
     ],
@@ -306,34 +348,93 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
 
 
 def generate_industry_chain(news_items: list[dict]) -> dict:
-    try:
-        result = call_deepseek_json(
-            [
-                {
-                    "role": "system",
-                    "content": build_industry_chain_prompt(news_items),
-                },
-                {"role": "user", "content": "生成产业链 JSON。"},
-            ]
-        )
-        chain = result.get("industry_chain", {})
-        if isinstance(chain, dict) and chain.get("chain_name"):
-            return chain
-    except Exception:
-        pass
+    allowed_urls = {
+        str(url)
+        for item in news_items
+        for url in [
+            item.get("source_url", ""),
+            *[
+                ref.get("source_url", "")
+                for ref in item.get("source_evidence", [])
+                if isinstance(ref, dict)
+            ],
+        ]
+        if url
+    }
+    for _ in range(2):
+        try:
+            result = call_deepseek_json(
+                [
+                    {
+                        "role": "system",
+                        "content": build_industry_chain_prompt(news_items),
+                    },
+                    {"role": "user", "content": "生成产业链 JSON。"},
+                ],
+                retries=0,
+            )
+            chain = result.get("industry_chain", {})
+            if (
+                isinstance(chain, dict)
+                and chain.get("chain_name")
+                and not validate_industry_chain(chain, allowed_urls)
+            ):
+                return chain
+        except Exception:
+            continue
     return {}
 
 
 def select_deep_news(news_items: list[dict], limit: int = 5) -> list[dict]:
-    def total_score(item):
-        scores = item.get("scores", {})
-        return sum(
-            scores.get(field, 0)
-            for field in SCORE_FIELDS
-            if isinstance(scores.get(field), int)
-        )
+    low_value_markers = (
+        "图集",
+        "图片",
+        "视频",
+        "直播",
+        "花絮",
+        "开幕",
+        "圆满举行",
+        "座谈",
+        "走访",
+        "招聘",
+        "征稿",
+        "节气",
+    )
 
-    return sorted(news_items, key=total_score, reverse=True)[:limit]
+    def priority(item):
+        scores = item.get("scores", {})
+        weighted = (
+            scores.get("news_importance", 0) * 1.2
+            + scores.get("reliability", 0)
+            + scores.get("long_term_impact", 0) * 1.5
+            + scores.get("business_value", 0) * 1.2
+            + scores.get("follow_up_value", 0)
+        )
+        if item.get("verification_status") == "multi_source":
+            weighted += 4
+        if any(marker in item.get("title", "") for marker in low_value_markers):
+            weighted -= 80
+        return weighted
+
+    ranked = sorted(news_items, key=priority, reverse=True)
+    selected = []
+    category_counts: dict[str, int] = {}
+    for item in ranked:
+        category = item.get("category_id", "")
+        if category_counts.get(category, 0) >= 2:
+            continue
+        selected.append(item)
+        category_counts[category] = category_counts.get(category, 0) + 1
+        if len(selected) == limit:
+            return selected
+    selected_ids = {item.get("id") for item in selected}
+    for item in ranked:
+        if item.get("id") in selected_ids or priority(item) < 0:
+            continue
+        selected.append(item)
+        if len(selected) == limit:
+            break
+    return selected
 
 
 def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
@@ -348,13 +449,29 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 摘要: {news_item.get("summary", "")}
 背景: {news_item.get("background", "")}
 关键事实: {json.dumps(news_item.get("key_facts", []), ensure_ascii=False)}
+来源类型: {news_item.get("source_type", "unknown")}
+交叉验证: {news_item.get("verification_status", "single_source")}
+来源证据: {json.dumps(news_item.get("source_evidence", []), ensure_ascii=False)}
+公开正文节选: {news_item.get("source_excerpt", "")}
 相关历史: {related_context or "暂无相关历史记录"}
 
+# Evidence rules
+claim_evidence 至少 3 项，classification 只能使用 verified_fact、public_support、
+reasonable_inference、unverified。verified_fact 和 public_support 必须给出素材中的
+evidence_urls；单一来源不得称为多源证实。
+counter_evidence 必须列出相反事实、替代解释或“暂未发现相反证据”。
+enterprise_roles 只列当前新闻真实涉及的企业或机构，relationship 只能是
+actual_business、concept_only、unclear。financial_data 只能抄录素材中可直接核验的
+数字和统计时间；素材没有时写“本次素材未提供可核验财务数据”，
+financial_status 写 not_available。不得编造财务数字、利润率或利润分配比例。
+
 # Required JSON fields
-event_explanation, background, core_logic, industry_chain (upstream/midstream/downstream),
-winners_losers (each driven_by one of actual_order, potential_opportunity, concept_related, pressure),
-business_value, expectation_gap, risks, trends (short_term/medium_term/long_term, each with judgment/evidence/uncertainty),
-watch_metrics, independent_judgment.
+event_explanation, background, core_logic,
+industry_chain (upstream/midstream/downstream, 每个环节必须说明具体产品或业务),
+winners_losers (each with entity, driven_by, reason and evidence_urls),
+business_value, expectation_gap, risks, watch_metrics, independent_judgment,
+claim_evidence, counter_evidence, enterprise_roles,
+trends (short_term/medium_term/long_term, each with judgment/evidence/uncertainty).
 
 无法判断时明确写“无法判断”。短中长期趋势必须给出依据和不确定性。
 区分事实、推断与预测。不得给买入、卖出、目标价或收益预测。
@@ -383,7 +500,19 @@ def generate_deep_report(news_item: dict, related_context: str = "") -> dict:
                 ],
                 retries=0,
             )
-            errors = validate_deep_report(report)
+            allowed_urls = {
+                str(url)
+                for url in [
+                    news_item.get("source_url", ""),
+                    *[
+                        ref.get("source_url", "")
+                        for ref in news_item.get("source_evidence", [])
+                        if isinstance(ref, dict)
+                    ],
+                ]
+                if url
+            }
+            errors = validate_deep_report(report, allowed_urls)
             if errors:
                 raise ValueError("; ".join(errors))
             report["news_id"] = news_item.get("id", "")
