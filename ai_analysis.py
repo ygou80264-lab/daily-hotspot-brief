@@ -11,6 +11,7 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
+from urllib.parse import unquote, urlparse
 
 from content_schema import (
     CATEGORIES,
@@ -176,6 +177,23 @@ def format_raw_news(raw_items) -> str:
     return "\n\n".join(blocks)
 
 
+def _url_key(value: str) -> str:
+    parsed = urlparse(unquote(str(value or "").strip()))
+    path = parsed.path.rstrip("/")
+    return f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{path}"
+
+
+def resolve_source_url(candidate: str, allowed_urls) -> str:
+    allowed = [str(url) for url in allowed_urls if url]
+    if candidate in allowed:
+        return candidate
+    candidate_key = _url_key(candidate)
+    return next(
+        (url for url in allowed if _url_key(url) == candidate_key),
+        "",
+    )
+
+
 def generate_structured_news(raw_items, today: str) -> dict:
     items = []
     seen_urls = set()
@@ -185,18 +203,57 @@ def generate_structured_news(raw_items, today: str) -> dict:
     ]
 
     def analyze_batch(batch):
-        return call_deepseek_json(
+        result = call_deepseek_json(
             [
-                {"role": "system", "content": build_news_prompt(item_count=6)},
+                {"role": "system", "content": build_news_prompt(item_count=7)},
                 {
                     "role": "user",
                     "content": (
                         f"日期 {today}\n\n仅根据以下素材生成 JSON，"
-                        f"恰好返回 6 条新闻：\n\n{format_raw_news(batch)}"
+                        f"恰好返回 7 条新闻：\n\n{format_raw_news(batch)}"
                     ),
                 },
             ]
         )
+        allowed_urls = [
+            url
+            for item in batch
+            for url in [
+                item.source_url,
+                *[
+                    ref.source_url
+                    for ref in getattr(item, "source_evidence", ())
+                ],
+            ]
+            if url
+        ]
+        valid_items = []
+        for item in result.get("news_items", []):
+            if not isinstance(item, dict):
+                continue
+            resolved = resolve_source_url(
+                item.get("source_url") or item.get("url", ""),
+                allowed_urls,
+            )
+            if not resolved:
+                continue
+            item = dict(item)
+            item["source_url"] = resolved
+            facts = []
+            for fact in item.get("key_facts", []):
+                if not isinstance(fact, dict):
+                    continue
+                fact = dict(fact)
+                fact_url = fact.get("source_url", "")
+                if fact_url:
+                    fact_url = resolve_source_url(fact_url, allowed_urls)
+                    if not fact_url:
+                        continue
+                    fact["source_url"] = fact_url
+                facts.append(fact)
+            item["key_facts"] = facts
+            valid_items.append(item)
+        return {"news_items": valid_items}
 
     with ThreadPoolExecutor(max_workers=min(3, len(batches))) as executor:
         batch_results = list(executor.map(analyze_batch, batches))
