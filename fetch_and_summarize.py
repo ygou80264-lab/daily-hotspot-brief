@@ -15,8 +15,11 @@ import ai_analysis
 import history_store
 import news_sources
 from content_schema import (
+    ANALYSIS_FRAMEWORKS,
     CATEGORIES,
     CATEGORY_BY_ID,
+    NEWS_TYPES,
+    determine_news_type,
     validate_brief,
     validate_news_provenance,
 )
@@ -89,6 +92,53 @@ def normalize_news_items(data: dict, trusted_items=None) -> list[dict]:
         item["published_at_label"] = _published_label(item["published_at"])
         item["url"] = source_url
         item["impact"] = item.get("impact") or item.get("importance_analysis", "")
+        news_type = determine_news_type(
+            item["category_id"],
+            item.get("title", ""),
+            item.get("summary", ""),
+        )
+        item["news_type"] = news_type
+        item["news_type_label"] = NEWS_TYPES[news_type]
+        item["analysis_framework"] = list(ANALYSIS_FRAMEWORKS[news_type])
+        major = int(item.get("scores", {}).get("news_importance", 0)) >= 8
+        if major and item.get("verification_status") == "single_source":
+            item["verification_status"] = "needs_cross_check"
+        tier_score = {
+            "official": 9,
+            "mainstream": 7,
+            "vertical": 5,
+            "unknown": 3,
+        }.get(item.get("source_tier", "unknown"), 3)
+        completeness_fields = (
+            item.get("summary"),
+            item.get("background"),
+            item.get("key_facts"),
+            item.get("importance_analysis"),
+            item.get("impact_scope"),
+            item.get("outlook"),
+        )
+        completeness = min(
+            10,
+            2 + sum(bool(value) for value in completeness_fields),
+        )
+        verification = (
+            9 if item.get("verification_status") == "multi_source"
+            else 6 if item.get("verification_status") == "single_source"
+            else 4
+        )
+        analysis_value = round(
+            (
+                int(item.get("scores", {}).get("long_term_impact", 0))
+                + int(item.get("scores", {}).get("business_value", 0))
+                + int(item.get("scores", {}).get("follow_up_value", 0))
+            ) / 3
+        )
+        item["quality_scores"] = {
+            "source_reliability": tier_score,
+            "information_completeness": completeness,
+            "fact_verification": verification,
+            "analysis_value": analysis_value,
+        }
         item.setdefault("key_facts", [])
         item.setdefault(
             "content_labels",
@@ -219,6 +269,10 @@ def run_pipeline(
                 "title": item.get("title", ""),
                 "source_name": item.get("source_name", ""),
                 "source_url": item.get("source_url", ""),
+                "source_evidence": item.get("source_evidence", []),
+                "news_type": item.get("news_type", "society"),
+                "news_type_label": item.get("news_type_label", "社会民生新闻"),
+                "verification_status": item.get("verification_status", "single_source"),
             }
         )
         return report
@@ -339,6 +393,14 @@ def build_dry_run_data() -> dict:
             },
             "watch_metrics": [],
             "independent_judgment": "测试独立判断",
+            "analysis_sections": [
+                {
+                    "title": f"测试分析 {section_index}",
+                    "content": "测试内容",
+                    "evidence_urls": [],
+                }
+                for section_index in range(3)
+            ],
             "claim_evidence": [
                 {
                     "claim": "全部内容均为测试数据",
