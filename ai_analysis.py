@@ -10,6 +10,7 @@ import re
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 
 from content_schema import (
     CATEGORIES,
@@ -212,6 +213,14 @@ def _normalize_event_text(value: str) -> str:
     return re.sub(r"[\W_]+", "", value or "").lower()
 
 
+def _event_keys_match(first: str, second: str) -> bool:
+    if not first or not second:
+        return False
+    if first == second:
+        return True
+    return SequenceMatcher(None, first, second).ratio() >= 0.84
+
+
 def deduplicate_structured_news(items: list[dict]) -> list[dict]:
     def score(item):
         return sum(
@@ -227,9 +236,10 @@ def deduplicate_structured_news(items: list[dict]) -> list[dict]:
             (
                 index
                 for index, existing in enumerate(kept)
-                if event_key
-                and event_key
-                == _normalize_event_text(existing.get("event_key", ""))
+                if _event_keys_match(
+                    event_key,
+                    _normalize_event_text(existing.get("event_key", "")),
+                )
             ),
             None,
         )
