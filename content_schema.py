@@ -22,6 +22,24 @@ CATEGORIES = (
 
 CATEGORY_BY_ID = {item["id"]: item for item in CATEGORIES}
 
+NEWS_TYPES = {
+    "policy": "政策新闻",
+    "business": "企业商业新闻",
+    "technology": "科技突破新闻",
+    "international": "国际政治新闻",
+    "finance": "财经金融新闻",
+    "society": "社会民生新闻",
+}
+
+ANALYSIS_FRAMEWORKS = {
+    "policy": ("政策目标", "执行机制", "资金来源", "落地进度", "约束与偏差"),
+    "business": ("商业模式", "订单与客户", "财务质量", "竞争格局", "经营风险"),
+    "technology": ("技术原理", "成熟度", "性能瓶颈", "商业化路径", "替代与风险"),
+    "international": ("各方利益", "谈判筹码", "约束条件", "升级风险", "外交影响"),
+    "finance": ("价格与资金", "宏观驱动", "市场结构", "传导路径", "金融风险"),
+    "society": ("受影响群体", "公共服务", "执行成本", "公平性", "现实约束"),
+}
+
 SCORE_FIELDS = (
     "news_importance",
     "reliability",
@@ -34,14 +52,13 @@ DEEP_REPORT_FIELDS = (
     "event_explanation",
     "background",
     "core_logic",
-    "industry_chain",
-    "winners_losers",
     "business_value",
     "expectation_gap",
     "risks",
     "trends",
     "watch_metrics",
     "independent_judgment",
+    "analysis_sections",
     "claim_evidence",
     "counter_evidence",
     "enterprise_roles",
@@ -102,9 +119,51 @@ def validate_news_item(item: dict) -> list[str]:
     if item.get("verification_status", "single_source") not in {
         "single_source",
         "multi_source",
+        "needs_cross_check",
     }:
         errors.append("verification_status is invalid")
     return errors
+
+
+def determine_news_type(
+    category_id: str,
+    title: str = "",
+    summary: str = "",
+) -> str:
+    text = f"{title} {summary}".lower()
+    if any(
+        marker in text
+        for marker in ("外交", "制裁", "战争", "会谈", "峰会", "军事", "使馆")
+    ):
+        return "international"
+    if any(
+        marker in text
+        for marker in ("国务院", "政策", "监管", "通知", "意见", "条例", "规划")
+    ):
+        return "policy"
+    if any(
+        marker in text
+        for marker in ("财报", "营收", "订单", "客户", "合作", "并购", "利润")
+    ):
+        return "business"
+    if any(
+        marker in text
+        for marker in ("模型", "芯片", "卫星", "火箭", "算法", "机器人", "试验")
+    ):
+        return "technology"
+    return {
+        "politics_policy": "policy",
+        "world": "international",
+        "macro": "finance",
+        "finance": "finance",
+        "tech_ai": "technology",
+        "business_industry": "business",
+        "energy": "business",
+        "space_defense": "technology",
+        "society": "society",
+        "health_education": "society",
+        "environment": "society",
+    }.get(category_id, "society")
 
 
 def validate_news_provenance(
@@ -155,9 +214,9 @@ def validate_deep_report(
             errors.append(f"{field} is required")
 
     chain = report.get("industry_chain", {})
-    if not isinstance(chain, dict):
+    if chain and not isinstance(chain, dict):
         errors.append("industry_chain must be an object")
-    else:
+    elif isinstance(chain, dict) and chain:
         for field in ("upstream", "midstream", "downstream"):
             if not chain.get(field):
                 errors.append(f"industry_chain.{field} is required")
@@ -208,6 +267,34 @@ def validate_deep_report(
             errors.extend(
                 f"claim_evidence[{index}] evidence URL is not present in collected sources: {url}"
                 for url in evidence_urls
+                if allowed_source_urls is not None and str(url) not in allowed_source_urls
+            )
+
+    sections = report.get("analysis_sections", [])
+    if not isinstance(sections, list) or len(sections) < 3:
+        errors.append("analysis_sections must contain at least 3 items")
+    else:
+        for index, section in enumerate(sections):
+            if not isinstance(section, dict):
+                errors.append(f"analysis_sections[{index}] must be an object")
+                continue
+            if not section.get("title"):
+                errors.append(f"analysis_sections[{index}].title is required")
+            if not section.get("content"):
+                errors.append(f"analysis_sections[{index}].content is required")
+            urls = section.get("evidence_urls", [])
+            if not isinstance(urls, list):
+                errors.append(
+                    f"analysis_sections[{index}].evidence_urls must be a list"
+                )
+                urls = []
+            if re.search(r"\d", str(section.get("content", ""))) and not urls:
+                errors.append(
+                    f"analysis_sections[{index}] numeric claim requires evidence_urls"
+                )
+            errors.extend(
+                f"analysis section evidence URL is not present in collected sources: {url}"
+                for url in urls
                 if allowed_source_urls is not None and str(url) not in allowed_source_urls
             )
 
