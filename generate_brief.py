@@ -54,7 +54,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v12";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v13";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -388,6 +388,113 @@ DRIVEN_LABELS = {
     "pressure": "承压",
 }
 
+CLAIM_LABELS = {
+    "verified_fact": "已证实事实",
+    "public_support": "公开资料支持",
+    "reasonable_inference": "合理推测",
+    "unverified": "尚待验证",
+}
+
+RELATIONSHIP_LABELS = {
+    "actual_business": "真实业务关系",
+    "concept_only": "仅概念关联",
+    "unclear": "关系尚不明确",
+}
+
+
+def _render_evidence_links(urls) -> str:
+    if not isinstance(urls, list):
+        return ""
+    links = []
+    for index, url in enumerate(urls, start=1):
+        safe_url = escape(str(url), quote=True)
+        host = escape(urlparse(str(url)).netloc or f"证据{index}", quote=True)
+        links.append(
+            f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">'
+            f"{host}</a>"
+        )
+    return f'<div class="evidence-links">{"".join(links)}</div>' if links else ""
+
+
+def _render_claim_evidence(value) -> str:
+    if not isinstance(value, list):
+        return _deep_nested_display(value)
+    cards = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        classification = str(item.get("classification", "unverified"))
+        label = CLAIM_LABELS.get(classification, "尚待验证")
+        cards.append(
+            '<article class="evidence-card">'
+            f'<span class="evidence-badge is-{escape(classification, quote=True)}">'
+            f"{escape(label, quote=True)}</span>"
+            f'<strong>{_deep_nested_display(item.get("claim", ""))}</strong>'
+            f'<p>{_deep_nested_display(item.get("explanation", ""))}</p>'
+            f'{_render_evidence_links(item.get("evidence_urls", []))}'
+            "</article>"
+        )
+    return (
+        f'<div class="evidence-list">{"".join(cards)}</div>'
+        if cards else '<span class="deep-empty">暂无证据记录</span>'
+    )
+
+
+def _render_counter_evidence(value) -> str:
+    if not isinstance(value, list):
+        return _deep_nested_display(value)
+    if not value:
+        return '<span class="deep-empty">暂未发现相反证据，仍需继续观察。</span>'
+    cards = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        cards.append(
+            '<article class="counter-card">'
+            f'<strong>{_deep_nested_display(item.get("claim", ""))}</strong>'
+            f'<p>{_deep_nested_display(item.get("explanation", ""))}</p>'
+            f'{_render_evidence_links(item.get("evidence_urls", []))}'
+            "</article>"
+        )
+    return f'<div class="counter-list">{"".join(cards)}</div>'
+
+
+def _render_enterprise_roles(value) -> str:
+    if not isinstance(value, list):
+        return _deep_nested_display(value)
+    if not value:
+        return '<span class="deep-empty">本次新闻未识别出可直接核验的企业关系。</span>'
+    cards = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        relationship = str(item.get("relationship", "unclear"))
+        relationship_label = RELATIONSHIP_LABELS.get(
+            relationship,
+            "关系尚不明确",
+        )
+        financial_status = item.get("financial_status")
+        financial_label = (
+            "公开财务数据"
+            if financial_status == "supported"
+            else "财务数据尚未核实"
+        )
+        cards.append(
+            '<article class="enterprise-card">'
+            '<div class="enterprise-head">'
+            f'<strong>{_deep_nested_display(item.get("company", "未命名企业"))}</strong>'
+            f'<span class="relationship-badge is-{escape(relationship, quote=True)}">'
+            f"{escape(relationship_label, quote=True)}</span>"
+            "</div>"
+            f'<p><b>链条位置</b>{_deep_nested_display(item.get("role", ""))}</p>'
+            f'<p><b>公开依据</b>{_deep_nested_display(item.get("public_evidence", ""))}</p>'
+            f'<p><b>{escape(financial_label, quote=True)}</b>'
+            f'{_deep_nested_display(item.get("financial_data", "无法判断"))}</p>'
+            f'{_render_evidence_links(item.get("evidence_urls", []))}'
+            "</article>"
+        )
+    return f'<div class="enterprise-list">{"".join(cards)}</div>'
+
 
 def _deep_nested_display(value) -> str:
     if value is None or value == "":
@@ -501,6 +608,12 @@ def _render_deep_value(key: str, value) -> str:
         return _render_trends(value)
     if key in {"risks", "watch_metrics"}:
         return _render_simple_list(value)
+    if key == "claim_evidence":
+        return _render_claim_evidence(value)
+    if key == "counter_evidence":
+        return _render_counter_evidence(value)
+    if key == "enterprise_roles":
+        return _render_enterprise_roles(value)
     return _deep_nested_display(value)
 
 
@@ -531,6 +644,9 @@ def render_static_deep_reports(data: dict) -> str:
                 ("未来趋势", "trends"),
                 ("后续观察指标", "watch_metrics"),
                 ("AI 独立判断", "independent_judgment"),
+                ("可信度与证据", "claim_evidence"),
+                ("相反证据", "counter_evidence"),
+                ("企业业务核实", "enterprise_roles"),
             )
             body = "".join(
                 f'<section><h4>{label}</h4><div>{_render_deep_value(key, report.get(key, ""))}</div></section>'
@@ -645,6 +761,11 @@ def render_research_industry(chain: dict) -> str:
             catalyst_class, catalyst_label, catalyst_text = split_catalyst(
                 str(node.get("news_catalyst", ""))
             )
+            business_evidence = escape(
+                str(node.get("business_evidence", "本次素材未说明企业真实业务关系")),
+                quote=True,
+            )
+            evidence_links = _render_evidence_links(node.get("evidence_urls", []))
             nodes.append(
                 f"""
               <details class="industry-node research-node node-item"{" open" if is_default else ""}>
@@ -654,6 +775,7 @@ def render_research_industry(chain: dict) -> str:
                   <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">{escape(str(node.get("business_model", "")), quote=True)}</span></div>
                   <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
                   <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
+                  <div class="detail-row"><span class="detail-label">业务依据</span><span class="detail-text">{business_evidence}{evidence_links}</span></div>
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>{escape(catalyst_text, quote=True)}</span></div>
                 </div>
               </details>"""
@@ -1186,6 +1308,18 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       padding: 3px 7px; border-radius: 5px; background: var(--high-bg);
       color: var(--muted); font-size: 11px;
     }}
+    .source-proofs {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 0 24px; }}
+    .source-proofs span {{
+      padding: 2px 7px; border: 1px solid var(--border); border-radius: 999px;
+      color: var(--muted); font-size: 10.5px; background: var(--card);
+    }}
+    .source-evidence-links {{
+      display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 0 24px;
+    }}
+    .source-evidence-links a {{
+      color: var(--accent); font-size: 10.5px; text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+    }}
     .deep-section, .history-section, .history-index {{
       margin: 20px 0; padding: 16px; border: 1px solid var(--border);
       border-radius: 12px; background: var(--card);
@@ -1231,6 +1365,29 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .trend-card {{ margin-top: 7px; padding: 9px 10px; border-radius: 8px; background: rgba(255,255,255,.04); }}
     .trend-card h5 {{ margin: 0 0 5px; color: var(--accent); font-size: 12px; }}
     .deep-empty {{ color: var(--muted); font-style: italic; }}
+    .evidence-list, .counter-list, .enterprise-list {{ display: grid; gap: 8px; }}
+    .evidence-card, .counter-card, .enterprise-card {{
+      padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 8px; background: rgba(255,255,255,.035);
+    }}
+    .evidence-badge, .relationship-badge {{
+      display: inline-block; margin-bottom: 5px; padding: 2px 7px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      color: var(--accent); background: var(--high-bg);
+    }}
+    .evidence-card strong, .counter-card strong {{ display: block; }}
+    .evidence-card p, .counter-card p, .enterprise-card p {{
+      margin: 5px 0 0; color: var(--muted);
+    }}
+    .evidence-links {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }}
+    .evidence-links a {{
+      color: var(--accent); font-size: 11px; text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+    }}
+    .enterprise-head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
+    .enterprise-card p b {{ margin-right: 6px; color: var(--text); font-size: 11px; }}
+    .relationship-badge.is-actual_business {{ color: #5eead4; }}
+    .relationship-badge.is-concept_only {{ color: #fbbf24; }}
     .deep-failure {{ color: #b45309; }}
     .history-followup {{ margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--high-bg); }}
     .history-followup p {{ margin: 6px 0 0; font-size: 13px; color: var(--muted); }}
@@ -1308,7 +1465,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     (function () {{
       const DATA_URL = {json_url_js};
       const CATEGORY_DEFINITIONS = {json.dumps(CATEGORIES, ensure_ascii=False)};
-      const UPDATE_TIMEOUT_MS = 8000;
+      const UPDATE_TIMEOUT_MS = 15000;
       const BRIEF_CACHE_KEY = "brief_cache_v1";
       const KEEP_READ_DAYS = 7;
       let currentData = {initial_json};
@@ -1443,7 +1600,13 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       function syncReadUI() {{
-        const cards = document.querySelectorAll(".news-card");
+        const cards = [...document.querySelectorAll(".news-card")];
+        const currentIds = new Set(cards.map((card) => card.dataset.id));
+        readSet = new Set([...readSet].filter((id) => currentIds.has(id)));
+        if (!cards.length) {{
+          progressText.hidden = true;
+          return;
+        }}
         cards.forEach((card) => {{
           const id = card.dataset.id;
           const isRead = readSet.has(id);
@@ -1491,6 +1654,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
               catalystLabel = "技术验证/远期催化";
               catalystText = catalystRaw.replace("【技术验证/远期催化】", "").trim();
             }}
+            const businessEvidence = node.business_evidence || "本次素材未说明企业真实业务关系";
+            const businessLinks = renderEvidenceLinks(node.evidence_urls || []);
             return `
               <details class="industry-node research-node node-item"${{isFirst ? " open" : ""}}>
                 <summary><span class="node-title-wrap"><span class="stage-badge">${{esc(stage.stage_name)}}</span><span class="node-name">${{esc(node.node_title)}}</span></span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
@@ -1499,6 +1664,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                   <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">${{esc(node.business_model)}}</span></div>
                   <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
                   <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">${{esc(node.representative_players)}}</span></div>
+                  <div class="detail-row"><span class="detail-label">业务依据</span><span class="detail-text">${{esc(businessEvidence)}}${{businessLinks}}</span></div>
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>
                 </div>
               </details>`;
@@ -1602,6 +1768,26 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         forecasts: "预测",
         unverified: "无法核实"
       }};
+      const SOURCE_TYPE_LABELS = {{
+        official_announcement: "官方公告",
+        official_media: "官方媒体",
+        original_report: "原创报道",
+        repost: "转载报道",
+        unknown: "来源类型未知"
+      }};
+      const sourceProofLabel = (item) => {{
+        if (item.verification_status === "multi_source") {{
+          return `多源验证 ${{Number(item.corroboration_count || 2)}}`;
+        }}
+        return "单一来源";
+      }};
+      const sourceEvidenceLinks = (item) => {{
+        const refs = Array.isArray(item.source_evidence) ? item.source_evidence : [];
+        if (!refs.length) return "";
+        return `<div class="source-evidence-links">${{refs.map((ref) =>
+          `<a href="${{esc(ref.source_url)}}" target="_blank" rel="noopener noreferrer">${{esc(ref.source_name || "来源")}}</a>`
+        ).join("")}}</div>`;
+      }};
       const displayValue = (value) => esc(
         typeof value === "string" ? value : JSON.stringify(value, null, 2)
       ).replace(/\\n/g, "<br>");
@@ -1615,6 +1801,17 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         potential_opportunity: "潜在业务机会",
         concept_related: "仅概念关联",
         pressure: "承压"
+      }};
+      const CLAIM_LABELS = {{
+        verified_fact: "已证实事实",
+        public_support: "公开资料支持",
+        reasonable_inference: "合理推测",
+        unverified: "尚待验证"
+      }};
+      const RELATIONSHIP_LABELS = {{
+        actual_business: "真实业务关系",
+        concept_only: "仅概念关联",
+        unclear: "关系尚不明确"
       }};
       const deepNestedDisplay = (value) => {{
         if (value == null || value === "") return '<span class="deep-empty">无法判断</span>';
@@ -1669,11 +1866,53 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           .map((item) => `<li>${{deepNestedDisplay(item)}}</li>`).join("");
         return rows ? `<ul class="analysis-list">${{rows}}</ul>` : '<span class="deep-empty">暂无信息</span>';
       }};
+      const renderEvidenceLinks = (urls) => {{
+        if (!Array.isArray(urls) || !urls.length) return "";
+        const links = urls.map((url, index) => {{
+          let host = "";
+          try {{ host = new URL(url).host || `证据${{index + 1}}`; }} catch {{ host = `证据${{index + 1}}`; }}
+          return `<a href="${{esc(url)}}" target="_blank" rel="noopener noreferrer">${{esc(host)}}</a>`;
+        }}).join("");
+        return `<div class="evidence-links">${{links}}</div>`;
+      }};
+      const renderClaimEvidence = (value) => {{
+        if (!Array.isArray(value)) return deepNestedDisplay(value);
+        const cards = value.map((item) => {{
+          if (!item || typeof item !== "object") return "";
+          const classification = item.classification || "unverified";
+          const label = CLAIM_LABELS[classification] || "尚待验证";
+          return `<article class="evidence-card"><span class="evidence-badge is-${{esc(classification)}}">${{esc(label)}}</span><strong>${{deepNestedDisplay(item.claim || "")}}</strong><p>${{deepNestedDisplay(item.explanation || "")}}</p>${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`;
+        }}).join("");
+        return cards ? `<div class="evidence-list">${{cards}}</div>` : '<span class="deep-empty">暂无证据记录</span>';
+      }};
+      const renderCounterEvidence = (value) => {{
+        if (!Array.isArray(value)) return deepNestedDisplay(value);
+        if (!value.length) return '<span class="deep-empty">暂未发现相反证据，仍需继续观察。</span>';
+        const cards = value.map((item) => item && typeof item === "object"
+          ? `<article class="counter-card"><strong>${{deepNestedDisplay(item.claim || "")}}</strong><p>${{deepNestedDisplay(item.explanation || "")}}</p>${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`
+          : "").join("");
+        return `<div class="counter-list">${{cards}}</div>`;
+      }};
+      const renderEnterpriseRoles = (value) => {{
+        if (!Array.isArray(value)) return deepNestedDisplay(value);
+        if (!value.length) return '<span class="deep-empty">本次新闻未识别出可直接核验的企业关系。</span>';
+        const cards = value.map((item) => {{
+          if (!item || typeof item !== "object") return "";
+          const relationship = item.relationship || "unclear";
+          const relationshipLabel = RELATIONSHIP_LABELS[relationship] || "关系尚不明确";
+          const financialLabel = item.financial_status === "supported" ? "公开财务数据" : "财务数据尚未核实";
+          return `<article class="enterprise-card"><div class="enterprise-head"><strong>${{deepNestedDisplay(item.company || "未命名企业")}}</strong><span class="relationship-badge is-${{esc(relationship)}}">${{esc(relationshipLabel)}}</span></div><p><b>链条位置</b>${{deepNestedDisplay(item.role || "")}}</p><p><b>公开依据</b>${{deepNestedDisplay(item.public_evidence || "")}}</p><p><b>${{financialLabel}}</b>${{deepNestedDisplay(item.financial_data || "无法判断")}}</p>${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`;
+        }}).join("");
+        return `<div class="enterprise-list">${{cards}}</div>`;
+      }};
       const renderDeepField = (key, value) => {{
         if (key === "industry_chain") return renderDeepIndustry(value);
         if (key === "winners_losers") return renderDeepWinners(value);
         if (key === "trends") return renderDeepTrends(value);
         if (key === "risks" || key === "watch_metrics") return renderDeepList(value);
+        if (key === "claim_evidence") return renderClaimEvidence(value);
+        if (key === "counter_evidence") return renderCounterEvidence(value);
+        if (key === "enterprise_roles") return renderEnterpriseRoles(value);
         return deepNestedDisplay(value);
       }};
 
@@ -1695,7 +1934,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             ["风险分析", "risks"],
             ["未来趋势", "trends"],
             ["后续观察指标", "watch_metrics"],
-            ["AI 独立判断", "independent_judgment"]
+            ["AI 独立判断", "independent_judgment"],
+            ["可信度与证据", "claim_evidence"],
+            ["相反证据", "counter_evidence"],
+            ["企业业务核实", "enterprise_roles"]
           ];
           const body = fields.map(([label, key]) =>
             `<section><h4>${{label}}</h4><div>${{renderDeepField(key, report[key] || "")}}</div></section>`
@@ -1789,6 +2031,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                     <button type="button" class="read-btn" data-toggle-read="${{esc(it.id)}}">未读</button>
                   </div>
                   <p class="news-meta">${{esc(it.category_name || s.name)}} · ${{esc(it.published_at_label || it.published_at || "发布时间未知")}} · ${{esc(it.source_name || "原文")}}</p>
+                  <div class="source-proofs"><span>${{esc(SOURCE_TYPE_LABELS[it.source_type] || SOURCE_TYPE_LABELS.unknown)}}</span><span>${{esc(sourceProofLabel(it))}}</span></div>
+                  ${{sourceEvidenceLinks(it)}}
                   <p class="summary">${{esc(it.summary)}}</p>
                   ${{it.background ? `<p class="news-background"><b>背景</b> ${{esc(it.background)}}</p>` : ""}}
                   ${{it.impact ? `<p class="impact"><strong>看点：</strong>${{esc(it.impact)}}</p>` : ""}}
@@ -1885,7 +2129,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             : (hasReadableContent(currentData)
               ? "更新失败，正在显示上次内容。"
               : "简报加载失败，请检查网络后重试。");
-          showLoadError(message);
+          if (manual || !hasReadableContent(currentData)) {{
+            showLoadError(message);
+          }} else {{
+            showLoadError("暂时无法检查更新，当前内容仍可正常阅读。");
+          }}
           if (manual) refreshBtn.textContent = "更新失败";
         }} finally {{
           updateInFlight = false;
