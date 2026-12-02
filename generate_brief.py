@@ -369,6 +369,141 @@ def _json_display(value) -> str:
     return escape(text, quote=True).replace("\n", "<br>")
 
 
+DEEP_VALUE_LABELS = {
+    "text": "内容",
+    "summary": "概述",
+    "description": "说明",
+    "role": "作用",
+    "judgment": "判断",
+    "evidence": "依据",
+    "uncertainty": "不确定性",
+    "entity": "对象",
+    "reason": "原因",
+}
+
+DRIVEN_LABELS = {
+    "actual_order": "已获实际订单",
+    "potential_opportunity": "潜在业务机会",
+    "concept_related": "仅概念关联",
+    "pressure": "承压",
+}
+
+
+def _deep_nested_display(value) -> str:
+    if value is None or value == "":
+        return '<span class="deep-empty">无法判断</span>'
+    if isinstance(value, str):
+        return escape(value, quote=True).replace("\n", "<br>")
+    if isinstance(value, (int, float, bool)):
+        return escape(str(value), quote=True)
+    if isinstance(value, list):
+        return "".join(
+            f'<div class="deep-nested-row"><span>{_deep_nested_display(item)}</span></div>'
+            for item in value
+            if item not in (None, "")
+        )
+    if isinstance(value, dict):
+        rows = []
+        for key, item in value.items():
+            label = DEEP_VALUE_LABELS.get(str(key), str(key))
+            rows.append(
+                '<div class="deep-nested-row">'
+                f'<b>{escape(label, quote=True)}</b>'
+                f'<span>{_deep_nested_display(item)}</span>'
+                "</div>"
+            )
+        return "".join(rows) or '<span class="deep-empty">暂无信息</span>'
+    return escape(str(value), quote=True)
+
+
+def _render_industry_chain(value) -> str:
+    if not isinstance(value, dict):
+        return _deep_nested_display(value)
+    labels = (("上游", "upstream"), ("中游", "midstream"), ("下游", "downstream"))
+    rows = []
+    for label, key in labels:
+        item = value.get(key)
+        if item in (None, ""):
+            continue
+        rows.append(
+            '<div class="deep-chain-row">'
+            f'<b>{label}</b><div>{_deep_nested_display(item)}</div>'
+            "</div>"
+        )
+    return (
+        f'<div class="deep-chain">{"".join(rows)}</div>'
+        if rows else _deep_nested_display(value)
+    )
+
+
+def _render_winners_losers(value) -> str:
+    if not isinstance(value, list):
+        return _deep_nested_display(value)
+    rows = []
+    for item in value:
+        if isinstance(item, str):
+            rows.append(f'<li>{_deep_nested_display(item)}</li>')
+            continue
+        if not isinstance(item, dict):
+            continue
+        entity = item.get("entity") or item.get("name") or "未命名对象"
+        driven_by = str(item.get("driven_by", ""))
+        driven_label = DRIVEN_LABELS.get(driven_by, "影响性质未说明")
+        driven_class = driven_by if driven_by in DRIVEN_LABELS else "unknown"
+        reason = item.get("reason") or item.get("description") or ""
+        rows.append(
+            '<article class="impact-row">'
+            '<div class="impact-head">'
+            f'<strong>{escape(str(entity), quote=True)}</strong>'
+            f'<span class="impact-badge is-{driven_class}">'
+            f'{escape(driven_label, quote=True)}</span>'
+            "</div>"
+            f'<p>{_deep_nested_display(reason)}</p>'
+            "</article>"
+        )
+    return f'<div class="impact-list">{"".join(rows)}</div>'
+
+
+def _render_trends(value) -> str:
+    if not isinstance(value, dict):
+        return _deep_nested_display(value)
+    labels = (("短期 · 1至7天", "short_term"), ("中期 · 1至3个月", "medium_term"), ("长期 · 1至3年", "long_term"))
+    cards = []
+    for label, key in labels:
+        item = value.get(key)
+        if item in (None, ""):
+            continue
+        cards.append(
+            '<article class="trend-card">'
+            f'<h5>{label}</h5>{_deep_nested_display(item)}'
+            "</article>"
+        )
+    return "".join(cards) or _deep_nested_display(value)
+
+
+def _render_simple_list(value) -> str:
+    if not isinstance(value, list):
+        return _deep_nested_display(value)
+    items = "".join(
+        f'<li>{_deep_nested_display(item)}</li>'
+        for item in value
+        if item not in (None, "")
+    )
+    return f'<ul class="analysis-list">{items}</ul>' if items else '<span class="deep-empty">暂无信息</span>'
+
+
+def _render_deep_value(key: str, value) -> str:
+    if key == "industry_chain":
+        return _render_industry_chain(value)
+    if key == "winners_losers":
+        return _render_winners_losers(value)
+    if key == "trends":
+        return _render_trends(value)
+    if key in {"risks", "watch_metrics"}:
+        return _render_simple_list(value)
+    return _deep_nested_display(value)
+
+
 def render_static_deep_reports(data: dict) -> str:
     reports = data.get("deep_reports", [])
     if not reports:
@@ -398,7 +533,7 @@ def render_static_deep_reports(data: dict) -> str:
                 ("AI 独立判断", "independent_judgment"),
             )
             body = "".join(
-                f'<section><h4>{label}</h4><div>{_json_display(report.get(key, ""))}</div></section>'
+                f'<section><h4>{label}</h4><div>{_render_deep_value(key, report.get(key, ""))}</div></section>'
                 for label, key in fields
             )
         source_link = (
@@ -1067,6 +1202,35 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .deep-report-body section {{ margin-top: 12px; }}
     .deep-report-body h4 {{ margin: 0 0 4px; color: var(--accent); font-size: 13px; }}
     .deep-report-body div {{ font-size: 13px; line-height: 1.7; color: var(--text); }}
+    .deep-chain {{ display: grid; gap: 8px; }}
+    .deep-chain-row {{
+      display: grid; grid-template-columns: 46px 1fr; gap: 9px;
+      padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.04);
+    }}
+    .deep-chain-row > b {{ color: var(--accent); font-size: 12px; }}
+    .deep-nested-row {{ display: grid; gap: 2px; margin-top: 4px; }}
+    .deep-nested-row:first-child {{ margin-top: 0; }}
+    .deep-nested-row b {{ color: var(--muted); font-size: 11px; font-weight: 600; }}
+    .impact-list {{ display: grid; gap: 8px; }}
+    .impact-row {{
+      padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 8px; background: rgba(255,255,255,.035);
+    }}
+    .impact-head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
+    .impact-row p {{ margin: 5px 0 0; color: var(--muted); }}
+    .impact-badge {{
+      flex: none; padding: 2px 6px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; background: var(--high-bg);
+    }}
+    .impact-badge.is-actual_order {{ color: #5eead4; border: 1px solid rgba(94,234,212,.35); }}
+    .impact-badge.is-potential_opportunity {{ color: #93c5fd; border: 1px solid rgba(147,197,253,.35); }}
+    .impact-badge.is-concept_related {{ color: #fbbf24; border: 1px solid rgba(251,191,36,.35); }}
+    .impact-badge.is-pressure {{ color: #fca5a5; border: 1px solid rgba(252,165,165,.35); }}
+    .analysis-list {{ margin: 0; padding-left: 18px; }}
+    .analysis-list li {{ margin: 4px 0; }}
+    .trend-card {{ margin-top: 7px; padding: 9px 10px; border-radius: 8px; background: rgba(255,255,255,.04); }}
+    .trend-card h5 {{ margin: 0 0 5px; color: var(--accent); font-size: 12px; }}
+    .deep-empty {{ color: var(--muted); font-style: italic; }}
     .deep-failure {{ color: #b45309; }}
     .history-followup {{ margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--high-bg); }}
     .history-followup p {{ margin: 6px 0 0; font-size: 13px; color: var(--muted); }}
@@ -1441,6 +1605,77 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       const displayValue = (value) => esc(
         typeof value === "string" ? value : JSON.stringify(value, null, 2)
       ).replace(/\\n/g, "<br>");
+      const DEEP_VALUE_LABELS = {{
+        text: "内容", summary: "概述", description: "说明", role: "作用",
+        judgment: "判断", evidence: "依据", uncertainty: "不确定性",
+        entity: "对象", reason: "原因"
+      }};
+      const DRIVEN_LABELS = {{
+        actual_order: "已获实际订单",
+        potential_opportunity: "潜在业务机会",
+        concept_related: "仅概念关联",
+        pressure: "承压"
+      }};
+      const deepNestedDisplay = (value) => {{
+        if (value == null || value === "") return '<span class="deep-empty">无法判断</span>';
+        if (typeof value === "string") return esc(value).replace(/\\n/g, "<br>");
+        if (typeof value !== "object") return esc(String(value));
+        if (Array.isArray(value)) {{
+          return value.filter((item) => item != null && item !== "").map((item) =>
+            `<div class="deep-nested-row"><span>${{deepNestedDisplay(item)}}</span></div>`
+          ).join("");
+        }}
+        const rows = Object.entries(value)
+          .filter(([, item]) => item != null && item !== "")
+          .map(([key, item]) =>
+            `<div class="deep-nested-row"><b>${{esc(DEEP_VALUE_LABELS[key] || key)}}</b><span>${{deepNestedDisplay(item)}}</span></div>`
+          ).join("");
+        return rows || '<span class="deep-empty">暂无信息</span>';
+      }};
+      const renderDeepIndustry = (value) => {{
+        if (!value || typeof value !== "object" || Array.isArray(value)) return deepNestedDisplay(value);
+        const rows = [["上游", "upstream"], ["中游", "midstream"], ["下游", "downstream"]]
+          .filter(([, key]) => value[key] != null && value[key] !== "")
+          .map(([label, key]) =>
+            `<div class="deep-chain-row"><b>${{label}}</b><div>${{deepNestedDisplay(value[key])}}</div></div>`
+          ).join("");
+        return `<div class="deep-chain">${{rows || deepNestedDisplay(value)}}</div>`;
+      }};
+      const renderDeepWinners = (value) => {{
+        if (!Array.isArray(value)) return deepNestedDisplay(value);
+        const rows = value.map((item) => {{
+          if (typeof item === "string") return `<li>${{deepNestedDisplay(item)}}</li>`;
+          if (!item || typeof item !== "object") return "";
+          const entity = item.entity || item.name || "未命名对象";
+          const drivenBy = String(item.driven_by || "");
+          const drivenLabel = DRIVEN_LABELS[drivenBy] || "影响性质未说明";
+          const drivenClass = DRIVEN_LABELS[drivenBy] ? drivenBy : "unknown";
+          return `<article class="impact-row"><div class="impact-head"><strong>${{esc(entity)}}</strong><span class="impact-badge is-${{drivenClass}}">${{drivenLabel}}</span></div><p>${{deepNestedDisplay(item.reason || item.description || "")}}</p></article>`;
+        }}).join("");
+        return `<div class="impact-list">${{rows}}</div>`;
+      }};
+      const renderDeepTrends = (value) => {{
+        if (!value || typeof value !== "object" || Array.isArray(value)) return deepNestedDisplay(value);
+        const rows = [["短期 · 1至7天", "short_term"], ["中期 · 1至3个月", "medium_term"], ["长期 · 1至3年", "long_term"]]
+          .filter(([, key]) => value[key] != null && value[key] !== "")
+          .map(([label, key]) =>
+            `<article class="trend-card"><h5>${{label}}</h5>${{deepNestedDisplay(value[key])}}</article>`
+          ).join("");
+        return rows || deepNestedDisplay(value);
+      }};
+      const renderDeepList = (value) => {{
+        if (!Array.isArray(value)) return deepNestedDisplay(value);
+        const rows = value.filter((item) => item != null && item !== "")
+          .map((item) => `<li>${{deepNestedDisplay(item)}}</li>`).join("");
+        return rows ? `<ul class="analysis-list">${{rows}}</ul>` : '<span class="deep-empty">暂无信息</span>';
+      }};
+      const renderDeepField = (key, value) => {{
+        if (key === "industry_chain") return renderDeepIndustry(value);
+        if (key === "winners_losers") return renderDeepWinners(value);
+        if (key === "trends") return renderDeepTrends(value);
+        if (key === "risks" || key === "watch_metrics") return renderDeepList(value);
+        return deepNestedDisplay(value);
+      }};
 
       function renderDeepReports(data) {{
         const reports = data.deep_reports || [];
@@ -1463,7 +1698,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             ["AI 独立判断", "independent_judgment"]
           ];
           const body = fields.map(([label, key]) =>
-            `<section><h4>${{label}}</h4><div>${{displayValue(report[key] || "")}}</div></section>`
+            `<section><h4>${{label}}</h4><div>${{renderDeepField(key, report[key] || "")}}</div></section>`
           ).join("");
           const source = report.source_url
             ? `<a class="src-link" href="${{esc(report.source_url)}}" target="_blank" rel="noopener noreferrer">查看${{esc(report.source_name || "原文")}}原文 ↗</a>`
