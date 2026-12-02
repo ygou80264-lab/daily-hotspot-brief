@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import json
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -50,8 +51,41 @@ def normalize_news_items(data: dict, trusted_items=None) -> list[dict]:
             item["source_name"] = trusted.source_name
             item["published_at"] = trusted.published_at
             item["source_tier"] = trusted.source_tier
+            evidence_refs = list(trusted.source_evidence or ())
+            seen_evidence_urls = {ref.source_url for ref in evidence_refs}
+            for merged_url in raw.get("merged_source_urls", []):
+                merged_item = trusted_by_url.get(merged_url)
+                if merged_item is None:
+                    continue
+                for ref in merged_item.source_evidence or ():
+                    if ref.source_url in seen_evidence_urls:
+                        continue
+                    evidence_refs.append(ref)
+                    seen_evidence_urls.add(ref.source_url)
+            source_evidence = tuple(evidence_refs)
+            evidence_payload = [asdict(ref) for ref in source_evidence]
+            item["source_evidence"] = evidence_payload
+            item["source_type"] = trusted.report_type
+            item["feed_url"] = trusted.feed_url
+            item["corroboration_count"] = max(1, len(evidence_payload))
+            item["verification_status"] = (
+                "multi_source"
+                if len(
+                    {
+                        news_sources.source_family(ref["source_name"])
+                        for ref in evidence_payload
+                    }
+                ) >= 2
+                else "single_source"
+            )
+            item["source_excerpt"] = trusted.content_text[:6000]
         else:
             item["published_at"] = item.get("published_at") or "发布时间未知"
+            item.setdefault("source_evidence", [])
+            item.setdefault("source_type", "unknown")
+            item.setdefault("corroboration_count", 1)
+            item.setdefault("verification_status", "single_source")
+            item.setdefault("source_excerpt", "")
         item["published_at_label"] = _published_label(item["published_at"])
         item["url"] = source_url
         item["impact"] = item.get("impact") or item.get("importance_analysis", "")
@@ -72,6 +106,21 @@ def _published_label(value: str) -> str:
         return parsed.astimezone(SHANGHAI_TZ).strftime("%Y-%m-%d %H:%M")
     except ValueError:
         return value
+
+
+def attach_link_health(news_items: list[dict]) -> list[dict]:
+    if not news_items:
+        return []
+
+    def check(item):
+        checked = dict(item)
+        checked["link_health"] = news_sources.probe_link(
+            str(item.get("source_url", ""))
+        )
+        return checked
+
+    with ThreadPoolExecutor(max_workers=min(8, len(news_items))) as executor:
+        return list(executor.map(check, news_items))
 
 
 def compatibility_sections(news_items: list[dict]) -> list[dict]:
@@ -135,9 +184,9 @@ def run_pipeline(
         now.strftime("%Y-%m-%d"),
     )
     news_items = normalize_news_items(structured, ranked)
-    if not 20 <= len(news_items) <= 25:
+    if len(news_items) != 25:
         raise RuntimeError(
-            f"structured news count must be 20-25, got {len(news_items)}"
+            f"structured news count must be exactly 25, got {len(news_items)}"
         )
     provenance_errors = validate_news_provenance(
         news_items,
@@ -145,6 +194,7 @@ def run_pipeline(
     )
     if provenance_errors:
         raise RuntimeError("; ".join(provenance_errors[:20]))
+    news_items = attach_link_health(news_items)
     industry_chain = ai_analysis.generate_industry_chain(news_items)
 
     selected = ai_analysis.select_deep_news(news_items, limit=5)
@@ -167,10 +217,15 @@ def run_pipeline(
     with ThreadPoolExecutor(max_workers=min(3, len(selected))) as executor:
         deep_reports = list(executor.map(analyze_item, selected))
 
+    for item in news_items:
+        item.pop("source_excerpt", None)
+
     history_followups = build_history_context(history_dir, deep_reports)
     focus_items = selected
     data = {
         "date": now.strftime("%Y-%m-%d"),
+        "timezone": "Asia/Shanghai",
+        "generated_at": now.isoformat(),
         "updated_at": now.strftime("%H:%M"),
         "version": int(now.timestamp()),
         "news_items": news_items,
@@ -236,6 +291,11 @@ def build_dry_run_data() -> dict:
                     "forecasts": [],
                     "unverified": ["全部内容均为测试数据"],
                 },
+                "source_evidence": [],
+                "source_type": "unknown",
+                "corroboration_count": 1,
+                "verification_status": "single_source",
+                "source_excerpt": "",
             }
         )
 
@@ -270,11 +330,23 @@ def build_dry_run_data() -> dict:
             },
             "watch_metrics": [],
             "independent_judgment": "测试独立判断",
+            "claim_evidence": [
+                {
+                    "claim": "全部内容均为测试数据",
+                    "classification": "unverified",
+                    "evidence_urls": [],
+                    "explanation": "用于验证页面结构。",
+                }
+            ],
+            "counter_evidence": [],
+            "enterprise_roles": [],
         }
         for index in range(5)
     ]
     data = {
         "date": now.strftime("%Y-%m-%d"),
+        "timezone": "Asia/Shanghai",
+        "generated_at": now.isoformat(),
         "updated_at": now.strftime("%H:%M"),
         "version": int(now.timestamp()),
         "news_items": news_items,
