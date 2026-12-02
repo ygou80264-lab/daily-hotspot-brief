@@ -15,7 +15,7 @@ from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from html import unescape
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 from content_schema import CATEGORY_BY_ID
 
@@ -424,10 +424,20 @@ def fetch_article_excerpt(url: str, timeout: int = 8) -> str:
 
 
 def probe_link(url: str, timeout: int = 6) -> dict:
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; DailyIntelligence/2.0)"}
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 Chrome/124 Safari/537.36"
+        )
+    }
+    request_url = quote(url, safe=":/?&=%#")
     last_code = None
     for method in ("HEAD", "GET"):
-        request = urllib.request.Request(url, headers=headers, method=method)
+        request = urllib.request.Request(
+            request_url,
+            headers=headers,
+            method=method,
+        )
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 status_code = int(getattr(response, "status", 200))
