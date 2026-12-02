@@ -14,8 +14,11 @@ from difflib import SequenceMatcher
 from urllib.parse import unquote, urlparse
 
 from content_schema import (
+    ANALYSIS_FRAMEWORKS,
     CATEGORIES,
+    NEWS_TYPES,
     SCORE_FIELDS,
+    determine_news_type,
     validate_deep_report,
     validate_industry_chain,
 )
@@ -575,6 +578,12 @@ def select_deep_news(news_items: list[dict], limit: int = 5) -> list[dict]:
 
 
 def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
+    news_type = news_item.get("news_type") or determine_news_type(
+        news_item.get("category_id", ""),
+        news_item.get("title", ""),
+        news_item.get("summary", ""),
+    )
+    framework = "、".join(ANALYSIS_FRAMEWORKS[news_type])
     return f"""# Role
 你是严谨的产业研究员。只使用当前新闻及其公开素材，禁止补造事实、百分比、订单、公司关系或来源。
 
@@ -583,6 +592,8 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 名称后用括号保留，但不得使用英文或繁体句子作为标题、解释或结论。
 
 # News
+新闻类型: {NEWS_TYPES[news_type]}
+分析框架: {framework}
 标题: {news_item.get("title", "")}
 来源: {news_item.get("source_name", "")}
 时间: {news_item.get("published_at", "发布时间未知")}
@@ -608,11 +619,18 @@ financial_status 写 not_available。不得编造财务数字、利润率或利�
 
 # Required JSON fields
 event_explanation, background, core_logic,
-industry_chain (upstream/midstream/downstream, 每个环节必须说明具体产品或业务),
-winners_losers (each with entity, driven_by, reason and evidence_urls),
 business_value, expectation_gap, risks, watch_metrics, independent_judgment,
 claim_evidence, counter_evidence, enterprise_roles,
-trends (short_term/medium_term/long_term, each with judgment/evidence/uncertainty).
+analysis_sections, trends (short_term/medium_term/long_term, each with judgment/evidence/uncertainty).
+
+analysis_sections 必须包含 3 至 5 个对象，每个对象包含 title、content、evidence_urls。
+内容必须严格围绕上面的分析框架，不得所有新闻套用同一种模板。
+只有企业商业新闻或科技突破新闻确实存在清晰上下游关系时，才可附加 industry_chain；
+其他类型不得为了凑格式强行分析产业链。
+重大政治、外交、企业和个人指控若只有一个来源，必须写明“单一来源、尚待独立核实”，
+同时列出争议点，不得直接写成已经证实。
+每项带数字的事实必须给出对应证据链接；没有证据就删除数字或写“尚未核实”。
+禁止使用“模型未提供进一步说明”“本次素材未说明”等占位文字，统一写“尚未核实”。
 
 无法判断时明确写“无法判断”。短中长期趋势必须给出依据和不确定性。
 区分事实、推断与预测。不得给买入、卖出、目标价或收益预测。
@@ -748,7 +766,7 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
                 "explanation": str(
                     item.get("explanation")
                     or item.get("reason")
-                    or "模型未提供进一步说明"
+                    or "尚未核实"
                 ),
             }
         )
@@ -774,7 +792,7 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
                 "explanation": str(
                     item.get("explanation")
                     or item.get("reason")
-                    or "模型只提供了相反证据线索，尚需继续核验。"
+                    or "尚未核实"
                 ),
                 "evidence_urls": _string_list(
                     item.get("evidence_urls")
@@ -866,7 +884,7 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
                     or item.get("business_relation")
                     or item.get("public_basis")
                     or item.get("basis")
-                    or "本次素材未说明"
+                    or "尚未核实"
                 ),
                 "financial_data": financial_data,
                 "financial_status": financial_status,
@@ -874,6 +892,45 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
             }
         )
     normalized["enterprise_roles"] = normalized_roles
+    sections = normalized.get("analysis_sections", [])
+    normalized_sections = []
+    if isinstance(sections, list):
+        for section in sections:
+            if not isinstance(section, dict):
+                continue
+            normalized_sections.append(
+                {
+                    "title": normalize_simplified_text(section.get("title", "分析")),
+                    "content": normalize_simplified_text(
+                        section.get("content", "尚未核实")
+                    ),
+                    "evidence_urls": _string_list(
+                        section.get("evidence_urls")
+                        or section.get("source_urls")
+                    ),
+                }
+            )
+    if len(normalized_sections) < 3:
+        news_type = news_item.get("news_type", "society")
+        framework = ANALYSIS_FRAMEWORKS.get(news_type, ANALYSIS_FRAMEWORKS["society"])
+        candidates = [
+            normalized.get("core_logic", ""),
+            normalized.get("business_value", ""),
+            normalized.get("expectation_gap", ""),
+            normalized.get("independent_judgment", ""),
+            normalized.get("event_explanation", ""),
+        ]
+        normalized_sections = []
+        for index, title in enumerate(framework[:3]):
+            content = str(candidates[index] or "尚未核实")
+            normalized_sections.append(
+                {
+                    "title": f"{title}：{content[:30]}",
+                    "content": content,
+                    "evidence_urls": list(default_urls),
+                }
+            )
+    normalized["analysis_sections"] = normalized_sections
     return _normalize_content_tree(normalized)
 
 
