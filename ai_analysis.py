@@ -500,6 +500,7 @@ def generate_deep_report(news_item: dict, related_context: str = "") -> dict:
                 ],
                 retries=0,
             )
+            report = normalize_deep_report(report, news_item)
             allowed_urls = {
                 str(url)
                 for url in [
@@ -525,6 +526,214 @@ def generate_deep_report(news_item: dict, related_context: str = "") -> dict:
         "status": "failed",
         "error": str(last_error),
     }
+
+
+def _claim_classification(value) -> str:
+    text = str(value or "").strip().lower()
+    if text in {"verified_fact", "public_support", "reasonable_inference", "unverified"}:
+        return text
+    if any(marker in text for marker in ("已证实", "确认事实", "verified", "fact")):
+        return "verified_fact"
+    if any(marker in text for marker in ("公开", "支持", "public", "supported")):
+        return "public_support"
+    if any(marker in text for marker in ("推测", "推断", "inference")):
+        return "reasonable_inference"
+    return "unverified"
+
+
+def _relationship_type(value) -> str:
+    text = str(value or "").strip().lower()
+    if text in {"actual_business", "concept_only", "unclear"}:
+        return text
+    if any(marker in text for marker in ("真实业务", "实际业务", "供应商", "客户", "订单", "actual")):
+        return "actual_business"
+    if any(marker in text for marker in ("概念", "关联", "concept")):
+        return "concept_only"
+    return "unclear"
+
+
+def _string_list(value) -> list[str]:
+    if isinstance(value, list):
+        return [str(item) for item in value if item]
+    if value:
+        return [str(value)]
+    return []
+
+
+def normalize_deep_report(report: dict, news_item: dict) -> dict:
+    normalized = dict(report)
+    primary_url = str(news_item.get("source_url", ""))
+    allowed_urls = [
+        primary_url,
+        *[
+            str(ref.get("source_url", ""))
+            for ref in news_item.get("source_evidence", [])
+            if isinstance(ref, dict)
+        ],
+    ]
+    default_urls = [url for url in allowed_urls if url][:1]
+
+    claims = normalized.get("claim_evidence", [])
+    if isinstance(claims, dict):
+        claims = list(claims.values())
+    normalized_claims = []
+    for item in claims if isinstance(claims, list) else []:
+        if isinstance(item, str):
+            item = {"claim": item}
+        if not isinstance(item, dict):
+            continue
+        claim = item.get("claim") or item.get("statement") or item.get("text")
+        classification = _claim_classification(
+            item.get("classification")
+            or item.get("type")
+            or item.get("evidence_type")
+        )
+        evidence_urls = _string_list(
+            item.get("evidence_urls")
+            or item.get("evidence_links")
+            or item.get("urls")
+            or item.get("source_urls")
+        )
+        if (
+            classification in {"verified_fact", "public_support"}
+            and not evidence_urls
+        ):
+            evidence_urls = list(default_urls)
+        normalized_claims.append(
+            {
+                "claim": str(claim or "未提供结论"),
+                "classification": classification,
+                "evidence_urls": evidence_urls,
+                "explanation": str(
+                    item.get("explanation")
+                    or item.get("reason")
+                    or "模型未提供进一步说明"
+                ),
+            }
+        )
+    normalized["claim_evidence"] = normalized_claims
+
+    counters = normalized.get("counter_evidence", [])
+    if isinstance(counters, dict):
+        counters = [counters]
+    normalized_counters = []
+    for item in counters if isinstance(counters, list) else []:
+        if isinstance(item, str):
+            item = {"claim": item}
+        if not isinstance(item, dict):
+            continue
+        normalized_counters.append(
+            {
+                "claim": str(
+                    item.get("claim")
+                    or item.get("counterpoint")
+                    or item.get("point")
+                    or "相反证据"
+                ),
+                "explanation": str(
+                    item.get("explanation")
+                    or item.get("reason")
+                    or "模型只提供了相反证据线索，尚需继续核验。"
+                ),
+                "evidence_urls": _string_list(
+                    item.get("evidence_urls")
+                    or item.get("evidence_links")
+                    or item.get("urls")
+                    or item.get("source_urls")
+                ),
+            }
+        )
+    normalized["counter_evidence"] = normalized_counters
+
+    winners = normalized.get("winners_losers", [])
+    if isinstance(winners, list):
+        normalized_winners = []
+        for item in winners:
+            if not isinstance(item, dict):
+                continue
+            row = dict(item)
+            row["evidence_urls"] = _string_list(
+                item.get("evidence_urls")
+                or item.get("evidence_links")
+                or item.get("urls")
+                or item.get("source_urls")
+            )
+            if row.get("driven_by") == "actual_order" and not row["evidence_urls"]:
+                row["evidence_urls"] = list(default_urls)
+            normalized_winners.append(row)
+        normalized["winners_losers"] = normalized_winners
+
+    roles = normalized.get("enterprise_roles", [])
+    if isinstance(roles, dict):
+        roles = [roles]
+    normalized_roles = []
+    for item in roles if isinstance(roles, list) else []:
+        if not isinstance(item, dict):
+            continue
+        company = (
+            item.get("company")
+            or item.get("name")
+            or item.get("entity")
+            or item.get("company_name")
+            or item.get("organization")
+            or item.get("institution")
+            or item.get("company_or_institution")
+            or item.get("subject")
+        )
+        if not company:
+            continue
+        relationship = _relationship_type(
+            item.get("relationship")
+            or item.get("relation")
+            or item.get("business_relation")
+            or item.get("business_relationship")
+            or item.get("relationship_type")
+        )
+        evidence_urls = _string_list(
+            item.get("evidence_urls")
+            or item.get("evidence_links")
+            or item.get("urls")
+            or item.get("source_urls")
+        )
+        if relationship == "actual_business" and not evidence_urls:
+            evidence_urls = list(default_urls)
+        financial_data = str(
+            item.get("financial_data")
+            or item.get("public_financial_data")
+            or item.get("financial_information")
+            or item.get("financials")
+            or item.get("financials_note")
+            or "本次素材未提供可核验财务数据"
+        )
+        financial_status = item.get("financial_status") or item.get("financial_verification")
+        if financial_status not in {"supported", "not_available"}:
+            financial_status = (
+                "supported"
+                if any(marker in financial_data for marker in ("亿元", "万元", "%", "％"))
+                and evidence_urls
+                else "not_available"
+            )
+        normalized_roles.append(
+            {
+                "company": str(company),
+                "role": str(item.get("role") or item.get("position") or "链条位置未说明"),
+                "relationship": relationship,
+                "public_evidence": str(
+                    item.get("public_evidence")
+                    or item.get("business_evidence")
+                    or item.get("evidence")
+                    or item.get("business_relation")
+                    or item.get("public_basis")
+                    or item.get("basis")
+                    or "本次素材未说明"
+                ),
+                "financial_data": financial_data,
+                "financial_status": financial_status,
+                "evidence_urls": evidence_urls,
+            }
+        )
+    normalized["enterprise_roles"] = normalized_roles
+    return normalized
 
 
 def generate_history_followup(previous: dict, current_news: dict) -> dict:
