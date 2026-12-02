@@ -408,10 +408,12 @@ def _render_evidence_links(urls) -> str:
     links = []
     for index, url in enumerate(urls, start=1):
         safe_url = escape(str(url), quote=True)
-        host = escape(urlparse(str(url)).netloc or f"证据{index}", quote=True)
+        parsed = urlparse(str(url))
+        label = f"{parsed.netloc}{parsed.path}"[:78] or f"证据{index}"
+        label = escape(label, quote=True)
         links.append(
             f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">'
-            f"{host}</a>"
+            f"{label}</a>"
         )
     return f'<div class="evidence-links">{"".join(links)}</div>' if links else ""
 
@@ -438,6 +440,23 @@ def _render_claim_evidence(value) -> str:
         f'<div class="evidence-list">{"".join(cards)}</div>'
         if cards else '<span class="deep-empty">暂无证据记录</span>'
     )
+
+
+def _render_analysis_sections(value) -> str:
+    if not isinstance(value, list):
+        return _deep_nested_display(value)
+    cards = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        cards.append(
+            '<article class="analysis-section-card">'
+            f'<h5>{_deep_nested_display(item.get("title", "分析"))}</h5>'
+            f'<p>{_deep_nested_display(item.get("content", "尚未核实"))}</p>'
+            f'{_render_evidence_links(item.get("evidence_urls", []))}'
+            "</article>"
+        )
+    return f'<div class="analysis-section-list">{"".join(cards)}</div>'
 
 
 def _render_counter_evidence(value) -> str:
@@ -610,6 +629,8 @@ def _render_deep_value(key: str, value) -> str:
         return _render_simple_list(value)
     if key == "claim_evidence":
         return _render_claim_evidence(value)
+    if key == "analysis_sections":
+        return _render_analysis_sections(value)
     if key == "counter_evidence":
         return _render_counter_evidence(value)
     if key == "enterprise_roles":
@@ -644,6 +665,7 @@ def render_static_deep_reports(data: dict) -> str:
                 ("未来趋势", "trends"),
                 ("后续观察指标", "watch_metrics"),
                 ("AI 独立判断", "independent_judgment"),
+                ("分类型分析", "analysis_sections"),
                 ("可信度与证据", "claim_evidence"),
                 ("相反证据", "counter_evidence"),
                 ("企业业务核实", "enterprise_roles"),
@@ -1366,6 +1388,13 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .trend-card h5 {{ margin: 0 0 5px; color: var(--accent); font-size: 12px; }}
     .deep-empty {{ color: var(--muted); font-style: italic; }}
     .evidence-list, .counter-list, .enterprise-list {{ display: grid; gap: 8px; }}
+    .analysis-section-list {{ display: grid; gap: 8px; }}
+    .analysis-section-card {{
+      padding: 9px 10px; border-radius: 8px; background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+    }}
+    .analysis-section-card h5 {{ margin: 0 0 4px; color: var(--accent); font-size: 12px; }}
+    .analysis-section-card p {{ margin: 0; color: var(--text); }}
     .evidence-card, .counter-card, .enterprise-card {{
       padding: 9px 10px; border: 1px solid var(--border);
       border-radius: 8px; background: rgba(255,255,255,.035);
@@ -1762,6 +1791,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         business_value: "商业价值",
         follow_up_value: "后续关注价值"
       }};
+      const QUALITY_LABELS = {{
+        source_reliability: "来源可靠性",
+        information_completeness: "信息完整性",
+        fact_verification: "事实核实度",
+        analysis_value: "分析价值"
+      }};
       const CONTENT_LABELS = {{
         facts: "事实",
         inferences: "推断",
@@ -1778,6 +1813,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       const sourceProofLabel = (item) => {{
         if (item.verification_status === "multi_source") {{
           return `多源验证 ${{Number(item.corroboration_count || 2)}}`;
+        }}
+        if (item.verification_status === "needs_cross_check") {{
+          return "单一来源·待交叉核实";
         }}
         return "单一来源";
       }};
@@ -1869,9 +1907,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       const renderEvidenceLinks = (urls) => {{
         if (!Array.isArray(urls) || !urls.length) return "";
         const links = urls.map((url, index) => {{
-          let host = "";
-          try {{ host = new URL(url).host || `证据${{index + 1}}`; }} catch {{ host = `证据${{index + 1}}`; }}
-          return `<a href="${{esc(url)}}" target="_blank" rel="noopener noreferrer">${{esc(host)}}</a>`;
+          let label = "";
+          try {{
+            const parsed = new URL(url);
+            label = `${{parsed.host}}${{parsed.pathname}}`.slice(0, 78);
+          }} catch {{ label = `证据${{index + 1}}`; }}
+          return `<a href="${{esc(url)}}" target="_blank" rel="noopener noreferrer">${{esc(label)}}</a>`;
         }}).join("");
         return `<div class="evidence-links">${{links}}</div>`;
       }};
@@ -1884,6 +1925,13 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           return `<article class="evidence-card"><span class="evidence-badge is-${{esc(classification)}}">${{esc(label)}}</span><strong>${{deepNestedDisplay(item.claim || "")}}</strong><p>${{deepNestedDisplay(item.explanation || "")}}</p>${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`;
         }}).join("");
         return cards ? `<div class="evidence-list">${{cards}}</div>` : '<span class="deep-empty">暂无证据记录</span>';
+      }};
+      const renderAnalysisSections = (value) => {{
+        if (!Array.isArray(value)) return deepNestedDisplay(value);
+        const cards = value.map((item) => item && typeof item === "object"
+          ? `<article class="analysis-section-card"><h5>${{deepNestedDisplay(item.title || "分析")}}</h5><p>${{deepNestedDisplay(item.content || "尚未核实")}}</p>${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`
+          : "").join("");
+        return `<div class="analysis-section-list">${{cards}}</div>`;
       }};
       const renderCounterEvidence = (value) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
@@ -1911,6 +1959,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         if (key === "trends") return renderDeepTrends(value);
         if (key === "risks" || key === "watch_metrics") return renderDeepList(value);
         if (key === "claim_evidence") return renderClaimEvidence(value);
+        if (key === "analysis_sections") return renderAnalysisSections(value);
         if (key === "counter_evidence") return renderCounterEvidence(value);
         if (key === "enterprise_roles") return renderEnterpriseRoles(value);
         return deepNestedDisplay(value);
@@ -1935,6 +1984,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             ["未来趋势", "trends"],
             ["后续观察指标", "watch_metrics"],
             ["AI 独立判断", "independent_judgment"],
+            ["分类型分析", "analysis_sections"],
             ["可信度与证据", "claim_evidence"],
             ["相反证据", "counter_evidence"],
             ["企业业务核实", "enterprise_roles"]
@@ -2030,13 +2080,14 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                     <h3>${{esc(it.title)}}${{isHigh ? '<span class="badge-high">焦点</span>' : ""}}</h3>
                     <button type="button" class="read-btn" data-toggle-read="${{esc(it.id)}}">未读</button>
                   </div>
-                  <p class="news-meta">${{esc(it.category_name || s.name)}} · ${{esc(it.published_at_label || it.published_at || "发布时间未知")}} · ${{esc(it.source_name || "原文")}}</p>
+                  <p class="news-meta">${{esc(it.news_type_label || it.category_name || s.name)}} · ${{esc(it.published_at_label || it.published_at || "发布时间未知")}} · ${{esc(it.source_name || "原文")}}</p>
                   <div class="source-proofs"><span>${{esc(SOURCE_TYPE_LABELS[it.source_type] || SOURCE_TYPE_LABELS.unknown)}}</span><span>${{esc(sourceProofLabel(it))}}</span></div>
                   ${{sourceEvidenceLinks(it)}}
                   <p class="summary">${{esc(it.summary)}}</p>
                   ${{it.background ? `<p class="news-background"><b>背景</b> ${{esc(it.background)}}</p>` : ""}}
                   ${{it.impact ? `<p class="impact"><strong>看点：</strong>${{esc(it.impact)}}</p>` : ""}}
                   ${{it.scores ? `<div class="score-grid">${{Object.entries(SCORE_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}
+                  ${{it.quality_scores ? `<div class="score-grid quality-grid">${{Object.entries(QUALITY_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.quality_scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}
                   ${{it.score_rationale ? `<p class="score-rationale"><b>评分依据</b> ${{esc(it.score_rationale)}}</p>` : ""}}
                   ${{it.content_labels ? `<div class="content-labels">${{Object.entries(CONTENT_LABELS).map(([key, label]) => `<span>${{label}} ${{(it.content_labels[key] || []).length}}</span>`).join("")}}</div>` : ""}}
                   <div class="card-foot">
