@@ -494,6 +494,45 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
 只能输出合法 JSON。"""
 
 
+def should_generate_industry_chain(news_items: list[dict]) -> bool:
+    """快速判断当日是否存在适合做利润池拆解的新闻。"""
+    compact = [
+        {
+            "id": item.get("id"),
+            "title": item.get("title"),
+            "summary": item.get("summary"),
+            "business_value": item.get("scores", {}).get("business_value", 0),
+            "category": item.get("category_id"),
+        }
+        for item in news_items
+        if item.get("scores", {}).get("business_value", 0) >= 6
+        or item.get("category_id") in ("tech_ai", "business_industry", "energy")
+    ]
+    if not compact:
+        return False
+
+    prompt = f"""判断以下新闻中，是否存在一条最适合做「上下游利润池拆解」的产业链新闻。
+只回答 JSON：{{"worth_doing": true/false, "reason": "一句话原因", "best_news_id": "id或空"}}
+
+要求：
+- 必须有清晰的上下游关系或利润分配逻辑才算 worth_doing=true
+- 纯政策、纯外交、纯社会新闻通常不适合
+- 只有概念关联、没有实际业务证据的也不适合
+
+新闻：
+{json.dumps(compact, ensure_ascii=False)}"""
+
+    try:
+        result = call_deepseek_json(
+            [{"role": "user", "content": prompt}],
+            max_tokens=300,
+            retries=1,
+        )
+        return bool(result.get("worth_doing"))
+    except Exception:
+        return False
+
+
 def generate_industry_chain(news_items: list[dict]) -> dict:
     allowed_urls = {
         str(url)
