@@ -441,7 +441,7 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
 
 企业只有在素材明确提到采购、供货、合作、订单或实际产品时才可写为真实业务关系；
 仅属同一行业但没有业务证据时，必须标注为“概念关联”，不得冒充供应商或客户。
-没有可核验数据时写“本次素材未提供可核验财务数据”，禁止编造利润率和利润分配比例。
+没有可核验数据时写“尚未核实”，禁止编造利润率和利润分配比例。
 
 # Enterprise evidence discipline
 企业只有在素材明确提到采购、供货、合作、订单时才可写为真实业务关系。
@@ -547,6 +547,8 @@ def should_generate_industry_chain(news_items: list[dict]) -> bool:
 
 
 def generate_industry_chain(news_items: list[dict]) -> dict:
+    if not should_generate_industry_chain(news_items):
+        return {}
     allowed_urls = {
         str(url)
         for item in news_items
@@ -571,6 +573,7 @@ def generate_industry_chain(news_items: list[dict]) -> dict:
                     {"role": "user", "content": "生成产业链 JSON。"},
                 ],
                 retries=0,
+                max_tokens=4000,
             )
             chain = result.get("industry_chain", {})
             if (
@@ -693,7 +696,7 @@ evidence_urls；单一来源不得称为多源证实。
 counter_evidence 必须列出相反事实、替代解释或“暂未发现相反证据”。
 enterprise_roles 只列当前新闻真实涉及的企业或机构，relationship 只能是
 actual_business、concept_only、unclear。financial_data 只能抄录素材中可直接核验的
-数字和统计时间；素材没有时写“本次素材未提供可核验财务数据”，
+数字和统计时间；素材没有时写“尚未核实”，
 financial_status 写 not_available。不得编造财务数字、利润率或利润分配比例。
 
 # Required JSON fields
@@ -942,7 +945,7 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
             or item.get("financial_information")
             or item.get("financials")
             or item.get("financials_note")
-            or "本次素材未提供可核验财务数据"
+            or "尚未核实"
         )
         financial_status = item.get("financial_status") or item.get("financial_verification")
         if financial_status not in {"supported", "not_available"}:
