@@ -496,12 +496,6 @@ def _render_counter_evidence(value) -> str:
     for item in value:
         if not isinstance(item, dict):
             continue
-        financial_html = ""
-        if not _is_placeholder_content(item.get("financial_data")):
-            financial_html = (
-                f'<p><b>{escape(financial_label, quote=True)}</b>'
-                f'{_deep_nested_display(item.get("financial_data", ""))}</p>'
-            )
         cards.append(
             '<article class="counter-card">'
             f'<strong>{_deep_nested_display(item.get("claim", ""))}</strong>'
@@ -532,6 +526,12 @@ def _render_enterprise_roles(value) -> str:
             if financial_status == "supported"
             else "财务数据尚未核实"
         )
+        financial_html = ""
+        if not _is_placeholder_content(item.get("financial_data")):
+            financial_html = (
+                f'<p><b>{escape(financial_label, quote=True)}</b>'
+                f'{_deep_nested_display(item.get("financial_data", ""))}</p>'
+            )
         cards.append(
             '<article class="enterprise-card">'
             '<div class="enterprise-head">'
