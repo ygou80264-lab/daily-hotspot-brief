@@ -660,6 +660,7 @@ def generate_deep_report(news_item: dict, related_context: str = "") -> dict:
                     },
                 ],
                 retries=0,
+                max_tokens=7000,
             )
             report = normalize_deep_report(report, news_item)
             allowed_urls = {
