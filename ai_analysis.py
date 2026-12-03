@@ -436,6 +436,12 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
 仅属同一行业但没有业务证据时，必须标注为“概念关联”，不得冒充供应商或客户。
 没有可核验数据时写“本次素材未提供可核验财务数据”，禁止编造利润率和利润分配比例。
 
+# Enterprise evidence discipline
+企业只有在素材明确提到采购、供货、合作、订单时才可写为真实业务关系。
+若只有行业关联，必须明确标注“概念关联（背景知识）”。
+允许补充公开常识背景，但必须用括号注明“（背景知识，非本次素材直接支持）”。
+禁止编造利润率、订单金额、具体份额。
+
 # News
 {compact}
 
@@ -662,6 +668,12 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
    reasonable_inference，并说明推理依据和仍需核验之处。
 5. 单一来源的重大指控必须写明“单一来源、尚待独立核实”，并列出争议点；
    不得把未经独立核实的指控写成已经发生的事实。
+
+# Enterprise evidence discipline
+企业只有在素材明确提到采购、供货、合作、订单时才可写为真实业务关系。
+若只有行业关联，必须明确标注“概念关联（背景知识）”。
+允许补充公开常识背景，但必须用括号注明“（背景知识，非本次素材直接支持）”。
+禁止编造利润率、订单金额、具体份额。
 
 # Evidence rules
 claim_evidence 至少 3 项，classification 只能使用 verified_fact、public_support、
@@ -929,20 +941,23 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
                 and evidence_urls
                 else "not_available"
             )
+        public_evidence = str(
+            item.get("public_evidence")
+            or item.get("business_evidence")
+            or item.get("evidence")
+            or item.get("business_relation")
+            or item.get("public_basis")
+            or item.get("basis")
+            or "尚未核实"
+        )
+        if relationship == "concept_only" and "概念关联" not in public_evidence:
+            public_evidence = f"概念关联（背景知识）：{public_evidence}"
         normalized_roles.append(
             {
                 "company": str(company),
                 "role": str(item.get("role") or item.get("position") or "链条位置未说明"),
                 "relationship": relationship,
-                "public_evidence": str(
-                    item.get("public_evidence")
-                    or item.get("business_evidence")
-                    or item.get("evidence")
-                    or item.get("business_relation")
-                    or item.get("public_basis")
-                    or item.get("basis")
-                    or "尚未核实"
-                ),
+                "public_evidence": public_evidence,
                 "financial_data": financial_data,
                 "financial_status": financial_status,
                 "evidence_urls": evidence_urls,
