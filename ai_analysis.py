@@ -525,7 +525,11 @@ def generate_industry_chain(news_items: list[dict]) -> dict:
     return {}
 
 
-def select_deep_news(news_items: list[dict], limit: int = 5) -> list[dict]:
+def select_deep_news(
+    news_items: list[dict],
+    limit: int = 4,
+    min_score: float = 28.0,
+) -> list[dict]:
     low_value_markers = (
         "图集",
         "图片",
@@ -544,14 +548,14 @@ def select_deep_news(news_items: list[dict], limit: int = 5) -> list[dict]:
     def priority(item):
         scores = item.get("scores", {})
         weighted = (
-            scores.get("news_importance", 0) * 1.2
-            + scores.get("reliability", 0)
-            + scores.get("long_term_impact", 0) * 1.5
-            + scores.get("business_value", 0) * 1.2
+            scores.get("news_importance", 0) * 1.3
+            + scores.get("reliability", 0) * 0.8
+            + scores.get("long_term_impact", 0) * 1.6
+            + scores.get("business_value", 0) * 1.4
             + scores.get("follow_up_value", 0)
         )
         if item.get("verification_status") == "multi_source":
-            weighted += 4
+            weighted += 5
         if any(marker in item.get("title", "") for marker in low_value_markers):
             weighted -= 80
         return weighted
@@ -560,19 +564,15 @@ def select_deep_news(news_items: list[dict], limit: int = 5) -> list[dict]:
     selected = []
     category_counts: dict[str, int] = {}
     for item in ranked:
+        score = priority(item)
+        if score < min_score:
+            continue
         category = item.get("category_id", "")
         if category_counts.get(category, 0) >= 2:
             continue
         selected.append(item)
         category_counts[category] = category_counts.get(category, 0) + 1
-        if len(selected) == limit:
-            return selected
-    selected_ids = {item.get("id") for item in selected}
-    for item in ranked:
-        if item.get("id") in selected_ids or priority(item) < 0:
-            continue
-        selected.append(item)
-        if len(selected) == limit:
+        if len(selected) >= limit:
             break
     return selected
 
