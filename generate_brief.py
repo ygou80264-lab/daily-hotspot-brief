@@ -2412,6 +2412,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       const cachedData = loadCachedBrief();
+      if (cachedData?.date) archiveBrief(cachedData);
       const startupData = cachedData &&
         Number(cachedData.version || 0) > Number(currentData.version || 0)
         ? cachedData
