@@ -516,8 +516,8 @@ def validate_brief(data: dict) -> list[str]:
     errors.extend(chain_errors)
 
     deep_reports = data.get("deep_reports", [])
-    if not isinstance(deep_reports, list) or len(deep_reports) != 5:
-        errors.append("deep_reports must contain exactly 5 items")
+    if not isinstance(deep_reports, list) or len(deep_reports) > 4:
+        errors.append("deep_reports must contain at most 4 items")
     else:
         for report in deep_reports:
             if report.get("status") == "failed":
