@@ -37,6 +37,11 @@ SIMPLIFIED_TERM_REPLACEMENTS = {
     "连结": "链接",
     "透过": "通过",
     "布署": "部署",
+    "本次素材未提供可核验的具体企业名称": (
+        "目前无法核实具体企业，需等待企业公告或监管文件"
+    ),
+    "模型未提供进一步说明": "目前无法判断，需观察后续披露",
+    "本次素材未说明": "尚未核实",
 }
 
 
@@ -608,6 +613,16 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 来源证据: {json.dumps(news_item.get("source_evidence", []), ensure_ascii=False)}
 公开正文节选: {news_item.get("source_excerpt", "")}
 相关历史: {related_context or "暂无相关历史记录"}
+
+# 输出原则（按优先级）
+1. independent_judgment 和 watch_metrics 是最高优先级，必须认真写。
+2. 风险分析必须具体，避免“存在不确定性”之类空泛表述。
+3. 证据不足时，优先写清“目前无法判断的原因 + 需要观察的关键变量”；
+   不要强行填充所有字段。禁止使用“本次素材未提供可核验的具体企业名称”等空洞表述。
+4. 允许基于公开常识做合理推断，但必须在 claim_evidence 中标注为
+   reasonable_inference，并说明推理依据和仍需核验之处。
+5. 单一来源的重大指控必须写明“单一来源、尚待独立核实”，并列出争议点；
+   不得把未经独立核实的指控写成已经发生的事实。
 
 # Evidence rules
 claim_evidence 至少 3 项，classification 只能使用 verified_fact、public_support、
