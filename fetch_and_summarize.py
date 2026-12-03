@@ -256,7 +256,7 @@ def run_pipeline(
     news_items = attach_link_health(news_items)
     industry_chain = ai_analysis.generate_industry_chain(news_items)
 
-    selected = ai_analysis.select_deep_news(news_items, limit=5)
+    selected = ai_analysis.select_deep_news(news_items, limit=4)
 
     def analyze_item(item):
         related = history_store.find_related_previous_news(history_dir, item)
@@ -412,7 +412,7 @@ def build_dry_run_data() -> dict:
             "counter_evidence": [],
             "enterprise_roles": [],
         }
-        for index in range(5)
+        for index in range(4)
     ]
     data = {
         "date": now.strftime("%Y-%m-%d"),
