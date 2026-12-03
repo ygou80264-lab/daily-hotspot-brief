@@ -1421,7 +1421,32 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .history-followup {{ margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--high-bg); }}
     .history-followup p {{ margin: 6px 0 0; font-size: 13px; color: var(--muted); }}
     .history-links {{ display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }}
-    .history-links a {{ color: var(--accent); font-size: 12px; }}
+    .history-links a, .history-links button {{
+      color: var(--accent); font-size: 12px; background: transparent;
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
+      cursor: pointer;
+    }}
+    .history-dialog {{
+      width: min(720px, calc(100vw - 24px)); max-height: 88vh; padding: 0;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--card); color: var(--text);
+    }}
+    .history-dialog::backdrop {{ background: rgba(0,0,0,.62); }}
+    .history-dialog-head {{
+      position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px; padding: 14px 16px;
+      border-bottom: 1px solid var(--border); background: var(--card);
+    }}
+    .history-dialog-head h2 {{ margin: 0; font-size: 18px; }}
+    .history-dialog-head p {{ margin: 2px 0 0; color: var(--muted); font-size: 12px; }}
+    .history-dialog-body {{ padding: 4px 16px 20px; overflow-wrap: anywhere; }}
+    .archive-news, .archive-report {{
+      margin-top: 10px; padding: 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--high-bg);
+    }}
+    .archive-news p, .archive-report p {{ margin: 5px 0 0; color: var(--muted); font-size: 13px; }}
+    .archive-report summary {{ cursor: pointer; font-weight: 700; }}
+    .archive-note {{ margin-top: 18px; color: var(--muted); font-size: 11px; }}
     .src-link {{ font-size: 12.5px; color: var(--accent); text-decoration: none; }}
     .src-link:hover {{ text-decoration: underline; }}
     footer {{
@@ -1476,6 +1501,13 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     </div>
     <div id="historyIndexMount">{static_history_index}
     </div>
+    <dialog class="history-dialog" id="historyDialog">
+      <div class="history-dialog-head">
+        <div><h2 id="historyDialogTitle">历史简报</h2><p id="historyDialogMeta"></p></div>
+        <button type="button" class="tool-btn" id="historyDialogClose" aria-label="关闭历史简报">关闭</button>
+      </div>
+      <div class="history-dialog-body" id="historyDialogBody"></div>
+    </dialog>
     <details class="full-brief" id="fullBrief">
       <summary>展开全部新闻 <span class="full-count" id="fullCount">{total_items} 条</span></summary>
       <nav class="cat-nav" id="navMount" aria-label="分类筛选">
@@ -1496,7 +1528,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       const CATEGORY_DEFINITIONS = {json.dumps(CATEGORIES, ensure_ascii=False)};
       const UPDATE_TIMEOUT_MS = 15000;
       const BRIEF_CACHE_KEY = "brief_cache_v1";
+      const BRIEF_HISTORY_KEY = "brief_history_v2";
       const KEEP_READ_DAYS = 7;
+      const KEEP_HISTORY_DAYS = 30;
       let currentData = {initial_json};
       let readSet = new Set();
       let deferredInstallPrompt = null;
@@ -1545,6 +1579,82 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         try {{
           localStorage.setItem(BRIEF_CACHE_KEY, JSON.stringify({{ cached_at: Date.now(), data }}));
         }} catch {{}}
+      }}
+      function compactBriefForHistory(data) {{
+        return {{
+          date: data.date,
+          updated_at: data.updated_at,
+          news_items: (data.news_items || data.sections?.flatMap((section) => section.items || []) || []).map((item) => ({{
+            id: item.id,
+            title: item.title,
+            summary: item.summary,
+            source_name: item.source_name,
+            source_url: item.source_url || item.url,
+            published_at_label: item.published_at_label || item.published_at,
+            category_name: item.category_name,
+            news_type_label: item.news_type_label,
+            verification_status: item.verification_status
+          }})),
+          deep_reports: (data.deep_reports || []).map((report) => ({{
+            title: report.title,
+            news_type_label: report.news_type_label,
+            event_explanation: report.event_explanation,
+            core_logic: report.core_logic,
+            analysis_sections: report.analysis_sections || []
+          }}))
+        }};
+      }}
+      function archiveBrief(data) {{
+        if (!data?.date) return;
+        try {{
+          const archive = JSON.parse(localStorage.getItem(BRIEF_HISTORY_KEY) || "{{}}");
+          archive[data.date] = compactBriefForHistory(data);
+          Object.keys(archive)
+            .sort()
+            .reverse()
+            .slice(KEEP_HISTORY_DAYS)
+            .forEach((date) => delete archive[date]);
+          localStorage.setItem(BRIEF_HISTORY_KEY, JSON.stringify(archive));
+        }} catch (error) {{
+          console.warn("保存本地历史失败", error);
+        }}
+      }}
+      function loadLocalHistory() {{
+        try {{
+          return JSON.parse(localStorage.getItem(BRIEF_HISTORY_KEY) || "{{}}");
+        }} catch {{
+          return {{}};
+        }}
+      }}
+      function renderArchivedBrief(data) {{
+        const news = (data.news_items || []).map((item, index) => `
+          <article class="archive-news">
+            <strong>${{String(index + 1).padStart(2, "0")}} · ${{esc(item.title)}}</strong>
+            <p>${{esc(item.category_name || "")}} · ${{esc(item.news_type_label || "")}} · ${{esc(item.source_name || "原文")}}</p>
+            <p>${{esc(item.summary || "")}}</p>
+            <a class="src-link" href="${{esc(item.source_url || "#")}}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
+          </article>
+        `).join("");
+        const reports = (data.deep_reports || []).map((report, index) => `
+          <details class="archive-report">
+            <summary>重点 ${{index + 1}} · ${{esc(report.title || "深度分析")}}</summary>
+            <p><b>事件解读</b>${{esc(report.event_explanation || "尚未核实")}}</p>
+            <p><b>核心逻辑</b>${{esc(report.core_logic || "尚未核实")}}</p>
+            ${{(report.analysis_sections || []).map((section) =>
+              `<p><b>${{esc(section.title || "分析")}}</b>${{esc(section.content || "尚未核实")}}</p>`
+            ).join("")}}
+          </details>
+        `).join("");
+        const dialog = document.getElementById("historyDialog");
+        document.getElementById("historyDialogTitle").textContent = `${{data.date}} 每日热点简报`;
+        document.getElementById("historyDialogMeta").textContent = `更新于 ${{data.updated_at || "--:--"}}`;
+        document.getElementById("historyDialogBody").innerHTML = `
+          <section><h3>焦点新闻</h3>${{news}}</section>
+          <section><h3>重点深度分析</h3>${{reports || '<p class="deep-empty">本期没有可用的深度分析。</p>'}}</section>
+          <p class="archive-note">此页面来自当前设备保存的本地历史归档。</p>
+        `;
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
       }}
       function PruneReadHistory() {{
         try {{
@@ -2008,10 +2118,19 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             const label = {{hit: "判断命中", miss: "判断偏差", unclear: "证据不足"}}[item.result] || "证据不足";
             return `<article class="history-followup"><strong>${{label}}</strong><p><b>此前判断</b>${{displayValue(item.prior_claim || "")}}</p><p><b>新增事实</b>${{displayValue(item.new_fact || "")}}</p><p><b>复盘说明</b>${{displayValue(item.explanation || "")}}</p></article>`;
           }}).join("")}}</section>` : "";
-        const dates = data.history_index?.dates || [];
-        const indexHTML = dates.length ? `
+        const serverDates = data.history_index?.dates || [];
+        const localArchive = loadLocalHistory();
+        const localDates = Object.keys(localArchive).sort().reverse();
+        const localButtons = localDates.slice(0,30)
+          .map((date) => `<button type="button" data-history-date="${{esc(date)}}">${{esc(date)}}</button>`)
+          .join("");
+        const serverLinks = serverDates.slice(0,30)
+          .filter((entry) => !localArchive[entry.date])
+          .map((entry) => `<a href="./history/${{esc(entry.date)}}.html">${{esc(entry.date)}}</a>`)
+          .join("");
+        const indexHTML = localDates.length || serverDates.length ? `
           <section class="history-index"><h2>历史简报</h2><div class="history-links">
-          ${{dates.slice(0,30).map((entry) => `<a href="./history/${{esc(entry.date)}}.html">${{esc(entry.date)}}</a>`).join("")}}
+          ${{localButtons}}${{serverLinks}}
           </div></section>` : "";
         return followupHTML + indexHTML;
       }}
@@ -2019,6 +2138,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       function renderBrief(data) {{
         currentData = data;
         saveCachedBrief(data);
+        archiveBrief(data);
         hideLoadError();
         loadReadSet(data.date);
         const sections = data.sections || [];
@@ -2208,6 +2328,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           document.getElementById("fullBrief").open = true;
           return;
         }}
+        const historyButton = e.target.closest("[data-history-date]");
+        if (historyButton) {{
+          const archived = loadLocalHistory()[historyButton.dataset.historyDate];
+          if (archived) renderArchivedBrief(archived);
+          return;
+        }}
         const spoiler = e.target.closest("[data-spoiler-key]");
         if (spoiler && !spoiler.classList.contains("revealed")) {{
           revealSpoiler(spoiler);
@@ -2243,6 +2369,16 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       refreshBtn.addEventListener("click", () => checkUpdate("manual"));
       applyUpdateBtn.addEventListener("click", applyPendingUpdate);
       retryBtn.addEventListener("click", () => checkUpdate("manual"));
+      document.getElementById("historyDialogClose").addEventListener("click", () => {{
+        const dialog = document.getElementById("historyDialog");
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+      }});
+      document.getElementById("historyDialog").addEventListener("click", (event) => {{
+        if (event.target.id === "historyDialog") {{
+          event.currentTarget.close();
+        }}
+      }});
       document.addEventListener("visibilitychange", () => {{
         if (document.visibilityState === "visible") checkUpdate("background");
       }});
@@ -2405,8 +2541,13 @@ def main():
     write_pwa_assets(Path(args.output).parent)
     Path(args.json_out).write_text(json.dumps(cleaned, ensure_ascii=False, indent=2), encoding="utf-8")
     Path(args.output).write_text(render_html(cleaned, json_url=f"./{Path(args.json_out).name}"), encoding="utf-8")
-    if args.history_out:
-        write_history_pages(history_dir, Path(args.history_out))
+    history_output = (
+        Path(args.history_out)
+        if args.history_out
+        else Path(args.output).parent / "history"
+    )
+    if history_dir.exists():
+        write_history_pages(history_dir, history_output)
 
     print(f"[{cleaned['updated_at']}] 已生成 {args.output} & {args.json_out}")
     for w in warnings:
