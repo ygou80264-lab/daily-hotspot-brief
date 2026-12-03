@@ -254,7 +254,11 @@ def run_pipeline(
     if provenance_errors:
         raise RuntimeError("; ".join(provenance_errors[:20]))
     news_items = attach_link_health(news_items)
-    industry_chain = ai_analysis.generate_industry_chain(news_items)
+    industry_chain = (
+        ai_analysis.generate_industry_chain(news_items)
+        if ai_analysis.should_generate_industry_chain(news_items)
+        else {}
+    )
 
     selected = ai_analysis.select_deep_news(
         news_items,
