@@ -452,13 +452,26 @@ def _render_claim_evidence(value) -> str:
             continue
         classification = str(item.get("classification", "unverified"))
         label = CLAIM_LABELS.get(classification, "尚待验证")
+        claim_html = (
+            f'<strong>{_deep_nested_display(item.get("claim", ""))}</strong>'
+            if not _is_placeholder_content(item.get("claim"))
+            else ""
+        )
+        explanation_html = (
+            f'<p>{_deep_nested_display(item.get("explanation", ""))}</p>'
+            if not _is_placeholder_content(item.get("explanation"))
+            else ""
+        )
+        links_html = _render_evidence_links(item.get("evidence_urls", []))
+        if not claim_html and not explanation_html and not links_html:
+            continue
         cards.append(
             '<article class="evidence-card">'
             f'<span class="evidence-badge is-{escape(classification, quote=True)}">'
             f"{escape(label, quote=True)}</span>"
-            f'<strong>{_deep_nested_display(item.get("claim", ""))}</strong>'
-            f'<p>{_deep_nested_display(item.get("explanation", ""))}</p>'
-            f'{_render_evidence_links(item.get("evidence_urls", []))}'
+            f"{claim_html}"
+            f"{explanation_html}"
+            f"{links_html}"
             "</article>"
         )
     return (
@@ -496,11 +509,24 @@ def _render_counter_evidence(value) -> str:
     for item in value:
         if not isinstance(item, dict):
             continue
+        claim_html = (
+            f'<strong>{_deep_nested_display(item.get("claim", ""))}</strong>'
+            if not _is_placeholder_content(item.get("claim"))
+            else ""
+        )
+        explanation_html = (
+            f'<p>{_deep_nested_display(item.get("explanation", ""))}</p>'
+            if not _is_placeholder_content(item.get("explanation"))
+            else ""
+        )
+        links_html = _render_evidence_links(item.get("evidence_urls", []))
+        if not claim_html and not explanation_html and not links_html:
+            continue
         cards.append(
             '<article class="counter-card">'
-            f'<strong>{_deep_nested_display(item.get("claim", ""))}</strong>'
-            f'<p>{_deep_nested_display(item.get("explanation", ""))}</p>'
-            f'{_render_evidence_links(item.get("evidence_urls", []))}'
+            f"{claim_html}"
+            f"{explanation_html}"
+            f"{links_html}"
             "</article>"
         )
     return f'<div class="counter-list">{"".join(cards)}</div>'
@@ -532,6 +558,16 @@ def _render_enterprise_roles(value) -> str:
                 f'<p><b>{escape(financial_label, quote=True)}</b>'
                 f'{_deep_nested_display(item.get("financial_data", ""))}</p>'
             )
+        role_html = (
+            f'<p><b>链条位置</b>{_deep_nested_display(item.get("role", ""))}</p>'
+            if not _is_placeholder_content(item.get("role"))
+            else ""
+        )
+        evidence_html = (
+            f'<p><b>公开依据</b>{_deep_nested_display(item.get("public_evidence", ""))}</p>'
+            if not _is_placeholder_content(item.get("public_evidence"))
+            else ""
+        )
         cards.append(
             '<article class="enterprise-card">'
             '<div class="enterprise-head">'
@@ -539,8 +575,8 @@ def _render_enterprise_roles(value) -> str:
             f'<span class="relationship-badge is-{escape(relationship, quote=True)}">'
             f"{escape(relationship_label, quote=True)}</span>"
             "</div>"
-            f'<p><b>链条位置</b>{_deep_nested_display(item.get("role", ""))}</p>'
-            f'<p><b>公开依据</b>{_deep_nested_display(item.get("public_evidence", ""))}</p>'
+            f"{role_html}"
+            f"{evidence_html}"
             f"{financial_html}"
             f'{_render_evidence_links(item.get("evidence_urls", []))}'
             "</article>"
@@ -549,8 +585,8 @@ def _render_enterprise_roles(value) -> str:
 
 
 def _deep_nested_display(value) -> str:
-    if value is None or value == "":
-        return '<span class="deep-empty">无法判断</span>'
+    if _is_placeholder_content(value):
+        return ""
     if isinstance(value, str):
         return escape(value, quote=True).replace("\n", "<br>")
     if isinstance(value, (int, float, bool)):
@@ -559,11 +595,13 @@ def _deep_nested_display(value) -> str:
         return "".join(
             f'<div class="deep-nested-row"><span>{_deep_nested_display(item)}</span></div>'
             for item in value
-            if item not in (None, "")
+            if not _is_placeholder_content(item)
         )
     if isinstance(value, dict):
         rows = []
         for key, item in value.items():
+            if _is_placeholder_content(item):
+                continue
             label = DEEP_VALUE_LABELS.get(str(key), str(key))
             rows.append(
                 '<div class="deep-nested-row">'
@@ -571,7 +609,7 @@ def _deep_nested_display(value) -> str:
                 f'<span>{_deep_nested_display(item)}</span>'
                 "</div>"
             )
-        return "".join(rows) or '<span class="deep-empty">暂无信息</span>'
+        return "".join(rows)
     return escape(str(value), quote=True)
 
 
@@ -582,7 +620,7 @@ def _render_industry_chain(value) -> str:
     rows = []
     for label, key in labels:
         item = value.get(key)
-        if item in (None, ""):
+        if _is_placeholder_content(item):
             continue
         rows.append(
             '<div class="deep-chain-row">'
@@ -601,15 +639,24 @@ def _render_winners_losers(value) -> str:
     rows = []
     for item in value:
         if isinstance(item, str):
+            if _is_placeholder_content(item):
+                continue
             rows.append(f'<li>{_deep_nested_display(item)}</li>')
             continue
         if not isinstance(item, dict):
             continue
         entity = item.get("entity") or item.get("name") or "未命名对象"
+        if _is_placeholder_content(entity):
+            continue
         driven_by = str(item.get("driven_by", ""))
         driven_label = DRIVEN_LABELS.get(driven_by, "影响性质未说明")
         driven_class = driven_by if driven_by in DRIVEN_LABELS else "unknown"
         reason = item.get("reason") or item.get("description") or ""
+        reason_html = (
+            f"<p>{_deep_nested_display(reason)}</p>"
+            if not _is_placeholder_content(reason)
+            else ""
+        )
         rows.append(
             '<article class="impact-row">'
             '<div class="impact-head">'
@@ -617,7 +664,7 @@ def _render_winners_losers(value) -> str:
             f'<span class="impact-badge is-{driven_class}">'
             f'{escape(driven_label, quote=True)}</span>'
             "</div>"
-            f'<p>{_deep_nested_display(reason)}</p>'
+            f"{reason_html}"
             "</article>"
         )
     return f'<div class="impact-list">{"".join(rows)}</div>'
@@ -630,7 +677,7 @@ def _render_trends(value) -> str:
     cards = []
     for label, key in labels:
         item = value.get(key)
-        if item in (None, ""):
+        if _is_placeholder_content(item):
             continue
         cards.append(
             '<article class="trend-card">'
@@ -1995,22 +2042,6 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         concept_only: "仅概念关联",
         unclear: "关系尚不明确"
       }};
-      const deepNestedDisplay = (value) => {{
-        if (value == null || value === "") return '<span class="deep-empty">无法判断</span>';
-        if (typeof value === "string") return esc(value).replace(/\\n/g, "<br>");
-        if (typeof value !== "object") return esc(String(value));
-        if (Array.isArray(value)) {{
-          return value.filter((item) => item != null && item !== "").map((item) =>
-            `<div class="deep-nested-row"><span>${{deepNestedDisplay(item)}}</span></div>`
-          ).join("");
-        }}
-        const rows = Object.entries(value)
-          .filter(([, item]) => item != null && item !== "")
-          .map(([key, item]) =>
-            `<div class="deep-nested-row"><b>${{esc(DEEP_VALUE_LABELS[key] || key)}}</b><span>${{deepNestedDisplay(item)}}</span></div>`
-          ).join("");
-        return rows || '<span class="deep-empty">暂无信息</span>';
-      }};
       const PLACEHOLDER_VALUES = ["无法判断", "尚未核实", "目前无法判断", "目前无法核实"];
       const isPlaceholderValue = (value) => {{
         if (value == null) return true;
@@ -2025,10 +2056,26 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}
         return false;
       }};
+      const deepNestedDisplay = (value) => {{
+        if (isPlaceholderValue(value)) return "";
+        if (typeof value === "string") return esc(value).replace(/\\n/g, "<br>");
+        if (typeof value !== "object") return esc(String(value));
+        if (Array.isArray(value)) {{
+          return value.filter((item) => !isPlaceholderValue(item)).map((item) =>
+            `<div class="deep-nested-row"><span>${{deepNestedDisplay(item)}}</span></div>`
+          ).join("");
+        }}
+        const rows = Object.entries(value)
+          .filter(([, item]) => !isPlaceholderValue(item))
+          .map(([key, item]) =>
+            `<div class="deep-nested-row"><b>${{esc(DEEP_VALUE_LABELS[key] || key)}}</b><span>${{deepNestedDisplay(item)}}</span></div>`
+          ).join("");
+        return rows;
+      }};
       const renderDeepIndustry = (value) => {{
         if (!value || typeof value !== "object" || Array.isArray(value)) return deepNestedDisplay(value);
         const rows = [["上游", "upstream"], ["中游", "midstream"], ["下游", "downstream"]]
-          .filter(([, key]) => value[key] != null && value[key] !== "")
+          .filter(([, key]) => !isPlaceholderValue(value[key]))
           .map(([label, key]) =>
             `<div class="deep-chain-row"><b>${{label}}</b><div>${{deepNestedDisplay(value[key])}}</div></div>`
           ).join("");
@@ -2037,20 +2084,23 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       const renderDeepWinners = (value) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
         const rows = value.map((item) => {{
-          if (typeof item === "string") return `<li>${{deepNestedDisplay(item)}}</li>`;
+          if (typeof item === "string") return isPlaceholderValue(item) ? "" : `<li>${{deepNestedDisplay(item)}}</li>`;
           if (!item || typeof item !== "object") return "";
           const entity = item.entity || item.name || "未命名对象";
+          if (isPlaceholderValue(entity)) return "";
           const drivenBy = String(item.driven_by || "");
           const drivenLabel = DRIVEN_LABELS[drivenBy] || "影响性质未说明";
           const drivenClass = DRIVEN_LABELS[drivenBy] ? drivenBy : "unknown";
-          return `<article class="impact-row"><div class="impact-head"><strong>${{esc(entity)}}</strong><span class="impact-badge is-${{drivenClass}}">${{drivenLabel}}</span></div><p>${{deepNestedDisplay(item.reason || item.description || "")}}</p></article>`;
+          const reason = item.reason || item.description || "";
+          const reasonHTML = isPlaceholderValue(reason) ? "" : `<p>${{deepNestedDisplay(reason)}}</p>`;
+          return `<article class="impact-row"><div class="impact-head"><strong>${{esc(entity)}}</strong><span class="impact-badge is-${{drivenClass}}">${{drivenLabel}}</span></div>${{reasonHTML}}</article>`;
         }}).join("");
         return `<div class="impact-list">${{rows}}</div>`;
       }};
       const renderDeepTrends = (value) => {{
         if (!value || typeof value !== "object" || Array.isArray(value)) return deepNestedDisplay(value);
         const rows = [["短期 · 1至7天", "short_term"], ["中期 · 1至3个月", "medium_term"], ["长期 · 1至3年", "long_term"]]
-          .filter(([, key]) => value[key] != null && value[key] !== "")
+          .filter(([, key]) => !isPlaceholderValue(value[key]))
           .map(([label, key]) =>
             `<article class="trend-card"><h5>${{label}}</h5>${{deepNestedDisplay(value[key])}}</article>`
           ).join("");
@@ -2080,7 +2130,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           if (!item || typeof item !== "object") return "";
           const classification = item.classification || "unverified";
           const label = CLAIM_LABELS[classification] || "尚待验证";
-          return `<article class="evidence-card"><span class="evidence-badge is-${{esc(classification)}}">${{esc(label)}}</span><strong>${{deepNestedDisplay(item.claim || "")}}</strong><p>${{deepNestedDisplay(item.explanation || "")}}</p>${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`;
+          const claim = isPlaceholderValue(item.claim) ? "" : `<strong>${{deepNestedDisplay(item.claim)}}</strong>`;
+          const explanation = isPlaceholderValue(item.explanation) ? "" : `<p>${{deepNestedDisplay(item.explanation)}}</p>`;
+          const links = renderEvidenceLinks(item.evidence_urls || []);
+          if (!claim && !explanation && !links) return "";
+          return `<article class="evidence-card"><span class="evidence-badge is-${{esc(classification)}}">${{esc(label)}}</span>${{claim}}${{explanation}}${{links}}</article>`;
         }}).join("");
         return cards ? `<div class="evidence-list">${{cards}}</div>` : '<span class="deep-empty">暂无证据记录</span>';
       }};
@@ -2095,10 +2149,15 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       const renderCounterEvidence = (value) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
         if (!value.length) return '<span class="deep-empty">暂未发现相反证据，仍需继续观察。</span>';
-        const cards = value.map((item) => item && typeof item === "object"
-          ? `<article class="counter-card"><strong>${{deepNestedDisplay(item.claim || "")}}</strong><p>${{deepNestedDisplay(item.explanation || "")}}</p>${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`
-          : "").join("");
-        return `<div class="counter-list">${{cards}}</div>`;
+        const cards = value.map((item) => {{
+          if (!item || typeof item !== "object") return "";
+          const claim = isPlaceholderValue(item.claim) ? "" : `<strong>${{deepNestedDisplay(item.claim)}}</strong>`;
+          const explanation = isPlaceholderValue(item.explanation) ? "" : `<p>${{deepNestedDisplay(item.explanation)}}</p>`;
+          const links = renderEvidenceLinks(item.evidence_urls || []);
+          if (!claim && !explanation && !links) return "";
+          return `<article class="counter-card">${{claim}}${{explanation}}${{links}}</article>`;
+        }}).join("");
+        return cards ? `<div class="counter-list">${{cards}}</div>` : '<span class="deep-empty">暂未发现相反证据，仍需继续观察。</span>';
       }};
       const renderEnterpriseRoles = (value) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
@@ -2111,7 +2170,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const financial = isPlaceholderValue(item.financial_data)
             ? ""
             : `<p><b>${{financialLabel}}</b>${{deepNestedDisplay(item.financial_data)}}</p>`;
-          return `<article class="enterprise-card"><div class="enterprise-head"><strong>${{deepNestedDisplay(item.company || "未命名企业")}}</strong><span class="relationship-badge is-${{esc(relationship)}}">${{esc(relationshipLabel)}}</span></div><p><b>链条位置</b>${{deepNestedDisplay(item.role || "")}}</p><p><b>公开依据</b>${{deepNestedDisplay(item.public_evidence || "")}}</p>${{financial}}${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`;
+          const role = isPlaceholderValue(item.role) ? "" : `<p><b>链条位置</b>${{deepNestedDisplay(item.role)}}</p>`;
+          const evidence = isPlaceholderValue(item.public_evidence) ? "" : `<p><b>公开依据</b>${{deepNestedDisplay(item.public_evidence)}}</p>`;
+          return `<article class="enterprise-card"><div class="enterprise-head"><strong>${{deepNestedDisplay(item.company || "未命名企业")}}</strong><span class="relationship-badge is-${{esc(relationship)}}">${{esc(relationshipLabel)}}</span></div>${{role}}${{evidence}}${{financial}}${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`;
         }}).join("");
         return `<div class="enterprise-list">${{cards}}</div>`;
       }};
