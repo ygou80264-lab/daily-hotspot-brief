@@ -666,6 +666,10 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 公开正文节选: {news_item.get("source_excerpt", "")}
 相关历史: {related_context or "暂无相关历史记录"}
 
+以下 key_facts、background、scores 已经过初步提取，请在此基础上做逻辑推演和风险分析，
+不要重复叙述事实。新闻摘要只用于定位事件，深度报告应补充因果链、约束条件、预期差、
+反证与后续观察变量。
+
 # 输出原则（按优先级）
 1. independent_judgment 和 watch_metrics 是最高优先级，必须认真写。
 2. 风险分析必须具体，避免“存在不确定性”之类空泛表述。
