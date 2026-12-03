@@ -72,6 +72,7 @@ def call_deepseek_json(
     *,
     timeout: int = 180,
     retries: int = 2,
+    max_tokens: int | None = None,
 ) -> dict:
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
@@ -81,7 +82,8 @@ def call_deepseek_json(
     payload = {
         "model": model,
         "temperature": 0.15,
-        "max_tokens": int(os.environ.get("DEEPSEEK_MAX_TOKENS", "16000")),
+        "max_tokens": max_tokens
+        or int(os.environ.get("DEEPSEEK_MAX_TOKENS", "8000")),
         "response_format": {"type": "json_object"},
         "messages": messages,
     }
