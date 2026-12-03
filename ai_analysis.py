@@ -107,6 +107,13 @@ def call_deepseek_json(
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
+            usage = result.get("usage", {})
+            if usage:
+                print(
+                    f"[DeepSeek] prompt={usage.get('prompt_tokens', 0)} "
+                    f"completion={usage.get('completion_tokens', 0)} "
+                    f"total={usage.get('total_tokens', 0)}"
+                )
             return parse_json_response(
                 result["choices"][0]["message"]["content"]
             )
