@@ -687,7 +687,7 @@ def render_static_deep_reports(data: dict) -> str:
             </details>"""
         )
     return f"""
-      <section class="deep-section" aria-label="五条重点深度分析">
+      <section class="deep-section" aria-label="重点深度分析">
         <div class="deep-heading"><h2>重点深度分析</h2><span>{len(reports)} 份</span></div>
         {''.join(cards)}
       </section>"""
@@ -2107,7 +2107,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             : "";
           return `<details class="deep-report"><summary><span>${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{body}}${{source}}</div></details>`;
         }}).join("");
-        return `<section class="deep-section" aria-label="五条重点深度分析"><div class="deep-heading"><h2>重点深度分析</h2><span>${{reports.length}} 份</span></div>${{cards}}</section>`;
+        return `<section class="deep-section" aria-label="重点深度分析"><div class="deep-heading"><h2>重点深度分析</h2><span>${{reports.length}} 份</span></div>${{cards}}</section>`;
       }}
 
       function renderHistory(data) {{
