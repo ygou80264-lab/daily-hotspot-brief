@@ -157,6 +157,12 @@ def build_news_prompt(item_count: int = 5) -> str:
 12. 标题和正文不得保留整句英文或繁体中文；翻译必须保持原意，不得借翻译加入原文
     没有的事实或判断。
 13. 不得在素材之外补充任何新闻。
+14. importance_analysis 必须用一句白话回答“为什么值得今天看”：说明可能影响谁、
+    为什么重要。少写抽象判断，完整背景仍放在 background。
+
+# Readability
+面向没有相关专业背景的学生写作。专业名词可以保留，但要用一句白话说明它影响谁、
+为什么重要。不要用术语解释术语。
 
 # Output JSON
 {{
@@ -396,6 +402,163 @@ def deduplicate_structured_news(items: list[dict]) -> list[dict]:
     return kept
 
 
+def _short_signal_text(value, limit: int) -> str:
+    text = re.sub(
+        r"\s+",
+        " ",
+        normalize_simplified_text(str(value or "")),
+    ).strip()
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip("，、；：,;: ") + "…"
+
+
+def _signal_missing(value) -> bool:
+    text = re.sub(r"\s+", "", str(value or "")).rstrip("。.!！？")
+    return (
+        not text
+        or text in {"无法判断", "尚未核实", "目前无法判断", "目前无法核实"}
+        or text.startswith(("本次素材未提供", "本次素材未说明", "模型未提供"))
+    )
+
+
+def normalize_signal_cards(result: dict, news_items: list[dict]) -> dict:
+    total = min(len(news_items), 25)
+    valid_ids = set(range(1, total + 1))
+    allowed_tags = {"实质落地", "博弈升温", "情绪嘴炮"}
+    used_ids: set[int] = set()
+    used_titles: set[str] = set()
+    events = []
+
+    for raw in (result or {}).get("top_events", []):
+        if not isinstance(raw, dict):
+            continue
+        title = _short_signal_text(raw.get("event_title"), 20)
+        signal_tag = str(raw.get("signal_tag", "")).strip()
+        if not title or signal_tag not in allowed_tags or title in used_titles:
+            continue
+        source_ids = []
+        for value in raw.get("source_ids", []):
+            try:
+                source_id = int(value)
+            except (TypeError, ValueError):
+                continue
+            if (
+                source_id in valid_ids
+                and source_id not in used_ids
+                and source_id not in source_ids
+            ):
+                source_ids.append(source_id)
+        if not source_ids:
+            continue
+        event = {
+            "event_title": title,
+            "signal_tag": signal_tag,
+            "source_ids": sorted(source_ids),
+            "delta": _short_signal_text(raw.get("delta"), 60),
+            "impact": _short_signal_text(raw.get("impact"), 70),
+            "blindspot": _short_signal_text(raw.get("blindspot"), 70),
+            "watch_next": _short_signal_text(raw.get("watch_next"), 50),
+        }
+        if not all(
+            not _signal_missing(event[key])
+            for key in ("delta", "impact", "blindspot", "watch_next")
+        ):
+            continue
+        used_ids.update(source_ids)
+        used_titles.add(title)
+        events.append(event)
+        if len(events) >= 5:
+            break
+
+    return {
+        "top_events": events,
+        "folded_ids": [
+            source_id
+            for source_id in range(1, total + 1)
+            if source_id not in used_ids
+        ],
+    }
+
+
+def generate_signal_cards(news_items: list[dict]) -> dict:
+    compact = [
+        {
+            "id": index,
+            "title": item.get("title", ""),
+            "summary": item.get("summary", ""),
+            "source_name": item.get("source_name", ""),
+            "source_url": item.get("source_url", ""),
+            "key_facts": item.get("key_facts", []),
+        }
+        for index, item in enumerate(news_items[:25], start=1)
+    ]
+    if not compact:
+        return {"top_events": [], "folded_ids": []}
+
+    prompt = f"""# Role
+你是风格犀利、惜字如金的科技与财经简报主编。只能使用下面 25 条素材，
+不得补造事实、数字、公司关系、时间或来源。
+
+# Tasks
+1. 合并报道同一核心事件的素材，并记录原始数字编号。
+2. 按全球经济、科技产业链、资本市场实际影响力精选 Top 5。
+3. 为每个事件生成 signal_tag、delta、impact、blindspot、watch_next。
+4. 未进入 Top 5 的编号由程序计算，你仍可按结构返回 folded_ids。
+
+# Signal tags
+- 实质落地：已生效政策、财报、指数纳入、真金白银交易。
+- 博弈升温：听证会、法案推进、高层对抗，方向突变但未落地。
+- 情绪嘴炮：单纯表态、传闻、口水战。
+
+# Field limits
+- event_title：20字内。
+- delta：60字内，只写今天相比昨天新增的实质变量，禁止背景科普。
+- impact：70字内，写直接利好谁、利空谁或成本变化；
+  算不出账就写“暂无直接资产定价影响”。
+- blindspot：70字内，指出公关话术、时间线矛盾或缺失数据。
+- watch_next：50字内，只写1至2个具体、可验证的后续节点。
+
+# Writing rules
+- 四个字段严禁互相复述同一句话，全文遵守零重复原则。
+- 禁止“标志着”“综上所述”“双刃剑”“尚无法量化但可能”等套话。
+- 严格基于素材，证据不足就明确写缺失，不脑补。
+- source_ids 必须使用下面素材的 id 数字。
+- 只能输出合法 JSON，不要输出 Markdown。
+
+# Material
+{json.dumps(compact, ensure_ascii=False)}
+
+# Output JSON
+{{
+  "top_events": [
+    {{
+      "event_title": "精炼事件标题",
+      "signal_tag": "实质落地",
+      "source_ids": [1, 4],
+      "delta": "今天新增的实质变量",
+      "impact": "利益账",
+      "blindspot": "猫腻或盲区",
+      "watch_next": "后续验证节点"
+    }}
+  ],
+  "folded_ids": [2, 3]
+}}"""
+
+    try:
+        result = call_deepseek_json(
+            [{"role": "user", "content": prompt}],
+            retries=0,
+            max_tokens=3000,
+        )
+    except Exception:
+        return {
+            "top_events": [],
+            "folded_ids": list(range(1, len(compact) + 1)),
+        }
+    return normalize_signal_cards(result, news_items)
+
+
 def derive_top_3(news_items: list[dict]) -> list[dict]:
     ranked = sorted(
         news_items,
@@ -449,6 +612,13 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
 允许补充公开常识背景，但必须用括号注明“（背景知识，非本次素材直接支持）”。
 禁止编造利润率、订单金额、具体份额。
 
+# Readability
+目标读者是没有相关专业背景的学生，确保没有相关专业背景的学生也能看懂。
+专业结构必须保留，但关键判断旁边要有一句白话解释，说明谁更容易赚钱、为什么重要。
+不要用术语解释术语。
+白话解释只能压缩已支持的含义，不能新增订单、份额、利润率或企业关系。
+无法可靠解释时写“尚未核实”，不要为了凑格式硬写。
+
 # News
 {compact}
 
@@ -459,7 +629,9 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
     "macro_overview": {{
       "nature": "驱动力与阶段定性",
       "profit_pool": "超额利润集中在哪一环及原因",
+      "profit_pool_plain": "用一句白话说明哪一环更能赚钱及原因，不加“简单说”前缀",
       "key_kpi": "1至2个核心量化指标",
+      "key_kpi_plain": "用一句白话说明普通人该看这些指标判断什么，不加“简单说”前缀",
       "expectation_gap": "大众反应与底层逻辑的预期差"
     }},
     "core_nodes": [
@@ -467,6 +639,7 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
         "stage": "上游",
         "node_title": "节点名称",
         "summary": "一句话定位",
+        "plain_explanation": "用一句白话说明这个节点做什么、为什么重要，不加“简单说”前缀",
         "business_model": "盈利模式与商业属性",
         "moat_and_power": "壁垒卡点与议价权",
         "representative_players": "1至2个确定主体",
@@ -478,6 +651,7 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
         "stage": "中游",
         "node_title": "节点名称",
         "summary": "一句话定位",
+        "plain_explanation": "用一句白话说明这个节点做什么、为什么重要，不加“简单说”前缀",
         "business_model": "盈利模式与商业属性",
         "moat_and_power": "壁垒卡点与议价权",
         "representative_players": "1至2个确定主体",
@@ -489,6 +663,7 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
         "stage": "下游",
         "node_title": "节点名称",
         "summary": "一句话定位",
+        "plain_explanation": "用一句白话说明这个节点做什么、为什么重要，不加“简单说”前缀",
         "business_model": "盈利模式与商业属性",
         "moat_and_power": "壁垒卡点与议价权",
         "representative_players": "1至2个确定主体",
