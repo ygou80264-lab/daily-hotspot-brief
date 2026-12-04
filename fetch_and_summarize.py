@@ -254,6 +254,7 @@ def run_pipeline(
     if provenance_errors:
         raise RuntimeError("; ".join(provenance_errors[:20]))
     news_items = attach_link_health(news_items)
+    signal_cards = ai_analysis.generate_signal_cards(news_items)
     industry_chain = ai_analysis.generate_industry_chain(news_items)
 
     selected = ai_analysis.select_deep_news(
@@ -299,6 +300,8 @@ def run_pipeline(
         "sections": compatibility_sections(news_items),
         "focus_items": focus_items,
         "top_3": ai_analysis.derive_top_3(news_items),
+        "top_events": signal_cards.get("top_events", []),
+        "folded_ids": signal_cards.get("folded_ids", []),
         "deep_reports": deep_reports,
         "history_followups": history_followups,
         "industry_chain": industry_chain,
