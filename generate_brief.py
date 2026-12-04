@@ -284,13 +284,21 @@ def clean_and_validate(data: dict, verify_https: bool = False) -> tuple[dict, li
                 for field in (
                     "node_title", "summary", "business_model", "moat_and_power",
                     "representative_players", "news_catalyst",
+                    "plain_explanation",
                 ):
                     if field in node:
                         node[field] = scrub_ratio_claims(node[field])
 
         macro = chain.get("macro_overview")
         if isinstance(macro, dict):
-            for field in ("nature", "profit_pool", "key_kpi", "expectation_gap"):
+            for field in (
+                "nature",
+                "profit_pool",
+                "profit_pool_plain",
+                "key_kpi",
+                "key_kpi_plain",
+                "expectation_gap",
+            ):
                 if field in macro:
                     macro[field] = scrub_ratio_claims(macro[field])
 
@@ -321,6 +329,94 @@ def get_focus_items(data: dict, limit: int = 5) -> list[dict]:
     return all_items[:limit]
 
 
+def get_all_news_items(data: dict) -> list[dict]:
+    items = data.get("news_items")
+    if isinstance(items, list) and items:
+        return items
+    return [
+        item
+        for section in data.get("sections", [])
+        for item in section.get("items", [])
+    ]
+
+
+def render_static_top_events(data: dict) -> str:
+    events = data.get("top_events", [])
+    if not isinstance(events, list) or not events:
+        return ""
+    all_items = get_all_news_items(data)
+    tag_classes = {
+        "实质落地": "is-landed",
+        "博弈升温": "is-rising",
+        "情绪嘴炮": "is-talk",
+    }
+    cards = []
+    for index, event in enumerate(events[:5], start=1):
+        if not isinstance(event, dict):
+            continue
+        title = event.get("event_title")
+        tag = str(event.get("signal_tag", ""))
+        if _is_placeholder_content(title) or tag not in tag_classes:
+            continue
+        source_links = []
+        for source_id in event.get("source_ids", []):
+            try:
+                source_index = int(source_id) - 1
+            except (TypeError, ValueError):
+                continue
+            if not 0 <= source_index < len(all_items):
+                continue
+            source = all_items[source_index]
+            source_url = source.get("source_url") or source.get("url") or ""
+            source_name = source.get("source_name", "原文")
+            source_links.append(
+                f'<a href="{escape(str(source_url), quote=True)}" target="_blank" '
+                f'rel="noopener noreferrer">#{source_index + 1} '
+                f'{escape(str(source_name), quote=True)}</a>'
+                if source_url else
+                f'<span>#{source_index + 1} {escape(str(source_name), quote=True)}</span>'
+            )
+        fields = (
+            ("新变化", "delta"),
+            ("利益账", "impact"),
+            ("猫腻/盲区", "blindspot"),
+            ("接下来盯", "watch_next"),
+        )
+        field_html = "".join(
+            f'<div class="signal-field"><span>{label}</span>'
+            f'<p>{escape(str(event.get(key, "")), quote=True)}</p></div>'
+            for label, key in fields
+            if not _is_placeholder_content(event.get(key))
+        )
+        cards.append(
+            f"""
+            <article class="signal-card {tag_classes[tag]}">
+              <div class="signal-card-head">
+                <span class="signal-index">{index:02d}</span>
+                <span class="signal-tag">{escape(tag, quote=True)}</span>
+              </div>
+              <h3>{escape(str(title), quote=True)}</h3>
+              <div class="signal-fields">{field_html}</div>
+              <div class="signal-sources">{''.join(source_links)}</div>
+            </article>"""
+        )
+    if not cards:
+        return ""
+    folded_count = len(data.get("folded_ids", []))
+    folded = (
+        f'<span>其余 {folded_count} 条已放在完整列表中</span>'
+        if folded_count else ""
+    )
+    return f"""
+      <section class="signal-section" aria-label="今日 Top 5 信号">
+        <div class="signal-heading">
+          <div><h2>今日 Top 5 信号</h2><p>先看变化，再决定是否深挖</p></div>
+          {folded}
+        </div>
+        <div class="signal-grid">{''.join(cards)}</div>
+      </section>"""
+
+
 def render_static_focus(focus_items: list[dict]) -> str:
     if not focus_items:
         return ""
@@ -331,7 +427,7 @@ def render_static_focus(focus_items: list[dict]) -> str:
           <span class="focus-rank">0{index} · {"重点" if index <= 3 else "跟进"}</span>
           <h3>{escape(str(item.get("title", "")), quote=True)}</h3>
           <p>{escape(str(item.get("summary", "")), quote=True)}</p>
-          {f'<p><strong>看点：</strong>{escape(str(item.get("impact", "")), quote=True)}</p>' if item.get("impact") else ""}
+          {f'<p><strong>为什么值得看：</strong>{escape(str(item.get("impact", "")), quote=True)}</p>' if item.get("impact") and not _is_placeholder_content(item.get("impact")) else ""}
           <a class="src-link" href="{escape(str(item.get("url") or item.get("source_url", "")), quote=True)}"
              rel="noopener noreferrer" target="_blank">查看{escape(str(item.get("source_name", "原文")), quote=True)}原文 ↗</a>
         </article>"""
@@ -382,9 +478,12 @@ def _is_placeholder_content(value) -> bool:
         return True
     if isinstance(value, str):
         text = value.strip()
-        if not text or text in PLACEHOLDER_VALUES:
+        normalized = text.rstrip("。.!！？ ")
+        if not text or normalized in PLACEHOLDER_VALUES:
             return True
-        return text.startswith("本次素材未提供")
+        return text.startswith(
+            ("本次素材未提供", "本次素材未说明", "模型未提供")
+        )
     if isinstance(value, (list, tuple)):
         return not value or all(_is_placeholder_content(item) for item in value)
     if isinstance(value, dict):
@@ -727,6 +826,11 @@ def render_static_deep_reports(data: dict) -> str:
         title = escape(str(report.get("title", f"重点新闻 {index}")), quote=True)
         source_url = escape(str(report.get("source_url", "")), quote=True)
         source_name = escape(str(report.get("source_name", "原文")), quote=True)
+        quick_take = _deep_quick_take(report)
+        quick_take_html = (
+            f'<span class="deep-quick-take">{escape(quick_take, quote=True)}</span>'
+            if quick_take else ""
+        )
         if report.get("status") == "failed":
             body = (
                 '<p class="deep-failure">本期深度分析生成失败，'
@@ -763,7 +867,13 @@ def render_static_deep_reports(data: dict) -> str:
         cards.append(
             f"""
             <details class="deep-report">
-              <summary><span>{index:02d} · {title}</span><span class="node-chevron">⌄</span></summary>
+              <summary>
+                <span class="deep-summary-main">
+                  <span class="deep-summary-title">{index:02d} · {title}</span>
+                  {quick_take_html}
+                </span>
+                <span class="node-chevron">⌄</span>
+              </summary>
               <div class="deep-report-body">{body}{source_link}</div>
             </details>"""
         )
@@ -842,6 +952,53 @@ def split_catalyst(text: str) -> tuple[str, str, str]:
     return "is-neutral", "事件催化", value
 
 
+def _plain_sentence(value) -> str:
+    if _is_placeholder_content(value):
+        return ""
+    text = re.sub(r"\s+", " ", str(value)).strip()
+    text = re.sub(r"^简单说[:：]\s*", "", text)
+    if not text:
+        return ""
+    if text[-1] not in "。！？":
+        text += "。"
+    return f"简单说：{text}"
+
+
+def _macro_plain_text(macro: dict, key: str) -> str:
+    explicit = macro.get(f"{key}_plain")
+    plain = _plain_sentence(explicit)
+    if plain:
+        return plain
+    fallbacks = {
+        "profit_pool": "先看哪一环最难替代、最接近关键资源，利润通常会留在那里。",
+        "key_kpi": "这些指标像体温计，用来判断行业是在变热，还是只是新闻看起来热闹。",
+    }
+    if _is_placeholder_content(macro.get(key)):
+        return ""
+    return _plain_sentence(fallbacks.get(key, ""))
+
+
+def _node_plain_explanation(node: dict) -> str:
+    for key in ("plain_explanation", "plain_language", "simple_explanation"):
+        plain = _plain_sentence(node.get(key))
+        if plain:
+            return plain
+    return _plain_sentence(node.get("summary"))
+
+
+def _deep_quick_take(report: dict) -> str:
+    for key in ("independent_judgment", "core_logic", "event_explanation"):
+        value = report.get(key)
+        if _is_placeholder_content(value):
+            continue
+        text = re.sub(r"\s+", " ", str(value)).strip()
+        sentence = re.split(r"(?<=[。！？])", text, maxsplit=1)[0].strip()
+        if len(sentence) > 96:
+            sentence = sentence[:95].rstrip("，、；：,;: ") + "…"
+        return sentence
+    return ""
+
+
 def render_research_industry(chain: dict) -> str:
     stages_data = chain.get("stages")
     if not isinstance(stages_data, list) or not stages_data:
@@ -864,21 +1021,31 @@ def render_research_industry(chain: dict) -> str:
             catalyst_class, catalyst_label, catalyst_text = split_catalyst(
                 str(node.get("news_catalyst", ""))
             )
-            business_evidence = escape(
-                str(node.get("business_evidence", "本次素材未说明企业真实业务关系")),
-                quote=True,
+            plain_explanation = _node_plain_explanation(node)
+            plain_html = (
+                f'<div class="plain-explainer">{escape(plain_explanation, quote=True)}</div>'
+                if plain_explanation else ""
             )
+            business_evidence_value = node.get("business_evidence", "")
+            business_evidence_html = ""
             evidence_links = _render_evidence_links(node.get("evidence_urls", []))
+            if not _is_placeholder_content(business_evidence_value):
+                business_evidence_html = (
+                    '<div class="detail-row"><span class="detail-label">业务依据</span>'
+                    f'<span class="detail-text">{escape(str(business_evidence_value), quote=True)}'
+                    f"{evidence_links}</span></div>"
+                )
             nodes.append(
                 f"""
               <details class="industry-node research-node node-item"{" open" if is_default else ""}>
                 <summary><span class="node-title-wrap"><span class="stage-badge">{escape(str(stage.get("stage_name", "")), quote=True)}</span><span class="node-name">{escape(title, quote=True)}</span></span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="node-body">
                   <div class="node-summary-quote">{escape(str(node.get("summary", "")), quote=True)}</div>
+                  {plain_html}
                   <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">{escape(str(node.get("business_model", "")), quote=True)}</span></div>
                   <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">{escape(str(node.get("moat_and_power", "")), quote=True)}</span></div>
                   <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">{escape(str(node.get("representative_players", "")), quote=True)}</span></div>
-                  <div class="detail-row"><span class="detail-label">业务依据</span><span class="detail-text">{business_evidence}{evidence_links}</span></div>
+                  {business_evidence_html}
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>{escape(catalyst_text, quote=True)}</span></div>
                 </div>
               </details>"""
@@ -891,6 +1058,26 @@ def render_research_industry(chain: dict) -> str:
         )
 
     macro = chain.get("macro_overview", {})
+    profit_pool = macro.get("profit_pool")
+    key_kpi = macro.get("key_kpi")
+    profit_plain = _macro_plain_text(macro, "profit_pool")
+    kpi_plain = _macro_plain_text(macro, "key_kpi")
+    profit_html = ""
+    if not _is_placeholder_content(profit_pool):
+        profit_html = (
+            '<div class="macro-row"><span class="macro-label">利润池分布</span>'
+            f'<div class="macro-value is-stack">{escape(str(profit_pool), quote=True)}'
+            f'{f"<p class=macro-plain>{escape(profit_plain, quote=True)}</p>" if profit_plain else ""}'
+            "</div></div>"
+        )
+    kpi_html = ""
+    if not _is_placeholder_content(key_kpi):
+        kpi_html = (
+            '<div class="macro-row"><span class="macro-label">核心跟踪指标</span>'
+            f'<div class="macro-value is-stack">{escape(str(key_kpi), quote=True)}'
+            f'{f"<p class=macro-plain>{escape(kpi_plain, quote=True)}</p>" if kpi_plain else ""}'
+            "</div></div>"
+        )
     takeaway = chain.get("cognitive_takeaway", {})
     news_title = escape(str(chain.get("news_title", "")), quote=True)
     source_name = escape(str(chain.get("source_name", "原文")), quote=True)
@@ -906,10 +1093,15 @@ def render_research_industry(chain: dict) -> str:
         <h2>{escape(str(chain.get("chain_name", "")), quote=True)}</h2>
         {f'<p class="news-title">{news_title}</p>' if news_title else ""}
         {source_link}
+        <div class="plain-glossary" aria-label="关键名词白话解释">
+          <span><b>利润池</b>：这个环节能拿走最多利润</span>
+          <span><b>议价权</b>：谁更有资格跟对方谈条件、提价</span>
+          <span><b>实质订单驱动</b>：已经有真实订单在推动，不只是概念</span>
+        </div>
         <div class="macro-panel">
           <div class="macro-row"><span class="macro-label">产业链定性</span><span class="macro-value">{escape(str(macro.get("nature", "")), quote=True)}</span></div>
-          <div class="macro-row"><span class="macro-label">利润池分布</span><span class="macro-value">{escape(str(macro.get("profit_pool", "")), quote=True)}</span></div>
-          <div class="macro-row"><span class="macro-label">核心跟踪指标</span><span class="macro-value">{escape(str(macro.get("key_kpi", "")), quote=True)}</span></div>
+          {profit_html}
+          {kpi_html}
           <div class="macro-gap spoiler-box" data-spoiler-key="expectation-gap" tabindex="0" role="button" aria-expanded="false" title="先在脑中推演 10 秒，再点击核对答案">
             <div class="spoiler-mask">🤔 停 10 秒想一下市场预期差 · 点击揭晓</div>
             <div class="macro-row spoiler-content"><span class="macro-label">市场预期差</span><span class="macro-value">{escape(str(macro.get("expectation_gap", "")), quote=True)}</span></div>
@@ -998,6 +1190,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     focus_items = get_focus_items(data)
     sections = data.get("sections", [])
     total_items = sum(len(section.get("items", [])) for section in sections)
+    static_signal_count = len(data.get("top_events", []))
+    static_top_events = render_static_top_events(data)
     static_focus = render_static_focus(focus_items)
     static_industry = render_static_industry(data.get("industry_chain"))
     static_deep_reports = render_static_deep_reports(data)
@@ -1146,6 +1340,48 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .focus-item h3 {{ margin: 3px 0 0; font-size: 15px; line-height: 1.45; }}
     .focus-item p {{ margin: 4px 0 0; color: var(--muted); font-size: 13px; }}
     .focus-item .src-link {{ display: inline-block; margin-top: 5px; }}
+    .signal-section {{ margin-bottom: 18px; }}
+    .signal-heading {{
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px;
+    }}
+    .signal-heading h2 {{ margin: 0; font-size: 19px; }}
+    .signal-heading p {{ margin: 2px 0 0; color: var(--muted); font-size: 12px; }}
+    .signal-heading > span {{ color: var(--muted); font-size: 11px; text-align: right; }}
+    .signal-grid {{ display: grid; gap: 9px; }}
+    .signal-card {{
+      position: relative; padding: 13px 14px; border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 10px;
+      background: var(--card);
+    }}
+    .signal-card.is-rising {{ border-left-color: #f59e0b; }}
+    .signal-card.is-talk {{ border-left-color: #94a3b8; }}
+    .signal-card-head {{
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }}
+    .signal-index {{ color: var(--muted); font-size: 11px; font-weight: 750; }}
+    .signal-tag {{
+      padding: 2px 7px; border-radius: 999px; background: var(--high-bg);
+      color: var(--accent); font-size: 10.5px; font-weight: 750;
+    }}
+    .signal-card.is-rising .signal-tag {{ color: #b45309; }}
+    .signal-card.is-talk .signal-tag {{ color: var(--muted); }}
+    .signal-card h3 {{ margin: 6px 0 9px; font-size: 16px; line-height: 1.4; }}
+    .signal-fields {{ display: grid; gap: 7px; }}
+    .signal-field {{
+      display: grid; grid-template-columns: 70px minmax(0, 1fr);
+      gap: 8px; align-items: start;
+    }}
+    .signal-field > span {{ color: var(--accent); font-size: 11px; font-weight: 700; }}
+    .signal-field p {{ margin: 0; color: var(--text); font-size: 12.5px; line-height: 1.55; }}
+    .signal-sources {{
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }}
+    .signal-sources a, .signal-sources span {{
+      color: var(--accent); font-size: 10.5px; text-decoration: none;
+    }}
+    .signal-sources a {{ border-bottom: 1px dotted currentColor; }}
     .industry-card {{
       margin-bottom: 18px; padding: 16px; border-radius: 12px;
       background: #123a42; color: #fff;
@@ -1163,6 +1399,15 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       color: #bfe9e6; font-size: 12px; text-decoration: none;
     }}
     .source-link:hover {{ border-color: rgba(191,233,230,.65); }}
+    .plain-glossary {{
+      display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 10px;
+    }}
+    .plain-glossary span {{
+      padding: 5px 9px; border: 1px solid rgba(191,233,230,.2);
+      border-radius: 8px; background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.72); font-size: 11.5px; line-height: 1.5;
+    }}
+    .plain-glossary b {{ color: #bfe9e6; }}
     .macro-panel {{
       display: grid; gap: 10px; margin: 16px 0 24px; padding: 16px;
       border: 1px solid rgba(94,234,212,.2); border-radius: 12px;
@@ -1174,6 +1419,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     }}
     .macro-label {{ color: #5eead4; font-size: 13px; font-weight: 600; }}
     .macro-value {{ color: rgba(255,255,255,.9); }}
+    .macro-value.is-stack {{ display: grid; gap: 5px; }}
+    .macro-plain {{
+      margin: 0; color: #bfe9e6; font-size: 12.5px; line-height: 1.55;
+    }}
     .macro-gap {{
       margin-top: 4px; padding: 8px 12px; border-left: 3px solid #fbbf24;
       border-radius: 4px; background: rgba(251,191,36,.08);
@@ -1269,6 +1518,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     }}
     .node-summary-quote {{
       color: #e2e8f0; font-size: 14px; font-weight: 500; padding-bottom: 4px;
+    }}
+    .plain-explainer {{
+      padding: 8px 10px; border-left: 3px solid #5eead4; border-radius: 6px;
+      background: rgba(94,234,212,.08); color: #dff8f6;
+      font-size: 13px; line-height: 1.6;
     }}
     .detail-row {{
       display: grid; grid-template-columns: 76px minmax(0, 1fr);
@@ -1431,10 +1685,16 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .deep-heading h2, .history-section h2, .history-index h2 {{ margin: 0; font-size: 18px; }}
     .deep-report {{ margin-top: 10px; border-radius: 9px; background: var(--high-bg); }}
     .deep-report summary {{
-      display: flex; justify-content: space-between; gap: 10px; padding: 11px 12px;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start; gap: 10px; padding: 11px 12px;
       cursor: pointer; font-weight: 700; list-style: none;
     }}
     .deep-report summary::-webkit-details-marker {{ display: none; }}
+    .deep-summary-main {{ display: grid; gap: 4px; min-width: 0; }}
+    .deep-summary-title {{ color: var(--text); line-height: 1.45; }}
+    .deep-quick-take {{
+      color: var(--muted); font-size: 12.5px; font-weight: 500; line-height: 1.55;
+    }}
     .deep-report-body {{ padding: 0 12px 12px; }}
     .deep-report-body section {{ margin-top: 12px; }}
     .deep-report-body h4 {{ margin: 0 0 4px; color: var(--accent); font-size: 13px; }}
@@ -1550,7 +1810,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       </div>
       <h1 id="pageTitle">{share_title}</h1>
       <p class="meta">
-        <span id="metaCount">今天先看 {len(focus_items)} 条 · 共 {total_items} 条</span>
+        <span id="metaCount">今天先看 {static_signal_count or len(focus_items)} {"个信号" if static_signal_count else "条"} · 共 {total_items} 条</span>
         <span id="progressText" hidden>已读 0/0</span>
       </p>
       <button type="button" class="install-btn" id="installBtn" hidden>安装到桌面</button>
@@ -1572,6 +1832,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
     </div>
 
+    <div id="signalMount">{static_top_events}
+    </div>
     <div id="industryMount">{static_industry}
     </div>
     <div id="focusMount">{static_focus}
@@ -1843,6 +2105,32 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}
       }}
 
+      const plainSentence = (value) => {{
+        if (isPlaceholderValue(value)) return "";
+        let text = String(value).replace(/\\s+/g, " ").trim();
+        text = text.replace(/^简单说[:：]\\s*/, "");
+        if (!text) return "";
+        if (!/[。！？]$/.test(text)) text += "。";
+        return `简单说：${{text}}`;
+      }};
+      const macroPlainText = (macro, key) => {{
+        const explicit = plainSentence(macro[`${{key}}_plain`]);
+        if (explicit) return explicit;
+        if (isPlaceholderValue(macro[key])) return "";
+        const fallbacks = {{
+          profit_pool: "先看哪一环最难替代、最接近关键资源，利润通常会留在那里。",
+          key_kpi: "这些指标像体温计，用来判断行业是在变热，还是只是新闻看起来热闹。"
+        }};
+        return plainSentence(fallbacks[key] || "");
+      }};
+      const nodePlainExplanation = (node) => {{
+        for (const key of ["plain_explanation", "plain_language", "simple_explanation"]) {{
+          const plain = plainSentence(node[key]);
+          if (plain) return plain;
+        }}
+        return plainSentence(node.summary);
+      }};
+
       function renderResearchIndustry(chain) {{
         const macro = chain.macro_overview || {{}};
         const takeaway = chain.cognitive_takeaway || {{}};
@@ -1874,17 +2162,21 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
               catalystLabel = "技术验证/远期催化";
               catalystText = catalystRaw.replace("【技术验证/远期催化】", "").trim();
             }}
-            const businessEvidence = node.business_evidence || "本次素材未说明企业真实业务关系";
+            const plainExplanation = nodePlainExplanation(node);
+            const businessEvidence = isPlaceholderValue(node.business_evidence)
+              ? ""
+              : node.business_evidence;
             const businessLinks = renderEvidenceLinks(node.evidence_urls || []);
             return `
               <details class="industry-node research-node node-item"${{isFirst ? " open" : ""}}>
                 <summary><span class="node-title-wrap"><span class="stage-badge">${{esc(stage.stage_name)}}</span><span class="node-name">${{esc(node.node_title)}}</span></span><span class="node-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="node-body">
                   <div class="node-summary-quote">${{esc(node.summary)}}</div>
+                  ${{plainExplanation ? `<div class="plain-explainer">${{esc(plainExplanation)}}</div>` : ""}}
                   <div class="detail-row"><span class="detail-label">商业与财务</span><span class="detail-text">${{esc(node.business_model)}}</span></div>
                   <div class="detail-row"><span class="detail-label is-moat">壁垒议价权</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>
                   <div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">${{esc(node.representative_players)}}</span></div>
-                  <div class="detail-row"><span class="detail-label">业务依据</span><span class="detail-text">${{esc(businessEvidence)}}${{businessLinks}}</span></div>
+                  ${{businessEvidence ? `<div class="detail-row"><span class="detail-label">业务依据</span><span class="detail-text">${{esc(businessEvidence)}}${{businessLinks}}</span></div>` : ""}}
                   <div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>
                 </div>
               </details>`;
@@ -1895,16 +2187,23 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           </section>`;
         }}).join("");
 
+        const profitPlain = macroPlainText(macro, "profit_pool");
+        const kpiPlain = macroPlainText(macro, "key_kpi");
         return `
           <section class="industry-card research-card chain-container" aria-label="每日产业链投研笔记">
             <p class="industry-kicker">每日产业链投研笔记 · 看利润如何分配</p>
             <h2>${{esc(chain.chain_name)}}</h2>
             ${{newsTitle ? `<p class="news-title">${{esc(newsTitle)}}</p>` : ""}}
             ${{sourceLink}}
+            <div class="plain-glossary" aria-label="关键名词白话解释">
+              <span><b>利润池</b>：这个环节能拿走最多利润</span>
+              <span><b>议价权</b>：谁更有资格跟对方谈条件、提价</span>
+              <span><b>实质订单驱动</b>：已经有真实订单在推动，不只是概念</span>
+            </div>
             <div class="macro-panel">
               <div class="macro-row"><span class="macro-label">产业链定性</span><span class="macro-value">${{esc(macro.nature)}}</span></div>
-              <div class="macro-row"><span class="macro-label">利润池分布</span><span class="macro-value">${{esc(macro.profit_pool)}}</span></div>
-              <div class="macro-row"><span class="macro-label">核心跟踪指标</span><span class="macro-value">${{esc(macro.key_kpi)}}</span></div>
+              ${{isPlaceholderValue(macro.profit_pool) ? "" : `<div class="macro-row"><span class="macro-label">利润池分布</span><div class="macro-value is-stack">${{esc(macro.profit_pool)}}${{profitPlain ? `<p class="macro-plain">${{esc(profitPlain)}}</p>` : ""}}</div></div>`}}
+              ${{isPlaceholderValue(macro.key_kpi) ? "" : `<div class="macro-row"><span class="macro-label">核心跟踪指标</span><div class="macro-value is-stack">${{esc(macro.key_kpi)}}${{kpiPlain ? `<p class="macro-plain">${{esc(kpiPlain)}}</p>` : ""}}</div></div>`}}
               <div class="macro-gap spoiler-box" data-spoiler-key="expectation-gap" tabindex="0" role="button" aria-expanded="false" title="先在脑中推演 10 秒，再点击核对答案">
                 <div class="spoiler-mask">🤔 停 10 秒想一下市场预期差 · 点击揭晓</div>
                 <div class="macro-row spoiler-content"><span class="macro-label">市场预期差</span><span class="macro-value">${{esc(macro.expectation_gap)}}</span></div>
@@ -2188,6 +2487,49 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         return deepNestedDisplay(value);
       }};
 
+      const deepQuickTake = (report) => {{
+        for (const key of ["independent_judgment", "core_logic", "event_explanation"]) {{
+          if (isPlaceholderValue(report[key])) continue;
+          const text = String(report[key]).replace(/\\s+/g, " ").trim();
+          const first = text.match(/^.*?[。！？]/)?.[0] || text;
+          return first.length > 96 ? `${{first.slice(0, 95).replace(/[，、；：,;:\\s]+$/, "")}}…` : first;
+        }}
+        return "";
+      }};
+
+      const renderTopEvents = (data) => {{
+        const events = Array.isArray(data.top_events) ? data.top_events.slice(0, 5) : [];
+        if (!events.length) return "";
+        const allItems = data.news_items && data.news_items.length
+          ? data.news_items
+          : (data.sections || []).flatMap((section) => section.items || []);
+        const tagClasses = {{"实质落地": "is-landed", "博弈升温": "is-rising", "情绪嘴炮": "is-talk"}};
+        const fields = [["新变化", "delta"], ["利益账", "impact"], ["猫腻/盲区", "blindspot"], ["接下来盯", "watch_next"]];
+        const cards = events.map((event, index) => {{
+          const tag = String(event.signal_tag || "");
+          if (!event.event_title || !tagClasses[tag]) return "";
+          const sourceLinks = (event.source_ids || []).map((sourceId) => {{
+            const source = allItems[Number(sourceId) - 1];
+            if (!source) return "";
+            const url = source.source_url || source.url || "";
+            const label = `#${{sourceId}} ${{source.source_name || "原文"}}`;
+            return url
+              ? `<a href="${{esc(url)}}" target="_blank" rel="noopener noreferrer">${{esc(label)}}</a>`
+              : `<span>${{esc(label)}}</span>`;
+          }}).join("");
+          const fieldHTML = fields.map(([label, key]) =>
+            isPlaceholderValue(event[key]) ? "" :
+              `<div class="signal-field"><span>${{label}}</span><p>${{esc(event[key])}}</p></div>`
+          ).join("");
+          return `<article class="signal-card ${{tagClasses[tag]}}"><div class="signal-card-head"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span><span class="signal-tag">${{esc(tag)}}</span></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><div class="signal-sources">${{sourceLinks}}</div></article>`;
+        }}).join("");
+        if (!cards) return "";
+        const folded = (data.folded_ids || []).length
+          ? `<span>其余 ${{data.folded_ids.length}} 条已放在完整列表中</span>`
+          : "";
+        return `<section class="signal-section" aria-label="今日 Top 5 信号"><div class="signal-heading"><div><h2>今日 Top 5 信号</h2><p>先看变化，再决定是否深挖</p></div>${{folded}}</div><div class="signal-grid">${{cards}}</div></section>`;
+      }};
+
       function renderDeepReports(data) {{
         const reports = data.deep_reports || [];
         if (!reports.length) return "";
@@ -2220,7 +2562,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const source = report.source_url
             ? `<a class="src-link" href="${{esc(report.source_url)}}" target="_blank" rel="noopener noreferrer">查看${{esc(report.source_name || "原文")}}原文 ↗</a>`
             : "";
-          return `<details class="deep-report"><summary><span>${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{body}}${{source}}</div></details>`;
+          const quickTake = deepQuickTake(report);
+          return `<details class="deep-report"><summary><span class="deep-summary-main"><span class="deep-summary-title">${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span>${{quickTake ? `<span class="deep-quick-take">${{esc(quickTake)}}</span>` : ""}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{body}}${{source}}</div></details>`;
         }}).join("");
         return `<section class="deep-section" aria-label="重点深度分析"><div class="deep-heading"><h2>重点深度分析</h2><span>${{reports.length}} 份</span></div>${{cards}}</section>`;
       }}
@@ -2266,8 +2609,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const allItems = sections.flatMap((s) => s.items || []);
         const focusItems = data.focus_items?.length ? data.focus_items : allItems.slice(0, 5);
         document.getElementById("metaCount").textContent =
-          `今天先看 ${{focusItems.length}} 条 · 共 ${{total}} 条`;
+          data.top_events?.length
+            ? `今天先看 ${{data.top_events.length}} 个信号 · 共 ${{total}} 条`
+            : `今天先看 ${{focusItems.length}} 条 · 共 ${{total}} 条`;
         document.getElementById("fullCount").textContent = `${{total}} 条`;
+        document.getElementById("signalMount").innerHTML = renderTopEvents(data);
         document.getElementById("industryMount").innerHTML = renderIndustry(data.industry_chain);
         document.getElementById("deepReportsMount").innerHTML = renderDeepReports(data);
         const historyHTML = renderHistory(data);
@@ -2286,7 +2632,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                   <span class="focus-rank">0${{i + 1}} · ${{i < 3 ? "重点" : "跟进"}}</span>
                   <h3>${{esc(it.title)}}</h3>
                   <p>${{esc(it.summary)}}</p>
-                  ${{it.impact ? `<p><strong>看点：</strong>${{esc(it.impact)}}</p>` : ""}}
+                  ${{it.impact && !isPlaceholderValue(it.impact) ? `<p><strong>为什么值得看：</strong>${{esc(it.impact)}}</p>` : ""}}
                   <a class="src-link" href="${{esc(it.url || it.source_url || "")}}" rel="noopener noreferrer"
                      target="_blank">查看${{esc(it.source_name)}}原文 ↗</a>
                 </article>
@@ -2320,7 +2666,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                   ${{sourceEvidenceLinks(it)}}
                   <p class="summary">${{esc(it.summary)}}</p>
                   ${{it.background ? `<p class="news-background"><b>背景</b> ${{esc(it.background)}}</p>` : ""}}
-                  ${{it.impact ? `<p class="impact"><strong>看点：</strong>${{esc(it.impact)}}</p>` : ""}}
+                  ${{it.impact && !isPlaceholderValue(it.impact) ? `<p class="impact"><strong>为什么值得看：</strong>${{esc(it.impact)}}</p>` : ""}}
                   ${{it.scores ? `<div class="score-grid">${{Object.entries(SCORE_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}
                   ${{it.quality_scores ? `<div class="score-grid quality-grid">${{Object.entries(QUALITY_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.quality_scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}
                   ${{it.score_rationale ? `<p class="score-rationale"><b>评分依据</b> ${{esc(it.score_rationale)}}</p>` : ""}}
@@ -2351,7 +2697,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             const tag = it.importance === "high" ? "【焦点】" : "";
             lines.push(`${{String(i + 1).padStart(2, "0")}}. ${{tag}}${{it.title}}`);
             lines.push(`    ${{it.summary}}`);
-            if (it.impact) lines.push(`    看点：${{it.impact}}`);
+            if (it.impact) lines.push(`    为什么值得看：${{it.impact}}`);
             lines.push(`    来源：${{it.source_name}} (${{it.url}})`);
           }});
           lines.push("");
