@@ -1,0 +1,29 @@
+name: Trigger Daily Brief
+
+on:
+  schedule:
+    - cron: '45 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  trigger-daily-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 生成新提交并启动日报
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          git switch -C main origin/main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: prepare daily brief build $(TZ=Asia/Shanghai date +%F-%H%M)"
+          git push origin HEAD:main
+          gh workflow run daily-brief.yml --ref main -f repair_attempt=0
