@@ -1,11 +1,14 @@
 name: Daily Hotspot Brief
 
 on:
-  # 每天 UTC 23:45 运行（北京时间 07:45，避开整点排队，确保 08:00 前可看）
-  schedule:
-    - cron: '45 23 * * *'
   # 支持在手机上随时手动点 "Run workflow" 立即更新
   workflow_dispatch:
+    inputs:
+      repair_attempt:
+        description: "内部修复次数，手动运行时保持 0"
+        required: false
+        default: "0"
+        type: string
 
 permissions:
   contents: read
@@ -88,17 +91,9 @@ jobs:
         with:
           path: './dist'
 
-      - name: 9. 生成唯一 Pages 构建版本
-        id: pages_version
-        run: |
-          build_sha=$(printf '%s-%s-%s' '${{ github.sha }}' '${{ github.run_id }}' '${{ github.run_attempt }}' | sha1sum | awk '{print $1}')
-          echo "sha=$build_sha" >> "$GITHUB_OUTPUT"
-
-      - name: 10. 部署到 GitHub Pages
+      - name: 9. 部署到 GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-        env:
-          GITHUB_SHA: ${{ steps.pages_version.outputs.sha }}
 
   verify-published:
     needs: build-and-deploy
@@ -130,25 +125,36 @@ jobs:
     needs:
       - build-and-deploy
       - verify-published
-    if: failure() && github.run_attempt < 3
+    if: failure() && github.event.inputs.repair_attempt != '2'
     runs-on: ubuntu-latest
     permissions:
+      contents: write
       actions: write
     steps:
-      - name: 自动重试失败任务
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 生成新提交并重新运行
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api --method POST \
-            -H "Accept: application/vnd.github+json" \
-            "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/rerun"
+          current_attempt="${{ github.event.inputs.repair_attempt }}"
+          current_attempt="${current_attempt:-0}"
+          next_attempt=$((current_attempt + 1))
+          git fetch origin main
+          git switch -C main origin/main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: retry daily brief build attempt $next_attempt"
+          git push origin HEAD:main
+          gh workflow run daily-brief.yml --ref main -f repair_attempt="$next_attempt"
 
   failure-notice:
     needs:
       - build-and-deploy
       - verify-published
       - retry-failed-deployment
-    if: always() && github.run_attempt >= 3 && (needs.build-and-deploy.result == 'failure' || needs.verify-published.result == 'failure')
+    if: always() && github.event.inputs.repair_attempt == '2' && (needs.build-and-deploy.result == 'failure' || needs.verify-published.result == 'failure')
     runs-on: ubuntu-latest
     permissions:
       issues: write
