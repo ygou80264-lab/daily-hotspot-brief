@@ -23,9 +23,12 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      expected_date: ${{ steps.expected.outputs.date }}
+      page_url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
       actions: read
@@ -44,7 +47,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           if [ -n "$DEEPSEEK_API_KEY" ]; then
-            python fetch_and_summarize.py -o brief.json
+            python fetch_and_summarize.py -o brief.json --history-dir history
           else
             echo "未配置 DEEPSEEK_API_KEY，跳过抓取，将使用示例数据渲染测试页。"
           fi
@@ -53,27 +56,80 @@ jobs:
         run: |
           mkdir -p dist
           if [ -f "brief.json" ]; then
-            python generate_brief.py -i brief.json -o dist/index.html --json-out dist/latest.json --verify-https
+            python generate_brief.py -i brief.json -o dist/index.html --json-out dist/latest.json --history-dir history --history-out dist/history --verify-https
           else
-            python generate_brief.py -o dist/index.html --json-out dist/latest.json
+            python generate_brief.py -o dist/index.html --json-out dist/latest.json --history-dir history --history-out dist/history
           fi
 
-      - name: 5. 配置 GitHub Pages
+      - name: 5. 记录本期数据日期
+        id: expected
+        run: |
+          expected_date=$(python -c 'import json; print(json.load(open("dist/latest.json", encoding="utf-8"))["date"])')
+          echo "date=$expected_date" >> "$GITHUB_OUTPUT"
+
+      - name: 6. 保存历史数据
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: archive daily intelligence [skip ci]"
+            git push
+          fi
+
+      - name: 7. 配置 GitHub Pages
         uses: actions/configure-pages@v6
         with:
           enablement: true
 
-      - name: 6. 打包 Pages 静态产物
+      - name: 8. 打包 Pages 静态产物
         uses: actions/upload-pages-artifact@v5
         with:
           path: './dist'
 
-      - name: 7. 部署到 GitHub Pages
+      - name: 9. 生成唯一 Pages 构建版本
+        id: pages_version
+        run: |
+          build_sha=$(printf '%s-%s-%s' '${{ github.sha }}' '${{ github.run_id }}' '${{ github.run_attempt }}' | sha1sum | awk '{print $1}')
+          echo "sha=$build_sha" >> "$GITHUB_OUTPUT"
+
+      - name: 10. 部署到 GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        env:
+          GITHUB_SHA: ${{ steps.pages_version.outputs.sha }}
+
+  verify-published:
+    needs: build-and-deploy
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: 核对线上 latest.json 日期
+        env:
+          EXPECTED_DATE: ${{ needs.build-and-deploy.outputs.expected_date }}
+          PAGE_URL: ${{ needs.build-and-deploy.outputs.page_url }}
+        run: |
+          base_url="${PAGE_URL%/}"
+          live_url="${base_url}/latest.json"
+          for attempt in 1 2 3 4 5 6; do
+            body=$(curl -fsSL --max-time 20 \
+              -H 'Cache-Control: no-cache' \
+              "${live_url}?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}" || true)
+            actual=$(printf '%s' "$body" | python -c 'import json,sys; print(json.load(sys.stdin).get("date", ""))' 2>/dev/null || true)
+            echo "线上日期核验 attempt=$attempt expected=$EXPECTED_DATE actual=$actual"
+            if [ "$actual" = "$EXPECTED_DATE" ]; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::线上 latest.json 仍不是本期日期，需要重新部署"
+          exit 1
 
   retry-failed-deployment:
-    needs: build-and-deploy
+    needs:
+      - build-and-deploy
+      - verify-published
     if: failure() && github.run_attempt < 3
     runs-on: ubuntu-latest
     permissions:
@@ -85,13 +141,14 @@ jobs:
         run: |
           gh api --method POST \
             -H "Accept: application/vnd.github+json" \
-            "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/rerun-failed-jobs"
+            "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/rerun"
 
   failure-notice:
     needs:
       - build-and-deploy
+      - verify-published
       - retry-failed-deployment
-    if: always() && needs.build-and-deploy.result == 'failure' && github.run_attempt >= 3
+    if: always() && github.run_attempt >= 3 && (needs.build-and-deploy.result == 'failure' || needs.verify-published.result == 'failure')
     runs-on: ubuntu-latest
     permissions:
       issues: write
