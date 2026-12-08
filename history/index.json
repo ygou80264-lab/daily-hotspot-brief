@@ -5,10 +5,13 @@
       "news_count": 25,
       "deep_report_count": 4,
       "categories": [
-        "business_industry",
+        "energy",
         "finance",
+        "health_education",
+        "macro",
         "politics_policy",
         "society",
+        "space_defense",
         "tech_ai",
         "world"
       ]
