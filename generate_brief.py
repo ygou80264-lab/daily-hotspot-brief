@@ -377,10 +377,10 @@ def render_static_top_events(data: dict) -> str:
                 f'<span>#{source_index + 1} {escape(str(source_name), quote=True)}</span>'
             )
         fields = (
-            ("新变化", "delta"),
-            ("利益账", "impact"),
-            ("猫腻/盲区", "blindspot"),
-            ("接下来盯", "watch_next"),
+            ("发生了什么", "delta"),
+            ("为什么会发生", "why_it_happened"),
+            ("和普通人有什么关系", "impact"),
+            ("接下来看什么", "watch_next"),
         )
         field_html = "".join(
             f'<div class="signal-field"><span>{label}</span>'
@@ -393,11 +393,15 @@ def render_static_top_events(data: dict) -> str:
             <article class="signal-card {tag_classes[tag]}">
               <div class="signal-card-head">
                 <span class="signal-index">{index:02d}</span>
-                <span class="signal-tag">{escape(tag, quote=True)}</span>
               </div>
               <h3>{escape(str(title), quote=True)}</h3>
               <div class="signal-fields">{field_html}</div>
-              <div class="signal-sources">{''.join(source_links)}</div>
+              <details class="signal-detail">
+                <summary>判断依据与盲区</summary>
+                <p><b>信号类型</b>{escape(tag, quote=True)}</p>
+                {f'<p><b>报道盲区</b>{escape(str(event.get("blindspot")), quote=True)}</p>' if not _is_placeholder_content(event.get("blindspot")) else ""}
+                <div class="signal-sources">{''.join(source_links)}</div>
+              </details>
             </article>"""
         )
     if not cards:
@@ -415,6 +419,16 @@ def render_static_top_events(data: dict) -> str:
         </div>
         <div class="signal-grid">{''.join(cards)}</div>
       </section>"""
+
+
+def wrap_advanced_section(title: str, body: str) -> str:
+    if not body:
+        return ""
+    return f"""
+      <details class="advanced-section">
+        <summary>{escape(title, quote=True)}</summary>
+        <div class="advanced-body">{body}</div>
+      </details>"""
 
 
 def render_static_focus(focus_items: list[dict]) -> str:
@@ -1192,9 +1206,19 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     total_items = sum(len(section.get("items", [])) for section in sections)
     static_signal_count = len(data.get("top_events", []))
     static_top_events = render_static_top_events(data)
-    static_focus = render_static_focus(focus_items)
-    static_industry = render_static_industry(data.get("industry_chain"))
-    static_deep_reports = render_static_deep_reports(data)
+    static_focus = (
+        ""
+        if static_signal_count
+        else render_static_focus(focus_items)
+    )
+    static_industry = wrap_advanced_section(
+        "展开看产业链与上下游",
+        render_static_industry(data.get("industry_chain")),
+    )
+    static_deep_reports = wrap_advanced_section(
+        "展开看深度分析",
+        render_static_deep_reports(data),
+    )
     static_history_followups = render_history_followups(data)
     static_history_index = render_history_index(data)
     category_buttons = "".join(
@@ -1382,6 +1406,17 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       color: var(--accent); font-size: 10.5px; text-decoration: none;
     }}
     .signal-sources a {{ border-bottom: 1px dotted currentColor; }}
+    .signal-detail {{
+      margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border);
+    }}
+    .signal-detail summary {{
+      cursor: pointer; color: var(--muted); font-size: 11.5px;
+      font-weight: 600; list-style-position: inside;
+    }}
+    .signal-detail p {{
+      margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55;
+    }}
+    .signal-detail p b {{ margin-right: 7px; color: var(--text); }}
     .industry-card {{
       margin-bottom: 18px; padding: 16px; border-radius: 12px;
       background: #123a42; color: #fff;
@@ -1602,6 +1637,16 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       color: #bfe9e6; text-decoration: none; background: rgba(255,255,255,.04);
     }}
     .industry-sources a:hover {{ border-color: rgba(191,233,230,.65); }}
+    .advanced-section {{
+      margin: 18px 0; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card);
+    }}
+    .advanced-section > summary {{
+      cursor: pointer; padding: 12px 14px; color: var(--accent);
+      font-size: 14px; font-weight: 700; list-style-position: inside;
+    }}
+    .advanced-section[open] > summary {{ border-bottom: 1px solid var(--border); }}
+    .advanced-body {{ padding: 12px; }}
     .full-brief {{ margin: 18px 0 0; }}
     .full-brief > summary {{
       cursor: pointer; padding: 12px 14px; border: 1px solid var(--border);
@@ -2504,7 +2549,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           ? data.news_items
           : (data.sections || []).flatMap((section) => section.items || []);
         const tagClasses = {{"实质落地": "is-landed", "博弈升温": "is-rising", "情绪嘴炮": "is-talk"}};
-        const fields = [["新变化", "delta"], ["利益账", "impact"], ["猫腻/盲区", "blindspot"], ["接下来盯", "watch_next"]];
+        const fields = [
+          ["发生了什么", "delta"],
+          ["为什么会发生", "why_it_happened"],
+          ["和普通人有什么关系", "impact"],
+          ["接下来看什么", "watch_next"]
+        ];
         const cards = events.map((event, index) => {{
           const tag = String(event.signal_tag || "");
           if (!event.event_title || !tagClasses[tag]) return "";
@@ -2521,7 +2571,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             isPlaceholderValue(event[key]) ? "" :
               `<div class="signal-field"><span>${{label}}</span><p>${{esc(event[key])}}</p></div>`
           ).join("");
-          return `<article class="signal-card ${{tagClasses[tag]}}"><div class="signal-card-head"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span><span class="signal-tag">${{esc(tag)}}</span></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><div class="signal-sources">${{sourceLinks}}</div></article>`;
+          const blindspot = isPlaceholderValue(event.blindspot)
+            ? ""
+            : `<p><b>报道盲区</b>${{esc(event.blindspot)}}</p>`;
+          return `<article class="signal-card ${{tagClasses[tag]}}"><div class="signal-card-head"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><details class="signal-detail"><summary>判断依据与盲区</summary><p><b>信号类型</b>${{esc(tag)}}</p>${{blindspot}}<div class="signal-sources">${{sourceLinks}}</div></details></article>`;
         }}).join("");
         if (!cards) return "";
         const folded = (data.folded_ids || []).length
@@ -2529,6 +2582,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           : "";
         return `<section class="signal-section" aria-label="今日 Top 5 信号"><div class="signal-heading"><div><h2>今日 Top 5 信号</h2><p>先看变化，再决定是否深挖</p></div>${{folded}}</div><div class="signal-grid">${{cards}}</div></section>`;
       }};
+
+      const wrapAdvanced = (title, body) => body
+        ? `<details class="advanced-section"><summary>${{esc(title)}}</summary><div class="advanced-body">${{body}}</div></details>`
+        : "";
 
       function renderDeepReports(data) {{
         const reports = data.deep_reports || [];
@@ -2614,8 +2671,14 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             : `今天先看 ${{focusItems.length}} 条 · 共 ${{total}} 条`;
         document.getElementById("fullCount").textContent = `${{total}} 条`;
         document.getElementById("signalMount").innerHTML = renderTopEvents(data);
-        document.getElementById("industryMount").innerHTML = renderIndustry(data.industry_chain);
-        document.getElementById("deepReportsMount").innerHTML = renderDeepReports(data);
+        document.getElementById("industryMount").innerHTML = wrapAdvanced(
+          "展开看产业链与上下游",
+          renderIndustry(data.industry_chain)
+        );
+        document.getElementById("deepReportsMount").innerHTML = wrapAdvanced(
+          "展开看深度分析",
+          renderDeepReports(data)
+        );
         const historyHTML = renderHistory(data);
         document.getElementById("historyFollowupsMount").innerHTML = historyHTML;
         document.getElementById("historyIndexMount").innerHTML = "";
@@ -2623,7 +2686,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         syncSpoilers();
         syncCognitiveTagUI();
 
-        document.getElementById("focusMount").innerHTML = focusItems.length ? `
+        document.getElementById("focusMount").innerHTML = data.top_events?.length ? "" : (focusItems.length ? `
           <section class="focus-card" aria-label="今日优先阅读">
             <div class="focus-label">先看这 ${{focusItems.length}} 条 · 其余新闻已折叠</div>
             <div class="focus-list">
@@ -2638,7 +2701,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                 </article>
               `).join("")}}
             </div>
-          </section>` : "";
+          </section>` : "");
 
         document.getElementById("navMount").innerHTML =
           `<button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部</button>` +
