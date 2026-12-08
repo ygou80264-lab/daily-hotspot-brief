@@ -1013,6 +1013,89 @@ def _deep_quick_take(report: dict) -> str:
     return ""
 
 
+def _chain_lesson_flow(chain: dict) -> str:
+    stages_data = chain.get("stages")
+    if not isinstance(stages_data, list) or not stages_data:
+        stages_data = [
+            {
+                "stage_name": node.get("stage", ""),
+                "nodes": [node],
+            }
+            for node in chain.get("core_nodes", [])
+        ]
+    parts = []
+    for stage in stages_data:
+        nodes = stage.get("nodes", [])
+        if not nodes:
+            continue
+        node_title = nodes[0].get("node_title") or nodes[0].get("name")
+        stage_name = stage.get("stage_name") or stage.get("stage") or "环节"
+        if node_title:
+            parts.append(f"{stage_name} {node_title}")
+    return " → ".join(parts)
+
+
+def render_chain_lesson(chain: dict | None) -> str:
+    if not isinstance(chain, dict) or not chain:
+        return ""
+    chain_name = chain.get("chain_name") or chain.get("title")
+    if _is_placeholder_content(chain_name):
+        return ""
+    mode = str(chain.get("knowledge_mode", "")).strip()
+    mode_label = (
+        '<span class="chain-lesson-mode">背景知识课</span>'
+        if mode == "background" else ""
+    )
+    background_note = (
+        f'<p class="chain-lesson-note">{escape(str(chain.get("background_note", "")), quote=True)}</p>'
+        if mode == "background"
+        and not _is_placeholder_content(chain.get("background_note"))
+        else ""
+    )
+    trigger = chain.get("trigger_explanation")
+    if _is_placeholder_content(trigger):
+        trigger = chain.get("news_title")
+    flow = _chain_lesson_flow(chain)
+    focus = chain.get("learning_focus")
+    if _is_placeholder_content(focus):
+        focus = chain.get("cognitive_takeaway", {}).get("insight")
+    self_test = chain.get("self_test_question")
+
+    blocks = []
+    if not _is_placeholder_content(trigger):
+        blocks.append(
+            '<div class="chain-lesson-row"><b>今天为什么学这条链</b>'
+            f'<p>{escape(str(trigger), quote=True)}</p></div>'
+        )
+    if flow:
+        blocks.append(
+            '<div class="chain-lesson-row"><b>一条链条</b>'
+            f'<p>{escape(flow, quote=True)}</p></div>'
+        )
+    if not _is_placeholder_content(focus):
+        blocks.append(
+            '<div class="chain-lesson-row"><b>今天只学一个关系</b>'
+            f'<p>{escape(str(focus), quote=True)}</p></div>'
+        )
+    if not _is_placeholder_content(self_test):
+        blocks.append(
+            '<div class="chain-lesson-row is-test"><b>自测</b>'
+            f'<p>{escape(str(self_test), quote=True)}</p></div>'
+        )
+    if not blocks:
+        return ""
+    return f"""
+      <section class="chain-lesson" aria-label="今日产业链小课">
+        <div class="chain-lesson-head">
+          <span class="chain-lesson-kicker">今日产业链小课</span>
+          {mode_label}
+        </div>
+        <h2>{escape(str(chain_name), quote=True)}</h2>
+        {background_note}
+        <div class="chain-lesson-body">{''.join(blocks)}</div>
+      </section>"""
+
+
 def render_research_industry(chain: dict) -> str:
     stages_data = chain.get("stages")
     if not isinstance(stages_data, list) or not stages_data:
@@ -1211,8 +1294,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         if static_signal_count
         else render_static_focus(focus_items)
     )
+    static_chain_lesson = render_chain_lesson(data.get("industry_chain"))
     static_industry = wrap_advanced_section(
-        "展开看产业链与上下游",
+        "展开看完整上下游与利润分配",
         render_static_industry(data.get("industry_chain")),
     )
     static_deep_reports = wrap_advanced_section(
@@ -1417,6 +1501,42 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55;
     }}
     .signal-detail p b {{ margin-right: 7px; color: var(--text); }}
+    .chain-lesson {{
+      margin: 18px 0; padding: 15px 16px; border-radius: 12px;
+      border: 1px solid rgba(94,234,212,.28);
+      background: linear-gradient(135deg, rgba(18,58,66,.96), rgba(15,45,55,.96));
+      color: #fff;
+    }}
+    .chain-lesson-head {{
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 6px;
+    }}
+    .chain-lesson-kicker {{
+      color: #5eead4; font-size: 12px; font-weight: 750;
+    }}
+    .chain-lesson-mode {{
+      padding: 2px 7px; border-radius: 999px; color: #fbbf24;
+      background: rgba(251,191,36,.12); font-size: 10.5px; font-weight: 700;
+    }}
+    .chain-lesson h2 {{ margin: 0 0 8px; color: #fff; font-size: 19px; }}
+    .chain-lesson-note {{
+      margin: 0 0 9px; color: #fbbf24; font-size: 11.5px;
+    }}
+    .chain-lesson-body {{ display: grid; gap: 8px; }}
+    .chain-lesson-row {{
+      padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.055);
+    }}
+    .chain-lesson-row b {{
+      display: block; margin-bottom: 3px; color: #9ed3d2;
+      font-size: 11px; font-weight: 700;
+    }}
+    .chain-lesson-row p {{
+      margin: 0; color: rgba(255,255,255,.9); font-size: 13px; line-height: 1.6;
+      overflow-wrap: anywhere;
+    }}
+    .chain-lesson-row.is-test {{
+      border-left: 3px solid #fbbf24; background: rgba(251,191,36,.08);
+    }}
     .industry-card {{
       margin-bottom: 18px; padding: 16px; border-radius: 12px;
       background: #123a42; color: #fff;
@@ -1879,7 +1999,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
     <div id="signalMount">{static_top_events}
     </div>
-    <div id="industryMount">{static_industry}
+    <div id="industryMount">{static_chain_lesson}{static_industry}
     </div>
     <div id="focusMount">{static_focus}
     </div>
@@ -2264,6 +2384,45 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             </div>
           </section>`;
       }}
+
+      const chainLessonFlow = (chain) => {{
+        const stages = Array.isArray(chain.stages) && chain.stages.length
+          ? chain.stages
+          : (chain.core_nodes || []).map((node) => ({{stage_name: node.stage, nodes: [node]}}));
+        return stages.map((stage) => {{
+          const node = (stage.nodes || [])[0];
+          if (!node) return "";
+          return `${{stage.stage_name || stage.stage || "环节"}} ${{node.node_title || node.name || ""}}`.trim();
+        }}).filter(Boolean).join(" → ");
+      }};
+
+      const renderChainLesson = (chain) => {{
+        if (!chain || isPlaceholderValue(chain.chain_name || chain.title)) return "";
+        const trigger = !isPlaceholderValue(chain.trigger_explanation)
+          ? chain.trigger_explanation
+          : chain.news_title;
+        const flow = chainLessonFlow(chain);
+        const focus = !isPlaceholderValue(chain.learning_focus)
+          ? chain.learning_focus
+          : (chain.cognitive_takeaway?.insight || "");
+        const blocks = [
+          !isPlaceholderValue(trigger)
+            ? `<div class="chain-lesson-row"><b>今天为什么学这条链</b><p>${{esc(trigger)}}</p></div>`
+            : "",
+          flow
+            ? `<div class="chain-lesson-row"><b>一条链条</b><p>${{esc(flow)}}</p></div>`
+            : "",
+          !isPlaceholderValue(focus)
+            ? `<div class="chain-lesson-row"><b>今天只学一个关系</b><p>${{esc(focus)}}</p></div>`
+            : "",
+          !isPlaceholderValue(chain.self_test_question)
+            ? `<div class="chain-lesson-row is-test"><b>自测</b><p>${{esc(chain.self_test_question)}}</p></div>`
+            : ""
+        ].filter(Boolean);
+        if (!blocks.length) return "";
+        const background = chain.knowledge_mode === "background";
+        return `<section class="chain-lesson" aria-label="今日产业链小课"><div class="chain-lesson-head"><span class="chain-lesson-kicker">今日产业链小课</span>${{background ? '<span class="chain-lesson-mode">背景知识课</span>' : ""}}</div><h2>${{esc(chain.chain_name || chain.title)}}</h2>${{background && !isPlaceholderValue(chain.background_note) ? `<p class="chain-lesson-note">${{esc(chain.background_note)}}</p>` : ""}}<div class="chain-lesson-body">${{blocks.join("")}}</div></section>`;
+      }};
 
       function renderIndustry(chain) {{
         if (!chain) return "";
@@ -2671,10 +2830,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             : `今天先看 ${{focusItems.length}} 条 · 共 ${{total}} 条`;
         document.getElementById("fullCount").textContent = `${{total}} 条`;
         document.getElementById("signalMount").innerHTML = renderTopEvents(data);
-        document.getElementById("industryMount").innerHTML = wrapAdvanced(
-          "展开看产业链与上下游",
-          renderIndustry(data.industry_chain)
-        );
+        document.getElementById("industryMount").innerHTML =
+          renderChainLesson(data.industry_chain) +
+          wrapAdvanced(
+            "展开看完整上下游与利润分配",
+            renderIndustry(data.industry_chain)
+          );
         document.getElementById("deepReportsMount").innerHTML = wrapAdvanced(
           "展开看深度分析",
           renderDeepReports(data)

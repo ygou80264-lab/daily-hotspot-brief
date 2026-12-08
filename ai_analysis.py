@@ -625,6 +625,12 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
 允许补充公开常识背景，但必须用括号注明“（背景知识，非本次素材直接支持）”。
 禁止编造利润率、订单金额、具体份额。
 
+# Daily learning
+每天必须产出一条可供入门读者学习的产业链，即使没有直接业务订单也不能跳过。
+如果新闻存在清晰的采购、供货、合作或订单关系，knowledge_mode 写 news_driven。
+如果只能借新闻学习相关产业的上下游常识，knowledge_mode 写 background，
+background_note 写“背景知识，非本次素材直接支持”，不得把背景知识写成本次订单。
+
 # Readability
 目标读者是没有相关专业背景的学生，确保没有相关专业背景的学生也能看懂。
 专业结构必须保留，但关键判断旁边要有一句白话解释，说明谁更容易赚钱、为什么重要。
@@ -639,6 +645,11 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
 {{
   "industry_chain": {{
     "chain_name": "根据新闻主体精准命名",
+    "knowledge_mode": "news_driven 或 background",
+    "background_note": "news_driven 时为空；background 时必须明确标注",
+    "trigger_explanation": "今天为什么学这条链，和哪条新闻有关，一句白话",
+    "learning_focus": "今天只学一个上下游或利润分配关系，一句白话",
+    "self_test_question": "一道可自行判断的自测题",
     "macro_overview": {{
       "nature": "驱动力与阶段定性",
       "profit_pool": "超额利润集中在哪一环及原因",
@@ -735,8 +746,6 @@ def should_generate_industry_chain(news_items: list[dict]) -> bool:
 
 
 def generate_industry_chain(news_items: list[dict]) -> dict:
-    if not should_generate_industry_chain(news_items):
-        return {}
     allowed_urls = {
         str(url)
         for item in news_items
