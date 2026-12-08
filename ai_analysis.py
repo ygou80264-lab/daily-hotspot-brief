@@ -456,13 +456,23 @@ def normalize_signal_cards(result: dict, news_items: list[dict]) -> dict:
             "signal_tag": signal_tag,
             "source_ids": sorted(source_ids),
             "delta": _short_signal_text(raw.get("delta"), 60),
+            "why_it_happened": _short_signal_text(
+                raw.get("why_it_happened"),
+                60,
+            ),
             "impact": _short_signal_text(raw.get("impact"), 70),
             "blindspot": _short_signal_text(raw.get("blindspot"), 70),
             "watch_next": _short_signal_text(raw.get("watch_next"), 50),
         }
         if not all(
             not _signal_missing(event[key])
-            for key in ("delta", "impact", "blindspot", "watch_next")
+            for key in (
+                "delta",
+                "why_it_happened",
+                "impact",
+                "blindspot",
+                "watch_next",
+            )
         ):
             continue
         used_ids.update(source_ids)
@@ -503,7 +513,8 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 # Tasks
 1. 合并报道同一核心事件的素材，并记录原始数字编号。
 2. 按全球经济、科技产业链、资本市场实际影响力精选 Top 5。
-3. 为每个事件生成 signal_tag、delta、impact、blindspot、watch_next。
+3. 为每个事件生成 signal_tag、delta、why_it_happened、impact、blindspot、
+   watch_next。
 4. 未进入 Top 5 的编号由程序计算，你仍可按结构返回 folded_ids。
 
 # Signal tags
@@ -514,8 +525,9 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 # Field limits
 - event_title：20字内。
 - delta：60字内，只写今天相比昨天新增的实质变量，禁止背景科普。
-- impact：70字内，写直接利好谁、利空谁或成本变化；
-  算不出账就写“暂无直接资产定价影响”。
+- why_it_happened：60字内，用白话说明为什么会发生，不重复 delta。
+- impact：70字内，用一句白话说明“和普通人有什么关系”；
+  只写素材能支持的影响，不写投资推荐，没有就直接写“暂无直接影响”。
 - blindspot：70字内，指出公关话术、时间线矛盾或缺失数据。
 - watch_next：50字内，只写1至2个具体、可验证的后续节点。
 
@@ -537,7 +549,8 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
       "signal_tag": "实质落地",
       "source_ids": [1, 4],
       "delta": "今天新增的实质变量",
-      "impact": "利益账",
+      "why_it_happened": "为什么会发生",
+      "impact": "这件事和普通人有什么关系",
       "blindspot": "猫腻或盲区",
       "watch_next": "后续验证节点"
     }}
