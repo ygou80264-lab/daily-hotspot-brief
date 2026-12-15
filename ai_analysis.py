@@ -38,11 +38,27 @@ SIMPLIFIED_TERM_REPLACEMENTS = {
     "连结": "链接",
     "透过": "通过",
     "布署": "部署",
+    "单一来源且交叉验证标记为needs_cross_check": "目前只有一个主要来源",
+    "交叉验证标记为needs_cross_check": "目前只有一个主要来源",
     "本次素材未提供可核验的具体企业名称": (
         "目前无法核实具体企业，需等待企业公告或监管文件"
     ),
+    "本报告判断：": "",
+    "本报告认为：": "",
+    "总体判断：": "",
+    "本报告判断": "",
+    "总体判断": "",
+    "本次素材未提供": "公开材料未给出",
+    "本次素材未披露": "公开材料没有披露",
     "模型未提供进一步说明": "目前无法判断，需观察后续披露",
-    "本次素材未说明": "尚未核实",
+    "本次素材未说明": "公开材料未说明",
+    "素材仅引": "目前仅见",
+    "素材显示": "公开材料显示",
+    "素材提到": "公开材料提到",
+    "素材未提供": "公开材料未给出",
+    "素材未披露": "公开材料没有披露",
+    "素材未说明": "公开材料未说明",
+    "素材": "公开材料",
 }
 
 
@@ -200,6 +216,10 @@ def build_news_prompt(item_count: int = 5) -> str:
 13. 不得在素材之外补充任何新闻。
 14. importance_analysis 必须用一句白话回答“为什么值得今天看”：说明可能影响谁、
     为什么重要。少写抽象判断，完整背景仍放在 background。
+15. 对指控、争议或单一来源新闻，标题和摘要必须写明“谁提出指控、指控谁”，
+    并标明“单方说法”或“尚待独立核实”；不得写成既定事实。
+16. 禁止把“素材未提供”“模型未提供”写进面向读者的标题或摘要，统一改为
+    “公开材料未给出……”或直接删除无关句子。
 
 # Readability
 面向没有相关专业背景的学生写作。专业名词可以保留，但要用一句白话说明它影响谁、
@@ -487,6 +507,80 @@ def _signal_missing(value) -> bool:
     )
 
 
+def _trim_reader_text(value, limit: int) -> str:
+    text = re.sub(
+        r"\s+",
+        " ",
+        normalize_simplified_text(str(value or "")),
+    ).strip()
+    if len(text) <= limit:
+        return text
+    head = text[: limit - 1]
+    cut = max(head.rfind(mark) for mark in ("，", "、", "；", "。", " "))
+    if cut >= limit // 2:
+        head = head[:cut]
+    return head.rstrip("，、；：,;: ") + "…"
+
+
+def _reader_list(value, *, limit: int, item_limit: int) -> list[str]:
+    if isinstance(value, list):
+        raw_items = [str(item) for item in value if item]
+    elif value:
+        text = str(value)
+        text = re.sub(
+            r"(?:^|(?<=[。；;\s]))第[一二三四五六七八九十]+[，,、：:]",
+            "\n",
+            text,
+        )
+        text = re.sub(
+            r"(?:^|(?<=[。；;\s]))(?:[（(]?[1-9]\d*[)）.、])\s*",
+            "\n",
+            text,
+        )
+        raw_items = [part.strip() for part in text.splitlines() if part.strip()]
+    else:
+        raw_items = []
+
+    cleaned = []
+    for item in raw_items:
+        normalized = _trim_reader_text(item, item_limit)
+        if normalized and normalized not in cleaned:
+            cleaned.append(normalized)
+        if len(cleaned) >= limit:
+            break
+    return cleaned
+
+
+def _bounded_reader_paragraph(
+    value,
+    *,
+    max_sentences: int,
+    max_chars: int,
+) -> str:
+    text = re.sub(
+        r"\s+",
+        " ",
+        normalize_simplified_text(str(value or "")),
+    ).strip()
+    sentences = [
+        part.strip()
+        for part in re.findall(r".+?(?:[。！？!?]|$)", text)
+        if part.strip()
+    ]
+    if sentences:
+        first = sentences[0].rstrip("。！？!?")
+        if len(first) > 35:
+            head = first[:35]
+            cut = max(head.rfind(mark) for mark in ("，", "、", "；", "："))
+            if cut >= 10:
+                first = head[:cut]
+            else:
+                first = head[:34].rstrip("，、；：") + "…"
+            sentences[0] = first + "。"
+    kept = "".join(sentences[:max_sentences])
+    return _trim_reader_text(kept, max_chars)
+
+
 def normalize_signal_cards(result: dict, news_items: list[dict]) -> dict:
     total = min(len(news_items), 25)
     valid_ids = set(range(1, total + 1))
@@ -600,6 +694,9 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 - 四个字段严禁互相复述同一句话，全文遵守零重复原则。
 - 禁止“标志着”“综上所述”“双刃剑”“尚无法量化但可能”等套话。
 - 严格基于素材，证据不足就明确写缺失，不脑补。
+- 证据缺失统一写“公开材料未给出……”，禁止写“素材未提供”“本次素材未提供”
+  或“模型未提供”。
+- 对指控或争议事件，必须保留“某方指控/称/否认”的归属，不得改写成确定事实。
 - source_ids 必须使用下面素材的 id 数字。
 - 只能输出合法 JSON，不要输出 Markdown。
 
@@ -702,6 +799,8 @@ background_note 写“背景知识，非本次素材直接支持”，不得把�
 不要用术语解释术语。
 白话解释只能压缩已支持的含义，不能新增订单、份额、利润率或企业关系。
 无法可靠解释时写“尚未核实”，不要为了凑格式硬写。
+profit_pool、profit_pool_plain 和节点议价权判断必须先给出有依据的结论，
+再把数据缺口放句尾；不要用“素材未披露”“尚未核实”作为整句开头。
 
 # News
 {compact}
@@ -937,9 +1036,14 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 
 # 输出原则（按优先级）
 1. independent_judgment 和 watch_metrics 是最高优先级，必须认真写。
+   independent_judgment 第一句不超过 35 字，直接给判断；后面最多 3 条短理由，
+   全文不超过 220 字。禁止用“本报告判断”“总体判断”开头。
+   risks 最多 3 条，watch_metrics 最多 3 条；每条只讲一个变量，尽量控制在 40 字内。
 2. 风险分析必须具体，避免“存在不确定性”之类空泛表述。
 3. 证据不足时，优先写清“目前无法判断的原因 + 需要观察的关键变量”；
    不要强行填充所有字段。禁止使用“本次素材未提供可核验的具体企业名称”等空洞表述。
+   面向读者时改为“公开材料未给出……”，禁止出现“素材未提供”“模型未提供”
+   或“交叉验证标记为needs_cross_check”。
 4. 允许基于公开常识做合理推断，但必须在 claim_evidence 中标注为
    reasonable_inference，并说明推理依据和仍需核验之处。
 5. 单一来源的重大指控必须写明“单一来源、尚待独立核实”，并列出争议点；
@@ -1279,6 +1383,33 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
                 }
             )
     normalized["analysis_sections"] = normalized_sections
+
+    for field in (
+        "event_explanation",
+        "background",
+        "core_logic",
+        "business_value",
+        "expectation_gap",
+    ):
+        if field in normalized:
+            normalized[field] = normalize_simplified_text(
+                normalized.get(field, "")
+            )
+    normalized["independent_judgment"] = _bounded_reader_paragraph(
+        normalized.get("independent_judgment", ""),
+        max_sentences=4,
+        max_chars=220,
+    )
+    normalized["risks"] = _reader_list(
+        normalized.get("risks", []),
+        limit=3,
+        item_limit=44,
+    )
+    normalized["watch_metrics"] = _reader_list(
+        normalized.get("watch_metrics", []),
+        limit=3,
+        item_limit=36,
+    )
     return _normalize_content_tree(normalized)
 
 
