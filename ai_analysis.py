@@ -8,6 +8,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
@@ -72,6 +73,31 @@ def parse_json_response(content: str) -> dict:
     return json.loads(text)
 
 
+class DeepSeekBadRequest(RuntimeError):
+    """Raised when the provider rejects a request as invalid."""
+
+
+def _http_error_detail(exc: urllib.error.HTTPError) -> str:
+    try:
+        raw = exc.read().decode("utf-8", errors="replace")
+    except Exception:
+        raw = ""
+    try:
+        payload = json.loads(raw)
+        detail = (
+            payload.get("error", {}).get("message")
+            if isinstance(payload, dict)
+            else ""
+        ) or raw
+    except Exception:
+        detail = raw
+    return re.sub(r"\s+", " ", str(detail or "")).strip()[:1200]
+
+
+def _is_retryable_status(status_code: int) -> bool:
+    return status_code in {408, 409, 425, 429} or status_code >= 500
+
+
 def call_deepseek_json(
     messages: list[dict],
     *,
@@ -117,6 +143,21 @@ def call_deepseek_json(
             return parse_json_response(
                 result["choices"][0]["message"]["content"]
             )
+        except urllib.error.HTTPError as exc:
+            detail = _http_error_detail(exc)
+            message = f"HTTP Error {exc.code}: {exc.reason}"
+            if detail:
+                message = f"{message}: {detail}"
+            error = (
+                DeepSeekBadRequest(message)
+                if exc.code == 400
+                else RuntimeError(message)
+            )
+            if not _is_retryable_status(exc.code):
+                raise error from exc
+            last_error = error
+            if attempt < retries:
+                time.sleep(2 ** attempt)
         except Exception as exc:
             last_error = exc
             if attempt < retries:
@@ -261,19 +302,43 @@ def generate_structured_news(raw_items, today: str) -> dict:
         for index in range(0, len(raw_items), 8)
     ]
 
-    def analyze_batch(batch):
-        result = call_deepseek_json(
-            [
-                {"role": "system", "content": build_news_prompt(item_count=7)},
-                {
-                    "role": "user",
-                    "content": (
-                        f"日期 {today}\n\n仅根据以下素材生成 JSON，"
-                        f"恰好返回 7 条新闻：\n\n{format_raw_news(batch)}"
-                    ),
-                },
-            ]
-        )
+    def analyze_batch(batch, requested_count=None):
+        item_count = min(requested_count or 7, len(batch))
+        try:
+            result = call_deepseek_json(
+                [
+                    {
+                        "role": "system",
+                        "content": build_news_prompt(item_count=item_count),
+                    },
+                    {
+                        "role": "user",
+                        "content": (
+                            f"日期 {today}\n\n仅根据以下素材生成 JSON，"
+                            f"恰好返回 {item_count} 条新闻：\n\n"
+                            f"{format_raw_news(batch)}"
+                        ),
+                    },
+                ]
+            )
+        except DeepSeekBadRequest as exc:
+            if len(batch) <= 1:
+                raise
+            midpoint = len(batch) // 2
+            left = batch[:midpoint]
+            right = batch[midpoint:]
+            print(
+                f"[DeepSeek] 批次被拒绝，拆分为 {len(left)} + {len(right)} "
+                f"条后重试：{exc}"
+            )
+            left_result = analyze_batch(left, len(left))
+            right_result = analyze_batch(right, len(right))
+            result = {
+                "news_items": [
+                    *left_result.get("news_items", []),
+                    *right_result.get("news_items", []),
+                ]
+            }
         allowed_urls = [
             url
             for item in batch

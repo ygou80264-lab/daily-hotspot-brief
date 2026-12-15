@@ -2,8 +2,23 @@ name: Trigger Daily Brief
 
 on:
   schedule:
-    - cron: '45 23 * * *'
+    # 北京时间 07:15、09:15、11:15、13:15 各尝试一次。
+    # 避开整点高负载；如果当天已经发布，后续尝试会自动跳过。
+    - cron: '15 23 * * *'
+    - cron: '15 1 * * *'
+    - cron: '15 3 * * *'
+    - cron: '15 5 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: "忽略线上日期，强制补跑一次"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: "daily-brief-pipeline"
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -16,7 +31,20 @@ jobs:
       - name: 拉取代码
         uses: actions/checkout@v4
 
+      - name: 检查线上是否已有今天的简报
+        id: freshness
+        env:
+          LIVE_BRIEF_URL: "https://ygou80264-lab.github.io/daily-hotspot-brief/latest.json"
+          FORCE_UPDATE: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          args=(--live-url "$LIVE_BRIEF_URL" --github-output "$GITHUB_OUTPUT")
+          if [ "$FORCE_UPDATE" = "true" ]; then
+            args+=(--force)
+          fi
+          python3 ops/daily_trigger.py "${args[@]}"
+
       - name: 生成新提交并启动日报
+        if: ${{ steps.freshness.outputs.needs_update == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
