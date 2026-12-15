@@ -1815,6 +1815,15 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     }}
     .news-card.is-read .read-btn {{ border-color: var(--accent); color: var(--accent); }}
     .summary {{ margin: 6px 0 0 24px; color: var(--muted); font-size: 14px; }}
+    .fact-evidence {{
+      margin: 8px 0 0 24px; padding: 7px 10px; border: 1px solid var(--border);
+      border-radius: 7px; background: var(--card); font-size: 12px; color: var(--muted);
+    }}
+    .fact-evidence summary {{ cursor: pointer; color: var(--accent); font-weight: 600; }}
+    .fact-evidence ul {{ margin: 7px 0 0; padding-left: 18px; display: grid; gap: 6px; }}
+    .fact-evidence li span {{ display: block; color: var(--text); }}
+    .fact-evidence li small {{ display: block; margin-top: 2px; color: var(--muted); }}
+    .fact-evidence a {{ color: var(--accent); }}
     .impact {{
       margin: 6px 0 0 24px; font-size: 13px; color: var(--text);
       background: var(--high-bg); padding: 4px 8px; border-radius: 6px;
@@ -2071,6 +2080,23 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({{
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }}[c]));
+
+      function renderKeyFacts(item) {{
+        const facts = (item.key_facts || []).filter(
+          (fact) => fact && fact.text && /\\d/.test(String(fact.text))
+        );
+        if (!facts.length) return "";
+        const rows = facts.map((fact) => {{
+          const sourceName = esc(fact.source_name || item.source_name || "原文");
+          const url = esc(fact.source_url || item.source_url || item.url || "");
+          const date = esc(fact.time_basis || fact.published_at_label || item.published_at_label || "时间未知");
+          const source = url
+            ? `<a href="${{url}}" target="_blank" rel="noopener noreferrer">${{sourceName}}</a>`
+            : sourceName;
+          return `<li><span>${{esc(fact.text)}}</span><small>${{date}} · ${{source}}</small></li>`;
+        }}).join("");
+        return `<details class="fact-evidence"><summary>关键数字与出处</summary><ul>${{rows}}</ul></details>`;
+      }}
 
       function getStorageKey(date) {{ return "brief_read_" + date; }}
       function getCognitiveKey(date) {{ return "brief_cognitive_" + date; }}
@@ -2889,6 +2915,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                   <div class="source-proofs"><span>${{esc(SOURCE_TYPE_LABELS[it.source_type] || SOURCE_TYPE_LABELS.unknown)}}</span><span>${{esc(sourceProofLabel(it))}}</span></div>
                   ${{sourceEvidenceLinks(it)}}
                   <p class="summary">${{esc(it.summary)}}</p>
+                  ${{renderKeyFacts(it)}}
                   ${{it.background ? `<p class="news-background"><b>背景</b> ${{esc(it.background)}}</p>` : ""}}
                   ${{it.impact && !isPlaceholderValue(it.impact) ? `<p class="impact"><strong>为什么值得看：</strong>${{esc(it.impact)}}</p>` : ""}}
                   ${{it.scores ? `<div class="score-grid">${{Object.entries(SCORE_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}

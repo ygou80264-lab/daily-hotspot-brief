@@ -59,6 +59,13 @@ SIMPLIFIED_TERM_REPLACEMENTS = {
     "素材未披露": "公开材料没有披露",
     "素材未说明": "公开材料未说明",
     "素材": "公开材料",
+    "兑现高端收入": "让高端产品实际带来收入",
+    "双线爬坡": "两项建设同步推进",
+    "政策加码取决于外需": "是否增加政策支持，要看外需",
+    "政策加码与否": "会不会增加政策支持",
+    "政策加码": "增加政策支持",
+    "产能爬坡": "逐步提高产量",
+    "管控分歧": "控制分歧",
 }
 
 
@@ -220,6 +227,8 @@ def build_news_prompt(item_count: int = 5) -> str:
     并标明“单方说法”或“尚待独立核实”；不得写成既定事实。
 16. 禁止把“素材未提供”“模型未提供”写进面向读者的标题或摘要，统一改为
     “公开材料未给出……”或直接删除无关句子。
+17. 每条含数字或百分比的关键事实，必须写明统计时间或统计区间，并在
+    source_name、source_url、time_basis 中保留原始出处；无法确认时写“尚未核实”。
 
 # Readability
 面向没有相关专业背景的学生写作。专业名词可以保留，但要用一句白话说明它影响谁、
@@ -246,7 +255,9 @@ def build_news_prompt(item_count: int = 5) -> str:
         {{
           "text": "事实",
           "evidence_type": "fact",
-          "source_url": "素材 URL"
+          "source_name": "素材中的原始来源名称",
+          "source_url": "素材 URL",
+          "time_basis": "统计时间、统计区间或报道发布日期"
         }}
       ],
       "importance_analysis": "重要性分析",
@@ -451,6 +462,28 @@ def _event_keys_match(first: str, second: str) -> bool:
     return SequenceMatcher(None, first, second).ratio() >= 0.84
 
 
+def _event_bigrams(value: str) -> set[str]:
+    text = _normalize_event_text(value)
+    return {
+        text[index:index + 2]
+        for index in range(max(0, len(text) - 1))
+    }
+
+
+def _deep_events_related(first: dict, second: dict) -> bool:
+    first_key = _normalize_event_text(first.get("event_key", ""))
+    second_key = _normalize_event_text(second.get("event_key", ""))
+    if _event_keys_match(first_key, second_key):
+        return True
+    first_bigrams = _event_bigrams(first_key)
+    second_bigrams = _event_bigrams(second_key)
+    if not first_bigrams or not second_bigrams:
+        return False
+    shared = len(first_bigrams & second_bigrams)
+    overlap = shared / min(len(first_bigrams), len(second_bigrams))
+    return shared >= 4 and overlap >= 0.45
+
+
 def deduplicate_structured_news(items: list[dict]) -> list[dict]:
     def score(item):
         return sum(
@@ -488,14 +521,7 @@ def deduplicate_structured_news(items: list[dict]) -> list[dict]:
 
 
 def _short_signal_text(value, limit: int) -> str:
-    text = re.sub(
-        r"\s+",
-        " ",
-        normalize_simplified_text(str(value or "")),
-    ).strip()
-    if len(text) <= limit:
-        return text
-    return text[: limit - 1].rstrip("，、；：,;: ") + "…"
+    return _trim_reader_text(value, limit)
 
 
 def _signal_missing(value) -> bool:
@@ -592,7 +618,7 @@ def normalize_signal_cards(result: dict, news_items: list[dict]) -> dict:
     for raw in (result or {}).get("top_events", []):
         if not isinstance(raw, dict):
             continue
-        title = _short_signal_text(raw.get("event_title"), 20)
+        title = _short_signal_text(raw.get("event_title"), 24)
         signal_tag = str(raw.get("signal_tag", "")).strip()
         if not title or signal_tag not in allowed_tags or title in used_titles:
             continue
@@ -614,14 +640,14 @@ def normalize_signal_cards(result: dict, news_items: list[dict]) -> dict:
             "event_title": title,
             "signal_tag": signal_tag,
             "source_ids": sorted(source_ids),
-            "delta": _short_signal_text(raw.get("delta"), 60),
+            "delta": _short_signal_text(raw.get("delta"), 70),
             "why_it_happened": _short_signal_text(
                 raw.get("why_it_happened"),
                 60,
             ),
-            "impact": _short_signal_text(raw.get("impact"), 70),
-            "blindspot": _short_signal_text(raw.get("blindspot"), 70),
-            "watch_next": _short_signal_text(raw.get("watch_next"), 50),
+            "impact": _short_signal_text(raw.get("impact"), 76),
+            "blindspot": _short_signal_text(raw.get("blindspot"), 80),
+            "watch_next": _short_signal_text(raw.get("watch_next"), 60),
         }
         if not all(
             not _signal_missing(event[key])
@@ -682,13 +708,13 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 - 情绪嘴炮：单纯表态、传闻、口水战。
 
 # Field limits
-- event_title：20字内。
-- delta：60字内，只写今天相比昨天新增的实质变量，禁止背景科普。
+- event_title：24字内，优先保留完整主体和动作，禁止在词语中间截断。
+- delta：70字内，只写今天相比昨天新增的实质变量，禁止背景科普。
 - why_it_happened：60字内，用白话说明为什么会发生，不重复 delta。
-- impact：70字内，用一句白话说明“和普通人有什么关系”；
+- impact：76字内，用一句白话说明“和普通人有什么关系”；
   只写素材能支持的影响，不写投资推荐，没有就直接写“暂无直接影响”。
-- blindspot：70字内，指出公关话术、时间线矛盾或缺失数据。
-- watch_next：50字内，只写1至2个具体、可验证的后续节点。
+- blindspot：80字内，指出公关话术、时间线矛盾或缺失数据。
+- watch_next：60字内，只写1至2个具体、可验证的后续节点。
 
 # Writing rules
 - 四个字段严禁互相复述同一句话，全文遵守零重复原则。
@@ -990,6 +1016,8 @@ def select_deep_news(
         score = priority(item)
         if score < min_score:
             continue
+        if any(_deep_events_related(item, chosen) for chosen in selected):
+            continue
         category = item.get("category_id", "")
         if category_counts.get(category, 0) >= 2:
             continue
@@ -1038,7 +1066,10 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 1. independent_judgment 和 watch_metrics 是最高优先级，必须认真写。
    independent_judgment 第一句不超过 35 字，直接给判断；后面最多 3 条短理由，
    全文不超过 220 字。禁止用“本报告判断”“总体判断”开头。
-   risks 最多 3 条，watch_metrics 最多 3 条；每条只讲一个变量，尽量控制在 40 字内。
+   risks 最多 3 条，watch_metrics 最多 3 条；每条只讲一个变量，风险尽量不超过
+   60 字、观察指标不超过 48 字。
+   说人话：禁止“产能与技术双线爬坡”“政策加码”“兑现高端收入”等压缩行话；
+   如果必须保留专业概念，紧跟一句“也就是说……”解释它意味着什么。
 2. 风险分析必须具体，避免“存在不确定性”之类空泛表述。
 3. 证据不足时，优先写清“目前无法判断的原因 + 需要观察的关键变量”；
    不要强行填充所有字段。禁止使用“本次素材未提供可核验的具体企业名称”等空洞表述。
@@ -1403,12 +1434,12 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
     normalized["risks"] = _reader_list(
         normalized.get("risks", []),
         limit=3,
-        item_limit=44,
+        item_limit=60,
     )
     normalized["watch_metrics"] = _reader_list(
         normalized.get("watch_metrics", []),
         limit=3,
-        item_limit=36,
+        item_limit=48,
     )
     return _normalize_content_tree(normalized)
 

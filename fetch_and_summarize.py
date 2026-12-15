@@ -139,7 +139,36 @@ def normalize_news_items(data: dict, trusted_items=None) -> list[dict]:
             "fact_verification": verification,
             "analysis_value": analysis_value,
         }
-        item.setdefault("key_facts", [])
+        normalized_facts = []
+        for raw_fact in item.get("key_facts", []):
+            if not isinstance(raw_fact, dict):
+                continue
+            fact = dict(raw_fact)
+            fact_url = str(fact.get("source_url") or source_url)
+            fact_trusted = trusted_by_url.get(fact_url)
+            source_item = fact_trusted or trusted
+            fact["source_url"] = fact_url
+            if source_item:
+                fact["source_name"] = source_item.source_name
+                fact["published_at"] = source_item.published_at
+                fact["published_at_label"] = _published_label(
+                    source_item.published_at
+                )
+            else:
+                fact["source_name"] = fact.get("source_name") or item.get(
+                    "source_name",
+                    "",
+                )
+                fact["published_at_label"] = item.get(
+                    "published_at_label",
+                    "发布时间未知",
+                )
+            time_basis = str(fact.get("time_basis", "")).strip()
+            if not time_basis or time_basis in {"尚未核实", "发布时间未知"}:
+                time_basis = fact["published_at_label"]
+            fact["time_basis"] = time_basis
+            normalized_facts.append(fact)
+        item["key_facts"] = normalized_facts
         item.setdefault(
             "content_labels",
             {"facts": [], "inferences": [], "forecasts": [], "unverified": []},
