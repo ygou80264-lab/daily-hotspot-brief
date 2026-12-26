@@ -125,19 +125,15 @@ def validate_news_item(item: dict) -> list[str]:
     return errors
 
 
-def determine_news_type(
-    category_id: str,
-    title: str = "",
-    summary: str = "",
-) -> str:
-    text = f"{title} {summary}".lower()
+def _match_news_type_keywords(text: str) -> str | None:
+    lowered = (text or "").lower()
     if any(
-        marker in text
+        marker in lowered
         for marker in ("国务院", "政策", "监管", "通知", "意见", "条例", "规划")
     ):
         return "policy"
     if any(
-        marker in text
+        marker in lowered
         for marker in (
             "巴菲特",
             "股价",
@@ -152,7 +148,7 @@ def determine_news_type(
     ):
         return "finance"
     if any(
-        marker in text
+        marker in lowered
         for marker in (
             "财报",
             "营收",
@@ -167,7 +163,7 @@ def determine_news_type(
     ):
         return "business"
     if any(
-        marker in text
+        marker in lowered
         for marker in (
             "模型",
             "芯片",
@@ -184,11 +180,22 @@ def determine_news_type(
     ):
         return "technology"
     if any(
-        marker in text
+        marker in lowered
         for marker in ("外交", "制裁", "战争", "会谈", "峰会", "军事", "使馆")
     ):
         return "international"
-    return {
+    return None
+
+
+def determine_news_type(
+    category_id: str,
+    title: str = "",
+    summary: str = "",
+) -> str:
+    by_title = _match_news_type_keywords(title)
+    if by_title:
+        return by_title
+    by_category = {
         "politics_policy": "policy",
         "world": "international",
         "macro": "finance",
@@ -200,7 +207,13 @@ def determine_news_type(
         "society": "society",
         "health_education": "society",
         "environment": "society",
-    }.get(category_id, "society")
+    }.get(category_id)
+    if by_category:
+        return by_category
+    return _match_news_type_keywords(summary) or "society"
+    
+
+
 
 
 def validate_news_provenance(
@@ -457,8 +470,8 @@ def validate_brief(data: dict) -> list[str]:
     news_items = data.get("news_items", [])
     if not isinstance(news_items, list):
         return ["news_items must be a list"]
-    if len(news_items) != 25:
-        errors.append("news_items must contain exactly 25 items")
+    if not (15 <= len(news_items) <= 25):
+        errors.append("news_items must contain between 15 and 25 items")
     if len({item.get("source_url") for item in news_items}) != len(news_items):
         errors.append("news_items source URLs must be unique")
     if len({item.get("id") for item in news_items}) != len(news_items):
