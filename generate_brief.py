@@ -1855,8 +1855,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       margin: 20px 0; padding: 16px; border: 1px solid var(--border);
       border-radius: 12px; background: var(--card);
     }}
-    .deep-heading, .history-index {{ display: flex; justify-content: space-between; gap: 10px; }}
-    .deep-heading h2, .history-section h2, .history-index h2 {{ margin: 0; font-size: 18px; }}
+    .deep-heading {{ display: flex; justify-content: space-between; gap: 10px; }}
+    .history-index {{ display: flex; flex-direction: column; gap: 12px; }}
+    .deep-heading h2, .history-section h2 {{ margin: 0; font-size: 18px; }}
+    .history-index h2 {{ margin: 0; font-size: 16px; font-weight: 600; color: var(--text); }}
     .deep-report {{ margin-top: 10px; border-radius: 9px; background: var(--high-bg); }}
     .deep-report summary {{
       display: grid; grid-template-columns: minmax(0, 1fr) auto;
@@ -1935,11 +1937,36 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     .deep-failure {{ color: #b45309; }}
     .history-followup {{ margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--high-bg); }}
     .history-followup p {{ margin: 6px 0 0; font-size: 13px; color: var(--muted); }}
-    .history-links {{ display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }}
+    .history-links {{ display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }}
     .history-links a, .history-links button {{
-      color: var(--accent); font-size: 12px; background: transparent;
-      border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }}
+    .history-links a:hover,
+    .history-links button:hover {{
+      color: var(--accent);
+      background: var(--high-bg);
+      border-color: var(--accent);
+    }}
+    .history-links button[data-history-date] {{
+      color: #ffffff;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
     }}
     .history-dialog {{
       width: min(720px, calc(100vw - 24px)); max-height: 88vh; padding: 0;
