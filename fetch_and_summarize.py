@@ -262,10 +262,15 @@ def run_pipeline(
         ranked,
         now.strftime("%Y-%m-%d"),
     )
-    news_items = normalize_news_items(structured, ranked)
-    if len(news_items) != 25:
+    news_items = normalize_news_items(structured, ranked)[:25]
+    if len(news_items) < 15:
         raise RuntimeError(
-            f"structured news count must be exactly 25, got {len(news_items)}"
+            f"structured news count must be at least 15, got {len(news_items)}"
+        )
+    if len(news_items) < 25:
+        print(
+            f"[WARN] structured news count is {len(news_items)} (< 25); "
+            f"continuing with {len(news_items)} items."
         )
     allowed_source_urls = {
         url
