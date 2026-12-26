@@ -22,6 +22,34 @@ CATEGORIES = (
 
 CATEGORY_BY_ID = {item["id"]: item for item in CATEGORIES}
 
+CORE_PRIORITY_CATEGORIES = {
+    "tech_ai",
+    "macro",
+    "finance",
+    "business_industry",
+    "energy",
+    "world",
+    "politics_policy",
+}
+
+CATEGORY_PRIORITY_BONUS = {
+    "tech_ai": 15,
+    "macro": 14,
+    "finance": 14,
+    "business_industry": 13,
+    "energy": 12,
+    "world": 12,
+    "politics_policy": 12,
+    "space_defense": 0,
+    "society": -10,
+    "health_education": -10,
+    "environment": -10,
+}
+
+
+def category_priority_bonus(category_id: str) -> int:
+    return CATEGORY_PRIORITY_BONUS.get(str(category_id or ""), 0)
+
 NEWS_TYPES = {
     "policy": "政策新闻",
     "business": "企业商业新闻",

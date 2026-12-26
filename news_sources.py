@@ -17,7 +17,7 @@ from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import quote, urlparse
 
-from content_schema import CATEGORY_BY_ID
+from content_schema import CATEGORY_BY_ID, category_priority_bonus
 
 
 FEED_DEFINITIONS = (
@@ -619,6 +619,10 @@ def filter_recent_news(
     return recent
 
 
+def _rank_score(item: RawNews) -> int:
+    return item.source_score + category_priority_bonus(item.category_id)
+
+
 def rank_news(
     items: list[RawNews],
     limit: int = 25,
@@ -630,6 +634,7 @@ def rank_news(
     ordered = sorted(
         unique,
         key=lambda item: (
+            _rank_score(item),
             item.source_score,
             parse_published_at(item.published_at) or datetime.min.replace(tzinfo=timezone.utc),
         ),
@@ -641,6 +646,7 @@ def rank_news(
     family_order = sorted(
         grouped,
         key=lambda family: (
+            _rank_score(grouped[family][0]),
             grouped[family][0].source_score,
             parse_published_at(grouped[family][0].published_at)
             or datetime.min.replace(tzinfo=timezone.utc),

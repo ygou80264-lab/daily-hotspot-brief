@@ -17,8 +17,10 @@ from urllib.parse import unquote, urlparse
 from content_schema import (
     ANALYSIS_FRAMEWORKS,
     CATEGORIES,
+    CORE_PRIORITY_CATEGORIES,
     NEWS_TYPES,
     SCORE_FIELDS,
+    category_priority_bonus,
     determine_news_type,
     validate_deep_report,
     validate_industry_chain,
@@ -202,6 +204,15 @@ def build_news_prompt(item_count: int = 5) -> str:
 
 # Canonical categories
 {category_lines}
+
+# Priority Focus
+优先筛选与高分评价以下四大核心领域的高信号事件：
+1. AI 与前沿科技（tech_ai）
+2. 宏观经济与金融投资（macro / finance）
+3. 商业、产业与能源（business_industry / energy）
+4. 国际局势与重大政策（world / politics_policy）
+社会民生、医疗教育、环境自然等外围领域仅在具备全国性重大影响或直接传导至经济与产业时入选；
+若批次素材充足，优先淘汰碎片化社会花边、地方琐事与低价值通稿。
 
 # Tasks
 1. 从本次素材中筛选恰好 {item_count} 条不同事件。
@@ -703,7 +714,9 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 
 # Tasks
 1. 合并报道同一核心事件的素材，并记录原始数字编号。
-2. 按全球经济、科技产业链、资本市场实际影响力精选 Top 5。
+2. 优先聚焦四大核心领域（AI与前沿科技、宏观经济与金融投资、商业产业与能源、国际局势与重大政策），
+   按全球经济、科技产业链、资本市场与重大政策的实际影响力精选 Top 5；
+   外围社会/民生类新闻仅在具备系统性重大影响时入选。
 3. 为每个事件生成 event_title、signal_tag、source_ids、delta、why_it_happened、
    impact、blindspot、watch_next。
 
@@ -1008,6 +1021,11 @@ def select_deep_news(
         )
         if item.get("verification_status") == "multi_source":
             weighted += 5
+        category_id = item.get("category_id", "")
+        if category_id in CORE_PRIORITY_CATEGORIES:
+            weighted += 4.0
+        elif category_priority_bonus(category_id) < 0:
+            weighted -= 6.0
         if any(marker in item.get("title", "") for marker in low_value_markers):
             weighted -= 80
         return weighted

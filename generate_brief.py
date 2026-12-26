@@ -6,6 +6,7 @@
 """
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -18,6 +19,8 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from content_schema import CATEGORIES
+
+HISTORY_RECENT_LIMIT = 14
 
 TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
@@ -54,8 +57,8 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v13";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v14";
+const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)));
@@ -91,6 +94,13 @@ self.addEventListener("fetch", (event) => {
 """
 
 
+def style_asset_version() -> str:
+    style_path = Path(__file__).resolve().parent / "assets" / "style.css"
+    if style_path.exists():
+        return hashlib.sha1(style_path.read_bytes()).hexdigest()[:10]
+    return "v1"
+
+
 def write_pwa_assets(output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "manifest.webmanifest").write_text(
@@ -100,6 +110,9 @@ def write_pwa_assets(output_dir: Path) -> None:
     (output_dir / "sw.js").write_text(SERVICE_WORKER, encoding="utf-8")
 
     asset_dir = Path(__file__).resolve().parent / "assets"
+    style_source = asset_dir / "style.css"
+    if style_source.exists():
+        shutil.copy2(style_source, output_dir / "style.css")
     for size in PWA_ICON_SIZES:
         source = asset_dir / f"icon-{size}.png"
         if source.exists():
@@ -226,7 +239,11 @@ def scrub_ratio_claims(value: str) -> str:
     return text
 
 
-def clean_and_validate(data: dict, verify_https: bool = False) -> tuple[dict, list[str]]:
+def clean_and_validate(
+    data: dict,
+    verify_https: bool = False,
+    preserve_timestamps: bool = False,
+) -> tuple[dict, list[str]]:
     warnings = []
     top3_ids = {item.get("ref_id") for item in data.get("top_3", []) if item.get("ref_id")}
     all_items = []
@@ -271,7 +288,8 @@ def clean_and_validate(data: dict, verify_https: bool = False) -> tuple[dict, li
     tz_cn = timezone(timedelta(hours=8))
     now_cn = datetime.now(tz_cn)
     data.setdefault("date", now_cn.strftime("%Y-%m-%d"))
-    data["updated_at"] = now_cn.strftime("%H:%M")
+    if not (preserve_timestamps and data.get("updated_at")):
+        data["updated_at"] = now_cn.strftime("%H:%M")
     data["version"] = int(time.time())
     data["focus_items"] = build_focus_items(data)
 
@@ -925,19 +943,57 @@ def render_history_followups(data: dict) -> str:
       </section>"""
 
 
-def render_history_index(data: dict) -> str:
-    dates = data.get("history_index", {}).get("dates", [])
-    if not dates:
+def render_history_index(
+    data: dict,
+    *,
+    history_prefix: str = "./history/",
+    home_href: str = "",
+) -> str:
+    raw_dates = [
+        str(entry.get("date", "")).strip()
+        for entry in data.get("history_index", {}).get("dates", [])
+        if isinstance(entry, dict) and str(entry.get("date", "")).strip()
+    ]
+    current_date = str(data.get("date", "")).strip()
+    if current_date and current_date not in raw_dates:
+        raw_dates.append(current_date)
+    unique_dates = sorted(set(raw_dates), reverse=True)
+    if not unique_dates:
         return ""
-    links = "".join(
-        f'<a href="./history/{escape(str(entry.get("date", "")), quote=True)}.html">'
-        f'{escape(str(entry.get("date", "")), quote=True)}</a>'
-        for entry in dates[:30]
+
+    def render_pill(date_str: str) -> str:
+        safe_date = escape(date_str, quote=True)
+        if date_str == current_date:
+            return f'<span class="history-pill is-current" aria-current="page">{safe_date}</span>'
+        return f'<a href="{escape(history_prefix, quote=True)}{safe_date}.html">{safe_date}</a>'
+
+    recent = unique_dates[:HISTORY_RECENT_LIMIT]
+    older = unique_dates[HISTORY_RECENT_LIMIT:]
+    recent_links = "".join(render_pill(date_str) for date_str in recent)
+    older_block = ""
+    if older:
+        older_links = "".join(render_pill(date_str) for date_str in older)
+        older_block = (
+            f'<details class="history-more">'
+            f'<summary>展开更早 {len(older)} 期历史</summary>'
+            f'<div class="history-links">{older_links}</div>'
+            f'</details>'
+        )
+    back_link = (
+        f'<a class="history-back-link" href="{escape(home_href, quote=True)}">返回今日</a>'
+        if home_href else ""
     )
     return f"""
       <section class="history-index">
-        <h2>历史简报</h2>
-        <div class="history-links">{links}</div>
+        <div class="history-index-head">
+          <h2>历史简报</h2>
+          <div class="history-index-meta">
+            <span class="history-total">共 {len(unique_dates)} 期</span>
+            {back_link}
+          </div>
+        </div>
+        <div class="history-links">{recent_links}</div>
+        {older_block}
       </section>"""
 
 
@@ -1284,6 +1340,11 @@ def render_static_industry(chain: dict | None) -> str:
 def render_html(data: dict, json_url: str = "./latest.json") -> str:
     initial_json = json.dumps(data, ensure_ascii=False).replace("</script>", "<\\/script>")
     json_url_js = json.dumps(json_url, ensure_ascii=False)
+    is_history_page = json_url.startswith("../")
+    asset_prefix = "../" if is_history_page else "./"
+    history_prefix = "./" if is_history_page else "./history/"
+    home_href = "../" if is_history_page else ""
+    style_href = f"{asset_prefix}style.css?v={style_asset_version()}"
     focus_items = get_focus_items(data)
     sections = data.get("sections", [])
     total_items = sum(len(section.get("items", [])) for section in sections)
@@ -1304,7 +1365,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         render_static_deep_reports(data),
     )
     static_history_followups = render_history_followups(data)
-    static_history_index = render_history_index(data)
+    static_history_index = render_history_index(
+        data,
+        history_prefix=history_prefix,
+        home_href=home_href,
+    )
     category_buttons = "".join(
         f'<button type="button" class="category-filter" '
         f'data-category-filter="{escape(item["id"], quote=True)}" '
@@ -1343,660 +1408,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
   <meta name="twitter:title" content="{share_title}" />
   <meta name="twitter:description" content="{share_description_attr}" />
   <link rel="canonical" href="{page_url}" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="{asset_prefix}manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="{asset_prefix}icon-192.png" />
+  <link rel="stylesheet" href="{style_href}" />
   <title>{share_title}</title>
-  <style>
-    :root {{
-      --bg: #f8f9fa; --card: #ffffff; --text: #1a1d21; --muted: #5c6672;
-      --border: #e6e8ec; --accent: #2563eb; --high-bg: #f0f5ff;
-      --high-border: #2563eb; --badge-bg: #dbeafe; --badge-text: #1d4ed8;
-      --nav-bg: rgba(248, 249, 250, 0.88); --ok: #16a34a;
-    }}
-    @media (prefers-color-scheme: dark) {{
-      :root:not([data-theme="light"]) {{
-        --bg: #0f1115; --card: #171a21; --text: #e6e8ec; --muted: #9aa3af;
-        --border: #272c36; --accent: #60a5fa; --high-bg: #172033;
-        --high-border: #3b82f6; --badge-bg: #1e3a5f; --badge-text: #93c5fd;
-        --nav-bg: rgba(15, 17, 21, 0.88); --ok: #4ade80;
-      }}
-    }}
-    :root[data-theme="dark"] {{
-      --bg: #0f1115; --card: #171a21; --text: #e6e8ec; --muted: #9aa3af;
-      --border: #272c36; --accent: #60a5fa; --high-bg: #172033;
-      --high-border: #3b82f6; --badge-bg: #1e3a5f; --badge-text: #93c5fd;
-      --nav-bg: rgba(15, 17, 21, 0.88); --ok: #4ade80;
-    }}
-    * {{ box-sizing: border-box; }}
-    html {{ scroll-behavior: smooth; }}
-    body {{
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-    }}
-    .wrap {{ max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }}
-    header {{ margin-bottom: 18px; }}
-    .eyebrow {{
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      font-size: 12px; letter-spacing: 0.04em; color: var(--muted);
-    }}
-    .live-dot {{
-      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--ok); margin-right: 5px; vertical-align: 1px;
-    }}
-    .toolbar {{ display: flex; gap: 6px; }}
-    .tool-btn {{
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer;
-    }}
-    .tool-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
-    h1 {{ margin: 8px 0 6px; font-size: 25px; line-height: 1.25; }}
-    .meta {{ margin: 0; font-size: 13px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }}
-    .install-btn {{
-      margin-top: 10px; padding: 7px 12px; border: 1px solid var(--accent);
-      border-radius: 7px; background: var(--card); color: var(--accent);
-      font-size: 13px; font-weight: 700; cursor: pointer;
-    }}
-    .install-hint {{
-      margin: 7px 0 0; padding: 9px 11px; border-radius: 8px;
-      background: var(--high-bg); color: var(--muted); font-size: 12px; line-height: 1.6;
-    }}
-    [hidden] {{ display: none !important; }}
-    .update-banner {{
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--accent);
-      border-radius: 9px; background: var(--high-bg); color: var(--text); font-size: 13px;
-    }}
-    .update-banner button, .load-error button {{
-      flex-shrink: 0; border: 1px solid var(--accent); border-radius: 6px;
-      background: var(--accent); color: #fff; padding: 5px 9px; cursor: pointer;
-      font-size: 12px; font-weight: 700;
-    }}
-    .load-error {{
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin: 0 0 14px; padding: 10px 12px; border: 1px solid #f59e0b;
-      border-radius: 9px; background: rgba(245, 158, 11, .1);
-      color: var(--text); font-size: 13px;
-    }}
-    .skeleton-list {{ display: grid; gap: 10px; margin-bottom: 16px; }}
-    .skeleton-line {{
-      height: 15px; border-radius: 5px;
-      background: linear-gradient(90deg, var(--border) 25%, var(--high-bg) 50%, var(--border) 75%);
-      background-size: 200% 100%; animation: skeleton-shimmer 1.4s linear infinite;
-    }}
-    .skeleton-line.short {{ width: 45%; }}
-    .skeleton-card {{
-      padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px;
-      background: var(--card); display: grid; gap: 9px;
-    }}
-    @keyframes skeleton-shimmer {{
-      from {{ background-position: 200% 0; }}
-      to {{ background-position: -200% 0; }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .skeleton-line {{ animation: none; }}
-    }}
-    .focus-card {{
-      background: var(--high-bg); border: 1px solid var(--border);
-      border-left: 4px solid var(--high-border); border-radius: 10px;
-      padding: 14px 16px; margin-bottom: 18px;
-    }}
-    .focus-label {{ font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }}
-    .focus-list {{ display: grid; gap: 10px; }}
-    .focus-item {{ padding-top: 10px; border-top: 1px solid var(--border); }}
-    .focus-item:first-child {{ padding-top: 0; border-top: 0; }}
-    .focus-rank {{ color: var(--accent); font-size: 11px; font-weight: 750; }}
-    .focus-item h3 {{ margin: 3px 0 0; font-size: 15px; line-height: 1.45; }}
-    .focus-item p {{ margin: 4px 0 0; color: var(--muted); font-size: 13px; }}
-    .focus-item .src-link {{ display: inline-block; margin-top: 5px; }}
-    .signal-section {{ margin-bottom: 18px; }}
-    .signal-heading {{
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 10px; margin-bottom: 10px;
-    }}
-    .signal-heading h2 {{ margin: 0; font-size: 19px; }}
-    .signal-heading p {{ margin: 2px 0 0; color: var(--muted); font-size: 12px; }}
-    .signal-heading > span {{ color: var(--muted); font-size: 11px; text-align: right; }}
-    .signal-grid {{ display: grid; gap: 9px; }}
-    .signal-card {{
-      position: relative; padding: 13px 14px; border: 1px solid var(--border);
-      border-left: 4px solid var(--accent); border-radius: 10px;
-      background: var(--card);
-    }}
-    .signal-card.is-rising {{ border-left-color: #f59e0b; }}
-    .signal-card.is-talk {{ border-left-color: #94a3b8; }}
-    .signal-card-head {{
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }}
-    .signal-index {{ color: var(--muted); font-size: 11px; font-weight: 750; }}
-    .signal-tag {{
-      padding: 2px 7px; border-radius: 999px; background: var(--high-bg);
-      color: var(--accent); font-size: 10.5px; font-weight: 750;
-    }}
-    .signal-card.is-rising .signal-tag {{ color: #b45309; }}
-    .signal-card.is-talk .signal-tag {{ color: var(--muted); }}
-    .signal-card h3 {{ margin: 6px 0 9px; font-size: 16px; line-height: 1.4; }}
-    .signal-fields {{ display: grid; gap: 7px; }}
-    .signal-field {{
-      display: grid; grid-template-columns: 70px minmax(0, 1fr);
-      gap: 8px; align-items: start;
-    }}
-    .signal-field > span {{ color: var(--accent); font-size: 11px; font-weight: 700; }}
-    .signal-field p {{ margin: 0; color: var(--text); font-size: 12.5px; line-height: 1.55; }}
-    .signal-sources {{
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
-      padding-top: 8px; border-top: 1px solid var(--border);
-    }}
-    .signal-sources a, .signal-sources span {{
-      color: var(--accent); font-size: 10.5px; text-decoration: none;
-    }}
-    .signal-sources a {{ border-bottom: 1px dotted currentColor; }}
-    .signal-detail {{
-      margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border);
-    }}
-    .signal-detail summary {{
-      cursor: pointer; color: var(--muted); font-size: 11.5px;
-      font-weight: 600; list-style-position: inside;
-    }}
-    .signal-detail p {{
-      margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55;
-    }}
-    .signal-detail p b {{ margin-right: 7px; color: var(--text); }}
-    .chain-lesson {{
-      margin: 18px 0; padding: 15px 16px; border-radius: 12px;
-      border: 1px solid rgba(94,234,212,.28);
-      background: linear-gradient(135deg, rgba(18,58,66,.96), rgba(15,45,55,.96));
-      color: #fff;
-    }}
-    .chain-lesson-head {{
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 6px;
-    }}
-    .chain-lesson-kicker {{
-      color: #5eead4; font-size: 12px; font-weight: 750;
-    }}
-    .chain-lesson-mode {{
-      padding: 2px 7px; border-radius: 999px; color: #fbbf24;
-      background: rgba(251,191,36,.12); font-size: 10.5px; font-weight: 700;
-    }}
-    .chain-lesson h2 {{ margin: 0 0 8px; color: #fff; font-size: 19px; }}
-    .chain-lesson-note {{
-      margin: 0 0 9px; color: #fbbf24; font-size: 11.5px;
-    }}
-    .chain-lesson-body {{ display: grid; gap: 8px; }}
-    .chain-lesson-row {{
-      padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.055);
-    }}
-    .chain-lesson-row b {{
-      display: block; margin-bottom: 3px; color: #9ed3d2;
-      font-size: 11px; font-weight: 700;
-    }}
-    .chain-lesson-row p {{
-      margin: 0; color: rgba(255,255,255,.9); font-size: 13px; line-height: 1.6;
-      overflow-wrap: anywhere;
-    }}
-    .chain-lesson-row.is-test {{
-      border-left: 3px solid #fbbf24; background: rgba(251,191,36,.08);
-    }}
-    .industry-card {{
-      margin-bottom: 18px; padding: 16px; border-radius: 12px;
-      background: #123a42; color: #fff;
-    }}
-    .industry-card h2 {{ margin: 3px 0 6px; color: #fff; font-size: 22px; }}
-    .industry-kicker {{ margin: 0; color: #9ed3d2; font-size: 12px; font-weight: 750; }}
-    .industry-trigger {{ margin: 0 0 12px; color: rgba(255,255,255,.75); font-size: 13px; }}
-    .news-title {{
-      margin: 5px 0 8px; color: rgba(255,255,255,.82);
-      font-size: 14px; line-height: 1.55;
-    }}
-    .source-link {{
-      display: inline-flex; margin-bottom: 12px; padding: 4px 9px;
-      border: 1px solid rgba(191,233,230,.3); border-radius: 999px;
-      color: #bfe9e6; font-size: 12px; text-decoration: none;
-    }}
-    .source-link:hover {{ border-color: rgba(191,233,230,.65); }}
-    .plain-glossary {{
-      display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 10px;
-    }}
-    .plain-glossary span {{
-      padding: 5px 9px; border: 1px solid rgba(191,233,230,.2);
-      border-radius: 8px; background: rgba(255,255,255,.05);
-      color: rgba(255,255,255,.72); font-size: 11.5px; line-height: 1.5;
-    }}
-    .plain-glossary b {{ color: #bfe9e6; }}
-    .macro-panel {{
-      display: grid; gap: 10px; margin: 16px 0 24px; padding: 16px;
-      border: 1px solid rgba(94,234,212,.2); border-radius: 12px;
-      background: rgba(255,255,255,.04);
-    }}
-    .macro-row {{
-      display: grid; grid-template-columns: 84px minmax(0, 1fr);
-      gap: 10px; font-size: 14px; line-height: 1.6;
-    }}
-    .macro-label {{ color: #5eead4; font-size: 13px; font-weight: 600; }}
-    .macro-value {{ color: rgba(255,255,255,.9); }}
-    .macro-value.is-stack {{ display: grid; gap: 5px; }}
-    .macro-plain {{
-      margin: 0; color: #bfe9e6; font-size: 12.5px; line-height: 1.55;
-    }}
-    .macro-gap {{
-      margin-top: 4px; padding: 8px 12px; border-left: 3px solid #fbbf24;
-      border-radius: 4px; background: rgba(251,191,36,.08);
-    }}
-    .macro-gap .macro-label {{ color: #fbbf24; }}
-    .industry-flow {{ display: grid; gap: 22px; counter-reset: stage; }}
-    .industry-stage {{
-      position: relative; counter-increment: stage;
-      padding: 10px; border: 1px solid rgba(255,255,255,.16);
-      border-radius: 10px; background: rgba(255,255,255,.07);
-    }}
-    .stage-card {{
-      position: relative; padding: 14px; margin-bottom: 16px;
-      border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
-      background: rgba(255,255,255,.03);
-    }}
-    .stage-card:last-child {{ margin-bottom: 0; }}
-    .stage-card:not(:last-child)::after {{
-      content: "↓"; position: absolute; left: 50%; bottom: -18px;
-      transform: translateX(-50%); color: rgba(158,211,210,.45);
-      font-size: 14px; line-height: 1;
-    }}
-    .stage-header {{
-      display: flex; align-items: center; gap: 8px;
-      margin-bottom: 12px; color: #5eead4;
-      font-size: 14px; font-weight: 600;
-    }}
-    .stage-index {{
-      padding: 1px 6px; border-radius: 4px;
-      background: rgba(94,234,212,.15); font-size: 11px;
-    }}
-    .industry-stage:not(:last-child)::after {{
-      content: "↓"; position: absolute; left: 50%; bottom: -18px;
-      transform: translateX(-50%); color: rgba(158, 211, 210, .5);
-      font-size: 14px; line-height: 1;
-    }}
-    .industry-stage h3 {{
-      display: flex; align-items: center; gap: 8px;
-      margin: 0 0 7px; color: #9ed3d2; font-size: 13px;
-    }}
-    .industry-stage h3::before {{
-      content: counter(stage, decimal-leading-zero);
-      color: rgba(158, 211, 210, .55); font-size: 10px;
-      font-weight: 750; letter-spacing: .06em;
-      font-variant-numeric: tabular-nums;
-    }}
-    .industry-node {{
-      margin-top: 6px; border-radius: 8px; background: rgba(255,255,255,.1);
-    }}
-    details.node-item {{
-      margin-top: 0; margin-bottom: 10px; padding: 12px 14px;
-      border-radius: 8px; background: rgba(255,255,255,.04);
-      transition: background .2s;
-    }}
-    details.node-item:last-child {{ margin-bottom: 0; }}
-    details.node-item:hover {{ background: rgba(255,255,255,.06); }}
-    .industry-node summary {{
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 8px 9px; cursor: pointer; font-size: 13px; font-weight: 650;
-      list-style: none; outline: none; -webkit-tap-highlight-color: transparent;
-    }}
-    details.node-item summary {{
-      padding: 0; color: #fff; font-size: 15px; font-weight: 600;
-    }}
-    .industry-node summary::-webkit-details-marker {{ display: none; }}
-    .node-title-wrap {{ display: flex; align-items: center; gap: 8px; min-width: 0; }}
-    .stage-badge {{
-      flex: 0 0 auto; padding: 2px 7px; border-radius: 4px;
-      background: rgba(94,234,212,.14); color: #5eead4;
-      font-size: 11px; font-weight: 600;
-    }}
-    .node-name {{ min-width: 0; overflow-wrap: anywhere; }}
-    .node-chevron {{
-      flex: 0 0 auto; color: rgba(255,255,255,.55); font-size: 16px;
-      line-height: 1; transition: transform .18s ease;
-    }}
-    .industry-node[open] .node-chevron {{ transform: rotate(180deg); }}
-    details.node-item[open] .node-chevron {{
-      transform: rotate(180deg); color: #5eead4;
-    }}
-    .industry-node summary:focus-visible {{
-      outline: 2px solid rgba(94, 234, 212, 0.5);
-      outline-offset: 2px; border-radius: 6px;
-    }}
-    .node-content {{
-      margin-top: 10px; padding: 12px 9px 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: grid; gap: 8px;
-    }}
-    .node-body {{
-      display: grid; gap: 9px; margin-top: 12px; padding-top: 12px;
-      border-top: 1px solid rgba(255,255,255,.08);
-    }}
-    .node-summary-quote {{
-      color: #e2e8f0; font-size: 14px; font-weight: 500; padding-bottom: 4px;
-    }}
-    .plain-explainer {{
-      padding: 8px 10px; border-left: 3px solid #5eead4; border-radius: 6px;
-      background: rgba(94,234,212,.08); color: #dff8f6;
-      font-size: 13px; line-height: 1.6;
-    }}
-    .detail-row {{
-      display: grid; grid-template-columns: 76px minmax(0, 1fr);
-      gap: 10px; font-size: 13.5px; line-height: 1.65;
-    }}
-    .detail-label {{ color: rgba(255,255,255,.52); font-weight: 500; }}
-    .detail-label.is-moat {{ color: #fbbf24; }}
-    .detail-label.is-players {{ color: #93c5fd; }}
-    .detail-label.is-catalyst {{ color: #5eead4; }}
-    .detail-text {{ color: rgba(255,255,255,.88); min-width: 0; overflow-wrap: anywhere; }}
-    .spoiler-box {{ position: relative; cursor: pointer; border-radius: 6px; overflow: hidden; user-select: none; }}
-    .spoiler-box:not(.revealed) .spoiler-content {{
-      filter: blur(6px); opacity: .35; transition: all .25s ease;
-    }}
-    .spoiler-mask {{
-      position: absolute; inset: 0; display: flex; align-items: center;
-      justify-content: center; gap: 6px; background: rgba(15,41,42,.55);
-      color: #fbbf24; font-size: 13px; font-weight: 600;
-      letter-spacing: .5px; transition: opacity .2s ease;
-    }}
-    .spoiler-mask.is-cognitive {{ color: #5eead4; }}
-    .spoiler-box.revealed {{ cursor: default; user-select: text; }}
-    .spoiler-box.revealed .spoiler-content {{ filter: none; opacity: 1; }}
-    .spoiler-box.revealed .spoiler-mask {{ opacity: 0; pointer-events: none; }}
-    .spoiler-box:focus-visible {{ outline: 2px solid rgba(94,234,212,.5); outline-offset: 2px; }}
-    .cognitive-content {{ display: flex; flex-direction: column; gap: 8px; }}
-    .node-row {{
-      display: grid; grid-template-columns: 72px 1fr; gap: 10px;
-      color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.6;
-    }}
-    .node-row > span:last-child {{ min-width: 0; overflow-wrap: anywhere; }}
-    .node-label {{ color: rgba(255, 255, 255, 0.55); font-weight: 500; }}
-    .node-label.is-risk {{ color: #fbbf24; }}
-    .node-label.is-power {{ color: #5eead4; }}
-    .research-node .node-row {{ grid-template-columns: 92px minmax(0, 1fr); }}
-    .catalyst-badge {{
-      display: inline-block; margin-right: 7px; padding: 1px 6px;
-      border-radius: 4px; font-size: 10px; font-weight: 750; vertical-align: 1px;
-    }}
-    .catalyst-badge.is-order {{ background: rgba(74, 222, 128, .16); color: #86efac; }}
-    .catalyst-badge.is-forward {{ background: rgba(96, 165, 250, .17); color: #93c5fd; }}
-    .catalyst-badge.is-neutral {{ background: rgba(255,255,255,.12); color: rgba(255,255,255,.75); }}
-    .cognitive-box {{
-      display: flex; flex-direction: column; gap: 8px; margin-top: 20px;
-      padding: 14px 16px; border: 1px solid rgba(94,234,212,.22);
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(94,234,212,.08), rgba(59,130,246,.08));
-    }}
-    .cognitive-tag {{
-      align-self: flex-start; padding: 3px 10px; border-radius: 999px;
-      border: 1px solid rgba(94,234,212,.35); background: rgba(94,234,212,.16);
-      color: #5eead4; font-size: 12.5px; font-weight: 600;
-      cursor: pointer; transition: background .15s, color .15s;
-    }}
-    .cognitive-tag:hover, .cognitive-tag.active {{
-      background: #5eead4; color: #0f292a;
-    }}
-    .cognitive-insight {{ margin: 0; color: #f1f5f9; font-size: 14px; line-height: 1.6; }}
-    @media (max-width: 380px) {{
-      .node-row {{ grid-template-columns: 64px 1fr; gap: 8px; }}
-      .research-node .node-row {{ grid-template-columns: 78px minmax(0, 1fr); }}
-    }}
-    .industry-analysis, .industry-concepts, .industry-question {{
-      margin-top: 10px; padding: 12px; border-radius: 10px;
-      background: rgba(255,255,255,.95); color: var(--text);
-    }}
-    .industry-analysis h3, .industry-concepts h3, .industry-question h3 {{
-      margin: 0 0 6px; color: var(--accent); font-size: 14px;
-    }}
-    .industry-analysis p, .industry-concepts p, .industry-question p {{
-      margin: 4px 0; color: var(--muted); font-size: 13px; line-height: 1.65;
-    }}
-    .industry-sources {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; font-size: 12px; }}
-    .industry-sources a {{
-      display: inline-flex; align-items: center; padding: 4px 9px;
-      border: 1px solid rgba(191,233,230,.3); border-radius: 999px;
-      color: #bfe9e6; text-decoration: none; background: rgba(255,255,255,.04);
-    }}
-    .industry-sources a:hover {{ border-color: rgba(191,233,230,.65); }}
-    .advanced-section {{
-      margin: 18px 0; border: 1px solid var(--border); border-radius: 10px;
-      background: var(--card);
-    }}
-    .advanced-section > summary {{
-      cursor: pointer; padding: 12px 14px; color: var(--accent);
-      font-size: 14px; font-weight: 700; list-style-position: inside;
-    }}
-    .advanced-section[open] > summary {{ border-bottom: 1px solid var(--border); }}
-    .advanced-body {{ padding: 12px; }}
-    .full-brief {{ margin: 18px 0 0; }}
-    .full-brief > summary {{
-      cursor: pointer; padding: 12px 14px; border: 1px solid var(--border);
-      border-radius: 9px; background: var(--card); color: var(--accent);
-      font-size: 14px; font-weight: 700; list-style-position: inside;
-    }}
-    .full-brief[open] > summary {{ margin-bottom: 16px; }}
-    .full-count {{ float: right; color: var(--muted); font-weight: 500; }}
-    nav.cat-nav {{
-      position: sticky; top: 0; z-index: 10; background: var(--nav-bg);
-      backdrop-filter: blur(8px); padding: 10px 0; margin: 0 -4px 18px;
-      display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--border);
-    }}
-    nav.cat-nav a, .category-filter {{
-      white-space: nowrap; font-size: 13px; color: var(--muted); text-decoration: none;
-      padding: 4px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--border);
-    }}
-    nav.cat-nav a:hover, .category-filter:hover,
-    .category-filter.active {{
-      color: var(--accent); border-color: var(--accent); cursor: pointer;
-    }}
-    .news-section {{ margin-bottom: 28px; scroll-margin-top: 64px; }}
-    .sec-head {{
-      display: flex; justify-content: space-between; align-items: baseline;
-      margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
-    }}
-    .sec-head h2 {{ margin: 0; font-size: 17px; }}
-    .sec-count {{ font-size: 12px; color: var(--muted); }}
-    .news-card {{
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px 16px; margin-bottom: 10px; transition: opacity 0.2s; scroll-margin-top: 68px;
-    }}
-    .news-card.is-high {{ border-left: 3px solid var(--high-border); }}
-    .news-card.is-read {{ opacity: 0.52; }}
-    .card-head {{ display: flex; align-items: flex-start; gap: 8px; }}
-    .idx {{ font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }}
-    .card-head h3 {{ margin: 0; font-size: 15.5px; line-height: 1.4; flex: 1; }}
-    .news-meta {{ margin: 6px 0 0 24px; color: var(--muted); font-size: 11.5px; }}
-    .badge-high {{
-      display: inline-block; margin-left: 6px; padding: 1px 6px; font-size: 11px;
-      border-radius: 4px; background: var(--badge-bg); color: var(--badge-text); vertical-align: 1px;
-    }}
-    .read-btn {{
-      background: transparent; border: 1px solid var(--border); color: var(--muted);
-      border-radius: 4px; font-size: 11px; padding: 2px 6px; cursor: pointer; flex-shrink: 0;
-    }}
-    .news-card.is-read .read-btn {{ border-color: var(--accent); color: var(--accent); }}
-    .summary {{ margin: 6px 0 0 24px; color: var(--muted); font-size: 14px; }}
-    .fact-evidence {{
-      margin: 8px 0 0 24px; padding: 7px 10px; border: 1px solid var(--border);
-      border-radius: 7px; background: var(--card); font-size: 12px; color: var(--muted);
-    }}
-    .fact-evidence summary {{ cursor: pointer; color: var(--accent); font-weight: 600; }}
-    .fact-evidence ul {{ margin: 7px 0 0; padding-left: 18px; display: grid; gap: 6px; }}
-    .fact-evidence li span {{ display: block; color: var(--text); }}
-    .fact-evidence li small {{ display: block; margin-top: 2px; color: var(--muted); }}
-    .fact-evidence a {{ color: var(--accent); }}
-    .impact {{
-      margin: 6px 0 0 24px; font-size: 13px; color: var(--text);
-      background: var(--high-bg); padding: 4px 8px; border-radius: 6px;
-    }}
-    .card-foot {{ margin: 8px 0 0 24px; }}
-    .news-background, .score-rationale {{
-      margin: 6px 0 0 24px; color: var(--muted); font-size: 13px;
-    }}
-    .score-grid, .content-labels {{
-      display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0 24px;
-    }}
-    .score-grid span, .content-labels span {{
-      padding: 3px 7px; border-radius: 5px; background: var(--high-bg);
-      color: var(--muted); font-size: 11px;
-    }}
-    .source-proofs {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 0 24px; }}
-    .source-proofs span {{
-      padding: 2px 7px; border: 1px solid var(--border); border-radius: 999px;
-      color: var(--muted); font-size: 10.5px; background: var(--card);
-    }}
-    .source-evidence-links {{
-      display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 0 24px;
-    }}
-    .source-evidence-links a {{
-      color: var(--accent); font-size: 10.5px; text-decoration: none;
-      border-bottom: 1px dotted currentColor;
-    }}
-    .deep-section, .history-section, .history-index {{
-      margin: 20px 0; padding: 16px; border: 1px solid var(--border);
-      border-radius: 12px; background: var(--card);
-    }}
-    .deep-heading {{ display: flex; justify-content: space-between; gap: 10px; }}
-    .history-index {{ display: flex; flex-direction: column; gap: 12px; }}
-    .deep-heading h2, .history-section h2 {{ margin: 0; font-size: 18px; }}
-    .history-index h2 {{ margin: 0; font-size: 16px; font-weight: 600; color: var(--text); }}
-    .deep-report {{ margin-top: 10px; border-radius: 9px; background: var(--high-bg); }}
-    .deep-report summary {{
-      display: grid; grid-template-columns: minmax(0, 1fr) auto;
-      align-items: start; gap: 10px; padding: 11px 12px;
-      cursor: pointer; font-weight: 700; list-style: none;
-    }}
-    .deep-report summary::-webkit-details-marker {{ display: none; }}
-    .deep-summary-main {{ display: grid; gap: 4px; min-width: 0; }}
-    .deep-summary-title {{ color: var(--text); line-height: 1.45; }}
-    .deep-quick-take {{
-      color: var(--muted); font-size: 12.5px; font-weight: 500; line-height: 1.55;
-    }}
-    .deep-report-body {{ padding: 0 12px 12px; }}
-    .deep-report-body section {{ margin-top: 12px; }}
-    .deep-report-body h4 {{ margin: 0 0 4px; color: var(--accent); font-size: 13px; }}
-    .deep-report-body div {{ font-size: 13px; line-height: 1.7; color: var(--text); }}
-    .deep-chain {{ display: grid; gap: 8px; }}
-    .deep-chain-row {{
-      display: grid; grid-template-columns: 46px 1fr; gap: 9px;
-      padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.04);
-    }}
-    .deep-chain-row > b {{ color: var(--accent); font-size: 12px; }}
-    .deep-nested-row {{ display: grid; gap: 2px; margin-top: 4px; }}
-    .deep-nested-row:first-child {{ margin-top: 0; }}
-    .deep-nested-row b {{ color: var(--muted); font-size: 11px; font-weight: 600; }}
-    .impact-list {{ display: grid; gap: 8px; }}
-    .impact-row {{
-      padding: 9px 10px; border: 1px solid var(--border);
-      border-radius: 8px; background: rgba(255,255,255,.035);
-    }}
-    .impact-head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
-    .impact-row p {{ margin: 5px 0 0; color: var(--muted); }}
-    .impact-badge {{
-      flex: none; padding: 2px 6px; border-radius: 999px;
-      font-size: 10px; font-weight: 700; background: var(--high-bg);
-    }}
-    .impact-badge.is-actual_order {{ color: #5eead4; border: 1px solid rgba(94,234,212,.35); }}
-    .impact-badge.is-potential_opportunity {{ color: #93c5fd; border: 1px solid rgba(147,197,253,.35); }}
-    .impact-badge.is-concept_related {{ color: #fbbf24; border: 1px solid rgba(251,191,36,.35); }}
-    .impact-badge.is-pressure {{ color: #fca5a5; border: 1px solid rgba(252,165,165,.35); }}
-    .analysis-list {{ margin: 0; padding-left: 18px; }}
-    .analysis-list li {{ margin: 4px 0; }}
-    .trend-card {{ margin-top: 7px; padding: 9px 10px; border-radius: 8px; background: rgba(255,255,255,.04); }}
-    .trend-card h5 {{ margin: 0 0 5px; color: var(--accent); font-size: 12px; }}
-    .deep-empty {{ color: var(--muted); font-style: italic; }}
-    .evidence-list, .counter-list, .enterprise-list {{ display: grid; gap: 8px; }}
-    .analysis-section-list {{ display: grid; gap: 8px; }}
-    .analysis-section-card {{
-      padding: 9px 10px; border-radius: 8px; background: rgba(255,255,255,.035);
-      border: 1px solid var(--border);
-    }}
-    .analysis-section-card h5 {{ margin: 0 0 4px; color: var(--accent); font-size: 12px; }}
-    .analysis-section-card p {{ margin: 0; color: var(--text); }}
-    .evidence-card, .counter-card, .enterprise-card {{
-      padding: 9px 10px; border: 1px solid var(--border);
-      border-radius: 8px; background: rgba(255,255,255,.035);
-    }}
-    .evidence-badge, .relationship-badge {{
-      display: inline-block; margin-bottom: 5px; padding: 2px 7px;
-      border-radius: 999px; font-size: 10.5px; font-weight: 700;
-      color: var(--accent); background: var(--high-bg);
-    }}
-    .evidence-card strong, .counter-card strong {{ display: block; }}
-    .evidence-card p, .counter-card p, .enterprise-card p {{
-      margin: 5px 0 0; color: var(--muted);
-    }}
-    .evidence-links {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }}
-    .evidence-links a {{
-      color: var(--accent); font-size: 11px; text-decoration: none;
-      border-bottom: 1px dotted currentColor;
-    }}
-    .enterprise-head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
-    .enterprise-card p b {{ margin-right: 6px; color: var(--text); font-size: 11px; }}
-    .relationship-badge.is-actual_business {{ color: #5eead4; }}
-    .relationship-badge.is-concept_only {{ color: #fbbf24; }}
-    .deep-failure {{ color: #b45309; }}
-    .history-followup {{ margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--high-bg); }}
-    .history-followup p {{ margin: 6px 0 0; font-size: 13px; color: var(--muted); }}
-    .history-links {{ display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }}
-    .history-links a, .history-links button {{
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 30px;
-      padding: 0 11px;
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      text-decoration: none;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }}
-    .history-links a:hover,
-    .history-links button:hover {{
-      color: var(--accent);
-      background: var(--high-bg);
-      border-color: var(--accent);
-    }}
-    .history-links button[data-history-date] {{
-      color: #ffffff;
-      background: var(--accent);
-      border-color: var(--accent);
-      font-weight: 600;
-    }}
-    .history-dialog {{
-      width: min(720px, calc(100vw - 24px)); max-height: 88vh; padding: 0;
-      border: 1px solid var(--border); border-radius: 14px;
-      background: var(--card); color: var(--text);
-    }}
-    .history-dialog::backdrop {{ background: rgba(0,0,0,.62); }}
-    .history-dialog-head {{
-      position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start;
-      justify-content: space-between; gap: 12px; padding: 14px 16px;
-      border-bottom: 1px solid var(--border); background: var(--card);
-    }}
-    .history-dialog-head h2 {{ margin: 0; font-size: 18px; }}
-    .history-dialog-head p {{ margin: 2px 0 0; color: var(--muted); font-size: 12px; }}
-    .history-dialog-body {{ padding: 4px 16px 20px; overflow-wrap: anywhere; }}
-    .archive-news, .archive-report {{
-      margin-top: 10px; padding: 10px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--high-bg);
-    }}
-    .archive-news p, .archive-report p {{ margin: 5px 0 0; color: var(--muted); font-size: 13px; }}
-    .archive-report summary {{ cursor: pointer; font-weight: 700; }}
-    .archive-note {{ margin-top: 18px; color: var(--muted); font-size: 11px; }}
-    .src-link {{ font-size: 12.5px; color: var(--accent); text-decoration: none; }}
-    .src-link:hover {{ text-decoration: underline; }}
-    footer {{
-      margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border);
-      font-size: 12.5px; color: var(--muted); text-align: center;
-    }}
-    footer a {{ color: var(--accent); text-decoration: none; }}
-  </style>
 </head>
 <body id="top">
   <div class="wrap">
@@ -2069,6 +1484,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
   <script>
     (function () {{
       const DATA_URL = {json_url_js};
+      const IS_HISTORY_PAGE = {"true" if is_history_page else "false"};
+      const HISTORY_PREFIX = {json.dumps(history_prefix, ensure_ascii=False)};
+      const HOME_HREF = {json.dumps(home_href, ensure_ascii=False)};
+      const SW_URL = {json.dumps(f"{asset_prefix}sw.js", ensure_ascii=False)};
+      const HISTORY_RECENT_LIMIT = {HISTORY_RECENT_LIMIT};
       const CATEGORY_DEFINITIONS = {json.dumps(CATEGORIES, ensure_ascii=False)};
       const UPDATE_TIMEOUT_MS = 15000;
       const BRIEF_CACHE_KEY = "brief_cache_v1";
@@ -2314,8 +1734,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const btn = card.querySelector(".read-btn");
           if (btn) btn.textContent = isRead ? "已读" : "未读";
         }});
-        progressText.textContent = `已读 ${{readSet.size}}/${{cards.length}}`;
-        progressText.hidden = false;
+        if (readSet.size > 0) {{
+          progressText.textContent = `已标记 ${{readSet.size}} 条`;
+          progressText.hidden = false;
+        }} else {{
+          progressText.hidden = true;
+        }}
         if (currentData.date) {{
           try {{
             localStorage.setItem(getStorageKey(currentData.date), JSON.stringify([...readSet]));
@@ -2845,26 +2269,56 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             const label = {{hit: "判断命中", miss: "判断偏差", unclear: "证据不足"}}[item.result] || "证据不足";
             return `<article class="history-followup"><strong>${{label}}</strong><p><b>此前判断</b>${{displayValue(item.prior_claim || "")}}</p><p><b>新增事实</b>${{displayValue(item.new_fact || "")}}</p><p><b>复盘说明</b>${{displayValue(item.explanation || "")}}</p></article>`;
           }}).join("")}}</section>` : "";
-        const serverDates = data.history_index?.dates || [];
+        const serverDates = (data.history_index?.dates || [])
+          .map((entry) => String(entry?.date || "").trim())
+          .filter(Boolean);
+        const serverDateSet = new Set(serverDates);
         const localArchive = loadLocalHistory();
-        const localDates = Object.keys(localArchive).sort().reverse();
-        const localButtons = localDates.slice(0,30)
-          .map((date) => `<button type="button" data-history-date="${{esc(date)}}">${{esc(date)}}</button>`)
-          .join("");
-        const serverLinks = serverDates.slice(0,30)
-          .filter((entry) => !localArchive[entry.date])
-          .map((entry) => `<a href="./history/${{esc(entry.date)}}.html">${{esc(entry.date)}}</a>`)
-          .join("");
-        const indexHTML = localDates.length || serverDates.length ? `
-          <section class="history-index"><h2>历史简报</h2><div class="history-links">
-          ${{localButtons}}${{serverLinks}}
-          </div></section>` : "";
+        const localDates = Object.keys(localArchive);
+        const allDates = [...new Set([
+          ...serverDates,
+          ...localDates,
+          ...(data.date ? [String(data.date).trim()] : [])
+        ])].filter(Boolean).sort().reverse();
+        const renderPill = (date) => {{
+          const safeDate = esc(date);
+          if (date === data.date) {{
+            return `<span class="history-pill is-current" aria-current="page">${{safeDate}}</span>`;
+          }}
+          if (serverDateSet.has(date)) {{
+            return `<a href="${{HISTORY_PREFIX}}${{safeDate}}.html">${{safeDate}}</a>`;
+          }}
+          return `<button type="button" data-history-date="${{safeDate}}">${{safeDate}}</button>`;
+        }};
+        const recent = allDates.slice(0, HISTORY_RECENT_LIMIT);
+        const older = allDates.slice(HISTORY_RECENT_LIMIT);
+        const recentHTML = recent.map(renderPill).join("");
+        const olderHTML = older.length
+          ? `<details class="history-more"><summary>展开更早 ${{older.length}} 期历史</summary><div class="history-links">${{older.map(renderPill).join("")}}</div></details>`
+          : "";
+        const backHTML = HOME_HREF
+          ? `<a class="history-back-link" href="${{HOME_HREF}}">返回今日</a>`
+          : "";
+        const indexHTML = allDates.length ? `
+          <section class="history-index">
+            <div class="history-index-head">
+              <h2>历史简报</h2>
+              <div class="history-index-meta">
+                <span class="history-total">共 ${{allDates.length}} 期</span>
+                ${{backHTML}}
+              </div>
+            </div>
+            <div class="history-links">${{recentHTML}}</div>
+            ${{olderHTML}}
+          </section>` : "";
         return followupHTML + indexHTML;
       }}
 
       function renderBrief(data) {{
         currentData = data;
-        saveCachedBrief(data);
+        if (!IS_HISTORY_PAGE) {{
+          saveCachedBrief(data);
+        }}
         archiveBrief(data);
         hideLoadError();
         loadReadSet(data.date);
@@ -3146,11 +2600,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
       if ("serviceWorker" in navigator) {{
         window.addEventListener("load", () => {{
-          navigator.serviceWorker.register("./sw.js").catch(() => {{}});
+          navigator.serviceWorker.register(SW_URL).catch(() => {{}});
         }});
       }}
 
-      const cachedData = loadCachedBrief();
+      const cachedData = IS_HISTORY_PAGE ? null : loadCachedBrief();
       if (cachedData?.date) archiveBrief(cachedData);
       const startupData = cachedData &&
         Number(cachedData.version || 0) > Number(currentData.version || 0)
@@ -3162,7 +2616,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         loadingSkeleton.hidden = false;
         progressText.hidden = true;
       }}
-      checkUpdate("background");
+      if (!IS_HISTORY_PAGE) {{
+        checkUpdate("background");
+      }}
     }})();
   </script>
 </body>
@@ -3256,9 +2712,29 @@ SAMPLE_DATA = {
 }
 
 
+def find_latest_history_file(history_dir: Path) -> Path:
+    candidates = sorted(
+        (
+            path
+            for path in history_dir.glob("*.json")
+            if path.name != "index.json"
+        ),
+        key=lambda path: path.stem,
+        reverse=True,
+    )
+    if not candidates:
+        raise FileNotFoundError(f"No archived brief JSON found in {history_dir}")
+    return candidates[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description="清洗简报 JSON 并生成支持实时热更新的静态页")
     parser.add_argument("-i", "--input", help="输入的 JSON 文件路径（不传则使用内置示例）")
+    parser.add_argument(
+        "--from-latest-history",
+        action="store_true",
+        help="直接读取 history 目录最新一期 JSON 重渲染页面，不重新抓取或调用大模型",
+    )
     parser.add_argument("-o", "--output", default="index.html", help="输出的 HTML 文件路径")
     parser.add_argument("--json-out", default="latest.json", help="供前端实时拉取的 JSON 路径")
     parser.add_argument("--history-dir", default="history", help="历史 JSON 文件目录")
@@ -3266,9 +2742,21 @@ def main():
     parser.add_argument("--verify-https", action="store_true", help="联网探活验证 http 升级 https")
     args = parser.parse_args()
 
-    raw_data = json.loads(Path(args.input).read_text(encoding="utf-8")) if args.input else SAMPLE_DATA
-    cleaned, warnings = clean_and_validate(raw_data, verify_https=args.verify_https)
     history_dir = Path(args.history_dir)
+    preserve_timestamps = False
+    if args.input:
+        raw_data = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    elif args.from_latest_history:
+        latest_history = find_latest_history_file(history_dir)
+        raw_data = json.loads(latest_history.read_text(encoding="utf-8"))
+        preserve_timestamps = True
+    else:
+        raw_data = SAMPLE_DATA
+    cleaned, warnings = clean_and_validate(
+        raw_data,
+        verify_https=args.verify_https,
+        preserve_timestamps=preserve_timestamps,
+    )
     if history_dir.exists():
         index_path = history_dir / "index.json"
         if index_path.exists():
