@@ -121,6 +121,35 @@ jobs:
           echo "::error::线上 latest.json 仍不是本期日期，需要重新部署"
           exit 1
 
+  notify-wechat:
+    needs:
+      - build-and-deploy
+      - verify-published
+    if: success()
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 推送每日 Top 5 到微信
+        env:
+          PAGE_URL: ${{ needs.build-and-deploy.outputs.page_url }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_TOPIC: ${{ secrets.PUSHPLUS_TOPIC }}
+          WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
+          WXPUSHER_UIDS: ${{ secrets.WXPUSHER_UIDS }}
+          WXPUSHER_TOPIC_IDS: ${{ secrets.WXPUSHER_TOPIC_IDS }}
+        run: |
+          base_url="${PAGE_URL%/}"
+          python notify_wechat.py --url "${base_url}/latest.json" --page-url "${base_url}/"
+
   retry-failed-deployment:
     needs:
       - build-and-deploy
