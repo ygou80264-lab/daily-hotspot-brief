@@ -542,9 +542,12 @@ def _trim_reader_text(value, limit: int) -> str:
     if len(text) <= limit:
         return text
     head = text[: limit - 1]
-    cut = max(head.rfind(mark) for mark in ("，", "、", "；", "。", " "))
-    if cut >= limit // 2:
-        head = head[:cut]
+    for marks in (("。", "；"), ("，", "、", "："), (" ",)):
+        cut = max(head.rfind(mark) for mark in marks)
+        if cut >= limit // 2:
+            if head[cut] == "。":
+                return head[: cut + 1]
+            return head[:cut].rstrip("，、；：,;: ") + "…"
     return head.rstrip("，、；：,;: ") + "…"
 
 
@@ -618,7 +621,7 @@ def normalize_signal_cards(result: dict, news_items: list[dict]) -> dict:
     for raw in (result or {}).get("top_events", []):
         if not isinstance(raw, dict):
             continue
-        title = _short_signal_text(raw.get("event_title"), 24)
+        title = _short_signal_text(raw.get("event_title"), 28)
         signal_tag = str(raw.get("signal_tag", "")).strip()
         if not title or signal_tag not in allowed_tags or title in used_titles:
             continue
@@ -682,6 +685,9 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
             "id": index,
             "title": item.get("title", ""),
             "summary": item.get("summary", ""),
+            "background": item.get("background", ""),
+            "importance_analysis": item.get("importance_analysis", ""),
+            "source_excerpt": str(item.get("source_excerpt", ""))[:500],
             "source_name": item.get("source_name", ""),
             "source_url": item.get("source_url", ""),
             "key_facts": item.get("key_facts", []),
@@ -692,15 +698,14 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
         return {"top_events": [], "folded_ids": []}
 
     prompt = f"""# Role
-你是风格犀利、惜字如金的科技与财经简报主编。只能使用下面 25 条素材，
+你是风格犀利、惜字如金的科技与财经简报主编。只能使用下面入围素材（最多 25 条），
 不得补造事实、数字、公司关系、时间或来源。
 
 # Tasks
 1. 合并报道同一核心事件的素材，并记录原始数字编号。
 2. 按全球经济、科技产业链、资本市场实际影响力精选 Top 5。
-3. 为每个事件生成 signal_tag、delta、why_it_happened、impact、blindspot、
-   watch_next。
-4. 未进入 Top 5 的编号由程序计算，你仍可按结构返回 folded_ids。
+3. 为每个事件生成 event_title、signal_tag、source_ids、delta、why_it_happened、
+   impact、blindspot、watch_next。
 
 # Signal tags
 - 实质落地：已生效政策、财报、指数纳入、真金白银交易。
@@ -708,11 +713,12 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 - 情绪嘴炮：单纯表态、传闻、口水战。
 
 # Field limits
-- event_title：24字内，优先保留完整主体和动作，禁止在词语中间截断。
+- event_title：12至22字的完整简体中文标题，必须写出完整主体与动作，严禁在词语中间截断。
 - delta：70字内，只写今天相比昨天新增的实质变量，禁止背景科普。
 - why_it_happened：60字内，用白话说明为什么会发生，不重复 delta。
-- impact：76字内，用一句白话说明“和普通人有什么关系”；
-  只写素材能支持的影响，不写投资推荐，没有就直接写“暂无直接影响”。
+- impact：76字内，用一句白话说明“和普通人有什么关系”；必须点出具体受影响群体、
+  消费/工作场景或成本变化，若属间接影响须明确写出传导路径（无直接影响则写“暂无直接影响”），
+  禁止“可能受影响”“需留意波动”“带来不确定性”等空泛套话；不写投资推荐。
 - blindspot：80字内，指出公关话术、时间线矛盾或缺失数据。
 - watch_next：60字内，只写1至2个具体、可验证的后续节点。
 
@@ -733,17 +739,16 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 {{
   "top_events": [
     {{
-      "event_title": "精炼事件标题",
+      "event_title": "完整简体中文事件标题",
       "signal_tag": "实质落地",
       "source_ids": [1, 4],
       "delta": "今天新增的实质变量",
       "why_it_happened": "为什么会发生",
-      "impact": "这件事和普通人有什么关系",
+      "impact": "具体受影响群体、场景或成本变化",
       "blindspot": "猫腻或盲区",
       "watch_next": "后续验证节点"
     }}
-  ],
-  "folded_ids": [2, 3]
+  ]
 }}"""
 
     try:
@@ -803,21 +808,19 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
 所有产业链名称、节点、说明和结论必须使用简体中文。必要的外国公司名、产品名或
 缩写可在简体中文名称后用括号保留。
 
-企业只有在素材明确提到采购、供货、合作、订单或实际产品时才可写为真实业务关系；
-仅属同一行业但没有业务证据时，必须标注为“概念关联”，不得冒充供应商或客户。
-没有可核验数据时写“尚未核实”，禁止编造利润率和利润分配比例。
-
 # Enterprise evidence discipline
-企业只有在素材明确提到采购、供货、合作、订单时才可写为真实业务关系。
-若只有行业关联，必须明确标注“概念关联（背景知识）”。
+企业只有在素材明确提到采购、供货、合作、订单或实际产品时才可写为真实业务关系；
+若仅属同一行业但没有业务证据，必须标注为“概念关联（背景知识）”，不得冒充供应商或客户。
 允许补充公开常识背景，但必须用括号注明“（背景知识，非本次素材直接支持）”。
-禁止编造利润率、订单金额、具体份额。
+没有可核验数据时写“尚未核实”，禁止编造利润率、订单金额、利润分配比例或具体份额。
 
 # Daily learning
-每天必须产出一条可供入门读者学习的产业链，即使没有直接业务订单也不能跳过。
-如果新闻存在清晰的采购、供货、合作或订单关系，knowledge_mode 写 news_driven。
-如果只能借新闻学习相关产业的上下游常识，knowledge_mode 写 background，
-background_note 写“背景知识，非本次素材直接支持”，不得把背景知识写成本次订单。
+每天必须产出一条可供入门读者学习的产业链，即使没有直接业务订单也不能跳过，需按证据区分模式：
+- news_driven（热点直接驱动的产业链深挖）：仅当新闻存在清晰的采购、供货、合作、产品落地或订单关系时使用，
+  background_note 留空，围绕新闻直接涉及的上下游环节拆解利润池与催化逻辑。
+- background（延伸科普小课）：当新闻没有直接业务订单、仅适合借热点学习相关产业上下游常识时使用，
+  background_note 写“背景知识，非本次素材直接支持”，trigger_explanation 自然说明从哪条热点延伸出该科普背景，
+  严禁硬凑因果或把行业常识写成新闻中的真实订单。
 
 # Readability
 目标读者是没有相关专业背景的学生，确保没有相关专业背景的学生也能看懂。
@@ -1071,49 +1074,72 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
    说人话：禁止“产能与技术双线爬坡”“政策加码”“兑现高端收入”等压缩行话；
    如果必须保留专业概念，紧跟一句“也就是说……”解释它意味着什么。
 2. 风险分析必须具体，避免“存在不确定性”之类空泛表述。
-3. 证据不足时，优先写清“目前无法判断的原因 + 需要观察的关键变量”；
-   不要强行填充所有字段。禁止使用“本次素材未提供可核验的具体企业名称”等空洞表述。
-   面向读者时改为“公开材料未给出……”，禁止出现“素材未提供”“模型未提供”
-   或“交叉验证标记为needs_cross_check”。
+3. 证据不足时，优先写清“目前无法判断的原因 + 需要观察的关键变量”，不要强行填充。
+   面向读者的缺口说明统一写“公开材料未给出具体……”，禁止使用“素材未提供”
+   “本次素材未提供”“模型未提供”或“交叉验证标记为needs_cross_check”。
 4. 允许基于公开常识做合理推断，但必须在 claim_evidence 中标注为
    reasonable_inference，并说明推理依据和仍需核验之处。
-5. 单一来源的重大指控必须写明“单一来源、尚待独立核实”，并列出争议点；
-   不得把未经独立核实的指控写成已经发生的事实。
+5. 单一来源的重大政治、外交、企业或个人指控必须写明“单一来源、尚待独立核实”，
+   并列出争议点，不得改写成已经证实的事实。
 
-# Enterprise evidence discipline
-企业只有在素材明确提到采购、供货、合作、订单时才可写为真实业务关系。
-若只有行业关联，必须明确标注“概念关联（背景知识）”。
-允许补充公开常识背景，但必须用括号注明“（背景知识，非本次素材直接支持）”。
-禁止编造利润率、订单金额、具体份额。
-
-# Evidence rules
-claim_evidence 至少 3 项，classification 只能使用 verified_fact、public_support、
-reasonable_inference、unverified。verified_fact 和 public_support 必须给出素材中的
-evidence_urls；单一来源不得称为多源证实。
-counter_evidence 必须列出相反事实、替代解释或“暂未发现相反证据”。
-enterprise_roles 只列当前新闻真实涉及的企业或机构，relationship 只能是
-actual_business、concept_only、unclear。financial_data 只能抄录素材中可直接核验的
-数字和统计时间；素材没有时写“尚未核实”，
-financial_status 写 not_available。不得编造财务数字、利润率或利润分配比例。
-
-# Required JSON fields
-event_explanation, background, core_logic,
-business_value, expectation_gap, risks, watch_metrics, independent_judgment,
-claim_evidence, counter_evidence, enterprise_roles,
-analysis_sections, trends (short_term/medium_term/long_term, each with judgment/evidence/uncertainty).
-
-analysis_sections 必须包含 3 至 5 个对象，每个对象包含 title、content、evidence_urls。
-内容必须严格围绕上面的分析框架，不得所有新闻套用同一种模板。
+# 字段边界与分工（禁止各字段互相复述）
+- event_explanation：只用 1 至 2 句简明交代发生了什么、时间与直接主体。
+- background：交代事件所处的历史脉络或行业前提，不重复 event_explanation。
+- core_logic：只拆解驱动事件演化的核心因果链与约束条件。
+- business_value：只说明对产业、企业盈利或普通人/市场成本的实际影响。
+- expectation_gap：只写当前市场一致预期与真实约束之间的落差。
+- analysis_sections：包含 3 至 5 个对象（title、content、evidence_urls），严格围绕
+  上面的分析框架（{framework}）展开递进拆解，严禁原文照抄或复述 event_explanation、
+  core_logic、business_value、expectation_gap 的内容。
 只有企业商业新闻或科技突破新闻确实存在清晰上下游关系时，才可附加 industry_chain；
 其他类型不得为了凑格式强行分析产业链。
-重大政治、外交、企业和个人指控若只有一个来源，必须写明“单一来源、尚待独立核实”，
-同时列出争议点，不得直接写成已经证实。
-每项带数字的事实必须给出对应证据链接；没有证据就删除数字或写“尚未核实”。
-禁止使用“模型未提供进一步说明”“本次素材未说明”等占位文字，统一写“尚未核实”。
 
-无法判断时明确写“无法判断”。短中长期趋势必须给出依据和不确定性。
-区分事实、推断与预测。不得给买入、卖出、目标价或收益预测。
-仅输出合法 JSON。"""
+# Enterprise & Evidence rules
+企业只有在素材明确提到采购、供货、合作、订单时才可写为真实业务关系（actual_business）；
+若只有行业关联，必须标注为 concept_only 并注明“概念关联（背景知识）”。
+补充公开常识背景必须用括号注明“（背景知识，非本次素材直接支持）”。
+claim_evidence 至少 3 项，classification 只能使用 verified_fact、public_support、
+reasonable_inference、unverified；verified_fact 和 public_support 必须给出素材中的
+evidence_urls，单一来源不得称为多源证实。
+counter_evidence 必须列出相反事实、替代解释或“暂未发现相反证据”。
+enterprise_roles 只列当前新闻真实涉及的企业或机构，relationship 只能是
+actual_business、concept_only、unclear；financial_data 只能抄录素材中可直接核验的
+数字和统计时间，没有可核验数字时 financial_data 写“尚未核实”、financial_status 写 not_available。
+每项带数字的事实必须给出对应证据链接；没有证据就删除数字。禁止编造财务数字、利润率、订单金额或份额。
+短中长期趋势（trends）必须给出依据和不确定性。区分事实、推断与预测，不得给买入、卖出、目标价或收益预测。
+
+# Output JSON Schema
+{{
+  "event_explanation": "简明事件交代",
+  "background": "背景脉络",
+  "core_logic": "核心因果链与约束条件",
+  "business_value": "实际商业或现实影响",
+  "expectation_gap": "市场预期差",
+  "independent_judgment": "不超过35字的首句核心判断。随后最多3条短理由，全文<=220字。",
+  "risks": ["具体风险1（<=60字）", "具体风险2"],
+  "watch_metrics": ["具体可验证指标1（<=48字）", "具体指标2"],
+  "trends": {{
+    "short_term": {{"judgment": "短期判断", "evidence": "依据", "uncertainty": "不确定性"}},
+    "medium_term": {{"judgment": "中期判断", "evidence": "依据", "uncertainty": "不确定性"}},
+    "long_term": {{"judgment": "长期判断", "evidence": "依据", "uncertainty": "不确定性"}}
+  }},
+  "analysis_sections": [
+    {{"title": "紧扣框架维度1", "content": "不复述前面字段的深入拆解", "evidence_urls": ["来源链接"]}},
+    {{"title": "紧扣框架维度2", "content": "深入拆解", "evidence_urls": ["来源链接"]}},
+    {{"title": "紧扣框架维度3", "content": "深入拆解", "evidence_urls": ["来源链接"]}}
+  ],
+  "claim_evidence": [
+    {{"claim": "核心论断", "classification": "verified_fact", "evidence_urls": ["来源链接"], "explanation": "依据说明"}}
+  ],
+  "counter_evidence": [
+    {{"claim": "相反事实或替代解释", "explanation": "说明", "evidence_urls": []}}
+  ],
+  "enterprise_roles": [
+    {{"company": "企业或机构名", "role": "链条位置", "relationship": "actual_business", "public_evidence": "公开依据", "financial_data": "尚未核实", "financial_status": "not_available", "evidence_urls": ["来源链接"]}}
+  ]
+}}
+
+仅输出合法 JSON，不要输出 Markdown。"""
 
 
 def generate_deep_report(news_item: dict, related_context: str = "") -> dict:
