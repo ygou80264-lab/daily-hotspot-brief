@@ -2,13 +2,11 @@
   "dates": [
     {
       "date": "2026-12-28",
-      "news_count": 25,
-      "deep_report_count": 4,
+      "news_count": 15,
+      "deep_report_count": 3,
       "categories": [
         "business_industry",
         "finance",
-        "macro",
-        "society",
         "tech_ai",
         "world"
       ]
