@@ -102,6 +102,65 @@ class DeepSeekResilienceTests(unittest.TestCase):
         self.assertIn("恰好返回 4 条新闻", calls[1])
         self.assertIn("恰好返回 4 条新闻", calls[2])
 
+    def test_parse_json_response_handles_prose_and_rejects_empty(self):
+        parsed = ai_analysis.parse_json_response(
+            '\ufeff下面是结果：\n{"news_items": [{"title": "测试"}]}\n以上。'
+        )
+        self.assertEqual(parsed["news_items"][0]["title"], "测试")
+
+        with self.assertRaises(ai_analysis.DeepSeekInvalidResponse):
+            ai_analysis.parse_json_response("   \n\t  ")
+
+    def test_structured_news_splits_empty_json_batch_and_skips_poisoned_item(self):
+        raw_items = [
+            SimpleNamespace(
+                title=f"素材 {index}",
+                source_name="测试来源",
+                published_at="2026-12-27T08:00:00+08:00",
+                source_url=f"https://example.com/raw/{index}",
+                summary="素材摘要",
+                content_text="正文",
+                category_id="tech_ai",
+                source_evidence=(),
+                report_type="original",
+            )
+            for index in range(8)
+        ]
+
+        def fake_call(messages, **_kwargs):
+            user_prompt = messages[1]["content"]
+            source_urls = re.findall(r"https://example\.com/raw/\d+", user_prompt)
+            if "https://example.com/raw/3" in source_urls:
+                raise ai_analysis.DeepSeekInvalidResponse("empty response content")
+            requested = int(re.search(r"恰好返回 (\d+) 条新闻", user_prompt).group(1))
+            return {
+                "news_items": [
+                    {
+                        "source_url": source_url,
+                        "title": f"新闻 {source_url.rsplit('/', 1)[-1]}",
+                    }
+                    for source_url in source_urls[:requested]
+                ]
+            }
+
+        with patch.object(
+            ai_analysis,
+            "call_deepseek_json",
+            side_effect=fake_call,
+        ):
+            result = ai_analysis.generate_structured_news(raw_items, "2026-12-27")
+
+        kept_urls = {item["source_url"] for item in result["news_items"]}
+        self.assertEqual(len(kept_urls), 7)
+        self.assertNotIn("https://example.com/raw/3", kept_urls)
+
+    def test_failure_notice_includes_repo_flag_and_wechat_alert(self):
+        workflow = (ROOT / ".github" / "workflows" / "daily-brief.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('--repo "${{ github.repository }}"', workflow)
+        self.assertIn("--alert-title", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
