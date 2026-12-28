@@ -558,23 +558,48 @@ RELATIONSHIP_LABELS = {
 }
 
 
-def _render_evidence_links(urls) -> str:
+def _norm_url(value: str) -> str:
+    return str(value or "").strip().rstrip("/")
+
+
+def _render_evidence_links(
+    urls,
+    *,
+    primary_url: str = "",
+    source_map: dict[str, str] | None = None,
+) -> str:
     if not isinstance(urls, list):
         return ""
+    primary_key = _norm_url(primary_url)
+    seen: set[str] = set()
     links = []
     for index, url in enumerate(urls, start=1):
+        norm = _norm_url(url)
+        if not norm or norm in seen:
+            continue
+        if primary_key and norm == primary_key:
+            continue
+        seen.add(norm)
         safe_url = escape(str(url), quote=True)
-        parsed = urlparse(str(url))
-        label = f"{parsed.netloc}{parsed.path}"[:78] or f"证据{index}"
-        label = escape(label, quote=True)
+        mapped = (source_map or {}).get(norm)
+        if mapped:
+            label = f"来源：{mapped} ↗"
+        else:
+            parsed = urlparse(str(url))
+            label = f"{parsed.netloc} ↗" if parsed.netloc else f"证据{index} ↗"
         links.append(
             f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">'
-            f"{label}</a>"
+            f"{escape(label, quote=True)}</a>"
         )
     return f'<div class="evidence-links">{"".join(links)}</div>' if links else ""
 
 
-def _render_claim_evidence(value) -> str:
+def _render_claim_evidence(
+    value,
+    *,
+    primary_url: str = "",
+    source_map: dict[str, str] | None = None,
+) -> str:
     if not isinstance(value, list):
         return _deep_nested_display(value)
     cards = []
@@ -593,7 +618,11 @@ def _render_claim_evidence(value) -> str:
             if not _is_placeholder_content(item.get("explanation"))
             else ""
         )
-        links_html = _render_evidence_links(item.get("evidence_urls", []))
+        links_html = _render_evidence_links(
+            item.get("evidence_urls", []),
+            primary_url=primary_url,
+            source_map=source_map,
+        )
         if not claim_html and not explanation_html and not links_html:
             continue
         cards.append(
@@ -611,7 +640,12 @@ def _render_claim_evidence(value) -> str:
     )
 
 
-def _render_analysis_sections(value) -> str:
+def _render_analysis_sections(
+    value,
+    *,
+    primary_url: str = "",
+    source_map: dict[str, str] | None = None,
+) -> str:
     if not isinstance(value, list):
         return _deep_nested_display(value)
     cards = []
@@ -625,13 +659,18 @@ def _render_analysis_sections(value) -> str:
             '<article class="analysis-section-card">'
             f'<h5>{_deep_nested_display(item.get("title", "分析"))}</h5>'
             f'<p>{_deep_nested_display(content)}</p>'
-            f'{_render_evidence_links(item.get("evidence_urls", []))}'
+            f'{_render_evidence_links(item.get("evidence_urls", []), primary_url=primary_url, source_map=source_map)}'
             "</article>"
         )
     return f'<div class="analysis-section-list">{"".join(cards)}</div>'
 
 
-def _render_counter_evidence(value) -> str:
+def _render_counter_evidence(
+    value,
+    *,
+    primary_url: str = "",
+    source_map: dict[str, str] | None = None,
+) -> str:
     if not isinstance(value, list):
         return _deep_nested_display(value)
     if not value:
@@ -650,7 +689,11 @@ def _render_counter_evidence(value) -> str:
             if not _is_placeholder_content(item.get("explanation"))
             else ""
         )
-        links_html = _render_evidence_links(item.get("evidence_urls", []))
+        links_html = _render_evidence_links(
+            item.get("evidence_urls", []),
+            primary_url=primary_url,
+            source_map=source_map,
+        )
         if not claim_html and not explanation_html and not links_html:
             continue
         cards.append(
@@ -663,7 +706,12 @@ def _render_counter_evidence(value) -> str:
     return f'<div class="counter-list">{"".join(cards)}</div>'
 
 
-def _render_enterprise_roles(value) -> str:
+def _render_enterprise_roles(
+    value,
+    *,
+    primary_url: str = "",
+    source_map: dict[str, str] | None = None,
+) -> str:
     if not isinstance(value, list):
         return _deep_nested_display(value)
     if not value:
@@ -709,7 +757,7 @@ def _render_enterprise_roles(value) -> str:
             f"{role_html}"
             f"{evidence_html}"
             f"{financial_html}"
-            f'{_render_evidence_links(item.get("evidence_urls", []))}'
+            f'{_render_evidence_links(item.get("evidence_urls", []), primary_url=primary_url, source_map=source_map)}'
             "</article>"
         )
     return f'<div class="enterprise-list">{"".join(cards)}</div>'
@@ -810,12 +858,17 @@ def _render_trends(value) -> str:
         item = value.get(key)
         if _is_placeholder_content(item):
             continue
-        cards.append(
-            '<article class="trend-card">'
-            f'<h5>{label}</h5>{_deep_nested_display(item)}'
-            "</article>"
-        )
-    return "".join(cards) or _deep_nested_display(value)
+        if isinstance(item, dict):
+            rows = "".join(
+                f'<p class="trend-line"><b>{DEEP_VALUE_LABELS.get(sub_key, sub_key)}</b>{_deep_nested_display(item.get(sub_key))}</p>'
+                for sub_key in ("judgment", "evidence", "uncertainty")
+                if not _is_placeholder_content(item.get(sub_key))
+            )
+            inner = rows or _deep_nested_display(item)
+        else:
+            inner = _deep_nested_display(item)
+        cards.append(f'<article class="trend-card"><h5>{label}</h5>{inner}</article>')
+    return f'<div class="trend-grid">{"".join(cards)}</div>' if cards else _deep_nested_display(value)
 
 
 def _render_simple_list(value) -> str:
@@ -829,7 +882,13 @@ def _render_simple_list(value) -> str:
     return f'<ul class="analysis-list">{items}</ul>' if items else '<span class="deep-empty">暂无信息</span>'
 
 
-def _render_deep_value(key: str, value) -> str:
+def _render_deep_value(
+    key: str,
+    value,
+    *,
+    primary_url: str = "",
+    source_map: dict[str, str] | None = None,
+) -> str:
     if key == "industry_chain":
         return _render_industry_chain(value)
     if key == "winners_losers":
@@ -839,13 +898,13 @@ def _render_deep_value(key: str, value) -> str:
     if key in {"risks", "watch_metrics"}:
         return _render_simple_list(value)
     if key == "claim_evidence":
-        return _render_claim_evidence(value)
+        return _render_claim_evidence(value, primary_url=primary_url, source_map=source_map)
     if key == "analysis_sections":
-        return _render_analysis_sections(value)
+        return _render_analysis_sections(value, primary_url=primary_url, source_map=source_map)
     if key == "counter_evidence":
-        return _render_counter_evidence(value)
+        return _render_counter_evidence(value, primary_url=primary_url, source_map=source_map)
     if key == "enterprise_roles":
-        return _render_enterprise_roles(value)
+        return _render_enterprise_roles(value, primary_url=primary_url, source_map=source_map)
     return _deep_nested_display(value)
 
 
@@ -856,8 +915,14 @@ def render_static_deep_reports(data: dict) -> str:
     cards = []
     for index, report in enumerate(reports, start=1):
         title = escape(str(report.get("title", f"重点新闻 {index}")), quote=True)
-        source_url = escape(str(report.get("source_url", "")), quote=True)
+        raw_source_url = str(report.get("source_url", ""))
+        source_url = escape(raw_source_url, quote=True)
         source_name = escape(str(report.get("source_name", "原文")), quote=True)
+        source_map = {
+            _norm_url(ref.get("source_url", "")): str(ref.get("source_name", "")).strip()
+            for ref in (report.get("source_evidence") or [])
+            if isinstance(ref, dict) and ref.get("source_url") and ref.get("source_name")
+        }
         quick_take = _deep_quick_take(report)
         quick_take_html = (
             f'<span class="deep-quick-take">{escape(quick_take, quote=True)}</span>'
@@ -869,31 +934,83 @@ def render_static_deep_reports(data: dict) -> str:
                 f'{escape(str(report.get("error", "原因未知")), quote=True)}</p>'
             )
         else:
-            fields = (
-                ("事件解读", "event_explanation"),
-                ("背景分析", "background"),
+            parts: list[str] = []
+            if not _is_placeholder_content(report.get("independent_judgment")):
+                parts.append(
+                    '<div class="deep-verdict">'
+                    '<span class="deep-verdict-label">核心判断</span>'
+                    f'<p>{_deep_nested_display(report.get("independent_judgment"))}</p>'
+                    '</div>'
+                )
+            core_rows = []
+            for label, key in (
                 ("核心逻辑", "core_logic"),
-                ("产业链分析", "industry_chain"),
-                ("受益方与受冲击方", "winners_losers"),
-                ("商业价值", "business_value"),
                 ("市场预期差", "expectation_gap"),
-                ("风险分析", "risks"),
+                ("商业与现实影响", "business_value"),
+                ("事件脉络", "event_explanation"),
+                ("背景前提", "background"),
+            ):
+                if not _is_placeholder_content(report.get(key)):
+                    core_rows.append(
+                        f'<p><span class="deep-sub-label">{label}</span>'
+                        f'{_deep_nested_display(report.get(key))}</p>'
+                    )
+            if core_rows:
+                parts.append(f'<div class="deep-prose-card">{"".join(core_rows)}</div>')
+
+            two_col = []
+            if not _is_placeholder_content(report.get("risks")):
+                two_col.append(
+                    f'<div class="deep-box"><h4>核心风险</h4>{_render_simple_list(report.get("risks"))}</div>'
+                )
+            if not _is_placeholder_content(report.get("watch_metrics")):
+                two_col.append(
+                    f'<div class="deep-box"><h4>后续观察指标</h4>{_render_simple_list(report.get("watch_metrics"))}</div>'
+                )
+            if two_col:
+                parts.append(f'<div class="deep-two-col">{"".join(two_col)}</div>')
+
+            for label, key in (
+                ("分维度拆解", "analysis_sections"),
+                ("产业链影响", "industry_chain"),
+                ("受益方与承压方", "winners_losers"),
                 ("未来趋势", "trends"),
-                ("后续观察指标", "watch_metrics"),
-                ("AI 独立判断", "independent_judgment"),
-                ("分类型分析", "analysis_sections"),
+            ):
+                if not _is_placeholder_content(report.get(key)):
+                    parts.append(
+                        f'<section><h4>{label}</h4><div>'
+                        f'{_render_deep_value(key, report.get(key, ""), primary_url=raw_source_url, source_map=source_map)}'
+                        '</div></section>'
+                    )
+
+            audit_sections = []
+            audit_count = 0
+            for label, key in (
                 ("可信度与证据", "claim_evidence"),
                 ("相反证据", "counter_evidence"),
-                ("企业业务核实", "enterprise_roles"),
-            )
-            body = "".join(
-                f'<section><h4>{label}</h4><div>{_render_deep_value(key, report.get(key, ""))}</div></section>'
-                for label, key in fields
-                if not _is_placeholder_content(report.get(key))
-            )
+                ("涉及主体与业务核实", "enterprise_roles"),
+            ):
+                val = report.get(key)
+                if not _is_placeholder_content(val):
+                    if isinstance(val, list):
+                        audit_count += len(val)
+                    audit_sections.append(
+                        f'<section><h4>{label}</h4><div>'
+                        f'{_render_deep_value(key, val, primary_url=raw_source_url, source_map=source_map)}'
+                        '</div></section>'
+                    )
+            if audit_sections:
+                count_suffix = f"（共 {audit_count} 项）" if audit_count else ""
+                parts.append(
+                    '<details class="deep-audit">'
+                    f'<summary>查看证据溯源、反证与主体核实{count_suffix}</summary>'
+                    f'<div class="deep-audit-body">{"".join(audit_sections)}</div>'
+                    '</details>'
+                )
+            body = "".join(parts)
         source_link = (
-            f'<a class="src-link" href="{source_url}" target="_blank" '
-            f'rel="noopener noreferrer">查看{source_name}原文 ↗</a>'
+            f'<div class="deep-foot"><a class="src-link" href="{source_url}" target="_blank" '
+            f'rel="noopener noreferrer">查看{source_name}原文 ↗</a></div>'
             if source_url else ""
         )
         cards.append(
@@ -1361,7 +1478,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         render_static_industry(data.get("industry_chain")),
     )
     static_deep_reports = wrap_advanced_section(
-        "展开看深度分析",
+        f"深度分析（{len(data.get('deep_reports', []))} 份）",
         render_static_deep_reports(data),
     )
     static_history_followups = render_history_followups(data)
@@ -2081,10 +2198,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         if (!value || typeof value !== "object" || Array.isArray(value)) return deepNestedDisplay(value);
         const rows = [["短期 · 1至7天", "short_term"], ["中期 · 1至3个月", "medium_term"], ["长期 · 1至3年", "long_term"]]
           .filter(([, key]) => !isPlaceholderValue(value[key]))
-          .map(([label, key]) =>
-            `<article class="trend-card"><h5>${{label}}</h5>${{deepNestedDisplay(value[key])}}</article>`
-          ).join("");
-        return rows || deepNestedDisplay(value);
+          .map(([label, key]) => {{
+            const item = value[key];
+            let inner = "";
+            if (item && typeof item === "object" && !Array.isArray(item)) {{
+              inner = ["judgment", "evidence", "uncertainty"]
+                .filter((subKey) => !isPlaceholderValue(item[subKey]))
+                .map((subKey) => `<p class="trend-line"><b>${{esc(DEEP_VALUE_LABELS[subKey] || subKey)}}</b>${{deepNestedDisplay(item[subKey])}}</p>`)
+                .join("") || deepNestedDisplay(item);
+            }} else {{
+              inner = deepNestedDisplay(item);
+            }}
+            return `<article class="trend-card"><h5>${{label}}</h5>${{inner}}</article>`;
+          }}).join("");
+        return rows ? `<div class="trend-grid">${{rows}}</div>` : deepNestedDisplay(value);
       }};
       const renderDeepList = (value) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
@@ -2092,19 +2219,27 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           .map((item) => `<li>${{deepNestedDisplay(item)}}</li>`).join("");
         return rows ? `<ul class="analysis-list">${{rows}}</ul>` : '<span class="deep-empty">暂无信息</span>';
       }};
-      const renderEvidenceLinks = (urls) => {{
+      const normUrl = (value) => String(value || "").trim().replace(/\\/+$/, "");
+      const renderEvidenceLinks = (urls, primaryUrl = "", sourceMap = {{}}) => {{
         if (!Array.isArray(urls) || !urls.length) return "";
+        const primaryKey = normUrl(primaryUrl);
+        const seen = new Set();
         const links = urls.map((url, index) => {{
-          let label = "";
-          try {{
-            const parsed = new URL(url);
-            label = `${{parsed.host}}${{parsed.pathname}}`.slice(0, 78);
-          }} catch {{ label = `证据${{index + 1}}`; }}
+          const norm = normUrl(url);
+          if (!norm || seen.has(norm) || (primaryKey && norm === primaryKey)) return "";
+          seen.add(norm);
+          let label = sourceMap[norm] ? `来源：${{sourceMap[norm]}} ↗` : "";
+          if (!label) {{
+            try {{
+              const parsed = new URL(url);
+              label = `${{parsed.host}} ↗`;
+            }} catch {{ label = `证据${{index + 1}} ↗`; }}
+          }}
           return `<a href="${{esc(url)}}" target="_blank" rel="noopener noreferrer">${{esc(label)}}</a>`;
-        }}).join("");
-        return `<div class="evidence-links">${{links}}</div>`;
+        }}).filter(Boolean).join("");
+        return links ? `<div class="evidence-links">${{links}}</div>` : "";
       }};
-      const renderClaimEvidence = (value) => {{
+      const renderClaimEvidence = (value, primaryUrl = "", sourceMap = {{}}) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
         const cards = value.map((item) => {{
           if (!item || typeof item !== "object") return "";
@@ -2112,34 +2247,34 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const label = CLAIM_LABELS[classification] || "尚待验证";
           const claim = isPlaceholderValue(item.claim) ? "" : `<strong>${{deepNestedDisplay(item.claim)}}</strong>`;
           const explanation = isPlaceholderValue(item.explanation) ? "" : `<p>${{deepNestedDisplay(item.explanation)}}</p>`;
-          const links = renderEvidenceLinks(item.evidence_urls || []);
+          const links = renderEvidenceLinks(item.evidence_urls || [], primaryUrl, sourceMap);
           if (!claim && !explanation && !links) return "";
           return `<article class="evidence-card"><span class="evidence-badge is-${{esc(classification)}}">${{esc(label)}}</span>${{claim}}${{explanation}}${{links}}</article>`;
         }}).join("");
         return cards ? `<div class="evidence-list">${{cards}}</div>` : '<span class="deep-empty">暂无证据记录</span>';
       }};
-      const renderAnalysisSections = (value) => {{
+      const renderAnalysisSections = (value, primaryUrl = "", sourceMap = {{}}) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
         const cards = value
           .filter((item) => item && typeof item === "object" && !isPlaceholderValue(item.content))
-          .map((item) => `<article class="analysis-section-card"><h5>${{deepNestedDisplay(item.title || "分析")}}</h5><p>${{deepNestedDisplay(item.content)}}</p>${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`)
+          .map((item) => `<article class="analysis-section-card"><h5>${{deepNestedDisplay(item.title || "分析")}}</h5><p>${{deepNestedDisplay(item.content)}}</p>${{renderEvidenceLinks(item.evidence_urls || [], primaryUrl, sourceMap)}}</article>`)
           .join("");
         return `<div class="analysis-section-list">${{cards}}</div>`;
       }};
-      const renderCounterEvidence = (value) => {{
+      const renderCounterEvidence = (value, primaryUrl = "", sourceMap = {{}}) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
         if (!value.length) return '<span class="deep-empty">暂未发现相反证据，仍需继续观察。</span>';
         const cards = value.map((item) => {{
           if (!item || typeof item !== "object") return "";
           const claim = isPlaceholderValue(item.claim) ? "" : `<strong>${{deepNestedDisplay(item.claim)}}</strong>`;
           const explanation = isPlaceholderValue(item.explanation) ? "" : `<p>${{deepNestedDisplay(item.explanation)}}</p>`;
-          const links = renderEvidenceLinks(item.evidence_urls || []);
+          const links = renderEvidenceLinks(item.evidence_urls || [], primaryUrl, sourceMap);
           if (!claim && !explanation && !links) return "";
           return `<article class="counter-card">${{claim}}${{explanation}}${{links}}</article>`;
         }}).join("");
         return cards ? `<div class="counter-list">${{cards}}</div>` : '<span class="deep-empty">暂未发现相反证据，仍需继续观察。</span>';
       }};
-      const renderEnterpriseRoles = (value) => {{
+      const renderEnterpriseRoles = (value, primaryUrl = "", sourceMap = {{}}) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
         if (!value.length) return '<span class="deep-empty">本次新闻未识别出可直接核验的企业关系。</span>';
         const cards = value.map((item) => {{
@@ -2152,19 +2287,19 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             : `<p><b>${{financialLabel}}</b>${{deepNestedDisplay(item.financial_data)}}</p>`;
           const role = isPlaceholderValue(item.role) ? "" : `<p><b>链条位置</b>${{deepNestedDisplay(item.role)}}</p>`;
           const evidence = isPlaceholderValue(item.public_evidence) ? "" : `<p><b>公开依据</b>${{deepNestedDisplay(item.public_evidence)}}</p>`;
-          return `<article class="enterprise-card"><div class="enterprise-head"><strong>${{deepNestedDisplay(item.company || "未命名企业")}}</strong><span class="relationship-badge is-${{esc(relationship)}}">${{esc(relationshipLabel)}}</span></div>${{role}}${{evidence}}${{financial}}${{renderEvidenceLinks(item.evidence_urls || [])}}</article>`;
+          return `<article class="enterprise-card"><div class="enterprise-head"><strong>${{deepNestedDisplay(item.company || "未命名企业")}}</strong><span class="relationship-badge is-${{esc(relationship)}}">${{esc(relationshipLabel)}}</span></div>${{role}}${{evidence}}${{financial}}${{renderEvidenceLinks(item.evidence_urls || [], primaryUrl, sourceMap)}}</article>`;
         }}).join("");
         return `<div class="enterprise-list">${{cards}}</div>`;
       }};
-      const renderDeepField = (key, value) => {{
+      const renderDeepField = (key, value, primaryUrl = "", sourceMap = {{}}) => {{
         if (key === "industry_chain") return renderDeepIndustry(value);
         if (key === "winners_losers") return renderDeepWinners(value);
         if (key === "trends") return renderDeepTrends(value);
         if (key === "risks" || key === "watch_metrics") return renderDeepList(value);
-        if (key === "claim_evidence") return renderClaimEvidence(value);
-        if (key === "analysis_sections") return renderAnalysisSections(value);
-        if (key === "counter_evidence") return renderCounterEvidence(value);
-        if (key === "enterprise_roles") return renderEnterpriseRoles(value);
+        if (key === "claim_evidence") return renderClaimEvidence(value, primaryUrl, sourceMap);
+        if (key === "analysis_sections") return renderAnalysisSections(value, primaryUrl, sourceMap);
+        if (key === "counter_evidence") return renderCounterEvidence(value, primaryUrl, sourceMap);
+        if (key === "enterprise_roles") return renderEnterpriseRoles(value, primaryUrl, sourceMap);
         return deepNestedDisplay(value);
       }};
 
@@ -2230,33 +2365,71 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           if (report.status === "failed") {{
             return `<details class="deep-report"><summary><span>${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body"><p class="deep-failure">本期深度分析生成失败，${{esc(report.error || "原因未知")}}</p></div></details>`;
           }}
-          const fields = [
-            ["事件解读", "event_explanation"],
-            ["背景分析", "background"],
+          const primaryUrl = String(report.source_url || "");
+          const sourceMap = Object.fromEntries(
+            (report.source_evidence || [])
+              .filter((ref) => ref && ref.source_url && ref.source_name)
+              .map((ref) => [normUrl(ref.source_url), String(ref.source_name).trim()])
+          );
+          const parts = [];
+          if (!isPlaceholderValue(report.independent_judgment)) {{
+            parts.push(`<div class="deep-verdict"><span class="deep-verdict-label">核心判断</span><p>${{deepNestedDisplay(report.independent_judgment)}}</p></div>`);
+          }}
+          const coreRows = [
             ["核心逻辑", "core_logic"],
-            ["产业链分析", "industry_chain"],
-            ["受益方与受冲击方", "winners_losers"],
-            ["商业价值", "business_value"],
             ["市场预期差", "expectation_gap"],
-            ["风险分析", "risks"],
-            ["未来趋势", "trends"],
-            ["后续观察指标", "watch_metrics"],
-            ["AI 独立判断", "independent_judgment"],
-            ["分类型分析", "analysis_sections"],
+            ["商业与现实影响", "business_value"],
+            ["事件脉络", "event_explanation"],
+            ["背景前提", "background"]
+          ]
+            .filter(([, key]) => !isPlaceholderValue(report[key]))
+            .map(([label, key]) => `<p><span class="deep-sub-label">${{label}}</span>${{deepNestedDisplay(report[key])}}</p>`)
+            .join("");
+          if (coreRows) parts.push(`<div class="deep-prose-card">${{coreRows}}</div>`);
+
+          const twoCol = [];
+          if (!isPlaceholderValue(report.risks)) {{
+            twoCol.push(`<div class="deep-box"><h4>核心风险</h4>${{renderDeepList(report.risks)}}</div>`);
+          }}
+          if (!isPlaceholderValue(report.watch_metrics)) {{
+            twoCol.push(`<div class="deep-box"><h4>后续观察指标</h4>${{renderDeepList(report.watch_metrics)}}</div>`);
+          }}
+          if (twoCol.length) parts.push(`<div class="deep-two-col">${{twoCol.join("")}}</div>`);
+
+          [
+            ["分维度拆解", "analysis_sections"],
+            ["产业链影响", "industry_chain"],
+            ["受益方与承压方", "winners_losers"],
+            ["未来趋势", "trends"]
+          ]
+            .filter(([, key]) => !isPlaceholderValue(report[key]))
+            .forEach(([label, key]) => {{
+              parts.push(`<section><h4>${{label}}</h4><div>${{renderDeepField(key, report[key], primaryUrl, sourceMap)}}</div></section>`);
+            }});
+
+          const auditSections = [];
+          let auditCount = 0;
+          [
             ["可信度与证据", "claim_evidence"],
             ["相反证据", "counter_evidence"],
-            ["企业业务核实", "enterprise_roles"]
-          ];
-          const body = fields
-            .filter(([, key]) => !isPlaceholderValue(report[key]))
-            .map(([label, key]) =>
-              `<section><h4>${{label}}</h4><div>${{renderDeepField(key, report[key] || "")}}</div></section>`
-            ).join("");
-          const source = report.source_url
-            ? `<a class="src-link" href="${{esc(report.source_url)}}" target="_blank" rel="noopener noreferrer">查看${{esc(report.source_name || "原文")}}原文 ↗</a>`
+            ["涉及主体与业务核实", "enterprise_roles"]
+          ].forEach(([label, key]) => {{
+            const val = report[key];
+            if (!isPlaceholderValue(val)) {{
+              if (Array.isArray(val)) auditCount += val.length;
+              auditSections.push(`<section><h4>${{label}}</h4><div>${{renderDeepField(key, val, primaryUrl, sourceMap)}}</div></section>`);
+            }}
+          }});
+          if (auditSections.length) {{
+            const countSuffix = auditCount ? `（共 ${{auditCount}} 项）` : "";
+            parts.push(`<details class="deep-audit"><summary>查看证据溯源、反证与主体核实${{countSuffix}}</summary><div class="deep-audit-body">${{auditSections.join("")}}</div></details>`);
+          }}
+
+          const source = primaryUrl
+            ? `<div class="deep-foot"><a class="src-link" href="${{esc(primaryUrl)}}" target="_blank" rel="noopener noreferrer">查看${{esc(report.source_name || "原文")}}原文 ↗</a></div>`
             : "";
           const quickTake = deepQuickTake(report);
-          return `<details class="deep-report"><summary><span class="deep-summary-main"><span class="deep-summary-title">${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span>${{quickTake ? `<span class="deep-quick-take">${{esc(quickTake)}}</span>` : ""}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{body}}${{source}}</div></details>`;
+          return `<details class="deep-report"><summary><span class="deep-summary-main"><span class="deep-summary-title">${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span>${{quickTake ? `<span class="deep-quick-take">${{esc(quickTake)}}</span>` : ""}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{parts.join("")}}${{source}}</div></details>`;
         }}).join("");
         return `<section class="deep-section" aria-label="重点深度分析"><div class="deep-heading"><h2>重点深度分析</h2><span>${{reports.length}} 份</span></div>${{cards}}</section>`;
       }}
@@ -2344,7 +2517,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             renderIndustry(data.industry_chain)
           );
         document.getElementById("deepReportsMount").innerHTML = wrapAdvanced(
-          "展开看深度分析",
+          `深度分析（${{(data.deep_reports || []).length}} 份）`,
           renderDeepReports(data)
         );
         const historyHTML = renderHistory(data);

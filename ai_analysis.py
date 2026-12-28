@@ -1165,9 +1165,12 @@ claim_evidence 至少 3 项，classification 只能使用 verified_fact、public
 reasonable_inference、unverified；verified_fact 和 public_support 必须给出素材中的
 evidence_urls，单一来源不得称为多源证实。
 counter_evidence 必须列出相反事实、替代解释或“暂未发现相反证据”。
-enterprise_roles 只列当前新闻真实涉及的企业或机构，relationship 只能是
-actual_business、concept_only、unclear；financial_data 只能抄录素材中可直接核验的
-数字和统计时间，没有可核验数字时 financial_data 写“尚未核实”、financial_status 写 not_available。
+enterprise_roles 仅限真实商业企业或产业链参与公司；严禁把政府部门、监管机构、立法机构、
+法院、军队、国家领导人或仅接受媒体采访的专家/研究机构填入 enterprise_roles 并标为 actual_business；
+若新闻为纯政治、外交、安全或监管政策新闻且未涉及具体商业企业，enterprise_roles 请直接输出空数组 []。
+financial_data 只能抄录素材中可直接核验的数字和统计时间，没有可核验数字时 financial_data 写“尚未核实”、
+financial_status 写 not_available。
+同一条缺失信息说明（例如“公开材料未给出具体条款”）在整份报告中最多提及 1 至 2 次，严禁在每个小节重复粘贴。
 每项带数字的事实必须给出对应证据链接；没有证据就删除数字。禁止编造财务数字、利润率、订单金额或份额。
 短中长期趋势（trends）必须给出依据和不确定性。区分事实、推断与预测，不得给买入、卖出、目标价或收益预测。
 

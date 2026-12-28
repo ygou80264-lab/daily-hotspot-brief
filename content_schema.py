@@ -157,7 +157,22 @@ def _match_news_type_keywords(text: str) -> str | None:
     lowered = (text or "").lower()
     if any(
         marker in lowered
-        for marker in ("国务院", "政策", "监管", "通知", "意见", "条例", "规划")
+        for marker in (
+            "国务院",
+            "政策",
+            "监管",
+            "通知",
+            "意见",
+            "条例",
+            "规划",
+            "法案",
+            "立法",
+            "出口管制",
+            "管制",
+            "关税",
+            "修例",
+            "强制通报",
+        )
     ):
         return "policy"
     if any(
