@@ -513,8 +513,8 @@ def validate_brief(data: dict) -> list[str]:
     news_items = data.get("news_items", [])
     if not isinstance(news_items, list):
         return ["news_items must be a list"]
-    if not (15 <= len(news_items) <= 25):
-        errors.append("news_items must contain between 15 and 25 items")
+    if not (10 <= len(news_items) <= 25):
+        errors.append("news_items must contain between 10 and 25 items")
     if len({item.get("source_url") for item in news_items}) != len(news_items):
         errors.append("news_items source URLs must be unique")
     if len({item.get("id") for item in news_items}) != len(news_items):

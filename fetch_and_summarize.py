@@ -257,19 +257,19 @@ def run_pipeline(
     )
     if not collection.items:
         raise RuntimeError("all news feeds failed")
-    ranked = news_sources.rank_news(collection.items, limit=40)
+    ranked = news_sources.rank_news(collection.items, limit=32)
     structured = ai_analysis.generate_structured_news(
         ranked,
         now.strftime("%Y-%m-%d"),
     )
-    news_items = normalize_news_items(structured, ranked)[:25]
-    if len(news_items) < 15:
+    news_items = normalize_news_items(structured, ranked)[:15]
+    if len(news_items) < 10:
         raise RuntimeError(
-            f"structured news count must be at least 15, got {len(news_items)}"
+            f"structured news count must be at least 10, got {len(news_items)}"
         )
-    if len(news_items) < 25:
+    if len(news_items) < 15:
         print(
-            f"[WARN] structured news count is {len(news_items)} (< 25); "
+            f"[WARN] structured news count is {len(news_items)} (< 15); "
             f"continuing with {len(news_items)} items."
         )
     allowed_source_urls = {
@@ -293,8 +293,10 @@ def run_pipeline(
 
     selected = ai_analysis.select_deep_news(
         news_items,
-        limit=4,
+        limit=3,
         min_score=28.0,
+        history_dir=history_dir,
+        today=now.strftime("%Y-%m-%d"),
     )
 
     def analyze_item(item):

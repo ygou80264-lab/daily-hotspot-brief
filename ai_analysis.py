@@ -12,6 +12,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
+from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 from content_schema import (
@@ -76,6 +77,17 @@ def normalize_simplified_text(value) -> str:
     for traditional_term, mainland_term in SIMPLIFIED_TERM_REPLACEMENTS.items():
         text = text.replace(traditional_term, mainland_term)
     return text
+
+
+MEDIA_PREFIX_RE = re.compile(
+    r"^(?:BBC中文|德国之声(?:中文)?|联合早报|中国新闻网|中新网|CNBC|TechCrunch|IT之家)"
+    r"(?:报道|转述|消息|称|讯)\s*[:：]\s*"
+)
+
+
+def clean_reader_title(value: str) -> str:
+    text = normalize_simplified_text(value).strip()
+    return MEDIA_PREFIX_RE.sub("", text).strip()
 
 
 def _normalize_content_tree(value):
@@ -251,12 +263,15 @@ def build_news_prompt(item_count: int = 5) -> str:
 3. 商业、产业与能源（business_industry / energy）
 4. 国际局势与重大政策（world / politics_policy）
 社会民生、医疗教育、环境自然等外围领域仅在具备全国性重大影响或直接传导至经济与产业时入选；
-若批次素材充足，优先淘汰碎片化社会花边、地方琐事与低价值通稿。
+优先淘汰每日例行央行逆回购/中间价常规微调、“一图读懂”类宣传软文、消费电子“发布会定档”预热、
+娱乐/星座塔罗等低信号碎片花边。
 
 # Tasks
 1. 从本次素材中筛选恰好 {item_count} 条不同事件。
 2. 每条保留真实标题、来源名称、原始 URL 和发布时间；无发布时间时写“发布时间未知”。
-3. summary 不超过 100 字，只写事实摘要。
+   标题严禁以“BBC中文报道：”“德国之声转述：”“CNBC称：”等媒体名称作为前缀（出处已单独展示）；
+   仅在涉及未证实指控或单方争议时在标题内写明涉事主体（如“某方指控/某国称”）。
+3. summary 不超过 100 字，严禁换语序复述标题原句！必须直接补充标题未展开的具体数字、核心动因、时间节点或实际后果。
 4. 每条提供 background、key_facts、importance_analysis、impact_scope、outlook。
 5. 关键事实必须来自素材。无法核实的内容放入 content_labels.unverified。
 6. content_labels 必须区分 facts、inferences、forecasts、unverified。
@@ -474,7 +489,11 @@ def generate_structured_news(raw_items, today: str) -> dict:
                 "event_key",
             ):
                 if field in item:
-                    item[field] = normalize_simplified_text(item[field])
+                    item[field] = (
+                        clean_reader_title(item[field])
+                        if field == "title"
+                        else normalize_simplified_text(item[field])
+                    )
             item["key_facts"] = [
                 {
                     **fact,
@@ -540,6 +559,22 @@ def _deep_events_related(first: dict, second: dict) -> bool:
     return shared >= 4 and overlap >= 0.45
 
 
+def _titles_same_event(first_title: str, second_title: str) -> bool:
+    a = _normalize_event_text(first_title)
+    b = _normalize_event_text(second_title)
+    if not a or not b:
+        return False
+    if a == b or SequenceMatcher(None, a, b).ratio() >= 0.72:
+        return True
+    grams_a = _event_bigrams(a)
+    grams_b = _event_bigrams(b)
+    if not grams_a or not grams_b:
+        return False
+    shared = len(grams_a & grams_b)
+    overlap = shared / min(len(grams_a), len(grams_b))
+    return shared >= 4 and overlap >= 0.45
+
+
 def deduplicate_structured_news(items: list[dict]) -> list[dict]:
     def score(item):
         return sum(
@@ -558,6 +593,11 @@ def deduplicate_structured_news(items: list[dict]) -> list[dict]:
                 if _event_keys_match(
                     event_key,
                     _normalize_event_text(existing.get("event_key", "")),
+                )
+                or _deep_events_related(item, existing)
+                or _titles_same_event(
+                    item.get("title", ""),
+                    existing.get("title", ""),
                 )
             ),
             None,
@@ -1035,10 +1075,44 @@ def generate_industry_chain(news_items: list[dict]) -> dict:
     return {}
 
 
+def _recent_deep_report_titles(
+    history_dir: Path | None,
+    *,
+    today: str = "",
+    days: int = 2,
+) -> list[str]:
+    if not history_dir:
+        return []
+    path = Path(history_dir)
+    if not path.exists():
+        return []
+    files = sorted(
+        (
+            f for f in path.glob("*.json")
+            if f.name != "index.json" and (not today or f.stem < today)
+        ),
+        key=lambda f: f.stem,
+        reverse=True,
+    )[:days]
+    titles: list[str] = []
+    for file_path in files:
+        try:
+            payload = json.loads(file_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for report in payload.get("deep_reports", []):
+            if isinstance(report, dict) and report.get("title"):
+                titles.append(str(report["title"]))
+    return titles
+
+
 def select_deep_news(
     news_items: list[dict],
-    limit: int = 4,
+    limit: int = 3,
     min_score: float = 28.0,
+    *,
+    history_dir: Path | None = None,
+    today: str = "",
 ) -> list[dict]:
     low_value_markers = (
         "图集",
@@ -1053,7 +1127,14 @@ def select_deep_news(
         "招聘",
         "征稿",
         "节气",
+        "一图读懂",
+        "发布会定档",
+        "逆回购",
+        "中间价",
+        "塔罗牌",
     )
+    verbal_blurb_markers = ("称将", "誓言", "宣称", "放话", "表态", "无意允许")
+    recent_titles = _recent_deep_report_titles(history_dir, today=today, days=2)
 
     def priority(item):
         scores = item.get("scores", {})
@@ -1071,7 +1152,32 @@ def select_deep_news(
             weighted += 4.0
         elif category_priority_bonus(category_id) < 0:
             weighted -= 6.0
-        if any(marker in item.get("title", "") for marker in low_value_markers):
+
+        # Information-density gate: reward rich factual material, penalize thin blurbs
+        excerpt = str(item.get("source_excerpt", "") or "")
+        key_facts = item.get("key_facts") or []
+        title = str(item.get("title", ""))
+        summary = str(item.get("summary", ""))
+        if len(excerpt) >= 600:
+            weighted += 5.0
+        elif 0 < len(excerpt) < 240 and len(key_facts) < 2:
+            weighted -= 10.0
+        if len(key_facts) >= 2:
+            weighted += 3.0
+        if (
+            item.get("verification_status") != "multi_source"
+            and any(marker in title for marker in verbal_blurb_markers)
+            and not re.search(r"\d", title + summary)
+        ):
+            weighted -= 9.0
+
+        # 48-hour cross-day anti-repeat penalty
+        if recent_titles and any(
+            _titles_same_event(title, prev_title) for prev_title in recent_titles
+        ):
+            weighted -= 18.0
+
+        if any(marker in title for marker in low_value_markers):
             weighted -= 80
         return weighted
 
@@ -1082,7 +1188,11 @@ def select_deep_news(
         score = priority(item)
         if score < min_score:
             continue
-        if any(_deep_events_related(item, chosen) for chosen in selected):
+        if any(
+            _deep_events_related(item, chosen)
+            or _titles_same_event(item.get("title", ""), chosen.get("title", ""))
+            for chosen in selected
+        ):
             continue
         category = item.get("category_id", "")
         if category_counts.get(category, 0) >= 2:

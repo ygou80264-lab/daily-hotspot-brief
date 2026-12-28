@@ -22,34 +22,21 @@ from content_schema import CATEGORY_BY_ID, category_priority_bonus
 
 FEED_DEFINITIONS = (
     ("中国新闻网-时政", "https://www.chinanews.com.cn/rss/china.xml", "politics_policy"),
-    ("中国新闻网-社会", "https://www.chinanews.com.cn/rss/society.xml", "society"),
-    ("中国新闻网-国际", "https://www.chinanews.com.cn/rss/world.xml", "world"),
-    ("联合早报-国际", "https://plink.anyfeeder.com/zaobao/realtime/world", "world"),
-    ("IT之家", "https://www.ithome.com/rss/", "tech_ai"),
-    ("36氪", "https://36kr.com/feed", "business_industry"),
-    ("机器之心", "https://www.jiqizhixin.com/rss", "tech_ai"),
-    ("Hacker News", "https://hnrss.org/frontpage?count=15", "tech_ai"),
     ("中国新闻网-财经", "https://www.chinanews.com.cn/rss/finance.xml", "finance"),
-    (
-        "BBC中文",
-        "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
-        "world",
-    ),
-    (
-        "CNBC",
-        "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-        "finance",
-    ),
-    (
-        "德国之声中文",
-        "https://rss.dw.com/xml/rss-chi-all",
-        "world",
-    ),
-    (
-        "联合早报-中国",
-        "https://plink.anyfeeder.com/zaobao/realtime/china",
-        "politics_policy",
-    ),
+    ("中国新闻网-国际", "https://www.chinanews.com.cn/rss/world.xml", "world"),
+    ("联合早报-中国", "https://plink.anyfeeder.com/zaobao/realtime/china", "politics_policy"),
+    ("联合早报-国际", "https://plink.anyfeeder.com/zaobao/realtime/world", "world"),
+    ("量子位", "https://www.qbitai.com/feed", "tech_ai"),
+    ("爱范儿", "https://www.ifanr.com/feed", "business_industry"),
+    ("IT之家", "https://www.ithome.com/rss/", "tech_ai"),
+    ("TechCrunch", "https://techcrunch.com/feed/", "tech_ai"),
+    ("Wired-AI", "https://www.wired.com/feed/tag/ai/latest/rss", "tech_ai"),
+    ("Hacker News", "https://hnrss.org/frontpage?count=15", "tech_ai"),
+    ("CNBC", "https://www.cnbc.com/id/100727362/device/rss/rss.html", "finance"),
+    ("CNBC-Tech", "https://www.cnbc.com/id/19854910/device/rss/rss.html", "tech_ai"),
+    ("CNBC-Economy", "https://www.cnbc.com/id/20910258/device/rss/rss.html", "macro"),
+    ("BBC中文", "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml", "world"),
+    ("德国之声中文", "https://rss.dw.com/xml/rss-chi-all", "world"),
 )
 
 OFFICIAL_DOMAINS = (
@@ -74,8 +61,31 @@ MAINSTREAM_DOMAINS = (
     "bbc.co.uk",
     "cnbc.com",
     "dw.com",
+    "techcrunch.com",
+    "wired.com",
 )
-VERTICAL_DOMAINS = ("36kr.com", "ithome.com", "jiqizhixin.com", "huxiu.com")
+VERTICAL_DOMAINS = (
+    "qbitai.com",
+    "ifanr.com",
+    "sspai.com",
+    "36kr.com",
+    "ithome.com",
+    "jiqizhixin.com",
+    "huxiu.com",
+)
+
+ROUTINE_NOISE_PATTERNS = (
+    re.compile(r"(?:开展|进行)\s*\d+(?:\.\d+)?\s*亿元.*逆回购"),
+    re.compile(r"人民币对美元中间价报\s*\d"),
+    re.compile(r"一图读懂|图解|圖解|图集|圖集|图赏|微视频|新思想引领新征程|两岸新发现"),
+    re.compile(r"(?:发布会|發布會|新品|新机).*定档|定档\s*\d+\s*月\s*\d+\s*日|又有新机|真机曝光|跑分曝光|开启预售"),
+    re.compile(r"塔罗牌|塔羅牌|星座|运势|運勢|寻宝活动|为回忆买单|冷资源.*热动能|冬季花展|doomscrolling|Widget Guy", re.IGNORECASE),
+)
+NOISE_OVERRIDE_MARKERS = ("降息", "降准", "历史新高", "历史新低", "暴跌", "暴涨", "崩盘", "突破")
+EVENT_STOP_WORDS = {
+    "中国", "美国", "全球", "最新", "报道", "表示", "宣布", "发布",
+    "消息", "称将", "今年", "近日", "日前", "今天", "昨日", "回应",
+}
 
 CATEGORY_KEYWORDS = {
     "politics_policy": ("国务院", "政治局", "政策", "部委", "监管", "人大"),
@@ -168,9 +178,23 @@ def source_score(url: str) -> int:
     return {
         "official": 100,
         "mainstream": 75,
-        "vertical": 55,
-        "unknown": 35,
+        "vertical": 64,
+        "unknown": 40,
     }[source_tier(url)]
+
+
+def is_noise_news(title: str, summary: str = "") -> bool:
+    text = f"{title or ''} {summary or ''}"
+    if any(marker in text for marker in NOISE_OVERRIDE_MARKERS):
+        return False
+    return any(pattern.search(text) for pattern in ROUTINE_NOISE_PATTERNS)
+
+
+def filter_noise_news(items: list[RawNews]) -> list[RawNews]:
+    return [
+        item for item in items
+        if not is_noise_news(item.title, item.summary)
+    ]
 
 
 def classify_report_type(title: str, summary: str, url: str) -> str:
@@ -204,12 +228,19 @@ def source_family(source_name: str) -> str:
     return (source_name or "未知来源").split("-", 1)[0].strip()
 
 
+def _keyword_matches(keyword: str, haystack: str) -> bool:
+    kw = keyword.lower()
+    if kw.isascii():
+        return bool(re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", haystack))
+    return kw in haystack
+
+
 def classify_news(title: str, summary: str, category_hint: str) -> str:
     haystack = f"{title} {summary}".lower()
     scores = {}
     for category_id, keywords in CATEGORY_KEYWORDS.items():
         scores[category_id] = sum(
-            1 for keyword in keywords if keyword.lower() in haystack
+            1 for keyword in keywords if _keyword_matches(keyword, haystack)
         )
     best_id, best_score = max(scores.items(), key=lambda item: item[1])
     if best_score > 0:
@@ -524,6 +555,21 @@ def _bigrams(value: str) -> set[str]:
     return {value[index:index + 2] for index in range(len(value) - 1)}
 
 
+def _event_tokens(value: str) -> set[str]:
+    text = strip_html(value or "").lower()
+    latin = {
+        tok for tok in re.findall(r"[a-z0-9]{3,}", text)
+        if tok not in {"the", "and", "for", "with", "from", "that", "this", "says", "will"}
+    }
+    cjk_only = "".join(re.findall(r"[\u4e00-\u9fff]+", text))
+    cjk_grams = {
+        cjk_only[i : i + 2]
+        for i in range(max(0, len(cjk_only) - 1))
+        if cjk_only[i : i + 2] not in EVENT_STOP_WORDS
+    }
+    return latin | cjk_grams
+
+
 def is_same_event(first: RawNews, second: RawNews) -> bool:
     if first.source_url == second.source_url:
         return True
@@ -532,7 +578,16 @@ def is_same_event(first: RawNews, second: RawNews) -> bool:
     if first_title == second_title:
         return True
     similarity = SequenceMatcher(None, first_title, second_title).ratio()
-    return similarity >= 0.86
+    if similarity >= 0.82:
+        return True
+    first_tokens = _event_tokens(first.title)
+    second_tokens = _event_tokens(second.title)
+    if first_tokens and second_tokens:
+        shared = len(first_tokens & second_tokens)
+        overlap = shared / min(len(first_tokens), len(second_tokens))
+        if shared >= 4 and overlap >= 0.48:
+            return True
+    return False
 
 
 def _item_evidence(item: RawNews) -> tuple[SourceEvidence, ...]:
@@ -628,9 +683,12 @@ def rank_news(
     limit: int = 25,
     *,
     now: datetime | None = None,
-    max_per_source: int = 8,
+    max_per_source: int = 4,
 ) -> list[RawNews]:
-    unique = deduplicate_news(filter_recent_news(items, now=now))
+    recent = filter_recent_news(items, now=now)
+    cleaned = filter_noise_news(recent)
+    pool = cleaned if cleaned else recent
+    unique = deduplicate_news(pool)
     ordered = sorted(
         unique,
         key=lambda item: (
@@ -654,29 +712,68 @@ def rank_news(
         reverse=True,
     )
     effective_cap = max_per_source if len(family_order) > 1 else limit
+    category_cap = max(4, limit // 3) if len({i.category_id for i in ordered}) > 2 else limit
     selected: list[RawNews] = []
+    seen_urls: set[str] = set()
     source_counts: dict[str, int] = {}
-    for family in family_order:
-        if len(selected) >= limit:
+    category_counts: dict[str, int] = {}
+
+    def can_add(candidate: RawNews, *, family_cap: int = effective_cap, enforce_cat: bool = True) -> bool:
+        if candidate.source_url in seen_urls:
+            return False
+        fam = source_family(candidate.source_name)
+        if source_counts.get(fam, 0) >= family_cap:
+            return False
+        if enforce_cat and category_counts.get(candidate.category_id, 0) >= category_cap:
+            return False
+        return True
+
+    def add_item(candidate: RawNews) -> None:
+        fam = source_family(candidate.source_name)
+        selected.append(candidate)
+        seen_urls.add(candidate.source_url)
+        source_counts[fam] = source_counts.get(fam, 0) + 1
+        category_counts[candidate.category_id] = category_counts.get(candidate.category_id, 0) + 1
+
+    # Reserve diverse tech & business floor (at most 2 per source family in this pass)
+    tech_biz_target = min(max(2, limit // 4), len(ordered))
+    tech_biz_items = [
+        item for item in ordered
+        if item.category_id in {"tech_ai", "business_industry", "energy"}
+    ]
+    for item in tech_biz_items:
+        if len(selected) >= tech_biz_target or len(selected) >= limit:
             break
-        selected.append(grouped[family][0])
-        source_counts[family] = 1
-    while len(selected) < limit:
-        added = False
-        for family in family_order:
-            if len(selected) >= limit:
+        if can_add(item, family_cap=min(2, effective_cap)):
+            add_item(item)
+
+    # Round-robin across all source families respecting category balance
+    for enforce_cat in (True, False):
+        while len(selected) < limit:
+            added = False
+            for family in family_order:
+                if len(selected) >= limit:
+                    break
+                next_item = next(
+                    (item for item in grouped[family] if can_add(item, enforce_cat=enforce_cat)),
+                    None,
+                )
+                if next_item is None:
+                    continue
+                add_item(next_item)
+                added = True
+            if not added:
                 break
-            if source_counts.get(family, 0) >= effective_cap:
-                continue
-            index = source_counts.get(family, 0)
-            if index >= len(grouped[family]):
-                continue
-            selected.append(grouped[family][index])
-            source_counts[family] = index + 1
-            added = True
-        if not added:
-            break
-    return selected
+
+    selected.sort(
+        key=lambda item: (
+            _rank_score(item),
+            item.source_score,
+            parse_published_at(item.published_at) or datetime.min.replace(tzinfo=timezone.utc),
+        ),
+        reverse=True,
+    )
+    return selected[:limit]
 
 
 def stable_news_id(item: RawNews) -> str:
