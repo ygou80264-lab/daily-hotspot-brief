@@ -81,6 +81,65 @@ class SharedStyleAndUxTests(unittest.TestCase):
             self.assertTrue((dist / "style.css").exists())
             self.assertIn(".history-more", (dist / "style.css").read_text(encoding="utf-8"))
 
+    def test_deep_report_conclusion_first_audit_collapsed_and_primary_url_deduped(self):
+        primary = "https://www.bbc.com/zhongwen/articles/demo"
+        extra = "https://www.reuters.com/world/extra"
+        data = {
+            "deep_reports": [
+                {
+                    "status": "complete",
+                    "title": "芯片出口管制法案推进",
+                    "source_name": "BBC中文",
+                    "source_url": primary,
+                    "source_evidence": [
+                        {"source_name": "BBC中文", "source_url": primary},
+                        {"source_name": "路透社", "source_url": extra},
+                    ],
+                    "independent_judgment": "核心判断置顶。",
+                    "core_logic": "因果链条。",
+                    "risks": ["风险一"],
+                    "watch_metrics": ["指标一"],
+                    "analysis_sections": [
+                        {
+                            "title": "政策目标",
+                            "content": "内容",
+                            "evidence_urls": [primary, extra],
+                        }
+                    ],
+                    "claim_evidence": [
+                        {
+                            "claim": "主张一",
+                            "classification": "verified_fact",
+                            "evidence_urls": [primary],
+                            "explanation": "说明",
+                        }
+                    ],
+                    "counter_evidence": [],
+                    "enterprise_roles": [],
+                }
+            ]
+        }
+        html = generate_brief.render_static_deep_reports(data)
+        self.assertIn('class="deep-verdict"', html)
+        self.assertIn('class="deep-audit"', html)
+        self.assertLess(html.index("deep-verdict"), html.index("analysis-section-card"))
+        self.assertLess(html.index("analysis-section-card"), html.index("deep-audit"))
+        # Primary URL appears only once (in the footer link), not spammed in sub-cards
+        self.assertEqual(html.count(primary), 1)
+        # Cross-source URL renders with clean source label
+        self.assertIn("来源：路透社 ↗", html)
+
+    def test_chip_bill_classified_as_policy_not_technology(self):
+        import content_schema
+
+        self.assertEqual(
+            content_schema.determine_news_type(
+                "finance",
+                "特朗普称将让芯片出口管制法案不经签署自动成法",
+            ),
+            "policy",
+        )
+
 
 class WeChatNotifierTests(unittest.TestCase):
     def test_format_message_and_serverchan_urls(self):
