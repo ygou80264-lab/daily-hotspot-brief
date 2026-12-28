@@ -227,8 +227,9 @@ def _split_csv(value: str) -> list[str]:
     return [part.strip() for part in (value or "").split(",") if part.strip()]
 
 
-def notify_from_env(
-    data: dict,
+def _dispatch_message(
+    title: str,
+    content: str,
     *,
     page_url: str = DEFAULT_PAGE_URL,
     env: dict | None = None,
@@ -236,7 +237,6 @@ def notify_from_env(
     opener=None,
 ) -> dict:
     environ = env if env is not None else os.environ
-    title, content = format_wechat_message(data, page_url=page_url)
 
     serverchan_key = str(environ.get("SERVERCHAN_SENDKEY", "")).strip()
     pushplus_token = str(environ.get("PUSHPLUS_TOKEN", "")).strip()
@@ -326,25 +326,73 @@ def notify_from_env(
     }
 
 
+def notify_from_env(
+    data: dict,
+    *,
+    page_url: str = DEFAULT_PAGE_URL,
+    env: dict | None = None,
+    dry_run: bool = False,
+    opener=None,
+) -> dict:
+    title, content = format_wechat_message(data, page_url=page_url)
+    return _dispatch_message(
+        title,
+        content,
+        page_url=page_url,
+        env=env,
+        dry_run=dry_run,
+        opener=opener,
+    )
+
+
+def notify_alert_from_env(
+    title: str,
+    body: str,
+    *,
+    page_url: str = DEFAULT_PAGE_URL,
+    env: dict | None = None,
+    dry_run: bool = False,
+    opener=None,
+) -> dict:
+    return _dispatch_message(
+        title,
+        body,
+        page_url=page_url,
+        env=env,
+        dry_run=dry_run,
+        opener=opener,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="推送每日热点简报 Top 5 到微信")
     parser.add_argument("-i", "--input", default="", help="本地简报 JSON 路径")
     parser.add_argument("--url", default="", help="线上 latest.json 地址")
     parser.add_argument("--history-dir", default="history", help="历史 JSON 目录兜底")
     parser.add_argument("--page-url", default=DEFAULT_PAGE_URL, help="简报主页地址")
+    parser.add_argument("--alert-title", default="", help="直接发送告警消息标题")
+    parser.add_argument("--alert-body", default="", help="直接发送告警消息正文")
     parser.add_argument("--dry-run", action="store_true", help="仅打印消息内容不发送")
     args = parser.parse_args()
 
-    data = load_brief_data(
-        input_path=args.input,
-        live_url=args.url,
-        history_dir=args.history_dir,
-    )
-    outcome = notify_from_env(
-        data,
-        page_url=args.page_url,
-        dry_run=args.dry_run,
-    )
+    if args.alert_title:
+        outcome = notify_alert_from_env(
+            args.alert_title,
+            args.alert_body or args.alert_title,
+            page_url=args.page_url,
+            dry_run=args.dry_run,
+        )
+    else:
+        data = load_brief_data(
+            input_path=args.input,
+            live_url=args.url,
+            history_dir=args.history_dir,
+        )
+        outcome = notify_from_env(
+            data,
+            page_url=args.page_url,
+            dry_run=args.dry_run,
+        )
     if args.dry_run:
         print(f"=== TITLE ===\n{outcome['title']}\n\n=== CONTENT ===\n{outcome['content']}")
     elif outcome.get("errors") and len(outcome["errors"]) == len(outcome["channels"]):

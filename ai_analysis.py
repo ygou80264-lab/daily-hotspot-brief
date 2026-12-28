@@ -91,15 +91,41 @@ def _normalize_content_tree(value):
     return value
 
 
-def parse_json_response(content: str) -> dict:
-    text = (content or "").strip()
-    if text.startswith("```"):
-        text = text.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-    return json.loads(text)
-
-
 class DeepSeekBadRequest(RuntimeError):
     """Raised when the provider rejects a request as invalid."""
+
+
+class DeepSeekInvalidResponse(RuntimeError):
+    """Raised when the provider returns empty or malformed JSON content."""
+
+
+def parse_json_response(content: str) -> dict:
+    text = (content or "").lstrip("\ufeff").strip()
+    if text.startswith("```"):
+        parts = text.split("\n", 1)
+        text = parts[1] if len(parts) > 1 else ""
+        if "```" in text:
+            text = text.rsplit("```", 1)[0]
+        text = text.strip()
+    if not text:
+        raise DeepSeekInvalidResponse("empty response content")
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError as exc:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            try:
+                parsed = json.loads(text[start : end + 1])
+            except json.JSONDecodeError:
+                raise DeepSeekInvalidResponse(str(exc)) from exc
+        else:
+            raise DeepSeekInvalidResponse(str(exc)) from exc
+    if not isinstance(parsed, dict):
+        raise DeepSeekInvalidResponse(
+            f"expected JSON object, got {type(parsed).__name__}"
+        )
+    return parsed
 
 
 def _http_error_detail(exc: urllib.error.HTTPError) -> str:
@@ -158,6 +184,9 @@ def call_deepseek_json(
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
+            choice = (result.get("choices") or [{}])[0]
+            content = (choice.get("message") or {}).get("content", "")
+            finish_reason = choice.get("finish_reason", "")
             usage = result.get("usage", {})
             if usage:
                 print(
@@ -165,9 +194,15 @@ def call_deepseek_json(
                     f"completion={usage.get('completion_tokens', 0)} "
                     f"total={usage.get('total_tokens', 0)}"
                 )
-            return parse_json_response(
-                result["choices"][0]["message"]["content"]
-            )
+            try:
+                return parse_json_response(content)
+            except DeepSeekInvalidResponse as exc:
+                print(
+                    f"[DeepSeek] invalid JSON response: "
+                    f"finish_reason={finish_reason or 'unknown'} "
+                    f"content_len={len(str(content or ''))} error={exc}"
+                )
+                raise
         except urllib.error.HTTPError as exc:
             detail = _http_error_detail(exc)
             message = f"HTTP Error {exc.code}: {exc.reason}"
@@ -187,6 +222,10 @@ def call_deepseek_json(
             last_error = exc
             if attempt < retries:
                 time.sleep(2 ** attempt)
+    if isinstance(last_error, DeepSeekInvalidResponse):
+        raise DeepSeekInvalidResponse(
+            f"DeepSeek request failed: {last_error}"
+        ) from last_error
     raise RuntimeError(f"DeepSeek request failed: {last_error}")
 
 
@@ -312,7 +351,7 @@ def format_raw_news(raw_items) -> str:
                         f"{ref.source_name} {ref.report_type} {ref.source_url}"
                         for ref in (getattr(item, "source_evidence", ()) or ())
                     ),
-                    f"公开正文节选: {getattr(item, 'content_text', '')[:4000]}",
+                    f"公开正文节选: {getattr(item, 'content_text', '')[:2200]}",
                 )
             )
         )
@@ -361,16 +400,22 @@ def generate_structured_news(raw_items, today: str) -> dict:
                             f"{format_raw_news(batch)}"
                         ),
                     },
-                ]
+                ],
+                retries=1,
             )
-        except DeepSeekBadRequest as exc:
+        except (DeepSeekBadRequest, DeepSeekInvalidResponse, RuntimeError) as exc:
             if len(batch) <= 1:
-                raise
+                sample_title = getattr(batch[0], "title", "") if batch else ""
+                print(
+                    f"[DeepSeek] 单条素材处理失败，已安全跳过 "
+                    f"({sample_title[:40]}): {exc}"
+                )
+                return {"news_items": []}
             midpoint = len(batch) // 2
             left = batch[:midpoint]
             right = batch[midpoint:]
             print(
-                f"[DeepSeek] 批次被拒绝，拆分为 {len(left)} + {len(right)} "
+                f"[DeepSeek] 批次失败，拆分为 {len(left)} + {len(right)} "
                 f"条后重试：{exc}"
             )
             left_result = analyze_batch(left, len(left))
