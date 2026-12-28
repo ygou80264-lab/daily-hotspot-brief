@@ -282,6 +282,109 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertIn("PUSHPLUS_TOKEN", daily)
         self.assertIn("WXPUSHER_APP_TOKEN", daily)
 
+    def test_noise_filter_drops_routine_fluff_but_keeps_major_moves(self):
+        self.assertTrue(news_sources.is_noise_news("12月28日央行开展560亿元隔夜逆回购操作"))
+        self.assertTrue(news_sources.is_noise_news("12月28日人民币对美元中间价报6.7017 下调13个基点"))
+        self.assertTrue(news_sources.is_noise_news("冰雪经济焕新升级：一图读懂“冷资源”释放“热动能”"))
+        self.assertTrue(news_sources.is_noise_news("荣耀官宣首款7英寸阔屏手机，定档1月4日发布"))
+        self.assertTrue(news_sources.is_noise_news("Z世代用AI聊天机器人解读塔罗牌"))
+        self.assertFalse(news_sources.is_noise_news("央行宣布降息25个基点并开展逆回购操作"))
+        self.assertFalse(news_sources.is_noise_news("人民币对美元中间价创历史新高"))
+
+    def test_cross_source_dedup_merges_same_event_urls(self):
+        items = [
+            {
+                "title": "特朗普称将让芯片出口管制法案不经签署自动成法",
+                "event_key": "特朗普+自动成法+芯片出口管制法案",
+                "source_url": "https://www.cnbc.com/chip-bill",
+                "scores": {"news_importance": 9, "reliability": 8, "long_term_impact": 8, "business_value": 8, "follow_up_value": 8},
+            },
+            {
+                "title": "特朗普称不会签署芯片出口管制法案，让其自动成法",
+                "event_key": "特朗普+不签署+芯片出口管制法案",
+                "source_url": "https://www.bbc.com/chip-bill",
+                "scores": {"news_importance": 8, "reliability": 8, "long_term_impact": 8, "business_value": 7, "follow_up_value": 7},
+            },
+        ]
+        deduped = ai_analysis.deduplicate_structured_news(items)
+        self.assertEqual(len(deduped), 1)
+        self.assertIn("https://www.bbc.com/chip-bill", deduped[0]["merged_source_urls"])
+
+    def test_select_deep_news_penalizes_recent_repeat_and_thin_blurb(self):
+        base = {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 8,
+            "business_value": 8,
+            "follow_up_value": 8,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            hist_dir = Path(tmp)
+            (hist_dir / "2026-12-27.json").write_text(
+                json.dumps(
+                    {
+                        "date": "2026-12-27",
+                        "deep_reports": [
+                            {"title": "特朗普拟签署芯片出口管制法案，引发全球供应链震荡"}
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            items = [
+                {
+                    "id": "repeat-1",
+                    "category_id": "politics_policy",
+                    "title": "特朗普称将让芯片出口管制法案不经签署自动成法",
+                    "summary": "特朗普表示不会签署该法案。",
+                    "event_key": "特朗普+芯片出口管制法案",
+                    "source_excerpt": "短讯" * 40,
+                    "key_facts": [],
+                    "scores": dict(base),
+                },
+                {
+                    "id": "thin-1",
+                    "category_id": "world",
+                    "title": "伊朗负责人宣称核活动比以往更强并无意允许核查",
+                    "summary": "单方口头表态。",
+                    "event_key": "伊朗+核活动表态",
+                    "source_excerpt": "短讯" * 40,
+                    "key_facts": [],
+                    "scores": dict(base),
+                },
+                {
+                    "id": "rich-1",
+                    "category_id": "macro",
+                    "title": "前十个月台湾对美出口超大陆，美对台贸易逆差破1980亿美元",
+                    "summary": "半导体与AI服务器出口大增推动贸易结构转变。",
+                    "event_key": "台湾对美出口+超过大陆",
+                    "source_excerpt": "详实报道" * 200,
+                    "key_facts": [{"text": "逆差1980亿美元"}, {"text": "前10个月数据"}],
+                    "scores": dict(base),
+                },
+            ]
+            chosen = ai_analysis.select_deep_news(
+                items,
+                limit=1,
+                min_score=28.0,
+                history_dir=hist_dir,
+                today="2026-12-28",
+            )
+            self.assertEqual(chosen[0]["id"], "rich-1")
+
+    def test_clean_reader_title_and_live_tech_feeds(self):
+        self.assertEqual(
+            ai_analysis.clean_reader_title("BBC中文报道：香港资料外泄激增"),
+            "香港资料外泄激增",
+        )
+        feed_names = {entry[0] for entry in news_sources.FEED_DEFINITIONS}
+        self.assertIn("量子位", feed_names)
+        self.assertIn("TechCrunch", feed_names)
+        self.assertIn("CNBC-Tech", feed_names)
+        self.assertNotIn("36氪", feed_names)
+        self.assertNotIn("机器之心", feed_names)
+
 
 if __name__ == "__main__":
     unittest.main()
