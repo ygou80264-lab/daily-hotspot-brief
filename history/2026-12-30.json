@@ -1,0 +1,4113 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2026-12-30T09:19:23.780912+08:00",
+  "updated_at": "09:19",
+  "version": 1798593563,
+  "news_items": [
+    {
+      "id": "tech_ai-afbdfcaf",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "公安部通报AI辅助攻击银企直联端口 要求企业加强网络安全防护",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+      "published_at": "2026-12-29T14:49:20+00:00",
+      "event_key": "黑客利用AI攻击银企直联端口",
+      "source_type": "original_report",
+      "corroboration_count": 2,
+      "summary": "公安部刑侦局12月29日通报，黑客用AI批量扫描企业OA、ERP系统漏洞，伪造付款指令盗取资金，并列出修复漏洞、网银二次核验、转账白名单等七项防范措施。",
+      "background": "银企直联是企业财务系统与银行系统直接对接、自动转账的通道。公安部通报称，黑客借助AI工具批量扫描企业办公自动化系统（OA）、资源计划系统（ERP）查找漏洞，获取控制权限后伪造付款指令盗窃资金，并多在周末、节假日、夜间作案，受害单位报案不及时导致追缴困难。",
+      "key_facts": [
+        {
+          "text": "公安部刑侦局12月29日通报，黑客借助AI工具批量扫描企业OA、ERP系统漏洞，获取控制权限后伪造付款指令盗窃企业资金。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "time_basis": "2026年12月29日通报",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "published_at_label": "2026-12-29 22:49"
+        },
+        {
+          "text": "乌鲁木齐市公安局12月27日通报，一企业自12月22日18时至23日11时对公账户发生数百笔非正常资金转出，疑似银企直联端口遭网络攻击，已有企业出现千万级人民币损失。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "time_basis": "2026年12月22日至23日事件，12月27日通报",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "published_at_label": "2026-12-29 22:49"
+        },
+        {
+          "text": "财新网12月26日引述业内人士报道，黑客利用AI攻击中国50多家第三方支付机构的结算账户，其中一家公司被盗划数百万元人民币。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "time_basis": "2026年12月26日报道",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "published_at_label": "2026-12-29 22:49"
+        }
+      ],
+      "importance_analysis": "这直接关系到使用银企直联自动转账的企业资金安全，任何规模的公司都可能中招，是AI被用于金融犯罪的首批公开案例之一。",
+      "impact_scope": "使用银企直联系统的企业、第三方支付机构、银行及企业财务与IT部门。",
+      "outlook": "企业需尽快修复OA、ERP漏洞并启用二次核验与转账白名单；后续是否出现更多受害案例及监管细则值得跟踪。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：官方通报加地方公安案例，事件涉及AI金融犯罪新形态，影响面广；但具体损失规模多来自媒体引述，尚待独立核实。",
+      "content_labels": {
+        "facts": [
+          "公安部刑侦局12月29日通报AI辅助攻击银企直联端口并提出七项防范措施",
+          "乌鲁木齐公安12月27日通报一企业账户数百笔异常转出"
+        ],
+        "inferences": [
+          "AI工具降低了批量扫描漏洞和伪造付款指令的门槛"
+        ],
+        "forecasts": [
+          "企业将加快修复OA、ERP漏洞并启用转账白名单等防护"
+        ],
+        "unverified": [
+          "财新网引述业内人士称50多家第三方支付机构结算账户遭攻击、单家被盗数百万元，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [
+        "https://www.dw.com/zh/ai黑客攻击后-中国政府要求企业提升网络安全/a-80316023?maca=chi-rss-chi-all-1127-xml-mrss"
+      ],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/ai黑客攻击后-中国政府要求企业提升网络安全/a-80316023?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-29T14:59:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "multi_source",
+      "published_at_label": "2026-12-29 22:49",
+      "url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+      "impact": "这直接关系到使用银企直联自动转账的企业资金安全，任何规模的公司都可能中招，是AI被用于金融犯罪的首批公开案例之一。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 9,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "macro-ab74ef03",
+      "category_id": "macro",
+      "category_name": "宏观经济",
+      "title": "手机、冰箱、电视等品类2027年退出中国国补范围",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+      "published_at": "2026-12-30T00:41:12+00:00",
+      "event_key": "中国调整以旧换新补贴范围退出手机家电",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "国家发改委、财政部12月29日公布2027年以旧换新政策，手机、平板、冰箱、电视不再纳入中央财政统一补贴；此前手机按售价15%、每件最高500元补贴。",
+      "background": "手机自2025年首次纳入国补，消费者购买符合条件的手机可按最终销售价格15%获补贴、每件最高500元，2026年继续实施。补贴退出之际，中国手机市场已面临下行压力，厂商需更多依靠自身促销和渠道优惠维持需求。",
+      "key_facts": [
+        {
+          "text": "国家发改委、财政部12月29日公布2027年大规模设备更新和消费品以旧换新政策，冰箱、电视、手机等品类2027年不再纳入中央财政统一补贴范围。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "time_basis": "2026年12月29日公布，适用2027年",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "published_at_label": "2026-12-30 08:41"
+        },
+        {
+          "text": "中国信息通信研究院数据显示，2026年11月中国国内市场手机出货量同比下降30.7%，2026年前11个月累计出货量同比下降15.2%。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "time_basis": "2026年11月及2026年1至11月",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "published_at_label": "2026-12-30 08:41"
+        },
+        {
+          "text": "手机自2025年首次纳入国补，按最终销售价格15%补贴、每件最高500元人民币，2026年继续实施。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "time_basis": "2025年至2026年",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "published_at_label": "2026-12-30 08:41"
+        }
+      ],
+      "importance_analysis": "补贴退出直接影响手机和家电厂商的定价与销量，也关系到消费者购机成本，是判断2027年消费电子需求的关键变量。",
+      "impact_scope": "手机、平板、冰箱、电视等耐用消费品厂商、渠道商及价格敏感型消费者。",
+      "outlook": "厂商已按无国补制定营销方案，后续需观察促销力度能否对冲需求下滑，以及政策是否按品类分步退坡。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 7,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：官方政策文件加行业出货数据，直接影响消费电子产业链；但属政策调整，长期影响取决于后续执行。",
+      "content_labels": {
+        "facts": [
+          "2027年手机、平板、冰箱、电视不再纳入中央财政统一补贴范围",
+          "2026年11月中国手机出货量同比下降30.7%"
+        ],
+        "inferences": [
+          "补贴退出后厂商将更多依靠自身促销和渠道优惠维持需求"
+        ],
+        "forecasts": [
+          "手机厂商将面临平衡产品定价、出货规模和利润的压力"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 08:41",
+      "url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+      "impact": "补贴退出直接影响手机和家电厂商的定价与销量，也关系到消费者购机成本，是判断2027年消费电子需求的关键变量。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "macro-2d4d5418",
+      "category_id": "macro",
+      "category_name": "宏观经济",
+      "title": "中国2027年新购新能源车最高补贴1.3万元 扫地擦窗机器人纳入国补",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+      "published_at": "2026-12-29T23:21:53+00:00",
+      "event_key": "中国发布2027年以旧换新政策补贴新能源车与清洁机器人",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "国家发改委、财政部12月29日印发2027年“两新”政策通知，新购新能源乘用车按车价6%补贴、每辆最高1.3万元；扫地和擦窗机器人按售价15%补贴、每件最高500元。",
+      "background": "与2026年涵盖汽车、家电、数码和智能产品的补贴不同，2027年消费品以旧换新集中支持汽车新能源替代、家庭安全节能和适老化改造及清洁机器人购置，以及北方地区“煤改气”用户更换燃气壁挂炉三大类别。2027年将是中国实施消费品以旧换新政策的第四年。",
+      "key_facts": [
+        {
+          "text": "报废旧车并购买新能源乘用车或皮卡车，按新车售价12%补贴、每辆最高2万元；置换旧车按8%补贴、每辆最高1.5万元；直接新购按6%补贴、每辆最高1.3万元。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "time_basis": "2026年12月29日印发，适用2027年",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "published_at_label": "2026-12-30 07:21"
+        },
+        {
+          "text": "个人消费者购买扫地和擦窗机器人可按产品售价15%获补贴，每件最高500元，每人每类产品限补贴一件。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "time_basis": "2026年12月29日印发，适用2027年",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "published_at_label": "2026-12-30 07:21"
+        },
+        {
+          "text": "国家节能降碳中心副主任闫勇哲介绍，中国自2024年以来已安排超长期特别国债资金，支持约2万4000个设备更新项目，带动总投资约2.7万亿元。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "time_basis": "2024年以来至2026年12月29日",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "published_at_label": "2026-12-30 07:21"
+        }
+      ],
+      "importance_analysis": "补贴范围从“以旧换新”转向新能源车和清洁机器人，直接影响车企、机器人厂商的销量预期和消费者购车成本。",
+      "impact_scope": "新能源汽车与皮卡厂商、扫地擦窗机器人企业、燃气壁挂炉及适老化改造相关行业。",
+      "outlook": "需观察新购补贴能否释放年轻人等群体购车需求，以及清洁机器人品类能否借补贴放量。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 7,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：官方政策文件明确补贴标准与范围，直接关系新能源车和机器人产业需求，信号价值高。",
+      "content_labels": {
+        "facts": [
+          "2027年新购新能源乘用车按车价6%补贴、每辆最高1.3万元",
+          "扫地和擦窗机器人按售价15%补贴、每件最高500元"
+        ],
+        "inferences": [
+          "补贴向新能源替代和智能清洁产品倾斜，体现政策精准化"
+        ],
+        "forecasts": [
+          "新购补贴有助于释放年轻人等群体的购车需求"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 07:21",
+      "url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+      "impact": "补贴范围从“以旧换新”转向新能源车和清洁机器人，直接影响车企、机器人厂商的销量预期和消费者购车成本。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-c659f0ae",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "2026年台湾回顾：安全压力持续、AI带动经济、九合一选举",
+      "source_name": "BBC中文",
+      "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-29T11:13:28+00:00",
+      "event_key": "台湾2026年安全经济选举年度回顾",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "2026年大陆未公布大型围台军演，但海警船等灰色地带活动增加；台湾在AI与半导体需求带动下经济高速增长，并举行九合一选举，国民党守住台北、新北，民进党翻转六个县市。",
+      "background": "报道回顾2026年两岸关系：大陆未公布大规模围台军演，转而增加海警船、公务船等灰色地带活动，范围延伸至台湾东部海域；台湾强化防卫准备，汉光演习首次纳入行动网络受阻测试。经济方面，AI及半导体需求带动台湾迎来近半世纪罕见的高速增长。",
+      "key_facts": [
+        {
+          "text": "台湾国防部报告指出，2026年中国军机绕台架次明显减少，军舰活动略降，但海警船及公务船活动增加，范围延伸至台湾东部海域。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年全年",
+          "published_at": "2026-12-29T11:13:28+00:00",
+          "published_at_label": "2026-12-29 19:13"
+        },
+        {
+          "text": "2026年台湾九合一选举中，国民党守住台北、新北两大直辖市，民进党翻转六个原由国民党执政的县市，较上届增加五席。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年11月地方选举",
+          "published_at": "2026-12-29T11:13:28+00:00",
+          "published_at_label": "2026-12-29 19:13"
+        },
+        {
+          "text": "2025年底美国公布总值约111亿美元的对台军售方案，创历来单笔金额纪录；特朗普2026年5月在北京会晤习近平后表示暂缓推进约140亿美元的对台军售案。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2025年底至2026年5月",
+          "published_at": "2026-12-29T11:13:28+00:00",
+          "published_at_label": "2026-12-29 19:13"
+        }
+      ],
+      "importance_analysis": "台海安全态势、台湾经济高增长与选举结果共同牵动2028年台湾地区领导人选举布局，也影响区域供应链与美中互动。",
+      "impact_scope": "两岸关系、台湾半导体与AI产业链、美国对台军售及区域安全格局。",
+      "outlook": "关注美国新一届国会2027年1月上任后是否施压放行对台军售，以及国民党2028年候选人整合进展。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 8,
+        "business_value": 6,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：年度回顾覆盖安全、经济、选举三条主线，长期影响大；但属综述性报道，部分指控与数据为单方说法。",
+      "content_labels": {
+        "facts": [
+          "2026年台湾九合一选举国民党守住台北、新北，民进党翻转六个县市",
+          "台湾国防部报告称2026年大陆海警船及公务船活动增加并延伸至台湾东部海域"
+        ],
+        "inferences": [
+          "选举结果有助于巩固赖清德政治地位，国民党面临路线与领导整合挑战"
+        ],
+        "forecasts": [
+          "2027年1月美国新一届国会可能就对台军售向特朗普政府施压"
+        ],
+        "unverified": [
+          "台湾国安官员称11月底地方选举大陆认知作战及介选规模创历年新高，国台办否认，尚待独立核实",
+          "台湾当局指控大陆实施跨境镇压，国台办否认，属单方说法"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-29T11:13:28+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-29 19:13",
+      "url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+      "impact": "台海安全态势、台湾经济高增长与选举结果共同牵动2028年台湾地区领导人选举布局，也影响区域供应链与美中互动。",
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "analysis_framework": [
+        "各方利益",
+        "谈判筹码",
+        "约束条件",
+        "升级风险",
+        "外交影响"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "business_industry-485d7beb",
+      "category_id": "macro",
+      "category_name": "宏观经济",
+      "title": "2027 年国补名单调整：手机平板退出全国统一补贴，扫地机器人纳入",
+      "source_name": "爱范儿",
+      "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+      "published_at": "2026-12-29T16:01:40+00:00",
+      "event_key": "国家发改委财政部+调整+2027年消费品以旧换新补贴名单",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "12 月 29 日，国家发改委、财政部公布 2027 年“两新”政策。手机、平板等消费电子退出全国统一补贴名单，扫地机器人和擦窗机器人列入，个人新购新能源车也可获补贴。中央与地方总体按 9∶1 分担资金。",
+      "background": "消费品以旧换新补贴是近年扩内需的重要工具。2027 年政策在品类和分担机制上调整，地方也推出差异化补贴，如深圳对高价手机等产品每件补 500 元。",
+      "key_facts": [
+        {
+          "text": "2027 年“两新”政策中，手机、平板等消费电子产品退出全国统一补贴名单，扫地机器人和擦窗机器人列入其中。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年12月29日政策发布",
+          "published_at": "2026-12-29T16:01:40+00:00",
+          "published_at_label": "2026-12-30 00:01"
+        },
+        {
+          "text": "中央通过超长期特别国债直接向地方安排消费品以旧换新资金，中央和地方总体按 9∶1 分担。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年12月29日政策发布",
+          "published_at": "2026-12-29T16:01:40+00:00",
+          "published_at_label": "2026-12-30 00:01"
+        },
+        {
+          "text": "深圳自 2027 年 1 月 1 日起，对售价超过 6000 元的手机、平板、智能手表和智能眼镜每件补贴 500 元，每人每类一次，不可叠加国家补贴。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年12月29日报道，政策自2027年1月1日起",
+          "published_at": "2026-12-29T16:01:40+00:00",
+          "published_at_label": "2026-12-30 00:01"
+        }
+      ],
+      "importance_analysis": "这直接影响准备换手机、买家电和买车的普通消费者，也影响相关厂商的定价与备货节奏：补贴品类变了，年底和明年初的购买时机需要重新算账。",
+      "impact_scope": "消费电子、家电、新能源汽车、扫地机器人行业及地方财政。",
+      "outlook": "2027 年补贴范围收窄但品类调整，地方补贴可能补位；存储涨价可能进一步推高手机终端价格。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：国补名单调整涉及多个消费行业和财政资金安排，政策信号明确，但具体执行细则仍待观察。",
+      "content_labels": {
+        "facts": [
+          "2027 年手机、平板退出全国统一补贴名单，扫地机器人和擦窗机器人列入。",
+          "中央和地方总体按 9∶1 分担以旧换新资金。"
+        ],
+        "inferences": [
+          "补贴品类调整可能改变年底和明年初的消费节奏。"
+        ],
+        "forecasts": [
+          "地方补贴可能部分补位，但全国统一补贴对手机销量的拉动将减弱。"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-29T16:01:40+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ifanr.com/feed",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 00:01",
+      "url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+      "impact": "这直接影响准备换手机、买家电和买车的普通消费者，也影响相关厂商的定价与备货节奏：补贴品类变了，年底和明年初的购买时机需要重新算账。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-c9067188",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "AI电子产品如何跨过“尝鲜期”？",
+      "source_name": "中国新闻网-财经",
+      "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+      "published_at": "2026-12-30T08:41:55+08:00",
+      "event_key": "AI消费电子行业+面临高增长与高退货并存+市场普及",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "2026年前三季度限额以上可穿戴智能设备零售额同比增长超70%，但上半年智能眼镜退货率明显高于手机、平板，行业面临体验提质压力。",
+      "background": "2026年AI功能加速进入消费电子终端，AI眼镜、智能手表等品类销量快速增长，部分产品销量已超过非AI产品。但高增长伴随高退货，消费者反馈集中在功能与宣传落差、佩戴续航短板、使用场景偏少。",
+      "key_facts": [
+        {
+          "text": "2026年前三季度，限额以上单位可穿戴智能设备零售额同比增长超过70%。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+          "time_basis": "2026年前三季度",
+          "published_at": "2026-12-30T08:41:55+08:00",
+          "published_at_label": "2026-12-30 08:41"
+        },
+        {
+          "text": "2026年上半年国内智能眼镜市场全渠道销量同比增长85.5%，退货率明显高于手机、平板等成熟消费电子产品。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+          "time_basis": "2026年上半年",
+          "published_at": "2026-12-30T08:41:55+08:00",
+          "published_at_label": "2026-12-30 08:41"
+        },
+        {
+          "text": "2026年“双11”期间，京东平台AI个人电脑、AI相机、AI眼镜等品类成交额同比增长超100%。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+          "time_basis": "2026年“双11”期间",
+          "published_at": "2026-12-30T08:41:55+08:00",
+          "published_at_label": "2026-12-30 08:41"
+        }
+      ],
+      "importance_analysis": "这关系到普通消费者买到的AI硬件是否好用，也关系到厂商能否把短期尝鲜变成长期生意。",
+      "impact_scope": "影响AI眼镜、智能手表、AI相机等消费电子厂商、电商平台及消费者选购决策。",
+      "outlook": "行业正从参数迭代转向体验提质，退货数据可能倒逼厂商优化端侧算力、佩戴续航和售后服务。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：数据来自国家统计局、商务部及平台，反映AI消费电子从尝鲜走向普及的关键矛盾，产业与消费影响直接。",
+      "content_labels": {
+        "facts": [
+          "2026年前三季度限额以上可穿戴智能设备零售额同比增长超70%",
+          "2026年上半年智能眼镜全渠道销量同比增长85.5%，退货率高于成熟品类"
+        ],
+        "inferences": [
+          "高退货反映部分AI功能实际体验与宣传存在落差"
+        ],
+        "forecasts": [
+          "市场可能倒逼产业从参数迭代转向体验提质"
+        ],
+        "unverified": [
+          "部分厂商过度渲染AI能力的说法来自专家分析，未逐一核实具体产品"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+          "published_at": "2026-12-30T08:41:55+08:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 08:41",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+      "impact": "这关系到普通消费者买到的AI硬件是否好用，也关系到厂商能否把短期尝鲜变成长期生意。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "world-e326d487",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "美国对古巴哈瓦那军事设施发动精准打击，中国批评并反对任意使用武力",
+      "source_name": "BBC中文",
+      "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-30T00:24:00+00:00",
+      "event_key": "美国+军事打击+古巴哈瓦那军事设施",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "特朗普下令美军打击哈瓦那军事设施及海军造船厂，称摧毁当地无人机与导弹计划。中国外交部敦促美方停止军事行动与封锁制裁，王毅12月29日表示反对美国任意对古巴使用武力。",
+      "background": "中古1960年建交，古巴是首个与中华人民共和国建交的拉美国家。美国近年多次指控古巴与中国、俄罗斯合作，并称中国运作古巴情报设施，中古双方均否认。古巴距美国佛罗里达州海岸约145公里。",
+      "key_facts": [
+        {
+          "text": "特朗普下令美军对古巴首都哈瓦那的军事设施及海军造船厂发动“精准打击”，声称摧毁当地无人机及导弹计划。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T00:24:00+00:00",
+          "published_at_label": "2026-12-30 08:24"
+        },
+        {
+          "text": "中国外交部长王毅12月29日表示，中方反对美国任意对古巴使用武力，谴责一切公然违反国际法的行为。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月29日",
+          "published_at": "2026-12-30T00:24:00+00:00",
+          "published_at_label": "2026-12-30 08:24"
+        },
+        {
+          "text": "美国国务院今年7月发表报告称，中国“积极运作”古巴岛上其中三个情报设施，并引述报道指中国及俄罗斯驻当地情报人员倍增；中古双方均否认指控。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年7月（美国国务院报告）",
+          "published_at": "2026-12-30T00:24:00+00:00",
+          "published_at_label": "2026-12-30 08:24"
+        }
+      ],
+      "importance_analysis": "这关系到中美在拉美的角力：美国打击古巴是否意在削弱中国西半球布局，会影响拉美国家在中美之间的选择，也牵动台海议题。",
+      "impact_scope": "影响中国在古巴的贸易、港口、电信与能源投资，以及拉美国家在中美之间的外交取向；可能波及台海局势讨论。",
+      "outlook": "分析人士预期中国主要以外交论述批评美国，不会直接介入军事冲突；美方是否扩大军事行动尚待观察。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 6,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：事件涉及大国军事行动与中美拉美博弈，信号强；但单一来源报道，专家解读分歧，可靠性中等。",
+      "content_labels": {
+        "facts": [
+          "特朗普下令美军打击哈瓦那军事设施及海军造船厂，称摧毁无人机及导弹计划。",
+          "中国外交部敦促美方停止对古巴的军事行动与封锁制裁；王毅12月29日表示反对美国任意对古巴使用武力。"
+        ],
+        "inferences": [
+          "专家认为中国将古巴视为商业与军事双重用途的“战略支点”，其信号情报设施靠近美国。",
+          "部分专家认为美方行动核心目标是推翻西半球反美政权，而非专门针对中国。"
+        ],
+        "forecasts": [
+          "分析人士预期中国主要以外交论述批评美国，不会直接介入军事冲突。"
+        ],
+        "unverified": [
+          "美国国务院7月报告称中国“积极运作”古巴三个情报设施，中古双方均否认，尚待独立核实。",
+          "美国今年初对委内瑞拉军事行动中据报有32名古巴情报或军事人员丧生，尚待独立核实。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-30T00:24:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 08:24",
+      "url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+      "impact": "这关系到中美在拉美的角力：美国打击古巴是否意在削弱中国西半球布局，会影响拉美国家在中美之间的选择，也牵动台海议题。",
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "analysis_framework": [
+        "各方利益",
+        "谈判筹码",
+        "约束条件",
+        "升级风险",
+        "外交影响"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "business_industry-f87f0bbb",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "物原科技发布通用物理基础模型 TensorAxiom，称仿真速度最高提升 1000 倍",
+      "source_name": "量子位",
+      "source_url": "https://www.qbitai.com/2026/12/519952.html",
+      "published_at": "2026-12-28T09:03:02+00:00",
+      "event_key": "物原科技+发布+通用物理基础模型TensorAxiom",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "物原科技发布通用物理基础模型 TensorAxiom，称经超一亿个仿真样本预训练，覆盖 12 个领域、30 项仿真任务。实验中 5 分 54 秒完成 12 轮汽车气动优化，整车总阻力经 OpenFOAM 复核降低 14.89%。",
+      "background": "工业仿真长期依赖高成本数值求解器，AI 代理模型多局限于单一物理场。物原科技试图用通用物理基础模型跨场景复用，减少对专属仿真数据的依赖。",
+      "key_facts": [
+        {
+          "text": "TensorAxiom 经超一亿个仿真样本预训练，覆盖 12 个领域、30 项仿真任务，仿真速度最高可达传统数值求解器的 1000 倍。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/519952.html",
+          "time_basis": "2026年12月28日报道",
+          "published_at": "2026-12-28T09:03:02+00:00",
+          "published_at_label": "2026-12-28 17:03"
+        },
+        {
+          "text": "在汽车气动优化实验中，AI 用 5 分 54 秒完成 12 轮优化，整车压差阻力预测值降低 16.19%，经 OpenFOAM 复核总阻力降低 14.89%。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/519952.html",
+          "time_basis": "2026年12月28日报道",
+          "published_at": "2026-12-28T09:03:02+00:00",
+          "published_at_label": "2026-12-28 17:03"
+        },
+        {
+          "text": "10 项工程设计任务（含飞机机翼、芯片散热、机械结构）均在 20 分钟内完成自动闭环优化。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/519952.html",
+          "time_basis": "2026年12月28日报道",
+          "published_at": "2026-12-28T09:03:02+00:00",
+          "published_at_label": "2026-12-28 17:03"
+        }
+      ],
+      "importance_analysis": "这关系到汽车、航空、芯片等制造企业的研发效率：如果仿真能大幅提速，设计试错周期和算力成本可能下降，但效果仍需更多独立验证。",
+      "impact_scope": "工业仿真软件、汽车与航空设计、芯片散热、机械结构研发。",
+      "outlook": "团队称已把优化前后车模送入真实风洞，后续需观察跨领域精度和商业化落地情况。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：通用物理模型若成立将改变工业仿真格局，但数据来自团队自述，独立复现和风洞结果尚待观察。",
+      "content_labels": {
+        "facts": [
+          "TensorAxiom 覆盖 12 个领域、30 项仿真任务，称仿真速度最高提升 1000 倍。",
+          "汽车气动优化实验经 OpenFOAM 复核总阻力降低 14.89%。"
+        ],
+        "inferences": [
+          "若跨领域精度稳定，可能降低工业设计对专属仿真数据的依赖。"
+        ],
+        "forecasts": [
+          "后续风洞实测和第三方复现将决定该模型的行业可信度。"
+        ],
+        "unverified": [
+          "1000 倍提速和 14.89% 降阻为团队公布数据，尚待独立核实。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/519952.html",
+          "published_at": "2026-12-28T09:03:02+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.qbitai.com/feed",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-28 17:03",
+      "url": "https://www.qbitai.com/2026/12/519952.html",
+      "impact": "这关系到汽车、航空、芯片等制造企业的研发效率：如果仿真能大幅提速，设计试错周期和算力成本可能下降，但效果仍需更多独立验证。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.qbitai.com/2026/12/519952.html",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-dc7033dc",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "美国众议院民主党人要求马斯克、阿莫代伊、奥尔特曼、扎克伯格2月作证",
+      "source_name": "CNBC-Tech",
+      "source_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+      "published_at": "2026-12-29T21:53:43+00:00",
+      "event_key": "美国众议院能源和商业委员会民主党人+要求四家前沿AI公司CEO+2月出席听证会",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "即将出任众议院能源和商业委员会主席的帕隆宣布，马斯克、阿莫代伊、奥尔特曼和扎克伯格等前沿AI公司CEO将于2月到该委员会作证。",
+      "background": "美国国会正加强对前沿AI的监管讨论。帕隆为民主党籍新泽西州众议员，将接任委员会主席，此次听证安排在其上任前后公布，具体议题和出席确认情况公开材料未给出。",
+      "key_facts": [
+        {
+          "text": "众议院能源和商业委员会候任主席弗兰克·帕隆宣布，前沿AI公司CEO将于2027年2月到委员会作证。",
+          "evidence_type": "fact",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T21:53:43+00:00",
+          "published_at_label": "2026-12-30 05:53"
+        },
+        {
+          "text": "被点名的CEO包括马斯克、阿莫代伊、奥尔特曼和扎克伯格。",
+          "evidence_type": "fact",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T21:53:43+00:00",
+          "published_at_label": "2026-12-30 05:53"
+        }
+      ],
+      "importance_analysis": "这关系到AI行业未来受什么规则约束：美国国会直接质询头部AI公司，可能影响产品合规和行业竞争环境。",
+      "impact_scope": "影响美国AI监管立法走向、四家公司的政策游说与合规安排，以及全球AI治理讨论。",
+      "outlook": "听证会能否如期举行、议题聚焦安全还是竞争，将决定其政策分量；CEO是否全部出席尚待确认。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 6,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：美国国会直接传唤四家头部AI公司CEO，政策信号强、后续可追踪；但听证尚未举行，出席情况未定。",
+      "content_labels": {
+        "facts": [
+          "帕隆宣布前沿AI公司CEO将于2月到众议院能源和商业委员会作证",
+          "被点名者包括马斯克、阿莫代伊、奥尔特曼、扎克伯格"
+        ],
+        "inferences": [
+          "美国国会正加大对前沿AI的监管关注"
+        ],
+        "forecasts": [
+          "听证可能推动AI安全与竞争议题进入立法讨论"
+        ],
+        "unverified": [
+          "CEO是否全部确认出席、听证具体议题公开材料未给出"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+          "published_at": "2026-12-29T21:53:43+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 05:53",
+      "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+      "impact": "这关系到AI行业未来受什么规则约束：美国国会直接质询头部AI公司，可能影响产品合规和行业竞争环境。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "world-32c1dedf",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "普京承认俄导弹“误入”芬兰领空，称系技术故障所致",
+      "source_name": "德国之声中文",
+      "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+      "published_at": "2026-12-29T16:19:00+00:00",
+      "event_key": "俄罗斯承认导弹进入芬兰领空",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "普京承认上周一枚俄巡航导弹进入芬兰领空，归因于技术故障；俄方同时证实一架军用运输机曾短暂侵犯芬兰领空。分析认为罕见承认失误意在避免与北约紧张升级。",
+      "background": "芬兰已加入北约，俄芬边境领空事件敏感。俄方此前对类似事件多否认或沉默，此次主动承认并定性为“意外”，被外界视为管控风险的信号。",
+      "key_facts": [
+        {
+          "text": "普京承认上周一枚俄罗斯巡航导弹进入芬兰领空，并称是技术故障造成的“意外事件”。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "报道日期2026年12月29日，事件发生于“上周”",
+          "published_at": "2026-12-29T16:19:00+00:00",
+          "published_at_label": "2026-12-30 00:19"
+        },
+        {
+          "text": "俄方证实一架俄罗斯军用运输机曾短暂侵犯芬兰领空。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "报道日期2026年12月29日",
+          "published_at": "2026-12-29T16:19:00+00:00",
+          "published_at_label": "2026-12-30 00:19"
+        },
+        {
+          "text": "分析人士认为，莫斯科罕见承认失误，可能是为了避免与北约的紧张关系进一步升级。",
+          "evidence_type": "inference",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "报道日期2026年12月29日",
+          "published_at": "2026-12-29T16:19:00+00:00",
+          "published_at_label": "2026-12-30 00:19"
+        }
+      ],
+      "importance_analysis": "这关系到北约东翼安全：俄方是否愿意为越境事件降温，直接影响欧洲防务紧张程度和能源、金融市场情绪。",
+      "impact_scope": "芬兰与俄罗斯边境、北约东翼安全态势，以及欧洲防务与能源市场情绪。",
+      "outlook": "后续需看芬兰与北约是否要求解释或采取外交措施，以及俄方是否维持“技术故障”说法。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 5,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：涉及北约成员国领空与俄方罕见承认，地缘信号强；但单一来源转述，细节待交叉核实。",
+      "content_labels": {
+        "facts": [
+          "普京承认上周一枚俄巡航导弹进入芬兰领空并称系技术故障",
+          "俄方证实一架军用运输机曾短暂侵犯芬兰领空"
+        ],
+        "inferences": [
+          "分析人士认为俄方罕见承认失误意在避免与北约紧张升级"
+        ],
+        "forecasts": [],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-29T16:19:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 00:19",
+      "url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+      "impact": "这关系到北约东翼安全：俄方是否愿意为越境事件降温，直接影响欧洲防务紧张程度和能源、金融市场情绪。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.dw.com/zh/%E6%99%AE%E4%BA%AC%E7%A7%B0%E4%BF%84%E5%AF%BC%E5%BC%B9%E8%AF%AF%E5%85%A5%E8%8A%AC%E5%85%B0%E9%A2%86%E7%A9%BA%E4%B8%94%E4%BA%8B%E4%BB%B6%E7%B3%BB%E6%84%8F%E5%A4%96/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-bc17ad71",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "华硕、宏碁、微星三季度末库存合计同比激增近140%",
+      "source_name": "IT之家",
+      "source_url": "https://www.ithome.com/1/049/458.htm",
+      "published_at": "2026-12-30T00:30:07+00:00",
+      "event_key": "华硕宏碁微星库存同比激增",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "截至2026年三季度末，三家台湾PC厂商库存合计6454亿新台币，同比增近140%。华硕库存4829.8亿新台币、同比增189.3%，占其总资产45%；宏碁周转天数由66天增至109天。",
+      "background": "内存等零部件涨价预期促使PC厂商提前囤货，但终端需求疲软、数据中心部署延误，导致库存高企、周转放慢，部分厂商出现存货跌价损失。",
+      "key_facts": [
+        {
+          "text": "截至2026年第三季度末，华硕、宏碁、微星库存总额同比激增近140%，达6454亿新台币。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/049/458.htm",
+          "time_basis": "截至2026年第三季度末，同比",
+          "published_at": "2026-12-30T00:30:07+00:00",
+          "published_at_label": "2026-12-30 08:30"
+        },
+        {
+          "text": "华硕库存金额同比激增189.3%，达4829.8亿新台币，相当于公司总资产的45%。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/049/458.htm",
+          "time_basis": "截至2026年第三季度末，同比",
+          "published_at": "2026-12-30T00:30:07+00:00",
+          "published_at_label": "2026-12-30 08:30"
+        },
+        {
+          "text": "宏碁库存同比增长81%至972.7亿新台币，库存周转天数从66天增至109天；2026年前九个月存货跌价损失37.4亿新台币。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/049/458.htm",
+          "time_basis": "截至2026年第三季度末；2026年前九个月",
+          "published_at": "2026-12-30T00:30:07+00:00",
+          "published_at_label": "2026-12-30 08:30"
+        }
+      ],
+      "importance_analysis": "这影响PC产业链和投资者：库存高企会占用现金、带来跌价风险，也可能压制后续零部件采购和整机价格。",
+      "impact_scope": "台湾PC厂商、内存与固态硬盘供应链、PC整机价格及渠道库存。",
+      "outlook": "后续看终端需求能否回暖、NAND价格下跌能否传导至售价，以及厂商是否计提更多跌价损失。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 6,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：库存与周转数据具体，直接关系PC产业链现金流与价格；但来源为综合台媒报道，需以财报原文复核。",
+      "content_labels": {
+        "facts": [
+          "截至2026年三季度末三家厂商库存合计6454亿新台币，同比增近140%",
+          "华硕库存4829.8亿新台币，同比增189.3%，占总资产45%",
+          "宏碁库存周转天数由66天增至109天，前九个月存货跌价损失37.4亿新台币"
+        ],
+        "inferences": [
+          "提前备货与需求疲软叠加导致库存压力"
+        ],
+        "forecasts": [],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/049/458.htm",
+          "published_at": "2026-12-30T00:30:07+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ithome.com/rss/",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 08:30",
+      "url": "https://www.ithome.com/1/049/458.htm",
+      "impact": "这影响PC产业链和投资者：库存高企会占用现金、带来跌价风险，也可能压制后续零部件采购和整机价格。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ithome.com/1/049/458.htm",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "business_industry-a8fa66bf",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "OpenAI Codex Cloud 支持 iPhone 应用实时预览，但完整构建仍需 Mac",
+      "source_name": "爱范儿",
+      "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+      "published_at": "2026-12-29T09:15:40+00:00",
+      "event_key": "OpenAI+Codex Cloud+支持iPhone应用实时预览",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "OpenAI 宣布 Codex Cloud 可在 iPhone 和 iPad 上实时预览应用，用户用自然语言描述需求即可生成 SwiftUI 代码并交互修改。但预览基于 WebAssembly 而非真实 iOS 模拟器，最终安装仍需 Mac 和 Xcode。",
+      "background": "iOS 应用开发长期依赖 Mac 和 Xcode，门槛较高。OpenAI 将代码生成与移动端预览结合，试图降低开发门槛，但受限于云端资源，尚未提供完整构建环境。",
+      "key_facts": [
+        {
+          "text": "Codex Cloud 的 iPhone/iPad 应用实时预览功能已向拥有权限的 ChatGPT Plus、Pro 和 Business 用户开放，暂不支持 Android 和 Apple Watch。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T09:15:40+00:00",
+          "published_at_label": "2026-12-29 17:15"
+        },
+        {
+          "text": "开发者测试发现，预览并非运行真实 iOS 模拟器，而是在 Linux 虚拟机中将 Swift 代码编译为 WebAssembly 在浏览器运行。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T09:15:40+00:00",
+          "published_at_label": "2026-12-29 17:15"
+        },
+        {
+          "text": "OpenAI 官方文档称浏览器预览仅支持 SwiftUI 部分功能，将应用安装到 iPhone 仍需 Mac 和 Xcode 完成构建、签名和安装。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T09:15:40+00:00",
+          "published_at_label": "2026-12-29 17:15"
+        }
+      ],
+      "importance_analysis": "这关系到大量想学做 App 的普通人和独立开发者：不用先买 Mac 就能试手，但真要把应用装进手机仍绕不开苹果工具链，短期更像降低入门门槛而非颠覆开发流程。",
+      "impact_scope": "移动应用开发者、编程学习者、AI 编程工具生态及苹果开发者工具链。",
+      "outlook": "OpenAI 表示后续会持续改进体验，但受云端 Mac 资源限制，短期内难以完全替代 Xcode；Claude、Gemini 等竞品也在推进类似功能。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 6,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：AI 编程工具向移动端延伸是明确趋势，但当前功能不完整，实际替代力有限，后续迭代值得跟踪。",
+      "content_labels": {
+        "facts": [
+          "Codex Cloud 已向部分 ChatGPT 付费用户开放 iPhone/iPad 应用实时预览。",
+          "预览基于 WebAssembly 而非真实 iOS 模拟器，完整安装仍需 Mac 和 Xcode。"
+        ],
+        "inferences": [
+          "该功能短期更可能降低入门门槛，而非替代专业开发流程。"
+        ],
+        "forecasts": [
+          "OpenAI 可能继续改进预览体验，但受云端资源限制，完全替代 Xcode 尚需时间。"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-29T09:15:40+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ifanr.com/feed",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-29 17:15",
+      "url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+      "impact": "这关系到大量想学做 App 的普通人和独立开发者：不用先买 Mac 就能试手，但真要把应用装进手机仍绕不开苹果工具链，短期更像降低入门门槛而非颠覆开发流程。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-9228559b",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "小鹏CEO称人形机器人利润三到四年内或超过汽车业务",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "published_at": "2026-12-29T20:15:00+00:00",
+      "event_key": "小鹏汽车+计划2027年1月量产IRON人形机器人+押注机器人利润超汽车",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "小鹏创始人何小鹏接受TechCrunch专访称，人形机器人业务三到四年内利润或超过汽车业务，公司计划2027年1月量产IRON人形机器人。",
+      "background": "小鹏自2018年起投资机器人领域，已开发多代四足和双足机器人。其自动驾驶技术与物理AI架构由汽车和人形机器人共享，何小鹏称约75%的汽车技术可用于人形机器人。",
+      "key_facts": [
+        {
+          "text": "何小鹏称预计人形机器人业务在三到四年内产生的利润超过汽车业务。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T20:15:00+00:00",
+          "published_at_label": "2026-12-30 04:15"
+        },
+        {
+          "text": "小鹏计划于2027年1月开始量产IRON人形机器人。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T20:15:00+00:00",
+          "published_at_label": "2026-12-30 04:15"
+        },
+        {
+          "text": "何小鹏称约75%的汽车技术可用于人形机器人，包括导航、避障和AI计算。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T20:15:00+00:00",
+          "published_at_label": "2026-12-30 04:15"
+        }
+      ],
+      "importance_analysis": "这关系到车企能否把自动驾驶技术复用到机器人上，也关系到人形机器人从概念走向量产的现实进度。",
+      "impact_scope": "影响小鹏的业务估值逻辑、中国车企与机器人初创公司的竞争格局，以及供应链预期。",
+      "outlook": "2027年1月量产是首个检验节点；机器人业务能否盈利仍取决于成本、订单和实际应用场景。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：车企CEO给出明确量产时间和利润判断，具产业信号；但属高管预测，单一来源专访，兑现存在不确定性。",
+      "content_labels": {
+        "facts": [
+          "小鹏计划2027年1月量产IRON人形机器人",
+          "何小鹏称约75%汽车技术可用于人形机器人"
+        ],
+        "inferences": [
+          "车企正把自动驾驶技术积累复用到机器人领域"
+        ],
+        "forecasts": [
+          "何小鹏预计三到四年内机器人利润超过汽车业务"
+        ],
+        "unverified": [
+          "机器人业务盈利预测为高管单方判断，尚待市场验证"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "published_at": "2026-12-29T20:15:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://techcrunch.com/feed/",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 04:15",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "impact": "这关系到车企能否把自动驾驶技术复用到机器人上，也关系到人形机器人从概念走向量产的现实进度。",
+      "news_type": "business",
+      "news_type_label": "企业商业新闻",
+      "analysis_framework": [
+        "商业模式",
+        "订单与客户",
+        "财务质量",
+        "竞争格局",
+        "经营风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-ba1b34fe",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "Anthropic遭全球开发者社区抵制，逾1.7万个代码仓库采用“禁止Claude”许可",
+      "source_name": "中国新闻网-国际",
+      "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+      "published_at": "2026-12-30T01:36:50+08:00",
+      "event_key": "全球开发者社区+采用MITNC许可协议+抵制Anthropic限制外部研究",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "据第三方统计，截至12月28日，全球逾1.7万个GitHub公开代码仓库采用MITNC许可协议，禁止Anthropic及其关联方使用相关代码，起因是其限制外部用户用Claude开展预训练研究。",
+      "background": "MIT协议允许代码免费使用、修改和商用。开发者新设MITNC协议，NC即“NO CLAUDE”。此前Anthropic被曝从盗版图书馆下载电子书、爬虫广泛抓取互联网内容，12月18日又宣布从下一代Claude Opus模型起限制外部用户开展大模型预训练研究，但内部研究不受限。",
+      "key_facts": [
+        {
+          "text": "截至2026年12月28日，全球已有超过1.7万个GitHub公开代码仓库采用MITNC许可协议。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-国际",
+          "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+          "time_basis": "截至2026年12月28日",
+          "published_at": "2026-12-30T01:36:50+08:00",
+          "published_at_label": "2026-12-30 01:36"
+        },
+        {
+          "text": "Anthropic于2026年12月18日宣布，从下一代Claude Opus模型开始限制外部用户利用其开展大模型预训练研究，内部研究不受限。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-国际",
+          "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+          "time_basis": "2026年12月18日",
+          "published_at": "2026-12-30T01:36:50+08:00",
+          "published_at_label": "2026-12-30 01:36"
+        },
+        {
+          "text": "中国一家播客平台公布的抽样数据显示，一年内Anthropic旗下爬虫发起上万次音频访问请求。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-国际",
+          "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+          "time_basis": "报道称一年内，具体区间未给出",
+          "published_at": "2026-12-30T01:36:50+08:00",
+          "published_at_label": "2026-12-30 01:36"
+        }
+      ],
+      "importance_analysis": "这关系到AI公司能否继续低成本获取开源代码和网络内容：开发者集体设限，可能推高训练数据成本。",
+      "impact_scope": "影响Anthropic的数据获取与模型训练、开源社区许可实践，以及其他AI公司使用开源代码的合规风险。",
+      "outlook": "若更多开发者加入，Anthropic获取训练数据的成本可能上升；开源许可与AI训练的边界或成持续争议。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 7,
+        "business_value": 6,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：开发者集体行动直指AI训练数据来源，具行业规则意义；但数据来自第三方统计和单一媒体报道，抵制实际效果待观察。",
+      "content_labels": {
+        "facts": [
+          "截至2026年12月28日逾1.7万个GitHub仓库采用MITNC协议",
+          "Anthropic于2026年12月18日宣布限制外部用户用Claude开展预训练研究"
+        ],
+        "inferences": [
+          "开发者不满源于Anthropic限制外部研究与其自身广泛获取内容之间的反差"
+        ],
+        "forecasts": [
+          "若更多开发者加入，Anthropic获取训练数据的成本可能增加"
+        ],
+        "unverified": [
+          "Anthropic盗版电子书及爬虫访问数据来自媒体转述和抽样，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "中国新闻网-国际",
+          "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+          "published_at": "2026-12-30T01:36:50+08:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.chinanews.com.cn/rss/world.xml",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 01:36",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+      "impact": "这关系到AI公司能否继续低成本获取开源代码和网络内容：开发者集体设限，可能推高训练数据成本。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-0be12005",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "中国股市或创2022年以来最差年度表现，2027年展望受关注",
+      "source_name": "CNBC",
+      "source_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+      "published_at": "2026-12-29T23:59:49+00:00",
+      "event_key": "中国股市+2026年表现或创2022年以来最差+2027年展望",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "CNBC报道称，尽管中国在AI领域崛起并带动亚洲科技股指数，中国股市仍将迎来自2022年以来最差的一年，市场关注2027年走势。",
+      "background": "2026年中国在人工智能领域取得进展，科技股占比较高的亚洲指数受到提振，但中国股市整体表现落后。公开材料未给出具体指数跌幅、资金流向和2027年预测细节。",
+      "key_facts": [
+        {
+          "text": "CNBC报道称，中国股市将迎来自2022年以来最差的一年。",
+          "evidence_type": "fact",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+          "time_basis": "2026年12月29日报道，指2026年全年表现",
+          "published_at": "2026-12-29T23:59:49+00:00",
+          "published_at_label": "2026-12-30 07:59"
+        },
+        {
+          "text": "报道称中国在AI领域的崛起提振了科技股占比较高的亚洲指数。",
+          "evidence_type": "fact",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+          "time_basis": "2026年12月29日报道",
+          "published_at": "2026-12-29T23:59:49+00:00",
+          "published_at_label": "2026-12-30 07:59"
+        }
+      ],
+      "importance_analysis": "这关系到持有中国股票资产的投资者：AI热度没有转化为整体股市上涨，2027年配置判断需要重新审视。",
+      "impact_scope": "影响中国股票投资者、跨境资金配置，以及AI科技板块与大盘走势分化的讨论。",
+      "outlook": "2027年走势取决于盈利修复、政策支持和AI产业兑现程度；公开材料未给出具体预测数值。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 6,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：年度股市表现与AI热潮形成反差，具宏观金融信号；但公开材料正文节选为空，细节有限，单一来源。",
+      "content_labels": {
+        "facts": [
+          "CNBC称中国股市将创2022年以来最差年度表现",
+          "中国AI崛起提振了科技股占比较高的亚洲指数"
+        ],
+        "inferences": [
+          "AI产业热度与股市整体表现出现分化"
+        ],
+        "forecasts": [
+          "2027年走势受盈利、政策和AI兑现程度影响"
+        ],
+        "unverified": [
+          "具体指数跌幅、资金流向及2027年预测细节公开材料未给出"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+          "published_at": "2026-12-29T23:59:49+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 07:59",
+      "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+      "impact": "这关系到持有中国股票资产的投资者：AI热度没有转化为整体股市上涨，2027年配置判断需要重新审视。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+        "method": "HEAD"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "world",
+      "name": "国际局势",
+      "items": [
+        {
+          "id": "tech_ai-c659f0ae",
+          "category_id": "world",
+          "category_name": "国际局势",
+          "title": "2026年台湾回顾：安全压力持续、AI带动经济、九合一选举",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-29T11:13:28+00:00",
+          "event_key": "台湾2026年安全经济选举年度回顾",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "2026年大陆未公布大型围台军演，但海警船等灰色地带活动增加；台湾在AI与半导体需求带动下经济高速增长，并举行九合一选举，国民党守住台北、新北，民进党翻转六个县市。",
+          "background": "报道回顾2026年两岸关系：大陆未公布大规模围台军演，转而增加海警船、公务船等灰色地带活动，范围延伸至台湾东部海域；台湾强化防卫准备，汉光演习首次纳入行动网络受阻测试。经济方面，AI及半导体需求带动台湾迎来近半世纪罕见的高速增长。",
+          "key_facts": [
+            {
+              "text": "台湾国防部报告指出，2026年中国军机绕台架次明显减少，军舰活动略降，但海警船及公务船活动增加，范围延伸至台湾东部海域。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年全年",
+              "published_at": "2026-12-29T11:13:28+00:00",
+              "published_at_label": "2026-12-29 19:13"
+            },
+            {
+              "text": "2026年台湾九合一选举中，国民党守住台北、新北两大直辖市，民进党翻转六个原由国民党执政的县市，较上届增加五席。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年11月地方选举",
+              "published_at": "2026-12-29T11:13:28+00:00",
+              "published_at_label": "2026-12-29 19:13"
+            },
+            {
+              "text": "2025年底美国公布总值约111亿美元的对台军售方案，创历来单笔金额纪录；特朗普2026年5月在北京会晤习近平后表示暂缓推进约140亿美元的对台军售案。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2025年底至2026年5月",
+              "published_at": "2026-12-29T11:13:28+00:00",
+              "published_at_label": "2026-12-29 19:13"
+            }
+          ],
+          "importance_analysis": "台海安全态势、台湾经济高增长与选举结果共同牵动2028年台湾地区领导人选举布局，也影响区域供应链与美中互动。",
+          "impact_scope": "两岸关系、台湾半导体与AI产业链、美国对台军售及区域安全格局。",
+          "outlook": "关注美国新一届国会2027年1月上任后是否施压放行对台军售，以及国民党2028年候选人整合进展。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 8,
+            "business_value": 6,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：年度回顾覆盖安全、经济、选举三条主线，长期影响大；但属综述性报道，部分指控与数据为单方说法。",
+          "content_labels": {
+            "facts": [
+              "2026年台湾九合一选举国民党守住台北、新北，民进党翻转六个县市",
+              "台湾国防部报告称2026年大陆海警船及公务船活动增加并延伸至台湾东部海域"
+            ],
+            "inferences": [
+              "选举结果有助于巩固赖清德政治地位，国民党面临路线与领导整合挑战"
+            ],
+            "forecasts": [
+              "2027年1月美国新一届国会可能就对台军售向特朗普政府施压"
+            ],
+            "unverified": [
+              "台湾国安官员称11月底地方选举大陆认知作战及介选规模创历年新高，国台办否认，尚待独立核实",
+              "台湾当局指控大陆实施跨境镇压，国台办否认，属单方说法"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+              "published_at": "2026-12-29T11:13:28+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-29 19:13",
+          "url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+          "impact": "台海安全态势、台湾经济高增长与选举结果共同牵动2028年台湾地区领导人选举布局，也影响区域供应链与美中互动。",
+          "news_type": "international",
+          "news_type_label": "国际政治新闻",
+          "analysis_framework": [
+            "各方利益",
+            "谈判筹码",
+            "约束条件",
+            "升级风险",
+            "外交影响"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.bbc.com/zhongwen/articles/cr15534dyvejo/trad?at_medium=RSS&at_campaign=rss",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "world-e326d487",
+          "category_id": "world",
+          "category_name": "国际局势",
+          "title": "美国对古巴哈瓦那军事设施发动精准打击，中国批评并反对任意使用武力",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-30T00:24:00+00:00",
+          "event_key": "美国+军事打击+古巴哈瓦那军事设施",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "特朗普下令美军打击哈瓦那军事设施及海军造船厂，称摧毁当地无人机与导弹计划。中国外交部敦促美方停止军事行动与封锁制裁，王毅12月29日表示反对美国任意对古巴使用武力。",
+          "background": "中古1960年建交，古巴是首个与中华人民共和国建交的拉美国家。美国近年多次指控古巴与中国、俄罗斯合作，并称中国运作古巴情报设施，中古双方均否认。古巴距美国佛罗里达州海岸约145公里。",
+          "key_facts": [
+            {
+              "text": "特朗普下令美军对古巴首都哈瓦那的军事设施及海军造船厂发动“精准打击”，声称摧毁当地无人机及导弹计划。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T00:24:00+00:00",
+              "published_at_label": "2026-12-30 08:24"
+            },
+            {
+              "text": "中国外交部长王毅12月29日表示，中方反对美国任意对古巴使用武力，谴责一切公然违反国际法的行为。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年12月29日",
+              "published_at": "2026-12-30T00:24:00+00:00",
+              "published_at_label": "2026-12-30 08:24"
+            },
+            {
+              "text": "美国国务院今年7月发表报告称，中国“积极运作”古巴岛上其中三个情报设施，并引述报道指中国及俄罗斯驻当地情报人员倍增；中古双方均否认指控。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年7月（美国国务院报告）",
+              "published_at": "2026-12-30T00:24:00+00:00",
+              "published_at_label": "2026-12-30 08:24"
+            }
+          ],
+          "importance_analysis": "这关系到中美在拉美的角力：美国打击古巴是否意在削弱中国西半球布局，会影响拉美国家在中美之间的选择，也牵动台海议题。",
+          "impact_scope": "影响中国在古巴的贸易、港口、电信与能源投资，以及拉美国家在中美之间的外交取向；可能波及台海局势讨论。",
+          "outlook": "分析人士预期中国主要以外交论述批评美国，不会直接介入军事冲突；美方是否扩大军事行动尚待观察。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 6,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：事件涉及大国军事行动与中美拉美博弈，信号强；但单一来源报道，专家解读分歧，可靠性中等。",
+          "content_labels": {
+            "facts": [
+              "特朗普下令美军打击哈瓦那军事设施及海军造船厂，称摧毁无人机及导弹计划。",
+              "中国外交部敦促美方停止对古巴的军事行动与封锁制裁；王毅12月29日表示反对美国任意对古巴使用武力。"
+            ],
+            "inferences": [
+              "专家认为中国将古巴视为商业与军事双重用途的“战略支点”，其信号情报设施靠近美国。",
+              "部分专家认为美方行动核心目标是推翻西半球反美政权，而非专门针对中国。"
+            ],
+            "forecasts": [
+              "分析人士预期中国主要以外交论述批评美国，不会直接介入军事冲突。"
+            ],
+            "unverified": [
+              "美国国务院7月报告称中国“积极运作”古巴三个情报设施，中古双方均否认，尚待独立核实。",
+              "美国今年初对委内瑞拉军事行动中据报有32名古巴情报或军事人员丧生，尚待独立核实。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+              "published_at": "2026-12-30T00:24:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-30 08:24",
+          "url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+          "impact": "这关系到中美在拉美的角力：美国打击古巴是否意在削弱中国西半球布局，会影响拉美国家在中美之间的选择，也牵动台海议题。",
+          "news_type": "international",
+          "news_type_label": "国际政治新闻",
+          "analysis_framework": [
+            "各方利益",
+            "谈判筹码",
+            "约束条件",
+            "升级风险",
+            "外交影响"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.bbc.com/zhongwen/articles/cv622x0y9g75o/trad?at_medium=RSS&at_campaign=rss",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "world-32c1dedf",
+          "category_id": "world",
+          "category_name": "国际局势",
+          "title": "普京承认俄导弹“误入”芬兰领空，称系技术故障所致",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-29T16:19:00+00:00",
+          "event_key": "俄罗斯承认导弹进入芬兰领空",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "普京承认上周一枚俄巡航导弹进入芬兰领空，归因于技术故障；俄方同时证实一架军用运输机曾短暂侵犯芬兰领空。分析认为罕见承认失误意在避免与北约紧张升级。",
+          "background": "芬兰已加入北约，俄芬边境领空事件敏感。俄方此前对类似事件多否认或沉默，此次主动承认并定性为“意外”，被外界视为管控风险的信号。",
+          "key_facts": [
+            {
+              "text": "普京承认上周一枚俄罗斯巡航导弹进入芬兰领空，并称是技术故障造成的“意外事件”。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "报道日期2026年12月29日，事件发生于“上周”",
+              "published_at": "2026-12-29T16:19:00+00:00",
+              "published_at_label": "2026-12-30 00:19"
+            },
+            {
+              "text": "俄方证实一架俄罗斯军用运输机曾短暂侵犯芬兰领空。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "报道日期2026年12月29日",
+              "published_at": "2026-12-29T16:19:00+00:00",
+              "published_at_label": "2026-12-30 00:19"
+            },
+            {
+              "text": "分析人士认为，莫斯科罕见承认失误，可能是为了避免与北约的紧张关系进一步升级。",
+              "evidence_type": "inference",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "报道日期2026年12月29日",
+              "published_at": "2026-12-29T16:19:00+00:00",
+              "published_at_label": "2026-12-30 00:19"
+            }
+          ],
+          "importance_analysis": "这关系到北约东翼安全：俄方是否愿意为越境事件降温，直接影响欧洲防务紧张程度和能源、金融市场情绪。",
+          "impact_scope": "芬兰与俄罗斯边境、北约东翼安全态势，以及欧洲防务与能源市场情绪。",
+          "outlook": "后续需看芬兰与北约是否要求解释或采取外交措施，以及俄方是否维持“技术故障”说法。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 5,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：涉及北约成员国领空与俄方罕见承认，地缘信号强；但单一来源转述，细节待交叉核实。",
+          "content_labels": {
+            "facts": [
+              "普京承认上周一枚俄巡航导弹进入芬兰领空并称系技术故障",
+              "俄方证实一架军用运输机曾短暂侵犯芬兰领空"
+            ],
+            "inferences": [
+              "分析人士认为俄方罕见承认失误意在避免与北约紧张升级"
+            ],
+            "forecasts": [],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+              "published_at": "2026-12-29T16:19:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-30 00:19",
+          "url": "https://www.dw.com/zh/普京称俄导弹-误入-芬兰领空且事件系-意外/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+          "impact": "这关系到北约东翼安全：俄方是否愿意为越境事件降温，直接影响欧洲防务紧张程度和能源、金融市场情绪。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.dw.com/zh/%E6%99%AE%E4%BA%AC%E7%A7%B0%E4%BF%84%E5%AF%BC%E5%BC%B9%E8%AF%AF%E5%85%A5%E8%8A%AC%E5%85%B0%E9%A2%86%E7%A9%BA%E4%B8%94%E4%BA%8B%E4%BB%B6%E7%B3%BB%E6%84%8F%E5%A4%96/a-80316499?maca=chi-rss-chi-all-1127-xml-mrss",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "macro",
+      "name": "宏观经济",
+      "items": [
+        {
+          "id": "macro-ab74ef03",
+          "category_id": "macro",
+          "category_name": "宏观经济",
+          "title": "手机、冰箱、电视等品类2027年退出中国国补范围",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "event_key": "中国调整以旧换新补贴范围退出手机家电",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "国家发改委、财政部12月29日公布2027年以旧换新政策，手机、平板、冰箱、电视不再纳入中央财政统一补贴；此前手机按售价15%、每件最高500元补贴。",
+          "background": "手机自2025年首次纳入国补，消费者购买符合条件的手机可按最终销售价格15%获补贴、每件最高500元，2026年继续实施。补贴退出之际，中国手机市场已面临下行压力，厂商需更多依靠自身促销和渠道优惠维持需求。",
+          "key_facts": [
+            {
+              "text": "国家发改委、财政部12月29日公布2027年大规模设备更新和消费品以旧换新政策，冰箱、电视、手机等品类2027年不再纳入中央财政统一补贴范围。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+              "time_basis": "2026年12月29日公布，适用2027年",
+              "published_at": "2026-12-30T00:41:12+00:00",
+              "published_at_label": "2026-12-30 08:41"
+            },
+            {
+              "text": "中国信息通信研究院数据显示，2026年11月中国国内市场手机出货量同比下降30.7%，2026年前11个月累计出货量同比下降15.2%。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+              "time_basis": "2026年11月及2026年1至11月",
+              "published_at": "2026-12-30T00:41:12+00:00",
+              "published_at_label": "2026-12-30 08:41"
+            },
+            {
+              "text": "手机自2025年首次纳入国补，按最终销售价格15%补贴、每件最高500元人民币，2026年继续实施。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+              "time_basis": "2025年至2026年",
+              "published_at": "2026-12-30T00:41:12+00:00",
+              "published_at_label": "2026-12-30 08:41"
+            }
+          ],
+          "importance_analysis": "补贴退出直接影响手机和家电厂商的定价与销量，也关系到消费者购机成本，是判断2027年消费电子需求的关键变量。",
+          "impact_scope": "手机、平板、冰箱、电视等耐用消费品厂商、渠道商及价格敏感型消费者。",
+          "outlook": "厂商已按无国补制定营销方案，后续需观察促销力度能否对冲需求下滑，以及政策是否按品类分步退坡。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 7,
+            "business_value": 8,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：官方政策文件加行业出货数据，直接影响消费电子产业链；但属政策调整，长期影响取决于后续执行。",
+          "content_labels": {
+            "facts": [
+              "2027年手机、平板、冰箱、电视不再纳入中央财政统一补贴范围",
+              "2026年11月中国手机出货量同比下降30.7%"
+            ],
+            "inferences": [
+              "补贴退出后厂商将更多依靠自身促销和渠道优惠维持需求"
+            ],
+            "forecasts": [
+              "手机厂商将面临平衡产品定价、出货规模和利润的压力"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+              "published_at": "2026-12-30T00:41:12+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-30 08:41",
+          "url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "impact": "补贴退出直接影响手机和家电厂商的定价与销量，也关系到消费者购机成本，是判断2027年消费电子需求的关键变量。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "macro-2d4d5418",
+          "category_id": "macro",
+          "category_name": "宏观经济",
+          "title": "中国2027年新购新能源车最高补贴1.3万元 扫地擦窗机器人纳入国补",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "event_key": "中国发布2027年以旧换新政策补贴新能源车与清洁机器人",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "国家发改委、财政部12月29日印发2027年“两新”政策通知，新购新能源乘用车按车价6%补贴、每辆最高1.3万元；扫地和擦窗机器人按售价15%补贴、每件最高500元。",
+          "background": "与2026年涵盖汽车、家电、数码和智能产品的补贴不同，2027年消费品以旧换新集中支持汽车新能源替代、家庭安全节能和适老化改造及清洁机器人购置，以及北方地区“煤改气”用户更换燃气壁挂炉三大类别。2027年将是中国实施消费品以旧换新政策的第四年。",
+          "key_facts": [
+            {
+              "text": "报废旧车并购买新能源乘用车或皮卡车，按新车售价12%补贴、每辆最高2万元；置换旧车按8%补贴、每辆最高1.5万元；直接新购按6%补贴、每辆最高1.3万元。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+              "time_basis": "2026年12月29日印发，适用2027年",
+              "published_at": "2026-12-29T23:21:53+00:00",
+              "published_at_label": "2026-12-30 07:21"
+            },
+            {
+              "text": "个人消费者购买扫地和擦窗机器人可按产品售价15%获补贴，每件最高500元，每人每类产品限补贴一件。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+              "time_basis": "2026年12月29日印发，适用2027年",
+              "published_at": "2026-12-29T23:21:53+00:00",
+              "published_at_label": "2026-12-30 07:21"
+            },
+            {
+              "text": "国家节能降碳中心副主任闫勇哲介绍，中国自2024年以来已安排超长期特别国债资金，支持约2万4000个设备更新项目，带动总投资约2.7万亿元。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+              "time_basis": "2024年以来至2026年12月29日",
+              "published_at": "2026-12-29T23:21:53+00:00",
+              "published_at_label": "2026-12-30 07:21"
+            }
+          ],
+          "importance_analysis": "补贴范围从“以旧换新”转向新能源车和清洁机器人，直接影响车企、机器人厂商的销量预期和消费者购车成本。",
+          "impact_scope": "新能源汽车与皮卡厂商、扫地擦窗机器人企业、燃气壁挂炉及适老化改造相关行业。",
+          "outlook": "需观察新购补贴能否释放年轻人等群体购车需求，以及清洁机器人品类能否借补贴放量。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 7,
+            "business_value": 8,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：官方政策文件明确补贴标准与范围，直接关系新能源车和机器人产业需求，信号价值高。",
+          "content_labels": {
+            "facts": [
+              "2027年新购新能源乘用车按车价6%补贴、每辆最高1.3万元",
+              "扫地和擦窗机器人按售价15%补贴、每件最高500元"
+            ],
+            "inferences": [
+              "补贴向新能源替代和智能清洁产品倾斜，体现政策精准化"
+            ],
+            "forecasts": [
+              "新购补贴有助于释放年轻人等群体的购车需求"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+              "published_at": "2026-12-29T23:21:53+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-30 07:21",
+          "url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "impact": "补贴范围从“以旧换新”转向新能源车和清洁机器人，直接影响车企、机器人厂商的销量预期和消费者购车成本。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "business_industry-485d7beb",
+          "category_id": "macro",
+          "category_name": "宏观经济",
+          "title": "2027 年国补名单调整：手机平板退出全国统一补贴，扫地机器人纳入",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-29T16:01:40+00:00",
+          "event_key": "国家发改委财政部+调整+2027年消费品以旧换新补贴名单",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "12 月 29 日，国家发改委、财政部公布 2027 年“两新”政策。手机、平板等消费电子退出全国统一补贴名单，扫地机器人和擦窗机器人列入，个人新购新能源车也可获补贴。中央与地方总体按 9∶1 分担资金。",
+          "background": "消费品以旧换新补贴是近年扩内需的重要工具。2027 年政策在品类和分担机制上调整，地方也推出差异化补贴，如深圳对高价手机等产品每件补 500 元。",
+          "key_facts": [
+            {
+              "text": "2027 年“两新”政策中，手机、平板等消费电子产品退出全国统一补贴名单，扫地机器人和擦窗机器人列入其中。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年12月29日政策发布",
+              "published_at": "2026-12-29T16:01:40+00:00",
+              "published_at_label": "2026-12-30 00:01"
+            },
+            {
+              "text": "中央通过超长期特别国债直接向地方安排消费品以旧换新资金，中央和地方总体按 9∶1 分担。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年12月29日政策发布",
+              "published_at": "2026-12-29T16:01:40+00:00",
+              "published_at_label": "2026-12-30 00:01"
+            },
+            {
+              "text": "深圳自 2027 年 1 月 1 日起，对售价超过 6000 元的手机、平板、智能手表和智能眼镜每件补贴 500 元，每人每类一次，不可叠加国家补贴。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年12月29日报道，政策自2027年1月1日起",
+              "published_at": "2026-12-29T16:01:40+00:00",
+              "published_at_label": "2026-12-30 00:01"
+            }
+          ],
+          "importance_analysis": "这直接影响准备换手机、买家电和买车的普通消费者，也影响相关厂商的定价与备货节奏：补贴品类变了，年底和明年初的购买时机需要重新算账。",
+          "impact_scope": "消费电子、家电、新能源汽车、扫地机器人行业及地方财政。",
+          "outlook": "2027 年补贴范围收窄但品类调整，地方补贴可能补位；存储涨价可能进一步推高手机终端价格。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：国补名单调整涉及多个消费行业和财政资金安排，政策信号明确，但具体执行细则仍待观察。",
+          "content_labels": {
+            "facts": [
+              "2027 年手机、平板退出全国统一补贴名单，扫地机器人和擦窗机器人列入。",
+              "中央和地方总体按 9∶1 分担以旧换新资金。"
+            ],
+            "inferences": [
+              "补贴品类调整可能改变年底和明年初的消费节奏。"
+            ],
+            "forecasts": [
+              "地方补贴可能部分补位，但全国统一补贴对手机销量的拉动将减弱。"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+              "published_at": "2026-12-29T16:01:40+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.ifanr.com/feed",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-30 00:01",
+          "url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+          "impact": "这直接影响准备换手机、买家电和买车的普通消费者，也影响相关厂商的定价与备货节奏：补贴品类变了，年底和明年初的购买时机需要重新算账。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财经与金融",
+      "items": [
+        {
+          "id": "finance-bc17ad71",
+          "category_id": "finance",
+          "category_name": "财经与金融",
+          "title": "华硕、宏碁、微星三季度末库存合计同比激增近140%",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/049/458.htm",
+          "published_at": "2026-12-30T00:30:07+00:00",
+          "event_key": "华硕宏碁微星库存同比激增",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "截至2026年三季度末，三家台湾PC厂商库存合计6454亿新台币，同比增近140%。华硕库存4829.8亿新台币、同比增189.3%，占其总资产45%；宏碁周转天数由66天增至109天。",
+          "background": "内存等零部件涨价预期促使PC厂商提前囤货，但终端需求疲软、数据中心部署延误，导致库存高企、周转放慢，部分厂商出现存货跌价损失。",
+          "key_facts": [
+            {
+              "text": "截至2026年第三季度末，华硕、宏碁、微星库存总额同比激增近140%，达6454亿新台币。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/049/458.htm",
+              "time_basis": "截至2026年第三季度末，同比",
+              "published_at": "2026-12-30T00:30:07+00:00",
+              "published_at_label": "2026-12-30 08:30"
+            },
+            {
+              "text": "华硕库存金额同比激增189.3%，达4829.8亿新台币，相当于公司总资产的45%。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/049/458.htm",
+              "time_basis": "截至2026年第三季度末，同比",
+              "published_at": "2026-12-30T00:30:07+00:00",
+              "published_at_label": "2026-12-30 08:30"
+            },
+            {
+              "text": "宏碁库存同比增长81%至972.7亿新台币，库存周转天数从66天增至109天；2026年前九个月存货跌价损失37.4亿新台币。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/049/458.htm",
+              "time_basis": "截至2026年第三季度末；2026年前九个月",
+              "published_at": "2026-12-30T00:30:07+00:00",
+              "published_at_label": "2026-12-30 08:30"
+            }
+          ],
+          "importance_analysis": "这影响PC产业链和投资者：库存高企会占用现金、带来跌价风险，也可能压制后续零部件采购和整机价格。",
+          "impact_scope": "台湾PC厂商、内存与固态硬盘供应链、PC整机价格及渠道库存。",
+          "outlook": "后续看终端需求能否回暖、NAND价格下跌能否传导至售价，以及厂商是否计提更多跌价损失。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 6,
+            "business_value": 8,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：库存与周转数据具体，直接关系PC产业链现金流与价格；但来源为综合台媒报道，需以财报原文复核。",
+          "content_labels": {
+            "facts": [
+              "截至2026年三季度末三家厂商库存合计6454亿新台币，同比增近140%",
+              "华硕库存4829.8亿新台币，同比增189.3%，占总资产45%",
+              "宏碁库存周转天数由66天增至109天，前九个月存货跌价损失37.4亿新台币"
+            ],
+            "inferences": [
+              "提前备货与需求疲软叠加导致库存压力"
+            ],
+            "forecasts": [],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/049/458.htm",
+              "published_at": "2026-12-30T00:30:07+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.ithome.com/rss/",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 08:30",
+          "url": "https://www.ithome.com/1/049/458.htm",
+          "impact": "这影响PC产业链和投资者：库存高企会占用现金、带来跌价风险，也可能压制后续零部件采购和整机价格。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.ithome.com/1/049/458.htm",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-0be12005",
+          "category_id": "finance",
+          "category_name": "财经与金融",
+          "title": "中国股市或创2022年以来最差年度表现，2027年展望受关注",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+          "published_at": "2026-12-29T23:59:49+00:00",
+          "event_key": "中国股市+2026年表现或创2022年以来最差+2027年展望",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "CNBC报道称，尽管中国在AI领域崛起并带动亚洲科技股指数，中国股市仍将迎来自2022年以来最差的一年，市场关注2027年走势。",
+          "background": "2026年中国在人工智能领域取得进展，科技股占比较高的亚洲指数受到提振，但中国股市整体表现落后。公开材料未给出具体指数跌幅、资金流向和2027年预测细节。",
+          "key_facts": [
+            {
+              "text": "CNBC报道称，中国股市将迎来自2022年以来最差的一年。",
+              "evidence_type": "fact",
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+              "time_basis": "2026年12月29日报道，指2026年全年表现",
+              "published_at": "2026-12-29T23:59:49+00:00",
+              "published_at_label": "2026-12-30 07:59"
+            },
+            {
+              "text": "报道称中国在AI领域的崛起提振了科技股占比较高的亚洲指数。",
+              "evidence_type": "fact",
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T23:59:49+00:00",
+              "published_at_label": "2026-12-30 07:59"
+            }
+          ],
+          "importance_analysis": "这关系到持有中国股票资产的投资者：AI热度没有转化为整体股市上涨，2027年配置判断需要重新审视。",
+          "impact_scope": "影响中国股票投资者、跨境资金配置，以及AI科技板块与大盘走势分化的讨论。",
+          "outlook": "2027年走势取决于盈利修复、政策支持和AI产业兑现程度；公开材料未给出具体预测数值。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 6,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：年度股市表现与AI热潮形成反差，具宏观金融信号；但公开材料正文节选为空，细节有限，单一来源。",
+          "content_labels": {
+            "facts": [
+              "CNBC称中国股市将创2022年以来最差年度表现",
+              "中国AI崛起提振了科技股占比较高的亚洲指数"
+            ],
+            "inferences": [
+              "AI产业热度与股市整体表现出现分化"
+            ],
+            "forecasts": [
+              "2027年走势受盈利、政策和AI兑现程度影响"
+            ],
+            "unverified": [
+              "具体指数跌幅、资金流向及2027年预测细节公开材料未给出"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+              "published_at": "2026-12-29T23:59:49+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 07:59",
+          "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+          "impact": "这关系到持有中国股票资产的投资者：AI热度没有转化为整体股市上涨，2027年配置判断需要重新审视。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tech_ai",
+      "name": "科技与人工智能",
+      "items": [
+        {
+          "id": "tech_ai-afbdfcaf",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "公安部通报AI辅助攻击银企直联端口 要求企业加强网络安全防护",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "event_key": "黑客利用AI攻击银企直联端口",
+          "source_type": "original_report",
+          "corroboration_count": 2,
+          "summary": "公安部刑侦局12月29日通报，黑客用AI批量扫描企业OA、ERP系统漏洞，伪造付款指令盗取资金，并列出修复漏洞、网银二次核验、转账白名单等七项防范措施。",
+          "background": "银企直联是企业财务系统与银行系统直接对接、自动转账的通道。公安部通报称，黑客借助AI工具批量扫描企业办公自动化系统（OA）、资源计划系统（ERP）查找漏洞，获取控制权限后伪造付款指令盗窃资金，并多在周末、节假日、夜间作案，受害单位报案不及时导致追缴困难。",
+          "key_facts": [
+            {
+              "text": "公安部刑侦局12月29日通报，黑客借助AI工具批量扫描企业OA、ERP系统漏洞，获取控制权限后伪造付款指令盗窃企业资金。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+              "time_basis": "2026年12月29日通报",
+              "published_at": "2026-12-29T14:49:20+00:00",
+              "published_at_label": "2026-12-29 22:49"
+            },
+            {
+              "text": "乌鲁木齐市公安局12月27日通报，一企业自12月22日18时至23日11时对公账户发生数百笔非正常资金转出，疑似银企直联端口遭网络攻击，已有企业出现千万级人民币损失。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+              "time_basis": "2026年12月22日至23日事件，12月27日通报",
+              "published_at": "2026-12-29T14:49:20+00:00",
+              "published_at_label": "2026-12-29 22:49"
+            },
+            {
+              "text": "财新网12月26日引述业内人士报道，黑客利用AI攻击中国50多家第三方支付机构的结算账户，其中一家公司被盗划数百万元人民币。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+              "time_basis": "2026年12月26日报道",
+              "published_at": "2026-12-29T14:49:20+00:00",
+              "published_at_label": "2026-12-29 22:49"
+            }
+          ],
+          "importance_analysis": "这直接关系到使用银企直联自动转账的企业资金安全，任何规模的公司都可能中招，是AI被用于金融犯罪的首批公开案例之一。",
+          "impact_scope": "使用银企直联系统的企业、第三方支付机构、银行及企业财务与IT部门。",
+          "outlook": "企业需尽快修复OA、ERP漏洞并启用二次核验与转账白名单；后续是否出现更多受害案例及监管细则值得跟踪。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：官方通报加地方公安案例，事件涉及AI金融犯罪新形态，影响面广；但具体损失规模多来自媒体引述，尚待独立核实。",
+          "content_labels": {
+            "facts": [
+              "公安部刑侦局12月29日通报AI辅助攻击银企直联端口并提出七项防范措施",
+              "乌鲁木齐公安12月27日通报一企业账户数百笔异常转出"
+            ],
+            "inferences": [
+              "AI工具降低了批量扫描漏洞和伪造付款指令的门槛"
+            ],
+            "forecasts": [
+              "企业将加快修复OA、ERP漏洞并启用转账白名单等防护"
+            ],
+            "unverified": [
+              "财新网引述业内人士称50多家第三方支付机构结算账户遭攻击、单家被盗数百万元，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [
+            "https://www.dw.com/zh/ai黑客攻击后-中国政府要求企业提升网络安全/a-80316023?maca=chi-rss-chi-all-1127-xml-mrss"
+          ],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+              "published_at": "2026-12-29T14:49:20+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            },
+            {
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/ai黑客攻击后-中国政府要求企业提升网络安全/a-80316023?maca=chi-rss-chi-all-1127-xml-mrss",
+              "published_at": "2026-12-29T14:59:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+          "verification_status": "multi_source",
+          "published_at_label": "2026-12-29 22:49",
+          "url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "impact": "这直接关系到使用银企直联自动转账的企业资金安全，任何规模的公司都可能中招，是AI被用于金融犯罪的首批公开案例之一。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 9,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-c9067188",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "AI电子产品如何跨过“尝鲜期”？",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+          "published_at": "2026-12-30T08:41:55+08:00",
+          "event_key": "AI消费电子行业+面临高增长与高退货并存+市场普及",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "2026年前三季度限额以上可穿戴智能设备零售额同比增长超70%，但上半年智能眼镜退货率明显高于手机、平板，行业面临体验提质压力。",
+          "background": "2026年AI功能加速进入消费电子终端，AI眼镜、智能手表等品类销量快速增长，部分产品销量已超过非AI产品。但高增长伴随高退货，消费者反馈集中在功能与宣传落差、佩戴续航短板、使用场景偏少。",
+          "key_facts": [
+            {
+              "text": "2026年前三季度，限额以上单位可穿戴智能设备零售额同比增长超过70%。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+              "time_basis": "2026年前三季度",
+              "published_at": "2026-12-30T08:41:55+08:00",
+              "published_at_label": "2026-12-30 08:41"
+            },
+            {
+              "text": "2026年上半年国内智能眼镜市场全渠道销量同比增长85.5%，退货率明显高于手机、平板等成熟消费电子产品。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+              "time_basis": "2026年上半年",
+              "published_at": "2026-12-30T08:41:55+08:00",
+              "published_at_label": "2026-12-30 08:41"
+            },
+            {
+              "text": "2026年“双11”期间，京东平台AI个人电脑、AI相机、AI眼镜等品类成交额同比增长超100%。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+              "time_basis": "2026年“双11”期间",
+              "published_at": "2026-12-30T08:41:55+08:00",
+              "published_at_label": "2026-12-30 08:41"
+            }
+          ],
+          "importance_analysis": "这关系到普通消费者买到的AI硬件是否好用，也关系到厂商能否把短期尝鲜变成长期生意。",
+          "impact_scope": "影响AI眼镜、智能手表、AI相机等消费电子厂商、电商平台及消费者选购决策。",
+          "outlook": "行业正从参数迭代转向体验提质，退货数据可能倒逼厂商优化端侧算力、佩戴续航和售后服务。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 8,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：数据来自国家统计局、商务部及平台，反映AI消费电子从尝鲜走向普及的关键矛盾，产业与消费影响直接。",
+          "content_labels": {
+            "facts": [
+              "2026年前三季度限额以上可穿戴智能设备零售额同比增长超70%",
+              "2026年上半年智能眼镜全渠道销量同比增长85.5%，退货率高于成熟品类"
+            ],
+            "inferences": [
+              "高退货反映部分AI功能实际体验与宣传存在落差"
+            ],
+            "forecasts": [
+              "市场可能倒逼产业从参数迭代转向体验提质"
+            ],
+            "unverified": [
+              "部分厂商过度渲染AI能力的说法来自专家分析，未逐一核实具体产品"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+              "published_at": "2026-12-30T08:41:55+08:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 08:41",
+          "url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+          "impact": "这关系到普通消费者买到的AI硬件是否好用，也关系到厂商能否把短期尝鲜变成长期生意。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.chinanews.com.cn/cj/2026/12-30/10756987.shtml",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "business_industry-f87f0bbb",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "物原科技发布通用物理基础模型 TensorAxiom，称仿真速度最高提升 1000 倍",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/519952.html",
+          "published_at": "2026-12-28T09:03:02+00:00",
+          "event_key": "物原科技+发布+通用物理基础模型TensorAxiom",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "物原科技发布通用物理基础模型 TensorAxiom，称经超一亿个仿真样本预训练，覆盖 12 个领域、30 项仿真任务。实验中 5 分 54 秒完成 12 轮汽车气动优化，整车总阻力经 OpenFOAM 复核降低 14.89%。",
+          "background": "工业仿真长期依赖高成本数值求解器，AI 代理模型多局限于单一物理场。物原科技试图用通用物理基础模型跨场景复用，减少对专属仿真数据的依赖。",
+          "key_facts": [
+            {
+              "text": "TensorAxiom 经超一亿个仿真样本预训练，覆盖 12 个领域、30 项仿真任务，仿真速度最高可达传统数值求解器的 1000 倍。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/519952.html",
+              "time_basis": "2026年12月28日报道",
+              "published_at": "2026-12-28T09:03:02+00:00",
+              "published_at_label": "2026-12-28 17:03"
+            },
+            {
+              "text": "在汽车气动优化实验中，AI 用 5 分 54 秒完成 12 轮优化，整车压差阻力预测值降低 16.19%，经 OpenFOAM 复核总阻力降低 14.89%。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/519952.html",
+              "time_basis": "2026年12月28日报道",
+              "published_at": "2026-12-28T09:03:02+00:00",
+              "published_at_label": "2026-12-28 17:03"
+            },
+            {
+              "text": "10 项工程设计任务（含飞机机翼、芯片散热、机械结构）均在 20 分钟内完成自动闭环优化。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/519952.html",
+              "time_basis": "2026年12月28日报道",
+              "published_at": "2026-12-28T09:03:02+00:00",
+              "published_at_label": "2026-12-28 17:03"
+            }
+          ],
+          "importance_analysis": "这关系到汽车、航空、芯片等制造企业的研发效率：如果仿真能大幅提速，设计试错周期和算力成本可能下降，但效果仍需更多独立验证。",
+          "impact_scope": "工业仿真软件、汽车与航空设计、芯片散热、机械结构研发。",
+          "outlook": "团队称已把优化前后车模送入真实风洞，后续需观察跨领域精度和商业化落地情况。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：通用物理模型若成立将改变工业仿真格局，但数据来自团队自述，独立复现和风洞结果尚待观察。",
+          "content_labels": {
+            "facts": [
+              "TensorAxiom 覆盖 12 个领域、30 项仿真任务，称仿真速度最高提升 1000 倍。",
+              "汽车气动优化实验经 OpenFOAM 复核总阻力降低 14.89%。"
+            ],
+            "inferences": [
+              "若跨领域精度稳定，可能降低工业设计对专属仿真数据的依赖。"
+            ],
+            "forecasts": [
+              "后续风洞实测和第三方复现将决定该模型的行业可信度。"
+            ],
+            "unverified": [
+              "1000 倍提速和 14.89% 降阻为团队公布数据，尚待独立核实。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/519952.html",
+              "published_at": "2026-12-28T09:03:02+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.qbitai.com/feed",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-28 17:03",
+          "url": "https://www.qbitai.com/2026/12/519952.html",
+          "impact": "这关系到汽车、航空、芯片等制造企业的研发效率：如果仿真能大幅提速，设计试错周期和算力成本可能下降，但效果仍需更多独立验证。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.qbitai.com/2026/12/519952.html",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-dc7033dc",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "美国众议院民主党人要求马斯克、阿莫代伊、奥尔特曼、扎克伯格2月作证",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+          "published_at": "2026-12-29T21:53:43+00:00",
+          "event_key": "美国众议院能源和商业委员会民主党人+要求四家前沿AI公司CEO+2月出席听证会",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "即将出任众议院能源和商业委员会主席的帕隆宣布，马斯克、阿莫代伊、奥尔特曼和扎克伯格等前沿AI公司CEO将于2月到该委员会作证。",
+          "background": "美国国会正加强对前沿AI的监管讨论。帕隆为民主党籍新泽西州众议员，将接任委员会主席，此次听证安排在其上任前后公布，具体议题和出席确认情况公开材料未给出。",
+          "key_facts": [
+            {
+              "text": "众议院能源和商业委员会候任主席弗兰克·帕隆宣布，前沿AI公司CEO将于2027年2月到委员会作证。",
+              "evidence_type": "fact",
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T21:53:43+00:00",
+              "published_at_label": "2026-12-30 05:53"
+            },
+            {
+              "text": "被点名的CEO包括马斯克、阿莫代伊、奥尔特曼和扎克伯格。",
+              "evidence_type": "fact",
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T21:53:43+00:00",
+              "published_at_label": "2026-12-30 05:53"
+            }
+          ],
+          "importance_analysis": "这关系到AI行业未来受什么规则约束：美国国会直接质询头部AI公司，可能影响产品合规和行业竞争环境。",
+          "impact_scope": "影响美国AI监管立法走向、四家公司的政策游说与合规安排，以及全球AI治理讨论。",
+          "outlook": "听证会能否如期举行、议题聚焦安全还是竞争，将决定其政策分量；CEO是否全部出席尚待确认。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 6,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：美国国会直接传唤四家头部AI公司CEO，政策信号强、后续可追踪；但听证尚未举行，出席情况未定。",
+          "content_labels": {
+            "facts": [
+              "帕隆宣布前沿AI公司CEO将于2月到众议院能源和商业委员会作证",
+              "被点名者包括马斯克、阿莫代伊、奥尔特曼、扎克伯格"
+            ],
+            "inferences": [
+              "美国国会正加大对前沿AI的监管关注"
+            ],
+            "forecasts": [
+              "听证可能推动AI安全与竞争议题进入立法讨论"
+            ],
+            "unverified": [
+              "CEO是否全部确认出席、听证具体议题公开材料未给出"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+              "published_at": "2026-12-29T21:53:43+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 05:53",
+          "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+          "impact": "这关系到AI行业未来受什么规则约束：美国国会直接质询头部AI公司，可能影响产品合规和行业竞争环境。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "business_industry-a8fa66bf",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "OpenAI Codex Cloud 支持 iPhone 应用实时预览，但完整构建仍需 Mac",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-29T09:15:40+00:00",
+          "event_key": "OpenAI+Codex Cloud+支持iPhone应用实时预览",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "OpenAI 宣布 Codex Cloud 可在 iPhone 和 iPad 上实时预览应用，用户用自然语言描述需求即可生成 SwiftUI 代码并交互修改。但预览基于 WebAssembly 而非真实 iOS 模拟器，最终安装仍需 Mac 和 Xcode。",
+          "background": "iOS 应用开发长期依赖 Mac 和 Xcode，门槛较高。OpenAI 将代码生成与移动端预览结合，试图降低开发门槛，但受限于云端资源，尚未提供完整构建环境。",
+          "key_facts": [
+            {
+              "text": "Codex Cloud 的 iPhone/iPad 应用实时预览功能已向拥有权限的 ChatGPT Plus、Pro 和 Business 用户开放，暂不支持 Android 和 Apple Watch。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T09:15:40+00:00",
+              "published_at_label": "2026-12-29 17:15"
+            },
+            {
+              "text": "开发者测试发现，预览并非运行真实 iOS 模拟器，而是在 Linux 虚拟机中将 Swift 代码编译为 WebAssembly 在浏览器运行。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T09:15:40+00:00",
+              "published_at_label": "2026-12-29 17:15"
+            },
+            {
+              "text": "OpenAI 官方文档称浏览器预览仅支持 SwiftUI 部分功能，将应用安装到 iPhone 仍需 Mac 和 Xcode 完成构建、签名和安装。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T09:15:40+00:00",
+              "published_at_label": "2026-12-29 17:15"
+            }
+          ],
+          "importance_analysis": "这关系到大量想学做 App 的普通人和独立开发者：不用先买 Mac 就能试手，但真要把应用装进手机仍绕不开苹果工具链，短期更像降低入门门槛而非颠覆开发流程。",
+          "impact_scope": "移动应用开发者、编程学习者、AI 编程工具生态及苹果开发者工具链。",
+          "outlook": "OpenAI 表示后续会持续改进体验，但受云端 Mac 资源限制，短期内难以完全替代 Xcode；Claude、Gemini 等竞品也在推进类似功能。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 6,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：AI 编程工具向移动端延伸是明确趋势，但当前功能不完整，实际替代力有限，后续迭代值得跟踪。",
+          "content_labels": {
+            "facts": [
+              "Codex Cloud 已向部分 ChatGPT 付费用户开放 iPhone/iPad 应用实时预览。",
+              "预览基于 WebAssembly 而非真实 iOS 模拟器，完整安装仍需 Mac 和 Xcode。"
+            ],
+            "inferences": [
+              "该功能短期更可能降低入门门槛，而非替代专业开发流程。"
+            ],
+            "forecasts": [
+              "OpenAI 可能继续改进预览体验，但受云端资源限制，完全替代 Xcode 尚需时间。"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+              "published_at": "2026-12-29T09:15:40+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.ifanr.com/feed",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-29 17:15",
+          "url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+          "impact": "这关系到大量想学做 App 的普通人和独立开发者：不用先买 Mac 就能试手，但真要把应用装进手机仍绕不开苹果工具链，短期更像降低入门门槛而非颠覆开发流程。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.ifanr.com/1705161?utm_source=rss&utm_medium=rss&utm_campaign",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-9228559b",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "小鹏CEO称人形机器人利润三到四年内或超过汽车业务",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "published_at": "2026-12-29T20:15:00+00:00",
+          "event_key": "小鹏汽车+计划2027年1月量产IRON人形机器人+押注机器人利润超汽车",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "小鹏创始人何小鹏接受TechCrunch专访称，人形机器人业务三到四年内利润或超过汽车业务，公司计划2027年1月量产IRON人形机器人。",
+          "background": "小鹏自2018年起投资机器人领域，已开发多代四足和双足机器人。其自动驾驶技术与物理AI架构由汽车和人形机器人共享，何小鹏称约75%的汽车技术可用于人形机器人。",
+          "key_facts": [
+            {
+              "text": "何小鹏称预计人形机器人业务在三到四年内产生的利润超过汽车业务。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T20:15:00+00:00",
+              "published_at_label": "2026-12-30 04:15"
+            },
+            {
+              "text": "小鹏计划于2027年1月开始量产IRON人形机器人。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T20:15:00+00:00",
+              "published_at_label": "2026-12-30 04:15"
+            },
+            {
+              "text": "何小鹏称约75%的汽车技术可用于人形机器人，包括导航、避障和AI计算。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+              "time_basis": "2026年12月29日报道",
+              "published_at": "2026-12-29T20:15:00+00:00",
+              "published_at_label": "2026-12-30 04:15"
+            }
+          ],
+          "importance_analysis": "这关系到车企能否把自动驾驶技术复用到机器人上，也关系到人形机器人从概念走向量产的现实进度。",
+          "impact_scope": "影响小鹏的业务估值逻辑、中国车企与机器人初创公司的竞争格局，以及供应链预期。",
+          "outlook": "2027年1月量产是首个检验节点；机器人业务能否盈利仍取决于成本、订单和实际应用场景。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：车企CEO给出明确量产时间和利润判断，具产业信号；但属高管预测，单一来源专访，兑现存在不确定性。",
+          "content_labels": {
+            "facts": [
+              "小鹏计划2027年1月量产IRON人形机器人",
+              "何小鹏称约75%汽车技术可用于人形机器人"
+            ],
+            "inferences": [
+              "车企正把自动驾驶技术积累复用到机器人领域"
+            ],
+            "forecasts": [
+              "何小鹏预计三到四年内机器人利润超过汽车业务"
+            ],
+            "unverified": [
+              "机器人业务盈利预测为高管单方判断，尚待市场验证"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+              "published_at": "2026-12-29T20:15:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://techcrunch.com/feed/",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 04:15",
+          "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "impact": "这关系到车企能否把自动驾驶技术复用到机器人上，也关系到人形机器人从概念走向量产的现实进度。",
+          "news_type": "business",
+          "news_type_label": "企业商业新闻",
+          "analysis_framework": [
+            "商业模式",
+            "订单与客户",
+            "财务质量",
+            "竞争格局",
+            "经营风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-ba1b34fe",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "Anthropic遭全球开发者社区抵制，逾1.7万个代码仓库采用“禁止Claude”许可",
+          "source_name": "中国新闻网-国际",
+          "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+          "published_at": "2026-12-30T01:36:50+08:00",
+          "event_key": "全球开发者社区+采用MITNC许可协议+抵制Anthropic限制外部研究",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "据第三方统计，截至12月28日，全球逾1.7万个GitHub公开代码仓库采用MITNC许可协议，禁止Anthropic及其关联方使用相关代码，起因是其限制外部用户用Claude开展预训练研究。",
+          "background": "MIT协议允许代码免费使用、修改和商用。开发者新设MITNC协议，NC即“NO CLAUDE”。此前Anthropic被曝从盗版图书馆下载电子书、爬虫广泛抓取互联网内容，12月18日又宣布从下一代Claude Opus模型起限制外部用户开展大模型预训练研究，但内部研究不受限。",
+          "key_facts": [
+            {
+              "text": "截至2026年12月28日，全球已有超过1.7万个GitHub公开代码仓库采用MITNC许可协议。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-国际",
+              "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+              "time_basis": "截至2026年12月28日",
+              "published_at": "2026-12-30T01:36:50+08:00",
+              "published_at_label": "2026-12-30 01:36"
+            },
+            {
+              "text": "Anthropic于2026年12月18日宣布，从下一代Claude Opus模型开始限制外部用户利用其开展大模型预训练研究，内部研究不受限。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-国际",
+              "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+              "time_basis": "2026年12月18日",
+              "published_at": "2026-12-30T01:36:50+08:00",
+              "published_at_label": "2026-12-30 01:36"
+            },
+            {
+              "text": "中国一家播客平台公布的抽样数据显示，一年内Anthropic旗下爬虫发起上万次音频访问请求。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-国际",
+              "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+              "time_basis": "报道称一年内，具体区间未给出",
+              "published_at": "2026-12-30T01:36:50+08:00",
+              "published_at_label": "2026-12-30 01:36"
+            }
+          ],
+          "importance_analysis": "这关系到AI公司能否继续低成本获取开源代码和网络内容：开发者集体设限，可能推高训练数据成本。",
+          "impact_scope": "影响Anthropic的数据获取与模型训练、开源社区许可实践，以及其他AI公司使用开源代码的合规风险。",
+          "outlook": "若更多开发者加入，Anthropic获取训练数据的成本可能上升；开源许可与AI训练的边界或成持续争议。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 7,
+            "business_value": 6,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：开发者集体行动直指AI训练数据来源，具行业规则意义；但数据来自第三方统计和单一媒体报道，抵制实际效果待观察。",
+          "content_labels": {
+            "facts": [
+              "截至2026年12月28日逾1.7万个GitHub仓库采用MITNC协议",
+              "Anthropic于2026年12月18日宣布限制外部用户用Claude开展预训练研究"
+            ],
+            "inferences": [
+              "开发者不满源于Anthropic限制外部研究与其自身广泛获取内容之间的反差"
+            ],
+            "forecasts": [
+              "若更多开发者加入，Anthropic获取训练数据的成本可能增加"
+            ],
+            "unverified": [
+              "Anthropic盗版电子书及爬虫访问数据来自媒体转述和抽样，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "中国新闻网-国际",
+              "source_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+              "published_at": "2026-12-30T01:36:50+08:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.chinanews.com.cn/rss/world.xml",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 01:36",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+          "impact": "这关系到AI公司能否继续低成本获取开源代码和网络内容：开发者集体设限，可能推高训练数据成本。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.chinanews.com.cn/gj/2026/12-30/10756953.shtml",
+            "method": "HEAD"
+          }
+        }
+      ]
+    }
+  ],
+  "focus_items": [
+    {
+      "id": "tech_ai-afbdfcaf",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "公安部通报AI辅助攻击银企直联端口 要求企业加强网络安全防护",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+      "published_at": "2026-12-29T14:49:20+00:00",
+      "event_key": "黑客利用AI攻击银企直联端口",
+      "source_type": "original_report",
+      "corroboration_count": 2,
+      "summary": "公安部刑侦局12月29日通报，黑客用AI批量扫描企业OA、ERP系统漏洞，伪造付款指令盗取资金，并列出修复漏洞、网银二次核验、转账白名单等七项防范措施。",
+      "background": "银企直联是企业财务系统与银行系统直接对接、自动转账的通道。公安部通报称，黑客借助AI工具批量扫描企业办公自动化系统（OA）、资源计划系统（ERP）查找漏洞，获取控制权限后伪造付款指令盗窃资金，并多在周末、节假日、夜间作案，受害单位报案不及时导致追缴困难。",
+      "key_facts": [
+        {
+          "text": "公安部刑侦局12月29日通报，黑客借助AI工具批量扫描企业OA、ERP系统漏洞，获取控制权限后伪造付款指令盗窃企业资金。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "time_basis": "2026年12月29日通报",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "published_at_label": "2026-12-29 22:49"
+        },
+        {
+          "text": "乌鲁木齐市公安局12月27日通报，一企业自12月22日18时至23日11时对公账户发生数百笔非正常资金转出，疑似银企直联端口遭网络攻击，已有企业出现千万级人民币损失。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "time_basis": "2026年12月22日至23日事件，12月27日通报",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "published_at_label": "2026-12-29 22:49"
+        },
+        {
+          "text": "财新网12月26日引述业内人士报道，黑客利用AI攻击中国50多家第三方支付机构的结算账户，其中一家公司被盗划数百万元人民币。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "time_basis": "2026年12月26日报道",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "published_at_label": "2026-12-29 22:49"
+        }
+      ],
+      "importance_analysis": "这直接关系到使用银企直联自动转账的企业资金安全，任何规模的公司都可能中招，是AI被用于金融犯罪的首批公开案例之一。",
+      "impact_scope": "使用银企直联系统的企业、第三方支付机构、银行及企业财务与IT部门。",
+      "outlook": "企业需尽快修复OA、ERP漏洞并启用二次核验与转账白名单；后续是否出现更多受害案例及监管细则值得跟踪。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：官方通报加地方公安案例，事件涉及AI金融犯罪新形态，影响面广；但具体损失规模多来自媒体引述，尚待独立核实。",
+      "content_labels": {
+        "facts": [
+          "公安部刑侦局12月29日通报AI辅助攻击银企直联端口并提出七项防范措施",
+          "乌鲁木齐公安12月27日通报一企业账户数百笔异常转出"
+        ],
+        "inferences": [
+          "AI工具降低了批量扫描漏洞和伪造付款指令的门槛"
+        ],
+        "forecasts": [
+          "企业将加快修复OA、ERP漏洞并启用转账白名单等防护"
+        ],
+        "unverified": [
+          "财新网引述业内人士称50多家第三方支付机构结算账户遭攻击、单家被盗数百万元，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [
+        "https://www.dw.com/zh/ai黑客攻击后-中国政府要求企业提升网络安全/a-80316023?maca=chi-rss-chi-all-1127-xml-mrss"
+      ],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/ai黑客攻击后-中国政府要求企业提升网络安全/a-80316023?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-29T14:59:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "multi_source",
+      "published_at_label": "2026-12-29 22:49",
+      "url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+      "impact": "这直接关系到使用银企直联自动转账的企业资金安全，任何规模的公司都可能中招，是AI被用于金融犯罪的首批公开案例之一。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 9,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "macro-ab74ef03",
+      "category_id": "macro",
+      "category_name": "宏观经济",
+      "title": "手机、冰箱、电视等品类2027年退出中国国补范围",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+      "published_at": "2026-12-30T00:41:12+00:00",
+      "event_key": "中国调整以旧换新补贴范围退出手机家电",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "国家发改委、财政部12月29日公布2027年以旧换新政策，手机、平板、冰箱、电视不再纳入中央财政统一补贴；此前手机按售价15%、每件最高500元补贴。",
+      "background": "手机自2025年首次纳入国补，消费者购买符合条件的手机可按最终销售价格15%获补贴、每件最高500元，2026年继续实施。补贴退出之际，中国手机市场已面临下行压力，厂商需更多依靠自身促销和渠道优惠维持需求。",
+      "key_facts": [
+        {
+          "text": "国家发改委、财政部12月29日公布2027年大规模设备更新和消费品以旧换新政策，冰箱、电视、手机等品类2027年不再纳入中央财政统一补贴范围。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "time_basis": "2026年12月29日公布，适用2027年",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "published_at_label": "2026-12-30 08:41"
+        },
+        {
+          "text": "中国信息通信研究院数据显示，2026年11月中国国内市场手机出货量同比下降30.7%，2026年前11个月累计出货量同比下降15.2%。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "time_basis": "2026年11月及2026年1至11月",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "published_at_label": "2026-12-30 08:41"
+        },
+        {
+          "text": "手机自2025年首次纳入国补，按最终销售价格15%补贴、每件最高500元人民币，2026年继续实施。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "time_basis": "2025年至2026年",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "published_at_label": "2026-12-30 08:41"
+        }
+      ],
+      "importance_analysis": "补贴退出直接影响手机和家电厂商的定价与销量，也关系到消费者购机成本，是判断2027年消费电子需求的关键变量。",
+      "impact_scope": "手机、平板、冰箱、电视等耐用消费品厂商、渠道商及价格敏感型消费者。",
+      "outlook": "厂商已按无国补制定营销方案，后续需观察促销力度能否对冲需求下滑，以及政策是否按品类分步退坡。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 7,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：官方政策文件加行业出货数据，直接影响消费电子产业链；但属政策调整，长期影响取决于后续执行。",
+      "content_labels": {
+        "facts": [
+          "2027年手机、平板、冰箱、电视不再纳入中央财政统一补贴范围",
+          "2026年11月中国手机出货量同比下降30.7%"
+        ],
+        "inferences": [
+          "补贴退出后厂商将更多依靠自身促销和渠道优惠维持需求"
+        ],
+        "forecasts": [
+          "手机厂商将面临平衡产品定价、出货规模和利润的压力"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 08:41",
+      "url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+      "impact": "补贴退出直接影响手机和家电厂商的定价与销量，也关系到消费者购机成本，是判断2027年消费电子需求的关键变量。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "macro-2d4d5418",
+      "category_id": "macro",
+      "category_name": "宏观经济",
+      "title": "中国2027年新购新能源车最高补贴1.3万元 扫地擦窗机器人纳入国补",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+      "published_at": "2026-12-29T23:21:53+00:00",
+      "event_key": "中国发布2027年以旧换新政策补贴新能源车与清洁机器人",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "国家发改委、财政部12月29日印发2027年“两新”政策通知，新购新能源乘用车按车价6%补贴、每辆最高1.3万元；扫地和擦窗机器人按售价15%补贴、每件最高500元。",
+      "background": "与2026年涵盖汽车、家电、数码和智能产品的补贴不同，2027年消费品以旧换新集中支持汽车新能源替代、家庭安全节能和适老化改造及清洁机器人购置，以及北方地区“煤改气”用户更换燃气壁挂炉三大类别。2027年将是中国实施消费品以旧换新政策的第四年。",
+      "key_facts": [
+        {
+          "text": "报废旧车并购买新能源乘用车或皮卡车，按新车售价12%补贴、每辆最高2万元；置换旧车按8%补贴、每辆最高1.5万元；直接新购按6%补贴、每辆最高1.3万元。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "time_basis": "2026年12月29日印发，适用2027年",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "published_at_label": "2026-12-30 07:21"
+        },
+        {
+          "text": "个人消费者购买扫地和擦窗机器人可按产品售价15%获补贴，每件最高500元，每人每类产品限补贴一件。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "time_basis": "2026年12月29日印发，适用2027年",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "published_at_label": "2026-12-30 07:21"
+        },
+        {
+          "text": "国家节能降碳中心副主任闫勇哲介绍，中国自2024年以来已安排超长期特别国债资金，支持约2万4000个设备更新项目，带动总投资约2.7万亿元。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "time_basis": "2024年以来至2026年12月29日",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "published_at_label": "2026-12-30 07:21"
+        }
+      ],
+      "importance_analysis": "补贴范围从“以旧换新”转向新能源车和清洁机器人，直接影响车企、机器人厂商的销量预期和消费者购车成本。",
+      "impact_scope": "新能源汽车与皮卡厂商、扫地擦窗机器人企业、燃气壁挂炉及适老化改造相关行业。",
+      "outlook": "需观察新购补贴能否释放年轻人等群体购车需求，以及清洁机器人品类能否借补贴放量。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 7,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：官方政策文件明确补贴标准与范围，直接关系新能源车和机器人产业需求，信号价值高。",
+      "content_labels": {
+        "facts": [
+          "2027年新购新能源乘用车按车价6%补贴、每辆最高1.3万元",
+          "扫地和擦窗机器人按售价15%补贴、每件最高500元"
+        ],
+        "inferences": [
+          "补贴向新能源替代和智能清洁产品倾斜，体现政策精准化"
+        ],
+        "forecasts": [
+          "新购补贴有助于释放年轻人等群体的购车需求"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 07:21",
+      "url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+      "impact": "补贴范围从“以旧换新”转向新能源车和清洁机器人，直接影响车企、机器人厂商的销量预期和消费者购车成本。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+        "method": "HEAD"
+      }
+    }
+  ],
+  "top_3": [
+    {
+      "ref_id": "tech_ai-afbdfcaf",
+      "headline": "公安部通报AI辅助攻击银企直联端口 要求企业加强网络安全防护"
+    },
+    {
+      "ref_id": "macro-ab74ef03",
+      "headline": "手机、冰箱、电视等品类2027年退出中国国补范围"
+    },
+    {
+      "ref_id": "macro-2d4d5418",
+      "headline": "中国2027年新购新能源车最高补贴1.3万元 扫地擦窗机器人纳入国补"
+    },
+    {
+      "ref_id": "tech_ai-c659f0ae",
+      "headline": "2026年台湾回顾：安全压力持续、AI带动经济、九合一选举"
+    },
+    {
+      "ref_id": "business_industry-485d7beb",
+      "headline": "2027 年国补名单调整：手机平板退出全国统一补贴，扫地机器人纳入"
+    }
+  ],
+  "top_events": [
+    {
+      "event_title": "中国2027年国补调整：手机退出、新能源车与机器人纳入",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        2,
+        3,
+        5
+      ],
+      "delta": "2027年手机、平板、冰箱、电视退出中央统一补贴；新购新能源车按车价6%补、最高1.3万元，扫地擦窗机器人按15%补、最高500元。",
+      "why_it_happened": "补贴从普惠换新转向新能源替代、家庭安全节能和清洁机器人，中央地方按9:1分担资金。",
+      "impact": "2027年买手机平板不再享中央补贴，购机成本上升；买新能源车和清洁机器人可获补贴，车企与机器人厂商定价备货需重算。",
+      "blindspot": "公开材料未给出2027年国补总资金规模、地方配套细则及手机品类是否另有地方补贴。",
+      "watch_next": "2027年1月1日深圳等地方补贴落地情况；车企与手机厂商2027年定价调整。"
+    },
+    {
+      "event_title": "公安部通报AI辅助攻击银企直联端口盗取企业资金",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        1
+      ],
+      "delta": "公安部12月29日通报黑客用AI批量扫描OA、ERP漏洞伪造付款指令盗资，乌鲁木齐一企业对公账户数百笔异常转出…",
+      "why_it_happened": "AI工具降低了批量扫描漏洞和伪造付款指令的门槛，企业系统防护与转账核验不足。",
+      "impact": "使用银企直联自动转账的企业财务人员面临资金被盗风险，需立即修复OA/ERP漏洞、开通网银二次核验和转账白名单。",
+      "blindspot": "公开材料未给出全国受害企业总数、被盗资金总额及攻击者身份。",
+      "watch_next": "银企直联端口安全排查进展；公安部是否公布更多案件与追缴结果。"
+    },
+    {
+      "event_title": "华硕宏碁微星三季度末库存同比激增近140%",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        11
+      ],
+      "delta": "截至2026年三季度末三家PC厂商库存合计6454亿新台币、同比增近140%，华硕库存4829.8亿新台币占总资产45%…",
+      "why_it_happened": "内存等零部件涨价预期促使提前囤货，叠加终端需求疲软和数据中心部署延误。",
+      "impact": "PC厂商现金流承压、存货跌价风险上升，后续零部件采购和整机促销力度可能加大，消费者或见更多降价清库存。",
+      "blindspot": "公开材料未给出四季度库存去化进度及跌价损失对全年利润的具体影响。",
+      "watch_next": "三家厂商2026年四季度财报库存与跌价损失；2027年内存价格走势。"
+    },
+    {
+      "event_title": "美国众议院民主党人要求四家AI公司CEO二月作证",
+      "signal_tag": "博弈升温",
+      "source_ids": [
+        9
+      ],
+      "delta": "候任众议院能源和商业委员会主席帕隆宣布马斯克、阿莫代伊、奥尔特曼、扎克伯格将于2027年2月到委员会作证。",
+      "why_it_happened": "美国国会正加强对前沿AI的监管讨论，新主席上任前后安排头部AI公司直接质询。",
+      "impact": "头部AI公司产品合规与竞争环境可能受听证影响，普通用户使用的AI产品规则或随之调整。",
+      "blindspot": "公开材料未给出听证具体议题、出席确认情况及是否涉及立法草案。",
+      "watch_next": "2027年2月听证会实际出席名单与议题；委员会是否提出AI监管法案。"
+    },
+    {
+      "event_title": "美国打击古巴军事设施，中国反对任意使用武力",
+      "signal_tag": "博弈升温",
+      "source_ids": [
+        7
+      ],
+      "delta": "特朗普下令美军打击哈瓦那军事设施及海军造船厂，称摧毁无人机与导弹计划；王毅12月29日表示反对美国任意对古巴使用武力。",
+      "why_it_happened": "美国近年指控古巴与中国、俄罗斯合作并称中国运作古巴情报设施，中古双方均否认。",
+      "impact": "拉美地缘紧张升温，可能影响中古贸易与拉美国家在中美间的选择，间接波及区域供应链与能源市场情绪。",
+      "blindspot": "公开材料未给出打击造成的具体损失、古巴官方回应及美方证据细节。",
+      "watch_next": "古巴与拉美国家官方回应；联合国或地区组织是否介入调停。"
+    }
+  ],
+  "folded_ids": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    13,
+    14,
+    15
+  ],
+  "deep_reports": [
+    {
+      "event_explanation": "2026年12月29日，公安部刑侦局通报黑客借助人工智能（AI）工具批量扫描企业办公自动化系统（OA）、资源计划系统（ERP）漏洞，入侵银企直联端口并伪造付款指令盗取资金，要求企业落实修复漏洞、网银二次核验、转账白名单等七项措施。",
+      "background": "银企直联是企业财务系统与银行系统直接对接、自动转账的通道，长期依赖企业侧系统安全与银行端核验。此前乌鲁木齐市公安局12月27日通报一企业对公账户在12月22日至23日发生数百笔非正常转出，财新网12月26日引述业内人士称50多家第三方支付机构结算账户遭AI攻击，显示攻击面已从单一企业扩展到支付结算环节。",
+      "core_logic": "攻击链条为：AI批量扫描OA、ERP漏洞→获取控制权限→伪造付款指令→经银企直联自动转账→选择周末、节假日、夜间作案→受害单位报案不及时导致追缴困难。约束条件在于企业侧系统补丁与权限管理滞后、银行端二次核验与白名单未普遍启用，以及跨机构资金拦截的时效窗口极短。",
+      "business_value": "对使用银企直联的企业，直接成本是资金损失与事后追缴成本，间接成本是安全加固、二次核验带来的转账效率下降；对银行与第三方支付机构，需增加交易监控与核验投入，可能推高结算服务成本；对安全厂商，漏洞修复、身份核验与交易风控需求上升。",
+      "expectation_gap": "市场可能将此类事件视为一次性个案，但通报明确“不是单一企业或某一款软件的偶然遭遇”，且攻击已覆盖支付机构结算账户，说明这是可复制的攻击模式；同时企业普遍高估自动转账效率、低估夜间与假期的监控空窗。",
+      "independent_judgment": "AI辅助攻击已从个案变为可复制的模式。理由：攻击覆盖企业OA、ERP与支付机构结算账户；作案集中在监控薄弱的夜间与假期；报案不及时使追缴窗口极短。",
+      "risks": [
+        "企业补丁与权限管理滞后，同类漏洞可被反复利用。",
+        "夜间与假期监控空窗，资金转出后拦截追缴难度大。",
+        "二次核验与白名单若流于形式，难以阻断伪造指令。"
+      ],
+      "watch_metrics": [
+        "后续通报中受害企业数量与损失金额变化。",
+        "银行与支付机构二次核验、白名单的落地比例。",
+        "企业OA、ERP漏洞修复与报案时效的公开数据。"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "短期内企业将集中开展漏洞修复与转账核验加固，攻击事件可能继续曝光。",
+          "evidence": "公安部12月29日通报列出七项措施，乌鲁木齐与财新报道显示事件已多点发生。",
+          "uncertainty": "公开材料未给出具体受害企业数量与损失总额，无法判断扩散速度。"
+        },
+        "medium_term": {
+          "judgment": "中期看，银企直联的核验与风控投入将上升，自动转账流程可能被重新设计。",
+          "evidence": "通报要求网银二次核验与转账白名单，直接改变自动转账的默认路径。",
+          "uncertainty": "企业执行力度与银行端配套规则尚未公开，效果难以量化。"
+        },
+        "long_term": {
+          "judgment": "长期看，AI辅助攻击可能推动企业财务系统安全标准与跨机构资金拦截机制升级。",
+          "evidence": "攻击已涉及企业与支付机构两类主体，单一环节防护难以覆盖。",
+          "uncertainty": "监管标准与跨机构协作机制尚未公布，演进路径不确定。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "技术原理：AI如何放大漏洞扫描与指令伪造",
+          "content": "通报显示攻击者用AI工具批量扫描OA、ERP查找漏洞，获取控制权限后伪造付款指令。AI的作用在于把原本需要人工逐点探测的漏洞发现过程自动化，缩短从扫描到入侵的时间；一旦拿到系统控制权，伪造的付款指令可借银企直联的自动转账通道直接执行，无需人工逐笔确认。这意味着防护重点从“是否被扫描”转向“权限是否被夺取”和“指令是否被二次核验”。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ]
+        },
+        {
+          "title": "成熟度：攻击已具备可复制性，防护仍处补丁式应对",
+          "content": "乌鲁木齐通报称“不是单一企业或某一款软件的偶然遭遇”，财新报道称50多家第三方支付机构结算账户遭攻击，说明攻击手法已跨企业、跨机构复制。相对地，官方给出的七项措施以修复漏洞、二次核验、转账白名单为主，属于针对已知路径的补丁式防护，尚未看到统一的行业级检测与拦截标准。攻击成熟度与防护成熟度之间存在明显落差。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ]
+        },
+        {
+          "title": "性能瓶颈：夜间与假期的监控空窗和追缴时效",
+          "content": "通报指出犯罪分子多在周末、节假日、夜间作案，受害单位发现报案不及时导致资金拦截追缴难度大。瓶颈不在转账速度本身，而在企业侧的值守与异常发现能力：自动转账在无人值守时段持续运行，异常指令缺少人工复核；从发现到报案的时间差直接压缩银行拦截窗口。乌鲁木齐案例中数百笔非正常转出发生在夜间至次日，正说明这一空窗的现实影响。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ]
+        },
+        {
+          "title": "商业化路径：安全加固与核验服务的需求上升",
+          "content": "通报要求企业及时修复OA、ERP漏洞、开通网银二次核验、设置转账白名单，这些措施对应漏洞管理、身份核验、交易风控三类投入。对安全厂商与银行而言，需求来自企业被动合规与主动止损；对企业而言，成本体现为安全加固支出与转账效率下降。公开材料未给出具体采购规模与价格，商业化节奏取决于企业执行力度。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ]
+        },
+        {
+          "title": "替代与风险：核验措施可能被绕过或流于形式",
+          "content": "二次核验与转账白名单是通报给出的主要替代性防护，但若企业仅形式上开通而未与异常交易监控联动，伪造指令仍可能在白名单范围内执行。另一风险是攻击从企业OA、ERP扩展到支付机构结算账户，单一企业加固无法覆盖跨机构链条。公开材料未给出七项措施的具体执行标准与检查机制，防护有效性仍需观察。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "公安部刑侦局12月29日通报黑客借助AI批量扫描OA、ERP漏洞，获取控制权限后伪造付款指令盗取资金。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ],
+          "explanation": "联合早报-中国报道公安部刑侦局通报内容，德国之声中文同日报道可交叉印证。"
+        },
+        {
+          "claim": "乌鲁木齐一企业12月22日18时至23日11时对公账户发生数百笔非正常转出，已有企业出现千万级人民币损失。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ],
+          "explanation": "乌鲁木齐市公安局12月27日通报内容，经联合早报-中国转述。"
+        },
+        {
+          "claim": "财新网引述业内人士称黑客利用AI攻击中国50多家第三方支付机构结算账户，其中一家被盗划数百万元。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ],
+          "explanation": "财新网12月26日报道，经联合早报-中国转述；属业内人士说法，尚待独立核实。"
+        },
+        {
+          "claim": "攻击已具备跨企业、跨机构可复制性，而非单一软件偶然事件。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ],
+          "explanation": "依据乌鲁木齐通报“不是单一企业或某一款软件的偶然遭遇”及支付机构多点受害报道推断，仍需更多官方数据核验。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "攻击规模与损失可能被个案报道放大。",
+          "explanation": "公开材料未给出全国受害企业总数与损失总额，现有数字来自个别通报与业内人士说法，尚不能代表整体规模。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ]
+        },
+        {
+          "claim": "部分损失可能源于企业自身权限管理疏漏，而非AI攻击独有。",
+          "explanation": "通报强调漏洞修复与二次核验，说明基础安全缺陷是前提条件；公开材料未区分AI因素与传统攻击的贡献比例。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261229-10222112"
+          ]
+        }
+      ],
+      "enterprise_roles": [],
+      "winners_losers": [],
+      "news_id": "tech_ai-afbdfcaf",
+      "status": "complete",
+      "title": "公安部通报AI辅助攻击银企直联端口 要求企业加强网络安全防护",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261229-10222112",
+          "published_at": "2026-12-29T14:49:20+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/ai黑客攻击后-中国政府要求企业提升网络安全/a-80316023?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-29T14:59:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "verification_status": "multi_source"
+    },
+    {
+      "event_explanation": "国家发改委、财政部12月29日公布2027年以旧换新政策，手机、平板、冰箱、电视不再纳入中央财政统一补贴范围，此前手机按售价15%、每件最高500元补贴。",
+      "background": "手机自2025年首次纳入国补，2026年继续实施；补贴退出之际，中国手机市场已面临下行压力，厂商需更多依靠自身促销和渠道优惠维持需求。",
+      "core_logic": "补贴退坡的直接原因是政策边际效应下降：前期需求集中释放和高基数使耐用品潜在更新需求逐步消化，补贴对新增消费的撬动作用趋于减弱。约束条件在于，手机市场本身已在下行，厂商需在成本上涨、竞争加剧下平衡定价、出货规模和利润。",
+      "business_value": "对厂商而言，失去每件最高500元的中央补贴意味着中端机和价格敏感型消费者的购机成本上升，厂商需以自身促销、渠道优惠和以旧换新活动填补缺口，利润空间承压；对消费者而言，购机实际支出可能增加。",
+      "expectation_gap": "市场可能预期补贴退出后厂商会大幅降价抢量，但公开材料显示厂商已按没有国补的情况制定营销方案，且成本上涨与竞争加剧并存，降价空间受利润约束，实际让利幅度可能低于预期。",
+      "independent_judgment": "补贴退出将加速手机市场出清，但厂商让利空间有限。理由：手机出货量已连续下滑，需求对价格敏感；厂商已按无国补制定方案，说明补贴依赖度下降；成本上涨与竞争加剧压缩降价空间。",
+      "risks": [
+        "厂商为保出货加大促销，可能侵蚀本已承压的利润。",
+        "补贴退出叠加需求下行，中端机销量下滑幅度可能超预期。",
+        "地方是否出台替代性补贴尚不明确，区域需求分化可能加剧。"
+      ],
+      "watch_metrics": [
+        "2027年一季度国内手机出货量同比增速",
+        "主要厂商季度毛利率与促销费用率变化",
+        "地方层面是否出台替代性消费补贴"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "补贴退出初期，手机销量可能进一步承压，厂商促销力度加大。",
+          "evidence": "2026年11月手机出货量同比下降30.7%，前11个月累计下降15.2%，需求已在下行。",
+          "uncertainty": "厂商促销力度和地方替代补贴的规模公开材料未给出具体数据。"
+        },
+        "medium_term": {
+          "judgment": "行业竞争加剧，缺乏成本优势的厂商可能被迫收缩。",
+          "evidence": "补贴退出后厂商需依靠自身促销和渠道优惠维持需求，成本上涨与竞争加剧并存。",
+          "uncertainty": "各厂商成本结构和渠道能力差异公开材料未给出具体信息。"
+        },
+        "long_term": {
+          "judgment": "政策逐步退出耐用消费品补贴，市场回归自身需求驱动。",
+          "evidence": "国家信息中心研究人员认为应对政策边际效应下降较大的品类逐步退出补贴。",
+          "uncertainty": "后续政策是否调整及宏观经济形势变化尚不确定。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "价格与资金：补贴退坡直接抬升购机成本",
+          "content": "此前手机按最终销售价格15%、每件最高500元补贴，补贴退出后这部分成本需由消费者或厂商承担。若厂商不降价，价格敏感型消费者实际支出上升；若厂商降价，则利润承压。资金层面，中央财政统一补贴退出后，厂商需自筹促销资金，渠道优惠和以旧换新活动的资金来源成为关键约束。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ]
+        },
+        {
+          "title": "宏观驱动：需求前置与高基数削弱补贴效果",
+          "content": "前期需求集中释放和高基数使传统家电、家装家居等耐用品潜在更新需求逐步消化，补贴对新增消费的撬动作用趋于减弱。这意味着补贴退出的宏观背景是政策边际效应下降，而非需求突然消失；但手机市场本身已在下行，政策退出与需求下行叠加，放大了短期压力。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ]
+        },
+        {
+          "title": "市场结构：中端机与价格敏感群体受冲击更大",
+          "content": "公开分析指出，过去两年国补在一定程度上降低消费者购机成本，尤其对中端手机和价格敏感型消费群体形成支撑。补贴退出后，这部分需求最易流失，可能推动市场结构向高端和低端两端分化，中端机竞争格局面临重塑。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ]
+        },
+        {
+          "title": "传导路径：从补贴退出到厂商利润与渠道行为",
+          "content": "传导链条为：中央补贴退出→消费者购机成本上升→需求对价格更敏感→厂商以自身促销、渠道优惠和以旧换新活动填补→促销费用上升或降价→利润承压。厂商已按没有国补的情况制定营销方案，说明传导已在预期层面启动，但实际让利幅度取决于成本与竞争约束。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ]
+        },
+        {
+          "title": "金融风险：销量下滑与促销费用挤压盈利",
+          "content": "手机出货量已连续下滑，补贴退出可能加剧销量压力；厂商为保份额加大促销，费用率上升与毛利率下降可能同时出现。对依赖中端机走量的厂商，盈利波动风险更高。公开材料未给出具体厂商的财务数据，风险程度需结合后续财报核验。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "2027年手机、平板、冰箱、电视不再纳入中央财政统一补贴范围。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ],
+          "explanation": "国家发改委、财政部12月29日公布2027年政策，央视《新闻联播》报道相关品类不再纳入补贴范围。"
+        },
+        {
+          "claim": "2026年11月中国国内市场手机出货量同比下降30.7%，前11个月累计下降15.2%。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ],
+          "explanation": "中国信息通信研究院数据，经联合早报报道。"
+        },
+        {
+          "claim": "手机此前按最终销售价格15%、每件最高500元补贴，2025年首次纳入，2026年继续实施。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ],
+          "explanation": "第一财经报道，联合早报引述。"
+        },
+        {
+          "claim": "补贴退出后厂商需更多依靠自身促销、渠道优惠和以旧换新活动维持需求。",
+          "classification": "public_support",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ],
+          "explanation": "报道引述手机厂商人士称企业已按没有国补的情况制定营销方案。"
+        },
+        {
+          "claim": "补贴退出可能使中端机和价格敏感型消费者受冲击更大，厂商利润承压。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ],
+          "explanation": "基于报道中国补对中端手机和价格敏感群体形成支撑、以及成本上涨与竞争加剧的分析推断，具体影响幅度需后续数据核验。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "厂商可能通过自身促销完全抵消补贴退出影响，销量未必明显下滑。",
+          "explanation": "报道称厂商已按没有国补的情况制定营销方案，若促销力度足够，需求冲击可能小于预期；但促销资金来源和利润约束尚不明确。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222792"
+          ]
+        },
+        {
+          "claim": "地方层面可能出台替代性补贴，部分抵消中央补贴退出的影响。",
+          "explanation": "公开材料未给出地方是否出台替代补贴的具体信息，需观察后续政策。",
+          "evidence_urls": []
+        }
+      ],
+      "enterprise_roles": [],
+      "financial_data": "尚未核实",
+      "financial_status": "not_available",
+      "winners_losers": [],
+      "news_id": "macro-ab74ef03",
+      "status": "complete",
+      "title": "手机、冰箱、电视等品类2027年退出中国国补范围",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222792",
+          "published_at": "2026-12-30T00:41:12+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "verification_status": "needs_cross_check"
+    },
+    {
+      "event_explanation": "国家发改委、财政部12月29日印发2027年“两新”政策通知，新购新能源乘用车按车价6%补贴、每辆最高1.3万元，扫地和擦窗机器人按售价15%补贴、每件最高500元。",
+      "background": "2027年是中国实施消费品以旧换新政策的第四年。与2026年覆盖汽车、家电、数码和智能产品不同，2027年消费品补贴集中到汽车新能源替代、家庭安全节能和适老化改造及清洁机器人购置、北方“煤改气”用户更换燃气壁挂炉三类，设备更新则维持支持力度并扩大住宅电梯、二次供水设施等范围。",
+      "core_logic": "补贴从“以旧换新”扩展到“直接新购”，等于把政策门槛从存量车主降到首次购车人群，用财政折扣直接压低新能源车的实际到手价；清洁机器人首次进入国补，则把补贴从耐用品延伸到单价较低的服务型硬件。约束在于补贴按售价比例封顶，车价越高实际折扣率越低，且每人每类机器人限补一件，政策对高价车型和高频复购的拉动有限。",
+      "business_value": "对车企而言，新购补贴覆盖了原本不享受以旧换新的人群，有助于释放年轻人等首次购车需求；对清洁机器人厂商，15%的售价补贴直接降低消费者决策门槛，利好中低价位走量机型。对财政而言，补贴从广撒网转向三类重点，单位资金指向性更强，但总盘子与执行细则公开材料未给出。",
+      "expectation_gap": "市场容易把“新购也补”理解为全面刺激，但补贴按车价比例封顶意味着高价车实际折扣被摊薄，且机器人每人每类限一件，政策更像精准补缺口而非总量放水。真正的预期差在于补贴能否转化为增量购买，而非提前透支需求。",
+      "independent_judgment": "补贴扩围是精准补缺口，不是全面刺激。新购纳入补贴降低首次购车门槛，但按比例封顶削弱高价车拉动；机器人首入国补利好走量机型，限购一件抑制复购；财政总盘子与执行细则未公开，增量效果待验证。",
+      "risks": [
+        "补贴按售价比例封顶，高价车型实际折扣被摊薄，对中高端新能源车拉动有限。",
+        "机器人每人每类限补一件，可能抑制复购与多房间配置需求，走量机型受益更明显。",
+        "公开材料未给出补贴总盘子与申领细则，存在额度提前用尽或执行节奏不确定的风险。"
+      ],
+      "watch_metrics": [
+        "2027年新能源乘用车新购补贴申领量与首次购车人群占比。",
+        "扫地、擦窗机器人补贴机型销量及中低价位机型占比变化。",
+        "补贴资金总额度、申领截止时间及是否出现额度提前用尽。"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "政策落地初期，新能源车与清洁机器人销量可能出现集中释放，部分需求提前兑现。",
+          "evidence": "新购补贴首次覆盖无旧车人群，机器人首次纳入国补，直接降低到手价。",
+          "uncertainty": "公开材料未给出补贴总盘子与申领细则，释放节奏取决于执行方式。"
+        },
+        "medium_term": {
+          "judgment": "补贴对中低价位走量机型拉动更明显，高价车型与多件复购受益有限。",
+          "evidence": "车补按售价比例封顶、机器人每人每类限补一件，折扣率随价格上升而下降。",
+          "uncertainty": "车企与厂商是否配套降价、补贴是否与地方政策叠加尚不明确。"
+        },
+        "long_term": {
+          "judgment": "政策延续第四年，补贴重点从广覆盖转向新能源替代、安全节能与适老化，指向结构性引导。",
+          "evidence": "2027年消费品补贴集中到三类，设备更新扩大住宅电梯、二次供水设施等范围。",
+          "uncertainty": "补贴退坡节奏与后续年度政策方向公开材料未给出。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "技术原理：补贴按售价比例封顶的折扣机制",
+          "content": "车补按新车售价6%计算、每辆封顶1.3万元，意味着车价约21.7万元以下时补贴随价上升，超过后实际折扣率递减；报废与置换档位比例更高（12%、8%），形成“旧车越彻底、补贴越高”的梯度。机器人按售价15%补贴、每件封顶500元，对应约3333元以下机型可拿满比例补贴，高价机型实际折扣被压缩。这套设计把财政资金导向中低价位走量产品，而非高端机型。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ]
+        },
+        {
+          "title": "成熟度：政策工具已运行四年，清洁机器人首次入补",
+          "content": "以旧换新政策自2024年起实施，2027年为第四年，设备更新方面自2024年以来已支持约2.4万个项目、带动总投资约2.7万亿元，说明财政执行机制相对成熟。但清洁机器人是首次纳入国补，其品类认定、能效或安全标准、申领核验流程尚属新设，公开材料未给出具体细则，落地成熟度低于汽车补贴。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ]
+        },
+        {
+          "title": "性能瓶颈：补贴封顶与限购件数削弱边际拉动",
+          "content": "补贴的边际效果受两处约束：一是车补封顶使高价车型实际折扣率下降，对中高端新能源车拉动弱于低价走量车型；二是机器人每人每类限补一件，抑制多房间配置与复购需求。此外，补贴是价格工具而非技术门槛，无法直接解决充电设施、机器人清洁能力等使用端瓶颈，这些瓶颈公开材料未涉及。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ]
+        },
+        {
+          "title": "商业化路径：从以旧换新转向新购与品类扩围",
+          "content": "政策把新购新能源车纳入补贴，等于把目标客群从存量车主扩展到首次购车人群，官方研究人士认为有助于释放年轻人等群体购车需求；清洁机器人入补则把财政折扣延伸到单价较低的服务型硬件。商业化路径依赖厂商是否配套降价、渠道是否承接申领流程，以及补贴额度能否覆盖全年需求，这些公开材料未给出。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ]
+        },
+        {
+          "title": "替代与风险：补贴退坡与额度约束",
+          "content": "补贴是阶段性财政工具，2027年消费品补贴已从广覆盖收缩到三类，显示政策在向结构性引导收敛；若补贴额度提前用尽或执行节奏不均，可能出现需求前高后低。替代解释是，销量增长可能部分来自需求提前透支而非净增量，需观察补贴退出后的销量回落幅度。公开材料未给出补贴总盘子与退出安排。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "新购新能源乘用车按车价6%补贴、每辆最高1.3万元；报废与置换档位分别为12%最高2万元、8%最高1.5万元。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ],
+          "explanation": "联合早报报道引述2027年“两新”政策通知的汽车补贴标准。"
+        },
+        {
+          "claim": "扫地和擦窗机器人按售价15%补贴、每件最高500元，每人每类限补一件。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ],
+          "explanation": "联合早报报道引述清洁机器人补贴标准与限购条件。"
+        },
+        {
+          "claim": "2027年消费品以旧换新集中支持汽车新能源替代、家庭安全节能和适老化改造及清洁机器人购置、北方“煤改气”更换燃气壁挂炉三类。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ],
+          "explanation": "联合早报报道对比2026年与2027年补贴范围变化。"
+        },
+        {
+          "claim": "补贴按售价比例封顶，车价越高实际折扣率越低，对高价车型拉动有限。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ],
+          "explanation": "依据6%比例与1.3万元封顶的算术关系推断，仍需核验各价位车型实际销量响应。"
+        },
+        {
+          "claim": "自2024年以来已支持约2.4万个设备更新项目，带动总投资约2.7万亿元。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ],
+          "explanation": "联合早报引述国家节能降碳中心副主任闫勇哲的介绍。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "销量增长可能部分来自需求提前透支，而非净增量。",
+          "explanation": "补贴为阶段性工具，若消费者提前购车，补贴退出后可能出现销量回落，需观察后续月份数据。",
+          "evidence_urls": []
+        },
+        {
+          "claim": "补贴范围收缩可能抵消新购扩围的刺激效果。",
+          "explanation": "2027年消费品补贴从汽车、家电、数码和智能产品收缩到三类，部分品类退出补贴可能拖累整体消费。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261230-10222675"
+          ]
+        }
+      ],
+      "enterprise_roles": [],
+      "winners_losers": [],
+      "news_id": "macro-2d4d5418",
+      "status": "complete",
+      "title": "中国2027年新购新能源车最高补贴1.3万元 扫地擦窗机器人纳入国补",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "published_at": "2026-12-29T23:21:53+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "verification_status": "needs_cross_check"
+    }
+  ],
+  "history_followups": [],
+  "industry_chain": {
+    "chain_name": "扫地与擦窗机器人产业链",
+    "knowledge_mode": "background",
+    "background_note": "背景知识，非本次公开材料直接支持",
+    "trigger_explanation": "2027年国补名单把扫地机器人和擦窗机器人纳入补贴，手机平板退出，借这条政策热点来学一学家用清洁机器人从零件到零售的上下游常识。",
+    "learning_focus": "今天只学一件事：清洁机器人产业链里，上游核心零部件和中游整机品牌谁更容易赚钱，以及补贴为什么先影响零售端。",
+    "self_test_question": "如果一台扫地机器人售价2000元、按15%补贴且每件最高500元，消费者最多能拿到多少补贴？这笔钱先降低了谁的购买门槛？",
+    "macro_overview": {
+      "nature": "消费电子与家电交叉的成长型制造业，当前处于政策补贴催化与产品体验升级并行的阶段；本次公开材料只提供补贴规则，未提供产业链订单数据。",
+      "profit_pool": "超额利润更可能集中在掌握激光雷达、算法与品牌渠道的环节，但公开材料没有披露各环节利润率，具体利润分配尚未核实。",
+      "profit_pool_plain": "会做核心传感器和导航算法、又能把品牌卖出去的环节更容易赚钱，只做组装代工的环节通常议价权较弱。",
+      "key_kpi": "补贴比例与单件上限（售价15%、每件最高500元）；产品退货率与复购率（公开材料未给出清洁机器人数据，尚未核实）。",
+      "key_kpi_plain": "补贴比例和上限决定消费者实际少花多少钱，退货率决定这门生意是真正卖出去还是又退回来。",
+      "expectation_gap": "大众容易把国补理解成“厂家直接多赚钱”，但补贴先降低的是消费者购买门槛，能否变成企业利润取决于产品体验和渠道效率。"
+    },
+    "core_nodes": [
+      {
+        "stage": "上游",
+        "node_title": "核心零部件与传感器",
+        "summary": "提供激光雷达、电机、电池、芯片等清洁机器人所需的关键零件。",
+        "plain_explanation": "这些零件决定机器人能不能看清房间、避开障碍、把地扫干净，是整机性能的地基。",
+        "business_model": "向整机厂销售零部件，按件或按模组计价，属于制造业供货模式。",
+        "moat_and_power": "掌握激光雷达、导航芯片和算法模组的供应商壁垒较高、议价权较强；普通电机、电池等标准化零件议价权较弱。公开材料没有披露具体供应商与订单，尚未核实。",
+        "representative_players": "本次公开材料未点名清洁机器人零部件企业，具体主体尚未核实。",
+        "business_evidence": "概念关联（背景知识）：清洁机器人需要激光雷达、电机、电池和芯片，但本次公开材料没有提到任何零部件企业的采购或供货关系。",
+        "evidence_urls": [
+          "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign"
+        ],
+        "news_catalyst": "【技术验证/远期催化】国补把扫地、擦窗机器人纳入补贴范围，理论上会扩大整机需求，但公开材料没有给出零部件订单，属于远期需求催化。"
+      },
+      {
+        "stage": "中游",
+        "node_title": "整机研发与制造",
+        "summary": "把零部件集成为扫地机器人、擦窗机器人整机，并负责导航算法和产品设计。",
+        "plain_explanation": "整机厂决定机器人好不好用、卖多少钱，是把零件变成商品的关键一环。",
+        "business_model": "自研品牌销售或为品牌代工，收入来自整机销售，利润取决于售价与成本差。",
+        "moat_and_power": "导航算法、清洁效果和品牌渠道构成主要壁垒，头部品牌议价权较强；纯代工环节议价权较弱。公开材料没有披露整机厂利润率，尚未核实。",
+        "representative_players": "本次公开材料未点名扫地或擦窗机器人整机企业，具体主体尚未核实。",
+        "business_evidence": "概念关联（背景知识）：整机厂是补贴政策的直接受益环节之一，但本次公开材料没有提到任何整机企业的订单、供货或合作。",
+        "evidence_urls": [
+          "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign"
+        ],
+        "news_catalyst": "【技术验证/远期催化】2027年个人购买扫地、擦窗机器人可按售价15%获补贴、每件最高500元，每人每类限一件，政策直接降低整机零售门槛。"
+      },
+      {
+        "stage": "下游",
+        "node_title": "零售渠道与消费者",
+        "summary": "通过电商、线下门店把清洁机器人卖给个人消费者，并完成补贴核销。",
+        "plain_explanation": "消费者最终掏多少钱、补贴怎么领，都在这一环完成，渠道效率决定补贴能不能变成销量。",
+        "business_model": "电商平台和门店赚取销售差价或平台服务费，消费者按补贴后价格购买。",
+        "moat_and_power": "掌握流量和补贴核销能力的渠道议价权较强，消费者对价格敏感；公开材料没有披露渠道分成比例，尚未核实。",
+        "representative_players": "本次公开材料未点名具体零售平台或门店，具体主体尚未核实。",
+        "business_evidence": "概念关联（背景知识）：补贴由消费者在购买时享受，但本次公开材料没有提到任何零售平台的销售数据或合作。",
+        "evidence_urls": [
+          "https://www.zaobao.com.sg/news/china/story20261230-10222675",
+          "https://www.ifanr.com/1705229?utm_source=rss&utm_medium=rss&utm_campaign"
+        ],
+        "news_catalyst": "【技术验证/远期催化】补贴按产品售价15%、每件最高500元执行，每人每类限一件，直接作用于零售端购买决策。"
+      }
+    ],
+    "cognitive_takeaway": {
+      "tag": "#商业规律",
+      "insight": "补贴政策往往先改变零售端的价格门槛，但真正决定利润留在哪一环的，是谁掌握核心技术和品牌渠道；只做组装的环节容易被压价。"
+    }
+  },
+  "pipeline_health": {
+    "source_attempts": 16,
+    "source_failures": [],
+    "deep_report_failures": 0
+  }
+}
