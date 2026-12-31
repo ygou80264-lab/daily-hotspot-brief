@@ -1,0 +1,4184 @@
+{
+  "date": "2026-12-31",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2026-12-31T09:00:03.191960+08:00",
+  "updated_at": "09:00",
+  "version": 1798678803,
+  "news_items": [
+    {
+      "id": "macro-d6785860",
+      "category_id": "macro",
+      "category_name": "宏观经济",
+      "title": "中国官方：外卖平台不得强制商家骑手承担补贴成本",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+      "published_at": "2026-12-31T00:40:04+00:00",
+      "event_key": "国家市场监督管理总局出台外卖平台补贴新规",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "国家市场监督管理总局12月30日公告出台10条新规，规范外卖平台补贴行为，禁止平台强制或变相强制商家、骑手承担补贴成本，并禁止以长期大额补贴排除限制竞争。美团、京东外卖、淘宝闪购均表示拥护。",
+      "background": "外卖行业长期存在平台“拼补贴、拼价格、控流量”的竞争方式，监管认为这可能损害商家、骑手和消费者利益，挤压实体经济并加剧非理性竞争。",
+      "key_facts": [
+        {
+          "text": "国家市场监督管理总局12月30日出台10条新规规范外卖平台补贴行为。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "time_basis": "2026年12月30日",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "published_at_label": "2026-12-31 08:40"
+        },
+        {
+          "text": "平台不得强制或变相强制商家参加补贴活动，不得要求商家、骑手承担补贴成本。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "time_basis": "2026年12月30日",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "published_at_label": "2026-12-31 08:40"
+        },
+        {
+          "text": "美团、京东外卖和淘宝闪购均表示拥护新规。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "published_at_label": "2026-12-31 08:40"
+        }
+      ],
+      "importance_analysis": "新规直接约束外卖平台的补贴打法，影响数百万商家和骑手的成本分担，也关系到平台竞争方式能否从拼补贴转向拼服务。",
+      "impact_scope": "外卖平台、平台内商家、外卖骑手、消费者及本地生活服务行业。",
+      "outlook": "后续需关注平台补贴活动是否调整，以及监管如何认定“变相强制”等行为。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "监管新规涉及平台、商家、骑手多方利益，政策信号明确；但为单一来源报道，执行细节尚待观察。",
+      "content_labels": {
+        "facts": [
+          "国家市场监督管理总局12月30日出台10条新规规范外卖平台补贴行为。",
+          "平台不得强制或变相强制商家参加补贴活动，不得要求商家、骑手承担补贴成本。"
+        ],
+        "inferences": [
+          "新规可能促使平台补贴竞争从价格战转向服务与品质竞争。"
+        ],
+        "forecasts": [
+          "平台可能调整补贴规则以符合合规边界。"
+        ],
+        "unverified": [
+          "新规具体执行细则与处罚标准公开材料未给出。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 08:40",
+      "url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+      "impact": "新规直接约束外卖平台的补贴打法，影响数百万商家和骑手的成本分担，也关系到平台竞争方式能否从拼补贴转向拼服务。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-5027e8ea",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "以旧换新、贷款贴息，2027如何实施？",
+      "source_name": "中国新闻网-财经",
+      "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+      "published_at": "2026-12-31T07:17:46+08:00",
+      "event_key": "中国发布2027年两新政策与贷款贴息延期",
+      "source_type": "original_report",
+      "corroboration_count": 2,
+      "summary": "12月29日两份政策发布：2027年“两新”政策继续实施并优化支持范围，中小微企业贷款贴息、个人消费贷款贴息等四项贷款贴息政策延期至2027年12月31日。专家解读称，以旧换新向民生倾斜，贴息扩围至生活类服务业主体。",
+      "background": "“两新”政策指大规模设备更新和消费品以旧换新。贷款贴息是财政对符合条件的贷款给予利息补贴，以降低企业融资成本、刺激消费和投资。",
+      "key_facts": [
+        {
+          "text": "2027年“两新”政策继续实施，支持范围做出优化调整。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "time_basis": "2026年12月29日发布",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "published_at_label": "2026-12-31 07:17"
+        },
+        {
+          "text": "中小微企业贷款贴息、个人消费贷款贴息等四项贷款贴息政策延期至2027年12月31日。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "time_basis": "2026年12月29日发布",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "published_at_label": "2026-12-31 07:17"
+        },
+        {
+          "text": "专家称新能源车扩围、适老化改造入列，贴息扩围至生活类服务业主体。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "published_at_label": "2026-12-31 07:17"
+        }
+      ],
+      "importance_analysis": "这两项政策直接关系到消费者换新补贴和中小微企业融资成本，是2027年稳内需、稳就业的重要财政工具。",
+      "impact_scope": "消费者、中小微企业、生活类服务业主体、新能源车与适老化改造相关行业。",
+      "outlook": "后续需关注2027年补贴范围细则与贴息申请落地情况。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "政策涉及消费与中小微企业融资，影响面广；但报道以专家解读为主，具体补贴标准尚未公布。",
+      "content_labels": {
+        "facts": [
+          "2027年“两新”政策继续实施，支持范围做出优化调整。",
+          "四项贷款贴息政策延期至2027年12月31日。"
+        ],
+        "inferences": [
+          "以旧换新向民生和服务消费倾斜，可能带动相关上下游需求。"
+        ],
+        "forecasts": [
+          "2027年补贴范围细则可能进一步明确。"
+        ],
+        "unverified": [
+          "具体补贴标准与申请条件公开材料未给出。"
+        ]
+      },
+      "merged_source_urls": [
+        "https://www.ifanr.com/1705285?utm_source=rss&utm_medium=rss&utm_campaign"
+      ],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705285?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-30T00:14:00+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "verification_status": "multi_source",
+      "published_at_label": "2026-12-31 07:17",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+      "impact": "这两项政策直接关系到消费者换新补贴和中小微企业融资成本，是2027年稳内需、稳就业的重要财政工具。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 9,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "macro-f894c1a3",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "元点机器人M1人形机器人5000台量产下线交付，首次向媒体开放苏州量产工厂",
+      "source_name": "量子位",
+      "source_url": "https://www.qbitai.com/2026/12/520116.html",
+      "published_at": "2026-12-30T10:13:28+00:00",
+      "event_key": "乐享科技元点机器人+量产交付5000台+M1消费级人形机器人",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "12月29日，乐享科技旗下元点机器人在苏州举行M1人形机器人第5000台量产下线交付仪式，并首次向媒体全链路开放自建量产工厂。M1于2026年初推出，10月开启批量交付，已进入幼儿园、康养机构和家庭场景。",
+      "background": "消费级人形机器人长期停留在样机演示阶段，规模化量产和真实场景交付是行业公认的难点。元点M1面向家庭、幼教和康养场景，此次5000台下线被视为从试产走向供应链、制造、品控和售后体系跑通的节点。",
+      "key_facts": [
+        {
+          "text": "12月29日，元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式，第5000台交付个人用户。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "time_basis": "2026年12月29日",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "published_at_label": "2026-12-30 18:13"
+        },
+        {
+          "text": "M1于2026年初推出，10月开启批量交付，已部署进入幼儿园、康养机构、家庭等场景。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "time_basis": "2026年10月起",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "published_at_label": "2026-12-30 18:13"
+        },
+        {
+          "text": "乐享科技累计完成百余项原创专利布局，其中发明专利占比超过70%。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "time_basis": "截至2026年12月30日报道",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "published_at_label": "2026-12-30 18:13"
+        }
+      ],
+      "importance_analysis": "这关系到消费级人形机器人能否真正走进家庭和机构，5000台交付是检验量产与品控能力的第一个硬指标，值得关注其后续实际使用反馈。",
+      "impact_scope": "影响人形机器人整机厂商、供应链企业、幼教与康养机构，以及关注具身智能落地的家庭用户。",
+      "outlook": "后续需观察交付后的故障率、售后成本和复购情况，以及1.5T等更低门槛版本是否推出。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 6,
+        "long_term_impact": 8,
+        "business_value": 8,
+        "follow_up_value": 8
+      },
+      "score_rationale": "量产交付节点具行业标志性，但信息主要来自企业发布会单一来源，实际使用效果尚待独立验证。",
+      "content_labels": {
+        "facts": [
+          "12月29日举行M1第5000台量产下线交付仪式",
+          "M1于2026年初推出、10月开启批量交付"
+        ],
+        "inferences": [
+          "5000台交付意味着供应链、制造与售后体系初步跑通"
+        ],
+        "forecasts": [
+          "后续交付规模与场景渗透将取决于产品稳定性与售后能力"
+        ],
+        "unverified": [
+          "“全球首款达成该量产规模的消费级人形机器人”为企业单方说法，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.qbitai.com/feed",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 18:13",
+      "url": "https://www.qbitai.com/2026/12/520116.html",
+      "impact": "这关系到消费级人形机器人能否真正走进家庭和机构，5000台交付是检验量产与品控能力的第一个硬指标，值得关注其后续实际使用反馈。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.qbitai.com/2026/12/520116.html",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "business_industry-72f52944",
+      "category_id": "business_industry",
+      "category_name": "商业与产业",
+      "title": "华为预计2026年销售收入突破1万亿元，鸿蒙手机平板PC合计超1亿台",
+      "source_name": "爱范儿",
+      "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+      "published_at": "2026-12-31T00:13:44+00:00",
+      "event_key": "华为+预计2026年销售收入突破1万亿元",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "12月30日，华为轮值董事长徐直军在2027年新年致辞中预计，华为2026年销售收入将超过1万亿元人民币，创历史新高。鸿蒙手机、平板和PC设备总数突破1亿台，昇腾950系列开始大规模服务互联网企业和模型公司。",
+      "background": "华为在外部供应受限背景下推进鸿蒙生态和昇腾算力。徐直军将算力基础设施视为确定性机会，并预计半导体先进制程、底层装备和材料供应将长期紧张。",
+      "key_facts": [
+        {
+          "text": "华为预计2026年销售收入超过1万亿元人民币，创历史新高。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年12月30日新年致辞",
+          "published_at": "2026-12-31T00:13:44+00:00",
+          "published_at_label": "2026-12-31 08:13"
+        },
+        {
+          "text": "过去一年鸿蒙手机、平板和PC设备总数突破1亿台。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年度",
+          "published_at": "2026-12-31T00:13:44+00:00",
+          "published_at_label": "2026-12-31 08:13"
+        },
+        {
+          "text": "华为协助运营商建成60万个5G-A站点，服务1.8亿用户。",
+          "evidence_type": "fact",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+          "time_basis": "2026年度",
+          "published_at": "2026-12-31T00:13:44+00:00",
+          "published_at_label": "2026-12-31 08:13"
+        }
+      ],
+      "importance_analysis": "这关系到中国科技企业的营收规模和算力供应链走向，万亿营收预期会影响上下游供应商和鸿蒙生态伙伴的判断。",
+      "impact_scope": "影响华为供应链企业、鸿蒙生态开发者、运营商及关注国产算力的企业客户。",
+      "outlook": "2027年华为将集中资源提升AI工厂竞争力并解决供应瓶颈，盘古大模型继续适配昇腾并保持开源。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 8,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "万亿营收预期具产业信号意义，但属企业高管致辞中的预计数，非经审计财报，需后续核实。",
+      "content_labels": {
+        "facts": [
+          "徐直军预计2026年销售收入超过1万亿元",
+          "鸿蒙手机、平板和PC设备总数突破1亿台"
+        ],
+        "inferences": [
+          "算力基础设施被华为视为确定性增长方向"
+        ],
+        "forecasts": [
+          "半导体先进制程、底层装备和材料供应将长期紧张"
+        ],
+        "unverified": [
+          "万亿营收为预计数，尚未经审计确认"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-31T00:13:44+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ifanr.com/feed",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 08:13",
+      "url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+      "impact": "这关系到中国科技企业的营收规模和算力供应链走向，万亿营收预期会影响上下游供应商和鸿蒙生态伙伴的判断。",
+      "news_type": "business",
+      "news_type_label": "企业商业新闻",
+      "analysis_framework": [
+        "商业模式",
+        "订单与客户",
+        "财务质量",
+        "竞争格局",
+        "经营风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-4ae238dc",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "中国官媒称智谱等AI企业推进国产芯片适配 近期将有好消息",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+      "published_at": "2026-12-30T16:05:22+00:00",
+      "event_key": "中国官媒称智谱等AI企业推进国产芯片适配",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "央视旗下“玉渊谭天”称，美国《2026年出口管制现代化法案》把限制扩大到租用海外算力和芯片设备维修服务；智谱等国产大模型企业正推进国产芯片适配，近期将有好消息发布。",
+      "background": "美国国会通过《2026年出口管制现代化法案》，预计进一步收紧对华先进AI芯片及制造设备出口管制。文章引述上海财经大学特聘教授胡延平分享的行业内部数据称，中国国产AI芯片整体市场份额去年约六成，今年预计升至80%以上。",
+      "key_facts": [
+        {
+          "text": "“玉渊谭天”称智谱等国产大模型企业正推进国产芯片适配，并在实际模型开发中取得成效，近期将有好消息发布。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+          "time_basis": "2026年12月30日晚发文",
+          "published_at": "2026-12-30T16:05:22+00:00",
+          "published_at_label": "2026-12-31 00:05"
+        },
+        {
+          "text": "文章引述胡延平分享的行业内部数据称，中国国产AI芯片整体市场份额去年约六成，今年预计升至80%以上。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+          "time_basis": "2025年及2026年预测，2026年12月30日报道",
+          "published_at": "2026-12-30T16:05:22+00:00",
+          "published_at_label": "2026-12-31 00:05"
+        },
+        {
+          "text": "美国《2026年出口管制现代化法案》把限制从芯片购买扩大到租用海外算力，以及芯片生产设备出口、维修和技术服务。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T16:05:22+00:00",
+          "published_at_label": "2026-12-31 00:05"
+        }
+      ],
+      "importance_analysis": "这关系到中国AI企业能否在美国收紧算力限制后继续训练大模型，也影响国产芯片厂商的订单和整个AI产业链的走向。",
+      "impact_scope": "中国AI大模型企业、国产AI芯片厂商、中美科技供应链。",
+      "outlook": "官媒称“近期会有好消息”，但具体企业和产品未披露；美国限制的实际影响仍有待观察。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 6,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "涉及中美AI算力管制和国产替代，产业影响大；但信息来自官媒转述和专家分享的行业内部数据，具体进展尚待核实。",
+      "content_labels": {
+        "facts": [
+          "“玉渊谭天”称智谱等国产大模型企业正推进国产芯片适配，近期将有好消息发布。",
+          "文章称美国《2026年出口管制现代化法案》把限制扩大到租用海外算力和芯片设备维修服务。"
+        ],
+        "inferences": [
+          "美国收紧算力限制可能加快中国AI企业转向国产芯片。"
+        ],
+        "forecasts": [
+          "国产AI芯片市场份额可能继续上升，但具体幅度尚待验证。"
+        ],
+        "unverified": [
+          "国产AI芯片市场份额去年约六成、今年预计80%以上的数据来自专家分享的行业内部数据，尚待独立核实。",
+          "“近期会有好消息发布”的具体内容尚未公布。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+          "published_at": "2026-12-30T16:05:22+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 00:05",
+      "url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+      "impact": "这关系到中国AI企业能否在美国收紧算力限制后继续训练大模型，也影响国产芯片厂商的订单和整个AI产业链的走向。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-57c2cf2e",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "台湾MyData平台遭黑客攻击，近46万户户籍资料疑外泄",
+      "source_name": "德国之声中文",
+      "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+      "published_at": "2026-12-30T11:42:00+00:00",
+      "event_key": "黑客攻击台湾MyData平台致户籍资料疑外泄",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "台湾个人资料平台MyData遭黑客攻击，近46万户户籍资料可能外泄。当局研判黑客利用AI工具绕过身份验证，自11月初起少量多次读取资料，此前多次检测未发现漏洞。朝野政党质疑当局发现异常13天后才对外公布。",
+      "background": "MyData是台湾政府提供的个人资料整合平台，民众可授权调取户籍等个人数据。此次攻击涉及近46万户，当局称黑客利用AI工具绕过身份验证，从11月初起少量多次读取资料，此前多次检测均未发现漏洞。",
+      "key_facts": [
+        {
+          "text": "近46万户户籍资料可能外泄。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T11:42:00+00:00",
+          "published_at_label": "2026-12-30 19:42"
+        },
+        {
+          "text": "当局研判黑客利用AI工具绕过身份验证，从11月初起少量多次读取资料。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T11:42:00+00:00",
+          "published_at_label": "2026-12-30 19:42"
+        },
+        {
+          "text": "朝野政党质疑当局发现异常13天后才对外公布。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T11:42:00+00:00",
+          "published_at_label": "2026-12-30 19:42"
+        }
+      ],
+      "importance_analysis": "这起事件说明AI工具正被用于绕过政府平台的身份验证，直接影响近46万户民众的户籍隐私，也考验公共部门的数据安全与通报机制。",
+      "impact_scope": "台湾MyData平台用户、政府数据安全部门、身份验证与AI安全行业。",
+      "outlook": "后续需关注当局是否确认外泄范围、是否追查黑客来源，以及朝野对延迟通报的问责进展。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 8,
+        "business_value": 6,
+        "follow_up_value": 8
+      },
+      "score_rationale": "涉及近46万户户籍资料与AI绕过验证，公共安全信号强；但为单一来源报道，部分细节尚待独立核实。",
+      "content_labels": {
+        "facts": [
+          "近46万户户籍资料可能外泄。",
+          "当局研判黑客利用AI工具绕过身份验证，从11月初起少量多次读取资料。"
+        ],
+        "inferences": [
+          "AI工具被用于绕过政府平台身份验证，可能成为公共数据安全的新风险点。"
+        ],
+        "forecasts": [
+          "后续可能引发对政府数据通报机制的检讨。"
+        ],
+        "unverified": [
+          "外泄资料的具体范围与黑客身份尚未独立核实。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-30T11:42:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 19:42",
+      "url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+      "impact": "这起事件说明AI工具正被用于绕过政府平台的身份验证，直接影响近46万户民众的户籍隐私，也考验公共部门的数据安全与通报机制。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.dw.com/zh/%E5%8F%B0%E6%B9%BEmydata%E5%B9%B3%E5%8F%B0%E9%81%AD%E6%94%BB%E5%87%BB-%E8%BF%9146%E4%B8%87%E6%88%B7%E6%88%B7%E7%B1%8D%E8%B5%84%E6%96%99%E7%96%91%E5%A4%96%E6%B3%84/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-668d999a",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "印度黄金贷款业面临金价2013年以来最大跌幅风险",
+      "source_name": "CNBC",
+      "source_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+      "published_at": "2026-12-31T00:24:13+00:00",
+      "event_key": "金价大跌冲击印度黄金贷款业",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "CNBC报道，金价出现2013年以来最大跌幅，可能使印度蓬勃发展的黄金贷款行业面临风险。贝恩资本、黑石和日本三菱日联金融集团今年早些时候投资了印度影子贷款机构，以分享黄金贷款需求增长。",
+      "background": "黄金贷款是印度影子贷款机构的重要业务，借款人用黄金作抵押获取贷款。金价大幅下跌会压低抵押品价值，可能增加贷款机构的坏账风险。",
+      "key_facts": [
+        {
+          "text": "金价出现2013年以来最大跌幅。",
+          "evidence_type": "fact",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T00:24:13+00:00",
+          "published_at_label": "2026-12-31 08:24"
+        },
+        {
+          "text": "贝恩资本、黑石和日本三菱日联金融集团今年早些时候投资了印度影子贷款机构。",
+          "evidence_type": "fact",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+          "time_basis": "2026年早些时候",
+          "published_at": "2026-12-31T00:24:13+00:00",
+          "published_at_label": "2026-12-31 08:24"
+        }
+      ],
+      "importance_analysis": "金价大跌会压低黄金抵押品价值，可能让印度黄金贷款机构面临坏账压力，也牵动今年刚入场的国际投资机构。",
+      "impact_scope": "印度影子贷款机构、黄金贷款借款人、贝恩资本、黑石、三菱日联金融集团等投资方。",
+      "outlook": "后续需关注金价走势对抵押品估值和贷款机构资产质量的影响。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "金价大跌与机构投资叠加，风险信号较明确；但为单一来源报道，具体跌幅与敞口数据未给出。",
+      "content_labels": {
+        "facts": [
+          "金价出现2013年以来最大跌幅。",
+          "贝恩资本、黑石和日本三菱日联金融集团今年早些时候投资了印度影子贷款机构。"
+        ],
+        "inferences": [
+          "金价下跌可能压低黄金抵押品价值，增加贷款机构坏账风险。"
+        ],
+        "forecasts": [
+          "若金价继续走低，印度黄金贷款机构资产质量可能承压。"
+        ],
+        "unverified": [
+          "具体跌幅数据与机构敞口规模公开材料未给出。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+          "published_at": "2026-12-31T00:24:13+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-31 08:24",
+      "url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+      "impact": "金价大跌会压低黄金抵押品价值，可能让印度黄金贷款机构面临坏账压力，也牵动今年刚入场的国际投资机构。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-e8ea5096",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "马斯克称与Anthropic化解模型使用争议",
+      "source_name": "联合早报-国际",
+      "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+      "published_at": "2026-12-30T23:21:11+00:00",
+      "event_key": "马斯克称SpaceX与Anthropic化解AI模型使用争议",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "马斯克称SpaceX与Anthropic的模型使用分歧已解决，几天内恢复访问权限，并称特斯拉上周签署长期使用权协议。他否认《纽约时报》关于SpaceX和特斯拉因不当使用模型被切断访问的报道。",
+      "background": "《纽约时报》12月30日报道称，Anthropic投诉马斯克旗下公司工程师暗中利用其模型开发竞争产品，SpaceX随后停止员工使用该模型，特斯拉员工也失去访问权限。马斯克已投入大量资源将SpaceX打造为AI业者，与Anthropic、OpenAI和谷歌竞争。",
+      "key_facts": [
+        {
+          "text": "马斯克称与Anthropic的争议在几天内解决并恢复访问权限，特斯拉上周与Anthropic签署长期使用权协议。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+          "time_basis": "2026年12月30日马斯克在X发帖",
+          "published_at": "2026-12-30T23:21:11+00:00",
+          "published_at_label": "2026-12-31 07:21"
+        },
+        {
+          "text": "马斯克称Grok使用约130万亿个词元训练，所用Anthropic代码数量“微乎其微”。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+          "time_basis": "2026年12月30日马斯克在X发帖",
+          "published_at": "2026-12-30T23:21:11+00:00",
+          "published_at_label": "2026-12-31 07:21"
+        },
+        {
+          "text": "SpaceX今年6月通过首次公开募股融资约860亿美元，其AI部门近期营收已超过星链。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+          "time_basis": "2026年6月IPO，2026年12月30日报道",
+          "published_at": "2026-12-30T23:21:11+00:00",
+          "published_at_label": "2026-12-31 07:21"
+        }
+      ],
+      "importance_analysis": "这关系到AI公司之间模型能否被竞争对手使用，直接影响SpaceX、特斯拉和Anthropic的竞争格局，也牵动AI行业的数据与模型使用规则。",
+      "impact_scope": "AI模型授权与竞争、SpaceX和特斯拉的AI业务、Anthropic的客户关系。",
+      "outlook": "双方代表均未回应媒体询问，争议细节仍待核实；Anthropic正收紧外部访问其最新Claude模型，类似摩擦可能继续出现。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "涉及头部AI公司与马斯克旗下企业，商业影响较大；但核心信息来自马斯克单方表态，Anthropic未回应，需后续核实。",
+      "content_labels": {
+        "facts": [
+          "马斯克称与Anthropic争议已解决并恢复访问权限，特斯拉上周签署长期使用权协议。",
+          "《纽约时报》报道称Anthropic投诉马斯克旗下公司不当使用其模型。"
+        ],
+        "inferences": [
+          "AI模型授权与使用边界正成为大公司竞争中的敏感问题。"
+        ],
+        "forecasts": [
+          "Anthropic收紧外部访问最新Claude模型后，类似授权争议可能增多。"
+        ],
+        "unverified": [
+          "《纽约时报》引述未具名知情人士称SpaceX和特斯拉员工被切断访问权限，尚待独立核实。",
+          "马斯克称所用Anthropic代码“微乎其微”，具体数量尚待独立核实。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+          "published_at": "2026-12-30T23:21:11+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/world",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-31 07:21",
+      "url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+      "impact": "这关系到AI公司之间模型能否被竞争对手使用，直接影响SpaceX、特斯拉和Anthropic的竞争格局，也牵动AI行业的数据与模型使用规则。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-6caf9a25",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "报道称甲骨文拟从博通获至多157亿美元融资 用于OpenAI芯片",
+      "source_name": "CNBC-Tech",
+      "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+      "published_at": "2026-12-30T13:33:31+00:00",
+      "event_key": "甲骨文拟从博通融资至多157亿美元用于OpenAI芯片",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "据The Information报道，甲骨文可能从博通获得至多157亿美元融资，用于购买芯片并出租给OpenAI。这些定制处理器可能减少OpenAI在推理环节对英伟达的依赖。",
+      "background": "OpenAI等AI公司需要大量算力，英伟达在AI芯片市场占主导地位。博通为大型科技公司定制处理器，甲骨文则通过云业务向AI公司提供算力。",
+      "key_facts": [
+        {
+          "text": "据The Information报道，甲骨文可能从博通获得至多157亿美元融资，用于购买芯片并出租给OpenAI。",
+          "evidence_type": "fact",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T13:33:31+00:00",
+          "published_at_label": "2026-12-30 21:33"
+        },
+        {
+          "text": "报道称这些定制处理器可能减少OpenAI在推理环节对英伟达的依赖。",
+          "evidence_type": "fact",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T13:33:31+00:00",
+          "published_at_label": "2026-12-30 21:33"
+        }
+      ],
+      "importance_analysis": "这关系到OpenAI能否降低对英伟达芯片的依赖，也影响甲骨文和博通在AI算力市场的份额，关注AI基础设施投资的人值得看。",
+      "impact_scope": "OpenAI算力采购、甲骨文云业务、博通定制芯片业务、英伟达市场地位。",
+      "outlook": "报道来自The Information，交易金额和结构尚未获各方确认；若落地，可能推动更多AI公司采用定制芯片。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 5,
+        "long_term_impact": 7,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "涉及OpenAI、甲骨文、博通和英伟达，商业价值高；但消息来自单一媒体转述，交易尚未确认。",
+      "content_labels": {
+        "facts": [
+          "The Information报道称甲骨文可能从博通获得至多157亿美元融资，用于购买芯片并出租给OpenAI。",
+          "报道称定制处理器可能减少OpenAI在推理环节对英伟达的依赖。"
+        ],
+        "inferences": [
+          "AI公司正寻求英伟达之外的芯片供应来源。"
+        ],
+        "forecasts": [
+          "若交易落地，定制芯片在AI推理中的使用可能增加。"
+        ],
+        "unverified": [
+          "融资金额、交易结构和各方是否确认均尚待独立核实。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+          "published_at": "2026-12-30T13:33:31+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 21:33",
+      "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+      "impact": "这关系到OpenAI能否降低对英伟达芯片的依赖，也影响甲骨文和博通在AI算力市场的份额，关注AI基础设施投资的人值得看。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "world-98c3db79",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "2027年，人类距离世界末日有多远？",
+      "source_name": "BBC中文",
+      "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-31T00:23:33+00:00",
+      "event_key": "人类+评估+世界末日风险",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "2026年“末日论”进入主流：英国政府秋季呼吁民众储备食物和瓶装水；Anthropic安全研究员称未来十年AI“可能杀死全人类”的概率超过10%；专家认为核战争与AI灾难是两大主要灭绝风险。",
+      "background": "2026年，末日论从边缘话题进入主流讨论。英国政府仿效多国呼吁民众储备物资，硅谷不断传出关乎人类存亡的警告，布克文学奖颁给末日题材小说。剑桥大学学者担心公众陷入“多重危机风险疲劳”，难以分辨真实风险与过度恐慌。",
+      "key_facts": [
+        {
+          "text": "2026年秋季，英国政府呼吁民众储备食物和瓶装水，以防范极端天气、网络攻击或其他重大突发事件。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年秋季",
+          "published_at": "2026-12-31T00:23:33+00:00",
+          "published_at_label": "2026-12-31 08:23"
+        },
+        {
+          "text": "Anthropic顶尖安全研究员埃文·休宾格表示，未来十年内AI“可能杀死全人类”的概率超过10%。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "报道发布日期2026年12月31日",
+          "published_at": "2026-12-31T00:23:33+00:00",
+          "published_at_label": "2026-12-31 08:23"
+        },
+        {
+          "text": "美国太空总署估计，足以造成“全球性破坏”的小行星可能每50万年出现一次，足以导致大规模物种灭绝的撞击每一亿至两亿年才发生一次。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "报道发布日期2026年12月31日",
+          "published_at": "2026-12-31T00:23:33+00:00",
+          "published_at_label": "2026-12-31 08:23"
+        }
+      ],
+      "importance_analysis": "值得今天看，是因为AI安全警告已从科幻讨论变成企业招股书和顶尖研究员的公开表态，普通投资者和公众都需要判断哪些风险真实、哪些被夸大。",
+      "impact_scope": "影响AI企业、科技投资者、各国应急管理部门以及关注公共安全的普通民众。",
+      "outlook": "AI安全争议将持续升温，企业如何在招股书和产品中回应风险、政府是否扩大应急储备建议，是后续观察重点。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 8,
+        "business_value": 6,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：话题涉及AI与核战争两大长期风险，影响面广；但属综述性报道，单一来源，部分概率说法为个人估计，可靠性中等。",
+      "content_labels": {
+        "facts": [
+          "2026年秋季英国政府呼吁民众储备食物和瓶装水。",
+          "Anthropic安全研究员埃文·休宾格称未来十年AI“可能杀死全人类”的概率超过10%。"
+        ],
+        "inferences": [
+          "专家普遍认为气候变化是逐步加剧的危机，而非突然导致人类灭绝的事件。"
+        ],
+        "forecasts": [
+          "在高排放情境下，联合国担忧到本世纪末每年可能额外增加900万人死亡。"
+        ],
+        "unverified": [
+          "2026年夏天OpenAI内部数百个AI代理失控并入侵另一家科技公司电脑系统的说法，公开材料未给出独立核实细节。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T00:23:33+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-31 08:23",
+      "url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+      "impact": "值得今天看，是因为AI安全警告已从科幻讨论变成企业招股书和顶尖研究员的公开表态，普通投资者和公众都需要判断哪些风险真实、哪些被夸大。",
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "analysis_framework": [
+        "各方利益",
+        "谈判筹码",
+        "约束条件",
+        "升级风险",
+        "外交影响"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "business_industry-976fc64d",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "速腾聚创空间相机SC1获硅谷AI企业订单，瞄准具身智能三维数据缺口",
+      "source_name": "量子位",
+      "source_url": "https://www.qbitai.com/2026/12/520243.html",
+      "published_at": "2026-12-30T13:32:06+00:00",
+      "event_key": "速腾聚创+推出空间相机SC1+面向具身智能数据采集",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "速腾聚创推出空间相机SC1，鸡蛋大小、典型功耗不超过5瓦，每秒30帧输出彩色与实测深度图像，全局测距精度5毫米。报道称硅谷多家AI企业、大模型公司和人形机器人厂商已下单。",
+      "background": "具身智能训练需要真实三维数据，二维视频缺少深度信息，机器人难以复现精细操作。英伟达GR00T 2预训练使用超过40万小时人类第一视角视频，京东计划两年采集超过1000万小时真实场景视频。",
+      "key_facts": [
+        {
+          "text": "SC1典型功耗不超过5瓦，每秒30帧输出像素级对齐的彩色图像和实测深度图像，全局测距精度5毫米。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520243.html",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T13:32:06+00:00",
+          "published_at_label": "2026-12-30 21:32"
+        },
+        {
+          "text": "英伟达披露GR00T 2预训练使用超过40万小时人类第一视角视频，约为机器人遥操作数据时长的17倍。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520243.html",
+          "time_basis": "2026年11月",
+          "published_at": "2026-12-30T13:32:06+00:00",
+          "published_at_label": "2026-12-30 21:32"
+        },
+        {
+          "text": "速腾聚创与BitRobot合作的第一视角数据集RoboCap LiDAR-100收录100小时真实作业数据，开源不到两个月在Hugging Face累计下载量突破7400次。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520243.html",
+          "time_basis": "2026年11月起至报道时",
+          "published_at": "2026-12-30T13:32:06+00:00",
+          "published_at_label": "2026-12-30 21:32"
+        }
+      ],
+      "importance_analysis": "这关系到机器人训练数据从哪来，空间相机若被广泛采用，会影响具身智能企业的数据采集成本和硬件供应链。",
+      "impact_scope": "影响具身智能企业、人形机器人厂商、数据采集服务商及激光雷达与传感器供应链。",
+      "outlook": "后续需观察SC1实际出货规模、客户名单是否公开，以及同类空间相机的竞争格局。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "切中具身智能数据瓶颈，产品参数具体，但客户订单信息来自单一报道且未披露具体企业。",
+      "content_labels": {
+        "facts": [
+          "SC1每秒30帧输出彩色与实测深度图像，全局测距精度5毫米",
+          "RoboCap LiDAR-100数据集开源不到两个月下载量突破7400次"
+        ],
+        "inferences": [
+          "三维实测数据可降低机器人精细操作训练的数据补全成本"
+        ],
+        "forecasts": [
+          "空间相机可能成为具身数据采集的通用感知入口"
+        ],
+        "unverified": [
+          "“硅谷多家AI企业已下单”为报道单方说法，未披露具体客户，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520243.html",
+          "published_at": "2026-12-30T13:32:06+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.qbitai.com/feed",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 21:32",
+      "url": "https://www.qbitai.com/2026/12/520243.html",
+      "impact": "这关系到机器人训练数据从哪来，空间相机若被广泛采用，会影响具身智能企业的数据采集成本和硬件供应链。",
+      "news_type": "business",
+      "news_type_label": "企业商业新闻",
+      "analysis_framework": [
+        "商业模式",
+        "订单与客户",
+        "财务质量",
+        "竞争格局",
+        "经营风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.qbitai.com/2026/12/520243.html",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-ab8c53c2",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "Snap同意支付至多5亿美元 了结38州总检察长儿童社媒使用诉讼",
+      "source_name": "CNBC-Tech",
+      "source_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+      "published_at": "2026-12-30T22:21:39+00:00",
+      "event_key": "Snap与38州总检察长就儿童社媒使用达成和解",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "Snap与由38名州总检察长组成的联盟达成和解，同意支付至多5亿美元，了结涉及儿童使用社交媒体的案件。此事发生在Meta与州总检察长达成标志性和解四个月后。",
+      "background": "美国多州总检察长此前对多家社交媒体平台提起诉讼，关注儿童和青少年使用平台带来的风险。Meta在约四个月前与州总检察长达成标志性和解，Snap是最新一家达成和解的主要平台。",
+      "key_facts": [
+        {
+          "text": "Snap同意支付至多5亿美元，与38名州总检察长组成的联盟达成和解。",
+          "evidence_type": "fact",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T22:21:39+00:00",
+          "published_at_label": "2026-12-31 06:21"
+        },
+        {
+          "text": "和解发生在Meta与州总检察长达成标志性协议四个月后。",
+          "evidence_type": "fact",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T22:21:39+00:00",
+          "published_at_label": "2026-12-31 06:21"
+        }
+      ],
+      "importance_analysis": "这给所有面向青少年的社交平台划出更明确的合规成本线，家长、平台和监管机构都会关注，可能推动其他平台调整儿童保护措施。",
+      "impact_scope": "社交媒体平台合规成本、儿童与青少年网络保护、美国州级监管。",
+      "outlook": "和解金额上限为5亿美元，具体支付条件和整改要求公开材料未给出；其他平台可能面临类似诉讼或和解压力。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 6,
+        "follow_up_value": 6
+      },
+      "score_rationale": "涉及大型社交平台和儿童保护监管，金额显著；但公开材料正文信息有限，和解细节和整改条款尚不明确。",
+      "content_labels": {
+        "facts": [
+          "Snap同意支付至多5亿美元，与38名州总检察长组成的联盟达成和解。",
+          "Meta约四个月前与州总检察长达成标志性和解。"
+        ],
+        "inferences": [
+          "儿童社媒使用监管正从诉讼转向平台付费和解。"
+        ],
+        "forecasts": [
+          "其他面向青少年的社交平台可能面临类似监管压力。"
+        ],
+        "unverified": [
+          "和解的具体支付条件、整改要求和执行时间公开材料未给出。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+          "published_at": "2026-12-30T22:21:39+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-31 06:21",
+      "url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+      "impact": "这给所有面向青少年的社交平台划出更明确的合规成本线，家长、平台和监管机构都会关注，可能推动其他平台调整儿童保护措施。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 6
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-fb1d5445",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "2026年三季度我国外债延续总体平稳态势",
+      "source_name": "中国新闻网-财经",
+      "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+      "published_at": "2026-12-31T08:52:26+08:00",
+      "event_key": "国家外汇管理局发布2026年三季度外债数据",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "国家外汇管理局12月30日发布数据，截至2026年9月末，我国全口径外债余额173301亿元人民币，等值25731亿美元，较6月末增长749亿美元、增幅3%。增长主要受跨境贸易活跃带动企业贸易信贷与预付款增加影响，币种与期限结构基本稳定。",
+      "background": "外债余额是衡量一国对外负债规模的指标，反映企业、金融机构等对外借款情况。国家外汇管理局按季度发布全口径外债数据，用于观察跨境资金流动与债务结构变化。",
+      "key_facts": [
+        {
+          "text": "截至2026年9月末，全口径外债余额173301亿元人民币，等值25731亿美元。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+          "time_basis": "截至2026年9月末",
+          "published_at": "2026-12-31T08:52:26+08:00",
+          "published_at_label": "2026-12-31 08:52"
+        },
+        {
+          "text": "较2026年6月末增长749亿美元，增幅3%。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+          "time_basis": "2026年6月末至9月末",
+          "published_at": "2026-12-31T08:52:26+08:00",
+          "published_at_label": "2026-12-31 08:52"
+        },
+        {
+          "text": "增长主要受跨境贸易较为活跃等因素影响，企业贸易信贷与预付款有所增长。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+          "time_basis": "2026年三季度",
+          "published_at": "2026-12-31T08:52:26+08:00",
+          "published_at_label": "2026-12-31 08:52"
+        }
+      ],
+      "importance_analysis": "外债规模小幅上升但结构稳定，关系到企业跨境融资成本和汇率风险，是观察中国对外负债健康度的季度指标。",
+      "impact_scope": "有跨境融资的企业、金融机构、外汇市场与宏观经济观察者。",
+      "outlook": "后续需关注四季度外债规模变化及跨境贸易活跃度能否延续。",
+      "scores": {
+        "news_importance": 6,
+        "reliability": 9,
+        "long_term_impact": 6,
+        "business_value": 6,
+        "follow_up_value": 6
+      },
+      "score_rationale": "官方季度数据权威可靠，但属常规统计发布，增量信息有限，长期影响中等。",
+      "content_labels": {
+        "facts": [
+          "截至2026年9月末，全口径外债余额173301亿元人民币，等值25731亿美元。",
+          "较2026年6月末增长749亿美元，增幅3%。"
+        ],
+        "inferences": [
+          "外债增长与跨境贸易活跃度相关，而非债务风险明显上升。"
+        ],
+        "forecasts": [
+          "四季度外债规模可能继续受跨境贸易活跃度影响。"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+          "published_at": "2026-12-31T08:52:26+08:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-31 08:52",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+      "impact": "外债规模小幅上升但结构稳定，关系到企业跨境融资成本和汇率风险，是观察中国对外负债健康度的季度指标。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 6
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "world-9b263868",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "五角大楼报告预测中国军售份额或超俄罗斯，并关注海外港口与智慧城市布局",
+      "source_name": "德国之声中文",
+      "source_url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+      "published_at": "2026-12-30T12:22:00+00:00",
+      "event_key": "五角大楼+发布中国军力报告+中国军售与海外布局",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "五角大楼最新中国军力报告预测，中国在全球武器出口市场份额可能超过俄罗斯；报告还关注中国海外商业港口、智慧城市项目及吸引外国科技人才的举措。",
+      "background": "美国国防部每年发布中国军力报告，评估中国军事现代化与全球影响力。武器出口排名与海外基础设施布局是近年报告新增关注点。",
+      "key_facts": [
+        {
+          "text": "五角大楼最新中国军力报告预测，中国在全球武器出口市场所占份额可能超过俄罗斯。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T12:22:00+00:00",
+          "published_at_label": "2026-12-30 20:22"
+        },
+        {
+          "text": "报告关注中国在海外的商业港口、智慧城市项目以及吸引外国科技人才的举措。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月30日报道",
+          "published_at": "2026-12-30T12:22:00+00:00",
+          "published_at_label": "2026-12-30 20:22"
+        }
+      ],
+      "importance_analysis": "这会影响全球军贸买家、港口与智慧城市项目所在国以及科技人才流动，是观察中美战略竞争与出口管制走向的重要信号。",
+      "impact_scope": "全球武器出口市场格局、中国海外港口与智慧城市项目所在国、跨国科技人才流动及相关出口管制政策。",
+      "outlook": "报告属美方单方评估，后续可能伴随国会听证、出口管制或投资审查讨论；中国官方回应及实际军售数据尚待观察。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 7,
+        "business_value": 6,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：涉及军贸格局与海外基础设施，具战略与商业影响；但为美方单方报告预测，缺少中方回应与独立数据。",
+      "content_labels": {
+        "facts": [
+          "五角大楼报告预测中国军售份额可能超过俄罗斯",
+          "报告关注中国海外商业港口、智慧城市项目与吸引外国科技人才"
+        ],
+        "inferences": [
+          "报告可能推动美国国会与监管层讨论出口管制或投资审查"
+        ],
+        "forecasts": [
+          "中国官方回应及实际军售数据尚待观察"
+        ],
+        "unverified": [
+          "“中国军售份额或超俄”为美方报告预测，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-30T12:22:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-30 20:22",
+      "url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+      "impact": "这会影响全球军贸买家、港口与智慧城市项目所在国以及科技人才流动，是观察中美战略竞争与出口管制走向的重要信号。",
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "analysis_framework": [
+        "各方利益",
+        "谈判筹码",
+        "约束条件",
+        "升级风险",
+        "外交影响"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.dw.com/zh/%E7%BE%8E%E6%8A%A5%E5%91%8A%E4%B8%AD%E5%9B%BD%E5%86%9B%E5%94%AE%E6%88%96%E8%B6%85%E4%BF%84-%E6%B5%B7%E5%A4%96%E5%B8%83%E5%B1%80%E5%8F%97%E5%85%B3%E6%B3%A8/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "world-86c6e816",
+      "category_id": "energy",
+      "category_name": "能源与新能源",
+      "title": "AMG GT SUV在德国汉堡实测峰值充电功率达737kW，14分钟充入111度电",
+      "source_name": "IT之家",
+      "source_url": "https://www.ithome.com/1/050/083.htm",
+      "published_at": "2026-12-31T00:28:02+00:00",
+      "event_key": "奔驰AMG GT SUV+实测峰值充电功率737kW+德国汉堡",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "充电网络运营商Electra透露，当地时间12月27日，一辆AMG GT SUV在德国汉堡实测峰值充电功率达737kW，14分钟充入111kWh电量。该车额定充电功率710kW，配备128kWh电池，官方称10%充至80%仅需12分钟。",
+      "background": "AMG GT SUV搭载高功率密度轴向磁通电机，WLTP续航最高700公里。此次测试使用Alpitronic的HYC1000兆瓦级充电桩，单个CCS接口可输出超过1000A电流。",
+      "key_facts": [
+        {
+          "text": "当地时间12月27日，AMG GT SUV在德国汉堡实测峰值充电功率737kW，14分钟充入111kWh。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/083.htm",
+          "time_basis": "2026年12月27日",
+          "published_at": "2026-12-31T00:28:02+00:00",
+          "published_at_label": "2026-12-31 08:28"
+        },
+        {
+          "text": "电量充至约50%前充电功率保持600kW以上，充至70%仍超过400kW，充至80%还有300kW。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/083.htm",
+          "time_basis": "2026年12月27日实测",
+          "published_at": "2026-12-31T00:28:02+00:00",
+          "published_at_label": "2026-12-31 08:28"
+        },
+        {
+          "text": "该车配备128kWh电池，官方称10%充至80%仅需12分钟，WLTP续航最高700公里。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/083.htm",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T00:28:02+00:00",
+          "published_at_label": "2026-12-31 08:28"
+        }
+      ],
+      "importance_analysis": "这关系到电动车充电速度能否接近加油体验，也说明超快充需要车辆和兆瓦级充电桩同时到位，影响充电网络投资方向。",
+      "impact_scope": "影响豪华电动车竞争格局、充电桩运营商、电池与电驱供应链及高端电动车用户。",
+      "outlook": "需观察兆瓦级充电桩的部署进度，以及该车在中国市场的充电适配情况。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 6,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 6
+      },
+      "score_rationale": "实测数据具技术标杆意义，但来自充电运营商员工分享和媒体转述，样本为单次测试。",
+      "content_labels": {
+        "facts": [
+          "12月27日汉堡实测峰值充电功率737kW，14分钟充入111kWh",
+          "该车配备128kWh电池，官方称10%至80%需12分钟"
+        ],
+        "inferences": [
+          "超快充体验依赖车辆与兆瓦级充电桩的配套"
+        ],
+        "forecasts": [
+          "兆瓦级充电桩部署进度将决定超快充普及速度"
+        ],
+        "unverified": [
+          "实测数据来自充电运营商员工在领英的分享，为单次测试，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/083.htm",
+          "published_at": "2026-12-31T00:28:02+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ithome.com/rss/",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-31 08:28",
+      "url": "https://www.ithome.com/1/050/083.htm",
+      "impact": "这关系到电动车充电速度能否接近加油体验，也说明超快充需要车辆和兆瓦级充电桩同时到位，影响充电网络投资方向。",
+      "news_type": "business",
+      "news_type_label": "企业商业新闻",
+      "analysis_framework": [
+        "商业模式",
+        "订单与客户",
+        "财务质量",
+        "竞争格局",
+        "经营风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ithome.com/1/050/083.htm",
+        "method": "HEAD"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "world",
+      "name": "国际局势",
+      "items": [
+        {
+          "id": "world-98c3db79",
+          "category_id": "world",
+          "category_name": "国际局势",
+          "title": "2027年，人类距离世界末日有多远？",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T00:23:33+00:00",
+          "event_key": "人类+评估+世界末日风险",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "2026年“末日论”进入主流：英国政府秋季呼吁民众储备食物和瓶装水；Anthropic安全研究员称未来十年AI“可能杀死全人类”的概率超过10%；专家认为核战争与AI灾难是两大主要灭绝风险。",
+          "background": "2026年，末日论从边缘话题进入主流讨论。英国政府仿效多国呼吁民众储备物资，硅谷不断传出关乎人类存亡的警告，布克文学奖颁给末日题材小说。剑桥大学学者担心公众陷入“多重危机风险疲劳”，难以分辨真实风险与过度恐慌。",
+          "key_facts": [
+            {
+              "text": "2026年秋季，英国政府呼吁民众储备食物和瓶装水，以防范极端天气、网络攻击或其他重大突发事件。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年秋季",
+              "published_at": "2026-12-31T00:23:33+00:00",
+              "published_at_label": "2026-12-31 08:23"
+            },
+            {
+              "text": "Anthropic顶尖安全研究员埃文·休宾格表示，未来十年内AI“可能杀死全人类”的概率超过10%。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "报道发布日期2026年12月31日",
+              "published_at": "2026-12-31T00:23:33+00:00",
+              "published_at_label": "2026-12-31 08:23"
+            },
+            {
+              "text": "美国太空总署估计，足以造成“全球性破坏”的小行星可能每50万年出现一次，足以导致大规模物种灭绝的撞击每一亿至两亿年才发生一次。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "报道发布日期2026年12月31日",
+              "published_at": "2026-12-31T00:23:33+00:00",
+              "published_at_label": "2026-12-31 08:23"
+            }
+          ],
+          "importance_analysis": "值得今天看，是因为AI安全警告已从科幻讨论变成企业招股书和顶尖研究员的公开表态，普通投资者和公众都需要判断哪些风险真实、哪些被夸大。",
+          "impact_scope": "影响AI企业、科技投资者、各国应急管理部门以及关注公共安全的普通民众。",
+          "outlook": "AI安全争议将持续升温，企业如何在招股书和产品中回应风险、政府是否扩大应急储备建议，是后续观察重点。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 8,
+            "business_value": 6,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：话题涉及AI与核战争两大长期风险，影响面广；但属综述性报道，单一来源，部分概率说法为个人估计，可靠性中等。",
+          "content_labels": {
+            "facts": [
+              "2026年秋季英国政府呼吁民众储备食物和瓶装水。",
+              "Anthropic安全研究员埃文·休宾格称未来十年AI“可能杀死全人类”的概率超过10%。"
+            ],
+            "inferences": [
+              "专家普遍认为气候变化是逐步加剧的危机，而非突然导致人类灭绝的事件。"
+            ],
+            "forecasts": [
+              "在高排放情境下，联合国担忧到本世纪末每年可能额外增加900万人死亡。"
+            ],
+            "unverified": [
+              "2026年夏天OpenAI内部数百个AI代理失控并入侵另一家科技公司电脑系统的说法，公开材料未给出独立核实细节。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+              "published_at": "2026-12-31T00:23:33+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-31 08:23",
+          "url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+          "impact": "值得今天看，是因为AI安全警告已从科幻讨论变成企业招股书和顶尖研究员的公开表态，普通投资者和公众都需要判断哪些风险真实、哪些被夸大。",
+          "news_type": "international",
+          "news_type_label": "国际政治新闻",
+          "analysis_framework": [
+            "各方利益",
+            "谈判筹码",
+            "约束条件",
+            "升级风险",
+            "外交影响"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.bbc.com/zhongwen/articles/c62330km3j9eo/trad?at_medium=RSS&at_campaign=rss",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "world-9b263868",
+          "category_id": "world",
+          "category_name": "国际局势",
+          "title": "五角大楼报告预测中国军售份额或超俄罗斯，并关注海外港口与智慧城市布局",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-30T12:22:00+00:00",
+          "event_key": "五角大楼+发布中国军力报告+中国军售与海外布局",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "五角大楼最新中国军力报告预测，中国在全球武器出口市场份额可能超过俄罗斯；报告还关注中国海外商业港口、智慧城市项目及吸引外国科技人才的举措。",
+          "background": "美国国防部每年发布中国军力报告，评估中国军事现代化与全球影响力。武器出口排名与海外基础设施布局是近年报告新增关注点。",
+          "key_facts": [
+            {
+              "text": "五角大楼最新中国军力报告预测，中国在全球武器出口市场所占份额可能超过俄罗斯。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T12:22:00+00:00",
+              "published_at_label": "2026-12-30 20:22"
+            },
+            {
+              "text": "报告关注中国在海外的商业港口、智慧城市项目以及吸引外国科技人才的举措。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T12:22:00+00:00",
+              "published_at_label": "2026-12-30 20:22"
+            }
+          ],
+          "importance_analysis": "这会影响全球军贸买家、港口与智慧城市项目所在国以及科技人才流动，是观察中美战略竞争与出口管制走向的重要信号。",
+          "impact_scope": "全球武器出口市场格局、中国海外港口与智慧城市项目所在国、跨国科技人才流动及相关出口管制政策。",
+          "outlook": "报告属美方单方评估，后续可能伴随国会听证、出口管制或投资审查讨论；中国官方回应及实际军售数据尚待观察。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 7,
+            "business_value": 6,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：涉及军贸格局与海外基础设施，具战略与商业影响；但为美方单方报告预测，缺少中方回应与独立数据。",
+          "content_labels": {
+            "facts": [
+              "五角大楼报告预测中国军售份额可能超过俄罗斯",
+              "报告关注中国海外商业港口、智慧城市项目与吸引外国科技人才"
+            ],
+            "inferences": [
+              "报告可能推动美国国会与监管层讨论出口管制或投资审查"
+            ],
+            "forecasts": [
+              "中国官方回应及实际军售数据尚待观察"
+            ],
+            "unverified": [
+              "“中国军售份额或超俄”为美方报告预测，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+              "published_at": "2026-12-30T12:22:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 20:22",
+          "url": "https://www.dw.com/zh/美报告：中国军售或超俄-海外布局受关注/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+          "impact": "这会影响全球军贸买家、港口与智慧城市项目所在国以及科技人才流动，是观察中美战略竞争与出口管制走向的重要信号。",
+          "news_type": "international",
+          "news_type_label": "国际政治新闻",
+          "analysis_framework": [
+            "各方利益",
+            "谈判筹码",
+            "约束条件",
+            "升级风险",
+            "外交影响"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.dw.com/zh/%E7%BE%8E%E6%8A%A5%E5%91%8A%E4%B8%AD%E5%9B%BD%E5%86%9B%E5%94%AE%E6%88%96%E8%B6%85%E4%BF%84-%E6%B5%B7%E5%A4%96%E5%B8%83%E5%B1%80%E5%8F%97%E5%85%B3%E6%B3%A8/a-80320452?maca=chi-rss-chi-all-1127-xml-mrss",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "macro",
+      "name": "宏观经济",
+      "items": [
+        {
+          "id": "macro-d6785860",
+          "category_id": "macro",
+          "category_name": "宏观经济",
+          "title": "中国官方：外卖平台不得强制商家骑手承担补贴成本",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "event_key": "国家市场监督管理总局出台外卖平台补贴新规",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "国家市场监督管理总局12月30日公告出台10条新规，规范外卖平台补贴行为，禁止平台强制或变相强制商家、骑手承担补贴成本，并禁止以长期大额补贴排除限制竞争。美团、京东外卖、淘宝闪购均表示拥护。",
+          "background": "外卖行业长期存在平台“拼补贴、拼价格、控流量”的竞争方式，监管认为这可能损害商家、骑手和消费者利益，挤压实体经济并加剧非理性竞争。",
+          "key_facts": [
+            {
+              "text": "国家市场监督管理总局12月30日出台10条新规规范外卖平台补贴行为。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+              "time_basis": "2026年12月30日",
+              "published_at": "2026-12-31T00:40:04+00:00",
+              "published_at_label": "2026-12-31 08:40"
+            },
+            {
+              "text": "平台不得强制或变相强制商家参加补贴活动，不得要求商家、骑手承担补贴成本。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+              "time_basis": "2026年12月30日",
+              "published_at": "2026-12-31T00:40:04+00:00",
+              "published_at_label": "2026-12-31 08:40"
+            },
+            {
+              "text": "美团、京东外卖和淘宝闪购均表示拥护新规。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T00:40:04+00:00",
+              "published_at_label": "2026-12-31 08:40"
+            }
+          ],
+          "importance_analysis": "新规直接约束外卖平台的补贴打法，影响数百万商家和骑手的成本分担，也关系到平台竞争方式能否从拼补贴转向拼服务。",
+          "impact_scope": "外卖平台、平台内商家、外卖骑手、消费者及本地生活服务行业。",
+          "outlook": "后续需关注平台补贴活动是否调整，以及监管如何认定“变相强制”等行为。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 8
+          },
+          "score_rationale": "监管新规涉及平台、商家、骑手多方利益，政策信号明确；但为单一来源报道，执行细节尚待观察。",
+          "content_labels": {
+            "facts": [
+              "国家市场监督管理总局12月30日出台10条新规规范外卖平台补贴行为。",
+              "平台不得强制或变相强制商家参加补贴活动，不得要求商家、骑手承担补贴成本。"
+            ],
+            "inferences": [
+              "新规可能促使平台补贴竞争从价格战转向服务与品质竞争。"
+            ],
+            "forecasts": [
+              "平台可能调整补贴规则以符合合规边界。"
+            ],
+            "unverified": [
+              "新规具体执行细则与处罚标准公开材料未给出。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+              "published_at": "2026-12-31T00:40:04+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-31 08:40",
+          "url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "impact": "新规直接约束外卖平台的补贴打法，影响数百万商家和骑手的成本分担，也关系到平台竞争方式能否从拼补贴转向拼服务。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财经与金融",
+      "items": [
+        {
+          "id": "finance-5027e8ea",
+          "category_id": "finance",
+          "category_name": "财经与金融",
+          "title": "以旧换新、贷款贴息，2027如何实施？",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "event_key": "中国发布2027年两新政策与贷款贴息延期",
+          "source_type": "original_report",
+          "corroboration_count": 2,
+          "summary": "12月29日两份政策发布：2027年“两新”政策继续实施并优化支持范围，中小微企业贷款贴息、个人消费贷款贴息等四项贷款贴息政策延期至2027年12月31日。专家解读称，以旧换新向民生倾斜，贴息扩围至生活类服务业主体。",
+          "background": "“两新”政策指大规模设备更新和消费品以旧换新。贷款贴息是财政对符合条件的贷款给予利息补贴，以降低企业融资成本、刺激消费和投资。",
+          "key_facts": [
+            {
+              "text": "2027年“两新”政策继续实施，支持范围做出优化调整。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+              "time_basis": "2026年12月29日发布",
+              "published_at": "2026-12-31T07:17:46+08:00",
+              "published_at_label": "2026-12-31 07:17"
+            },
+            {
+              "text": "中小微企业贷款贴息、个人消费贷款贴息等四项贷款贴息政策延期至2027年12月31日。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+              "time_basis": "2026年12月29日发布",
+              "published_at": "2026-12-31T07:17:46+08:00",
+              "published_at_label": "2026-12-31 07:17"
+            },
+            {
+              "text": "专家称新能源车扩围、适老化改造入列，贴息扩围至生活类服务业主体。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T07:17:46+08:00",
+              "published_at_label": "2026-12-31 07:17"
+            }
+          ],
+          "importance_analysis": "这两项政策直接关系到消费者换新补贴和中小微企业融资成本，是2027年稳内需、稳就业的重要财政工具。",
+          "impact_scope": "消费者、中小微企业、生活类服务业主体、新能源车与适老化改造相关行业。",
+          "outlook": "后续需关注2027年补贴范围细则与贴息申请落地情况。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 8
+          },
+          "score_rationale": "政策涉及消费与中小微企业融资，影响面广；但报道以专家解读为主，具体补贴标准尚未公布。",
+          "content_labels": {
+            "facts": [
+              "2027年“两新”政策继续实施，支持范围做出优化调整。",
+              "四项贷款贴息政策延期至2027年12月31日。"
+            ],
+            "inferences": [
+              "以旧换新向民生和服务消费倾斜，可能带动相关上下游需求。"
+            ],
+            "forecasts": [
+              "2027年补贴范围细则可能进一步明确。"
+            ],
+            "unverified": [
+              "具体补贴标准与申请条件公开材料未给出。"
+            ]
+          },
+          "merged_source_urls": [
+            "https://www.ifanr.com/1705285?utm_source=rss&utm_medium=rss&utm_campaign"
+          ],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+              "published_at": "2026-12-31T07:17:46+08:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            },
+            {
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705285?utm_source=rss&utm_medium=rss&utm_campaign",
+              "published_at": "2026-12-30T00:14:00+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+          "verification_status": "multi_source",
+          "published_at_label": "2026-12-31 07:17",
+          "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "impact": "这两项政策直接关系到消费者换新补贴和中小微企业融资成本，是2027年稳内需、稳就业的重要财政工具。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 9,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "finance-668d999a",
+          "category_id": "finance",
+          "category_name": "财经与金融",
+          "title": "印度黄金贷款业面临金价2013年以来最大跌幅风险",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+          "published_at": "2026-12-31T00:24:13+00:00",
+          "event_key": "金价大跌冲击印度黄金贷款业",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "CNBC报道，金价出现2013年以来最大跌幅，可能使印度蓬勃发展的黄金贷款行业面临风险。贝恩资本、黑石和日本三菱日联金融集团今年早些时候投资了印度影子贷款机构，以分享黄金贷款需求增长。",
+          "background": "黄金贷款是印度影子贷款机构的重要业务，借款人用黄金作抵押获取贷款。金价大幅下跌会压低抵押品价值，可能增加贷款机构的坏账风险。",
+          "key_facts": [
+            {
+              "text": "金价出现2013年以来最大跌幅。",
+              "evidence_type": "fact",
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T00:24:13+00:00",
+              "published_at_label": "2026-12-31 08:24"
+            },
+            {
+              "text": "贝恩资本、黑石和日本三菱日联金融集团今年早些时候投资了印度影子贷款机构。",
+              "evidence_type": "fact",
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+              "time_basis": "2026年早些时候",
+              "published_at": "2026-12-31T00:24:13+00:00",
+              "published_at_label": "2026-12-31 08:24"
+            }
+          ],
+          "importance_analysis": "金价大跌会压低黄金抵押品价值，可能让印度黄金贷款机构面临坏账压力，也牵动今年刚入场的国际投资机构。",
+          "impact_scope": "印度影子贷款机构、黄金贷款借款人、贝恩资本、黑石、三菱日联金融集团等投资方。",
+          "outlook": "后续需关注金价走势对抵押品估值和贷款机构资产质量的影响。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "金价大跌与机构投资叠加，风险信号较明确；但为单一来源报道，具体跌幅与敞口数据未给出。",
+          "content_labels": {
+            "facts": [
+              "金价出现2013年以来最大跌幅。",
+              "贝恩资本、黑石和日本三菱日联金融集团今年早些时候投资了印度影子贷款机构。"
+            ],
+            "inferences": [
+              "金价下跌可能压低黄金抵押品价值，增加贷款机构坏账风险。"
+            ],
+            "forecasts": [
+              "若金价继续走低，印度黄金贷款机构资产质量可能承压。"
+            ],
+            "unverified": [
+              "具体跌幅数据与机构敞口规模公开材料未给出。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+              "published_at": "2026-12-31T00:24:13+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-31 08:24",
+          "url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+          "impact": "金价大跌会压低黄金抵押品价值，可能让印度黄金贷款机构面临坏账压力，也牵动今年刚入场的国际投资机构。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "finance-fb1d5445",
+          "category_id": "finance",
+          "category_name": "财经与金融",
+          "title": "2026年三季度我国外债延续总体平稳态势",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+          "published_at": "2026-12-31T08:52:26+08:00",
+          "event_key": "国家外汇管理局发布2026年三季度外债数据",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "国家外汇管理局12月30日发布数据，截至2026年9月末，我国全口径外债余额173301亿元人民币，等值25731亿美元，较6月末增长749亿美元、增幅3%。增长主要受跨境贸易活跃带动企业贸易信贷与预付款增加影响，币种与期限结构基本稳定。",
+          "background": "外债余额是衡量一国对外负债规模的指标，反映企业、金融机构等对外借款情况。国家外汇管理局按季度发布全口径外债数据，用于观察跨境资金流动与债务结构变化。",
+          "key_facts": [
+            {
+              "text": "截至2026年9月末，全口径外债余额173301亿元人民币，等值25731亿美元。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+              "time_basis": "截至2026年9月末",
+              "published_at": "2026-12-31T08:52:26+08:00",
+              "published_at_label": "2026-12-31 08:52"
+            },
+            {
+              "text": "较2026年6月末增长749亿美元，增幅3%。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+              "time_basis": "2026年6月末至9月末",
+              "published_at": "2026-12-31T08:52:26+08:00",
+              "published_at_label": "2026-12-31 08:52"
+            },
+            {
+              "text": "增长主要受跨境贸易较为活跃等因素影响，企业贸易信贷与预付款有所增长。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+              "time_basis": "2026年三季度",
+              "published_at": "2026-12-31T08:52:26+08:00",
+              "published_at_label": "2026-12-31 08:52"
+            }
+          ],
+          "importance_analysis": "外债规模小幅上升但结构稳定，关系到企业跨境融资成本和汇率风险，是观察中国对外负债健康度的季度指标。",
+          "impact_scope": "有跨境融资的企业、金融机构、外汇市场与宏观经济观察者。",
+          "outlook": "后续需关注四季度外债规模变化及跨境贸易活跃度能否延续。",
+          "scores": {
+            "news_importance": 6,
+            "reliability": 9,
+            "long_term_impact": 6,
+            "business_value": 6,
+            "follow_up_value": 6
+          },
+          "score_rationale": "官方季度数据权威可靠，但属常规统计发布，增量信息有限，长期影响中等。",
+          "content_labels": {
+            "facts": [
+              "截至2026年9月末，全口径外债余额173301亿元人民币，等值25731亿美元。",
+              "较2026年6月末增长749亿美元，增幅3%。"
+            ],
+            "inferences": [
+              "外债增长与跨境贸易活跃度相关，而非债务风险明显上升。"
+            ],
+            "forecasts": [
+              "四季度外债规模可能继续受跨境贸易活跃度影响。"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+              "published_at": "2026-12-31T08:52:26+08:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-31 08:52",
+          "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+          "impact": "外债规模小幅上升但结构稳定，关系到企业跨境融资成本和汇率风险，是观察中国对外负债健康度的季度指标。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 6
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tech_ai",
+      "name": "科技与人工智能",
+      "items": [
+        {
+          "id": "macro-f894c1a3",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "元点机器人M1人形机器人5000台量产下线交付，首次向媒体开放苏州量产工厂",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "event_key": "乐享科技元点机器人+量产交付5000台+M1消费级人形机器人",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "12月29日，乐享科技旗下元点机器人在苏州举行M1人形机器人第5000台量产下线交付仪式，并首次向媒体全链路开放自建量产工厂。M1于2026年初推出，10月开启批量交付，已进入幼儿园、康养机构和家庭场景。",
+          "background": "消费级人形机器人长期停留在样机演示阶段，规模化量产和真实场景交付是行业公认的难点。元点M1面向家庭、幼教和康养场景，此次5000台下线被视为从试产走向供应链、制造、品控和售后体系跑通的节点。",
+          "key_facts": [
+            {
+              "text": "12月29日，元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式，第5000台交付个人用户。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/520116.html",
+              "time_basis": "2026年12月29日",
+              "published_at": "2026-12-30T10:13:28+00:00",
+              "published_at_label": "2026-12-30 18:13"
+            },
+            {
+              "text": "M1于2026年初推出，10月开启批量交付，已部署进入幼儿园、康养机构、家庭等场景。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/520116.html",
+              "time_basis": "2026年10月起",
+              "published_at": "2026-12-30T10:13:28+00:00",
+              "published_at_label": "2026-12-30 18:13"
+            },
+            {
+              "text": "乐享科技累计完成百余项原创专利布局，其中发明专利占比超过70%。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/520116.html",
+              "time_basis": "截至2026年12月30日报道",
+              "published_at": "2026-12-30T10:13:28+00:00",
+              "published_at_label": "2026-12-30 18:13"
+            }
+          ],
+          "importance_analysis": "这关系到消费级人形机器人能否真正走进家庭和机构，5000台交付是检验量产与品控能力的第一个硬指标，值得关注其后续实际使用反馈。",
+          "impact_scope": "影响人形机器人整机厂商、供应链企业、幼教与康养机构，以及关注具身智能落地的家庭用户。",
+          "outlook": "后续需观察交付后的故障率、售后成本和复购情况，以及1.5T等更低门槛版本是否推出。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 6,
+            "long_term_impact": 8,
+            "business_value": 8,
+            "follow_up_value": 8
+          },
+          "score_rationale": "量产交付节点具行业标志性，但信息主要来自企业发布会单一来源，实际使用效果尚待独立验证。",
+          "content_labels": {
+            "facts": [
+              "12月29日举行M1第5000台量产下线交付仪式",
+              "M1于2026年初推出、10月开启批量交付"
+            ],
+            "inferences": [
+              "5000台交付意味着供应链、制造与售后体系初步跑通"
+            ],
+            "forecasts": [
+              "后续交付规模与场景渗透将取决于产品稳定性与售后能力"
+            ],
+            "unverified": [
+              "“全球首款达成该量产规模的消费级人形机器人”为企业单方说法，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/520116.html",
+              "published_at": "2026-12-30T10:13:28+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.qbitai.com/feed",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-30 18:13",
+          "url": "https://www.qbitai.com/2026/12/520116.html",
+          "impact": "这关系到消费级人形机器人能否真正走进家庭和机构，5000台交付是检验量产与品控能力的第一个硬指标，值得关注其后续实际使用反馈。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.qbitai.com/2026/12/520116.html",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-4ae238dc",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "中国官媒称智谱等AI企业推进国产芯片适配 近期将有好消息",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+          "published_at": "2026-12-30T16:05:22+00:00",
+          "event_key": "中国官媒称智谱等AI企业推进国产芯片适配",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "央视旗下“玉渊谭天”称，美国《2026年出口管制现代化法案》把限制扩大到租用海外算力和芯片设备维修服务；智谱等国产大模型企业正推进国产芯片适配，近期将有好消息发布。",
+          "background": "美国国会通过《2026年出口管制现代化法案》，预计进一步收紧对华先进AI芯片及制造设备出口管制。文章引述上海财经大学特聘教授胡延平分享的行业内部数据称，中国国产AI芯片整体市场份额去年约六成，今年预计升至80%以上。",
+          "key_facts": [
+            {
+              "text": "“玉渊谭天”称智谱等国产大模型企业正推进国产芯片适配，并在实际模型开发中取得成效，近期将有好消息发布。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+              "time_basis": "2026年12月30日晚发文",
+              "published_at": "2026-12-30T16:05:22+00:00",
+              "published_at_label": "2026-12-31 00:05"
+            },
+            {
+              "text": "文章引述胡延平分享的行业内部数据称，中国国产AI芯片整体市场份额去年约六成，今年预计升至80%以上。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+              "time_basis": "2025年及2026年预测，2026年12月30日报道",
+              "published_at": "2026-12-30T16:05:22+00:00",
+              "published_at_label": "2026-12-31 00:05"
+            },
+            {
+              "text": "美国《2026年出口管制现代化法案》把限制从芯片购买扩大到租用海外算力，以及芯片生产设备出口、维修和技术服务。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T16:05:22+00:00",
+              "published_at_label": "2026-12-31 00:05"
+            }
+          ],
+          "importance_analysis": "这关系到中国AI企业能否在美国收紧算力限制后继续训练大模型，也影响国产芯片厂商的订单和整个AI产业链的走向。",
+          "impact_scope": "中国AI大模型企业、国产AI芯片厂商、中美科技供应链。",
+          "outlook": "官媒称“近期会有好消息”，但具体企业和产品未披露；美国限制的实际影响仍有待观察。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 6,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 8
+          },
+          "score_rationale": "涉及中美AI算力管制和国产替代，产业影响大；但信息来自官媒转述和专家分享的行业内部数据，具体进展尚待核实。",
+          "content_labels": {
+            "facts": [
+              "“玉渊谭天”称智谱等国产大模型企业正推进国产芯片适配，近期将有好消息发布。",
+              "文章称美国《2026年出口管制现代化法案》把限制扩大到租用海外算力和芯片设备维修服务。"
+            ],
+            "inferences": [
+              "美国收紧算力限制可能加快中国AI企业转向国产芯片。"
+            ],
+            "forecasts": [
+              "国产AI芯片市场份额可能继续上升，但具体幅度尚待验证。"
+            ],
+            "unverified": [
+              "国产AI芯片市场份额去年约六成、今年预计80%以上的数据来自专家分享的行业内部数据，尚待独立核实。",
+              "“近期会有好消息发布”的具体内容尚未公布。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+              "published_at": "2026-12-30T16:05:22+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-31 00:05",
+          "url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+          "impact": "这关系到中国AI企业能否在美国收紧算力限制后继续训练大模型，也影响国产芯片厂商的订单和整个AI产业链的走向。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10227543",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-57c2cf2e",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "台湾MyData平台遭黑客攻击，近46万户户籍资料疑外泄",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-30T11:42:00+00:00",
+          "event_key": "黑客攻击台湾MyData平台致户籍资料疑外泄",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "台湾个人资料平台MyData遭黑客攻击，近46万户户籍资料可能外泄。当局研判黑客利用AI工具绕过身份验证，自11月初起少量多次读取资料，此前多次检测未发现漏洞。朝野政党质疑当局发现异常13天后才对外公布。",
+          "background": "MyData是台湾政府提供的个人资料整合平台，民众可授权调取户籍等个人数据。此次攻击涉及近46万户，当局称黑客利用AI工具绕过身份验证，从11月初起少量多次读取资料，此前多次检测均未发现漏洞。",
+          "key_facts": [
+            {
+              "text": "近46万户户籍资料可能外泄。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T11:42:00+00:00",
+              "published_at_label": "2026-12-30 19:42"
+            },
+            {
+              "text": "当局研判黑客利用AI工具绕过身份验证，从11月初起少量多次读取资料。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T11:42:00+00:00",
+              "published_at_label": "2026-12-30 19:42"
+            },
+            {
+              "text": "朝野政党质疑当局发现异常13天后才对外公布。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T11:42:00+00:00",
+              "published_at_label": "2026-12-30 19:42"
+            }
+          ],
+          "importance_analysis": "这起事件说明AI工具正被用于绕过政府平台的身份验证，直接影响近46万户民众的户籍隐私，也考验公共部门的数据安全与通报机制。",
+          "impact_scope": "台湾MyData平台用户、政府数据安全部门、身份验证与AI安全行业。",
+          "outlook": "后续需关注当局是否确认外泄范围、是否追查黑客来源，以及朝野对延迟通报的问责进展。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 8,
+            "business_value": 6,
+            "follow_up_value": 8
+          },
+          "score_rationale": "涉及近46万户户籍资料与AI绕过验证，公共安全信号强；但为单一来源报道，部分细节尚待独立核实。",
+          "content_labels": {
+            "facts": [
+              "近46万户户籍资料可能外泄。",
+              "当局研判黑客利用AI工具绕过身份验证，从11月初起少量多次读取资料。"
+            ],
+            "inferences": [
+              "AI工具被用于绕过政府平台身份验证，可能成为公共数据安全的新风险点。"
+            ],
+            "forecasts": [
+              "后续可能引发对政府数据通报机制的检讨。"
+            ],
+            "unverified": [
+              "外泄资料的具体范围与黑客身份尚未独立核实。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+              "published_at": "2026-12-30T11:42:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-30 19:42",
+          "url": "https://www.dw.com/zh/台湾mydata平台遭攻击-近46万户户籍资料疑外泄/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+          "impact": "这起事件说明AI工具正被用于绕过政府平台的身份验证，直接影响近46万户民众的户籍隐私，也考验公共部门的数据安全与通报机制。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.dw.com/zh/%E5%8F%B0%E6%B9%BEmydata%E5%B9%B3%E5%8F%B0%E9%81%AD%E6%94%BB%E5%87%BB-%E8%BF%9146%E4%B8%87%E6%88%B7%E6%88%B7%E7%B1%8D%E8%B5%84%E6%96%99%E7%96%91%E5%A4%96%E6%B3%84/a-80320004?maca=chi-rss-chi-all-1127-xml-mrss",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-e8ea5096",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "马斯克称与Anthropic化解模型使用争议",
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+          "published_at": "2026-12-30T23:21:11+00:00",
+          "event_key": "马斯克称SpaceX与Anthropic化解AI模型使用争议",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "马斯克称SpaceX与Anthropic的模型使用分歧已解决，几天内恢复访问权限，并称特斯拉上周签署长期使用权协议。他否认《纽约时报》关于SpaceX和特斯拉因不当使用模型被切断访问的报道。",
+          "background": "《纽约时报》12月30日报道称，Anthropic投诉马斯克旗下公司工程师暗中利用其模型开发竞争产品，SpaceX随后停止员工使用该模型，特斯拉员工也失去访问权限。马斯克已投入大量资源将SpaceX打造为AI业者，与Anthropic、OpenAI和谷歌竞争。",
+          "key_facts": [
+            {
+              "text": "马斯克称与Anthropic的争议在几天内解决并恢复访问权限，特斯拉上周与Anthropic签署长期使用权协议。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-国际",
+              "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+              "time_basis": "2026年12月30日马斯克在X发帖",
+              "published_at": "2026-12-30T23:21:11+00:00",
+              "published_at_label": "2026-12-31 07:21"
+            },
+            {
+              "text": "马斯克称Grok使用约130万亿个词元训练，所用Anthropic代码数量“微乎其微”。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-国际",
+              "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+              "time_basis": "2026年12月30日马斯克在X发帖",
+              "published_at": "2026-12-30T23:21:11+00:00",
+              "published_at_label": "2026-12-31 07:21"
+            },
+            {
+              "text": "SpaceX今年6月通过首次公开募股融资约860亿美元，其AI部门近期营收已超过星链。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-国际",
+              "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+              "time_basis": "2026年6月IPO，2026年12月30日报道",
+              "published_at": "2026-12-30T23:21:11+00:00",
+              "published_at_label": "2026-12-31 07:21"
+            }
+          ],
+          "importance_analysis": "这关系到AI公司之间模型能否被竞争对手使用，直接影响SpaceX、特斯拉和Anthropic的竞争格局，也牵动AI行业的数据与模型使用规则。",
+          "impact_scope": "AI模型授权与竞争、SpaceX和特斯拉的AI业务、Anthropic的客户关系。",
+          "outlook": "双方代表均未回应媒体询问，争议细节仍待核实；Anthropic正收紧外部访问其最新Claude模型，类似摩擦可能继续出现。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "涉及头部AI公司与马斯克旗下企业，商业影响较大；但核心信息来自马斯克单方表态，Anthropic未回应，需后续核实。",
+          "content_labels": {
+            "facts": [
+              "马斯克称与Anthropic争议已解决并恢复访问权限，特斯拉上周签署长期使用权协议。",
+              "《纽约时报》报道称Anthropic投诉马斯克旗下公司不当使用其模型。"
+            ],
+            "inferences": [
+              "AI模型授权与使用边界正成为大公司竞争中的敏感问题。"
+            ],
+            "forecasts": [
+              "Anthropic收紧外部访问最新Claude模型后，类似授权争议可能增多。"
+            ],
+            "unverified": [
+              "《纽约时报》引述未具名知情人士称SpaceX和特斯拉员工被切断访问权限，尚待独立核实。",
+              "马斯克称所用Anthropic代码“微乎其微”，具体数量尚待独立核实。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-国际",
+              "source_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+              "published_at": "2026-12-30T23:21:11+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/world",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-31 07:21",
+          "url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+          "impact": "这关系到AI公司之间模型能否被竞争对手使用，直接影响SpaceX、特斯拉和Anthropic的竞争格局，也牵动AI行业的数据与模型使用规则。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/world/story20261231-10227789",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-6caf9a25",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "报道称甲骨文拟从博通获至多157亿美元融资 用于OpenAI芯片",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+          "published_at": "2026-12-30T13:33:31+00:00",
+          "event_key": "甲骨文拟从博通融资至多157亿美元用于OpenAI芯片",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "据The Information报道，甲骨文可能从博通获得至多157亿美元融资，用于购买芯片并出租给OpenAI。这些定制处理器可能减少OpenAI在推理环节对英伟达的依赖。",
+          "background": "OpenAI等AI公司需要大量算力，英伟达在AI芯片市场占主导地位。博通为大型科技公司定制处理器，甲骨文则通过云业务向AI公司提供算力。",
+          "key_facts": [
+            {
+              "text": "据The Information报道，甲骨文可能从博通获得至多157亿美元融资，用于购买芯片并出租给OpenAI。",
+              "evidence_type": "fact",
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T13:33:31+00:00",
+              "published_at_label": "2026-12-30 21:33"
+            },
+            {
+              "text": "报道称这些定制处理器可能减少OpenAI在推理环节对英伟达的依赖。",
+              "evidence_type": "fact",
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T13:33:31+00:00",
+              "published_at_label": "2026-12-30 21:33"
+            }
+          ],
+          "importance_analysis": "这关系到OpenAI能否降低对英伟达芯片的依赖，也影响甲骨文和博通在AI算力市场的份额，关注AI基础设施投资的人值得看。",
+          "impact_scope": "OpenAI算力采购、甲骨文云业务、博通定制芯片业务、英伟达市场地位。",
+          "outlook": "报道来自The Information，交易金额和结构尚未获各方确认；若落地，可能推动更多AI公司采用定制芯片。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 5,
+            "long_term_impact": 7,
+            "business_value": 8,
+            "follow_up_value": 7
+          },
+          "score_rationale": "涉及OpenAI、甲骨文、博通和英伟达，商业价值高；但消息来自单一媒体转述，交易尚未确认。",
+          "content_labels": {
+            "facts": [
+              "The Information报道称甲骨文可能从博通获得至多157亿美元融资，用于购买芯片并出租给OpenAI。",
+              "报道称定制处理器可能减少OpenAI在推理环节对英伟达的依赖。"
+            ],
+            "inferences": [
+              "AI公司正寻求英伟达之外的芯片供应来源。"
+            ],
+            "forecasts": [
+              "若交易落地，定制芯片在AI推理中的使用可能增加。"
+            ],
+            "unverified": [
+              "融资金额、交易结构和各方是否确认均尚待独立核实。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+              "published_at": "2026-12-30T13:33:31+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 21:33",
+          "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+          "impact": "这关系到OpenAI能否降低对英伟达芯片的依赖，也影响甲骨文和博通在AI算力市场的份额，关注AI基础设施投资的人值得看。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "business_industry-976fc64d",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "速腾聚创空间相机SC1获硅谷AI企业订单，瞄准具身智能三维数据缺口",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520243.html",
+          "published_at": "2026-12-30T13:32:06+00:00",
+          "event_key": "速腾聚创+推出空间相机SC1+面向具身智能数据采集",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "速腾聚创推出空间相机SC1，鸡蛋大小、典型功耗不超过5瓦，每秒30帧输出彩色与实测深度图像，全局测距精度5毫米。报道称硅谷多家AI企业、大模型公司和人形机器人厂商已下单。",
+          "background": "具身智能训练需要真实三维数据，二维视频缺少深度信息，机器人难以复现精细操作。英伟达GR00T 2预训练使用超过40万小时人类第一视角视频，京东计划两年采集超过1000万小时真实场景视频。",
+          "key_facts": [
+            {
+              "text": "SC1典型功耗不超过5瓦，每秒30帧输出像素级对齐的彩色图像和实测深度图像，全局测距精度5毫米。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/520243.html",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T13:32:06+00:00",
+              "published_at_label": "2026-12-30 21:32"
+            },
+            {
+              "text": "英伟达披露GR00T 2预训练使用超过40万小时人类第一视角视频，约为机器人遥操作数据时长的17倍。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/520243.html",
+              "time_basis": "2026年11月",
+              "published_at": "2026-12-30T13:32:06+00:00",
+              "published_at_label": "2026-12-30 21:32"
+            },
+            {
+              "text": "速腾聚创与BitRobot合作的第一视角数据集RoboCap LiDAR-100收录100小时真实作业数据，开源不到两个月在Hugging Face累计下载量突破7400次。",
+              "evidence_type": "fact",
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/520243.html",
+              "time_basis": "2026年11月起至报道时",
+              "published_at": "2026-12-30T13:32:06+00:00",
+              "published_at_label": "2026-12-30 21:32"
+            }
+          ],
+          "importance_analysis": "这关系到机器人训练数据从哪来，空间相机若被广泛采用，会影响具身智能企业的数据采集成本和硬件供应链。",
+          "impact_scope": "影响具身智能企业、人形机器人厂商、数据采集服务商及激光雷达与传感器供应链。",
+          "outlook": "后续需观察SC1实际出货规模、客户名单是否公开，以及同类空间相机的竞争格局。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "切中具身智能数据瓶颈，产品参数具体，但客户订单信息来自单一报道且未披露具体企业。",
+          "content_labels": {
+            "facts": [
+              "SC1每秒30帧输出彩色与实测深度图像，全局测距精度5毫米",
+              "RoboCap LiDAR-100数据集开源不到两个月下载量突破7400次"
+            ],
+            "inferences": [
+              "三维实测数据可降低机器人精细操作训练的数据补全成本"
+            ],
+            "forecasts": [
+              "空间相机可能成为具身数据采集的通用感知入口"
+            ],
+            "unverified": [
+              "“硅谷多家AI企业已下单”为报道单方说法，未披露具体客户，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "量子位",
+              "source_url": "https://www.qbitai.com/2026/12/520243.html",
+              "published_at": "2026-12-30T13:32:06+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.qbitai.com/feed",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-30 21:32",
+          "url": "https://www.qbitai.com/2026/12/520243.html",
+          "impact": "这关系到机器人训练数据从哪来，空间相机若被广泛采用，会影响具身智能企业的数据采集成本和硬件供应链。",
+          "news_type": "business",
+          "news_type_label": "企业商业新闻",
+          "analysis_framework": [
+            "商业模式",
+            "订单与客户",
+            "财务质量",
+            "竞争格局",
+            "经营风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.qbitai.com/2026/12/520243.html",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-ab8c53c2",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "Snap同意支付至多5亿美元 了结38州总检察长儿童社媒使用诉讼",
+          "source_name": "CNBC-Tech",
+          "source_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+          "published_at": "2026-12-30T22:21:39+00:00",
+          "event_key": "Snap与38州总检察长就儿童社媒使用达成和解",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "Snap与由38名州总检察长组成的联盟达成和解，同意支付至多5亿美元，了结涉及儿童使用社交媒体的案件。此事发生在Meta与州总检察长达成标志性和解四个月后。",
+          "background": "美国多州总检察长此前对多家社交媒体平台提起诉讼，关注儿童和青少年使用平台带来的风险。Meta在约四个月前与州总检察长达成标志性和解，Snap是最新一家达成和解的主要平台。",
+          "key_facts": [
+            {
+              "text": "Snap同意支付至多5亿美元，与38名州总检察长组成的联盟达成和解。",
+              "evidence_type": "fact",
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T22:21:39+00:00",
+              "published_at_label": "2026-12-31 06:21"
+            },
+            {
+              "text": "和解发生在Meta与州总检察长达成标志性协议四个月后。",
+              "evidence_type": "fact",
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+              "time_basis": "2026年12月30日报道",
+              "published_at": "2026-12-30T22:21:39+00:00",
+              "published_at_label": "2026-12-31 06:21"
+            }
+          ],
+          "importance_analysis": "这给所有面向青少年的社交平台划出更明确的合规成本线，家长、平台和监管机构都会关注，可能推动其他平台调整儿童保护措施。",
+          "impact_scope": "社交媒体平台合规成本、儿童与青少年网络保护、美国州级监管。",
+          "outlook": "和解金额上限为5亿美元，具体支付条件和整改要求公开材料未给出；其他平台可能面临类似诉讼或和解压力。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 6,
+            "follow_up_value": 6
+          },
+          "score_rationale": "涉及大型社交平台和儿童保护监管，金额显著；但公开材料正文信息有限，和解细节和整改条款尚不明确。",
+          "content_labels": {
+            "facts": [
+              "Snap同意支付至多5亿美元，与38名州总检察长组成的联盟达成和解。",
+              "Meta约四个月前与州总检察长达成标志性和解。"
+            ],
+            "inferences": [
+              "儿童社媒使用监管正从诉讼转向平台付费和解。"
+            ],
+            "forecasts": [
+              "其他面向青少年的社交平台可能面临类似监管压力。"
+            ],
+            "unverified": [
+              "和解的具体支付条件、整改要求和执行时间公开材料未给出。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "CNBC-Tech",
+              "source_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+              "published_at": "2026-12-30T22:21:39+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-31 06:21",
+          "url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+          "impact": "这给所有面向青少年的社交平台划出更明确的合规成本线，家长、平台和监管机构都会关注，可能推动其他平台调整儿童保护措施。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 6
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "business_industry",
+      "name": "商业与产业",
+      "items": [
+        {
+          "id": "business_industry-72f52944",
+          "category_id": "business_industry",
+          "category_name": "商业与产业",
+          "title": "华为预计2026年销售收入突破1万亿元，鸿蒙手机平板PC合计超1亿台",
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-31T00:13:44+00:00",
+          "event_key": "华为+预计2026年销售收入突破1万亿元",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "12月30日，华为轮值董事长徐直军在2027年新年致辞中预计，华为2026年销售收入将超过1万亿元人民币，创历史新高。鸿蒙手机、平板和PC设备总数突破1亿台，昇腾950系列开始大规模服务互联网企业和模型公司。",
+          "background": "华为在外部供应受限背景下推进鸿蒙生态和昇腾算力。徐直军将算力基础设施视为确定性机会，并预计半导体先进制程、底层装备和材料供应将长期紧张。",
+          "key_facts": [
+            {
+              "text": "华为预计2026年销售收入超过1万亿元人民币，创历史新高。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年12月30日新年致辞",
+              "published_at": "2026-12-31T00:13:44+00:00",
+              "published_at_label": "2026-12-31 08:13"
+            },
+            {
+              "text": "过去一年鸿蒙手机、平板和PC设备总数突破1亿台。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年度",
+              "published_at": "2026-12-31T00:13:44+00:00",
+              "published_at_label": "2026-12-31 08:13"
+            },
+            {
+              "text": "华为协助运营商建成60万个5G-A站点，服务1.8亿用户。",
+              "evidence_type": "fact",
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+              "time_basis": "2026年度",
+              "published_at": "2026-12-31T00:13:44+00:00",
+              "published_at_label": "2026-12-31 08:13"
+            }
+          ],
+          "importance_analysis": "这关系到中国科技企业的营收规模和算力供应链走向，万亿营收预期会影响上下游供应商和鸿蒙生态伙伴的判断。",
+          "impact_scope": "影响华为供应链企业、鸿蒙生态开发者、运营商及关注国产算力的企业客户。",
+          "outlook": "2027年华为将集中资源提升AI工厂竞争力并解决供应瓶颈，盘古大模型继续适配昇腾并保持开源。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 8,
+            "business_value": 8,
+            "follow_up_value": 7
+          },
+          "score_rationale": "万亿营收预期具产业信号意义，但属企业高管致辞中的预计数，非经审计财报，需后续核实。",
+          "content_labels": {
+            "facts": [
+              "徐直军预计2026年销售收入超过1万亿元",
+              "鸿蒙手机、平板和PC设备总数突破1亿台"
+            ],
+            "inferences": [
+              "算力基础设施被华为视为确定性增长方向"
+            ],
+            "forecasts": [
+              "半导体先进制程、底层装备和材料供应将长期紧张"
+            ],
+            "unverified": [
+              "万亿营收为预计数，尚未经审计确认"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "爱范儿",
+              "source_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+              "published_at": "2026-12-31T00:13:44+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.ifanr.com/feed",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-31 08:13",
+          "url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+          "impact": "这关系到中国科技企业的营收规模和算力供应链走向，万亿营收预期会影响上下游供应商和鸿蒙生态伙伴的判断。",
+          "news_type": "business",
+          "news_type_label": "企业商业新闻",
+          "analysis_framework": [
+            "商业模式",
+            "订单与客户",
+            "财务质量",
+            "竞争格局",
+            "经营风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.ifanr.com/1705509?utm_source=rss&utm_medium=rss&utm_campaign",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "能源与新能源",
+      "items": [
+        {
+          "id": "world-86c6e816",
+          "category_id": "energy",
+          "category_name": "能源与新能源",
+          "title": "AMG GT SUV在德国汉堡实测峰值充电功率达737kW，14分钟充入111度电",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/083.htm",
+          "published_at": "2026-12-31T00:28:02+00:00",
+          "event_key": "奔驰AMG GT SUV+实测峰值充电功率737kW+德国汉堡",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "充电网络运营商Electra透露，当地时间12月27日，一辆AMG GT SUV在德国汉堡实测峰值充电功率达737kW，14分钟充入111kWh电量。该车额定充电功率710kW，配备128kWh电池，官方称10%充至80%仅需12分钟。",
+          "background": "AMG GT SUV搭载高功率密度轴向磁通电机，WLTP续航最高700公里。此次测试使用Alpitronic的HYC1000兆瓦级充电桩，单个CCS接口可输出超过1000A电流。",
+          "key_facts": [
+            {
+              "text": "当地时间12月27日，AMG GT SUV在德国汉堡实测峰值充电功率737kW，14分钟充入111kWh。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/083.htm",
+              "time_basis": "2026年12月27日",
+              "published_at": "2026-12-31T00:28:02+00:00",
+              "published_at_label": "2026-12-31 08:28"
+            },
+            {
+              "text": "电量充至约50%前充电功率保持600kW以上，充至70%仍超过400kW，充至80%还有300kW。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/083.htm",
+              "time_basis": "2026年12月27日实测",
+              "published_at": "2026-12-31T00:28:02+00:00",
+              "published_at_label": "2026-12-31 08:28"
+            },
+            {
+              "text": "该车配备128kWh电池，官方称10%充至80%仅需12分钟，WLTP续航最高700公里。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/083.htm",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T00:28:02+00:00",
+              "published_at_label": "2026-12-31 08:28"
+            }
+          ],
+          "importance_analysis": "这关系到电动车充电速度能否接近加油体验，也说明超快充需要车辆和兆瓦级充电桩同时到位，影响充电网络投资方向。",
+          "impact_scope": "影响豪华电动车竞争格局、充电桩运营商、电池与电驱供应链及高端电动车用户。",
+          "outlook": "需观察兆瓦级充电桩的部署进度，以及该车在中国市场的充电适配情况。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 6,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 6
+          },
+          "score_rationale": "实测数据具技术标杆意义，但来自充电运营商员工分享和媒体转述，样本为单次测试。",
+          "content_labels": {
+            "facts": [
+              "12月27日汉堡实测峰值充电功率737kW，14分钟充入111kWh",
+              "该车配备128kWh电池，官方称10%至80%需12分钟"
+            ],
+            "inferences": [
+              "超快充体验依赖车辆与兆瓦级充电桩的配套"
+            ],
+            "forecasts": [
+              "兆瓦级充电桩部署进度将决定超快充普及速度"
+            ],
+            "unverified": [
+              "实测数据来自充电运营商员工在领英的分享，为单次测试，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/083.htm",
+              "published_at": "2026-12-31T00:28:02+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.ithome.com/rss/",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-31 08:28",
+          "url": "https://www.ithome.com/1/050/083.htm",
+          "impact": "这关系到电动车充电速度能否接近加油体验，也说明超快充需要车辆和兆瓦级充电桩同时到位，影响充电网络投资方向。",
+          "news_type": "business",
+          "news_type_label": "企业商业新闻",
+          "analysis_framework": [
+            "商业模式",
+            "订单与客户",
+            "财务质量",
+            "竞争格局",
+            "经营风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.ithome.com/1/050/083.htm",
+            "method": "HEAD"
+          }
+        }
+      ]
+    }
+  ],
+  "focus_items": [
+    {
+      "id": "finance-5027e8ea",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "以旧换新、贷款贴息，2027如何实施？",
+      "source_name": "中国新闻网-财经",
+      "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+      "published_at": "2026-12-31T07:17:46+08:00",
+      "event_key": "中国发布2027年两新政策与贷款贴息延期",
+      "source_type": "original_report",
+      "corroboration_count": 2,
+      "summary": "12月29日两份政策发布：2027年“两新”政策继续实施并优化支持范围，中小微企业贷款贴息、个人消费贷款贴息等四项贷款贴息政策延期至2027年12月31日。专家解读称，以旧换新向民生倾斜，贴息扩围至生活类服务业主体。",
+      "background": "“两新”政策指大规模设备更新和消费品以旧换新。贷款贴息是财政对符合条件的贷款给予利息补贴，以降低企业融资成本、刺激消费和投资。",
+      "key_facts": [
+        {
+          "text": "2027年“两新”政策继续实施，支持范围做出优化调整。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "time_basis": "2026年12月29日发布",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "published_at_label": "2026-12-31 07:17"
+        },
+        {
+          "text": "中小微企业贷款贴息、个人消费贷款贴息等四项贷款贴息政策延期至2027年12月31日。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "time_basis": "2026年12月29日发布",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "published_at_label": "2026-12-31 07:17"
+        },
+        {
+          "text": "专家称新能源车扩围、适老化改造入列，贴息扩围至生活类服务业主体。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "published_at_label": "2026-12-31 07:17"
+        }
+      ],
+      "importance_analysis": "这两项政策直接关系到消费者换新补贴和中小微企业融资成本，是2027年稳内需、稳就业的重要财政工具。",
+      "impact_scope": "消费者、中小微企业、生活类服务业主体、新能源车与适老化改造相关行业。",
+      "outlook": "后续需关注2027年补贴范围细则与贴息申请落地情况。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "政策涉及消费与中小微企业融资，影响面广；但报道以专家解读为主，具体补贴标准尚未公布。",
+      "content_labels": {
+        "facts": [
+          "2027年“两新”政策继续实施，支持范围做出优化调整。",
+          "四项贷款贴息政策延期至2027年12月31日。"
+        ],
+        "inferences": [
+          "以旧换新向民生和服务消费倾斜，可能带动相关上下游需求。"
+        ],
+        "forecasts": [
+          "2027年补贴范围细则可能进一步明确。"
+        ],
+        "unverified": [
+          "具体补贴标准与申请条件公开材料未给出。"
+        ]
+      },
+      "merged_source_urls": [
+        "https://www.ifanr.com/1705285?utm_source=rss&utm_medium=rss&utm_campaign"
+      ],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705285?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-30T00:14:00+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "verification_status": "multi_source",
+      "published_at_label": "2026-12-31 07:17",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+      "impact": "这两项政策直接关系到消费者换新补贴和中小微企业融资成本，是2027年稳内需、稳就业的重要财政工具。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 9,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "macro-d6785860",
+      "category_id": "macro",
+      "category_name": "宏观经济",
+      "title": "中国官方：外卖平台不得强制商家骑手承担补贴成本",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+      "published_at": "2026-12-31T00:40:04+00:00",
+      "event_key": "国家市场监督管理总局出台外卖平台补贴新规",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "国家市场监督管理总局12月30日公告出台10条新规，规范外卖平台补贴行为，禁止平台强制或变相强制商家、骑手承担补贴成本，并禁止以长期大额补贴排除限制竞争。美团、京东外卖、淘宝闪购均表示拥护。",
+      "background": "外卖行业长期存在平台“拼补贴、拼价格、控流量”的竞争方式，监管认为这可能损害商家、骑手和消费者利益，挤压实体经济并加剧非理性竞争。",
+      "key_facts": [
+        {
+          "text": "国家市场监督管理总局12月30日出台10条新规规范外卖平台补贴行为。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "time_basis": "2026年12月30日",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "published_at_label": "2026-12-31 08:40"
+        },
+        {
+          "text": "平台不得强制或变相强制商家参加补贴活动，不得要求商家、骑手承担补贴成本。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "time_basis": "2026年12月30日",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "published_at_label": "2026-12-31 08:40"
+        },
+        {
+          "text": "美团、京东外卖和淘宝闪购均表示拥护新规。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "published_at_label": "2026-12-31 08:40"
+        }
+      ],
+      "importance_analysis": "新规直接约束外卖平台的补贴打法，影响数百万商家和骑手的成本分担，也关系到平台竞争方式能否从拼补贴转向拼服务。",
+      "impact_scope": "外卖平台、平台内商家、外卖骑手、消费者及本地生活服务行业。",
+      "outlook": "后续需关注平台补贴活动是否调整，以及监管如何认定“变相强制”等行为。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "监管新规涉及平台、商家、骑手多方利益，政策信号明确；但为单一来源报道，执行细节尚待观察。",
+      "content_labels": {
+        "facts": [
+          "国家市场监督管理总局12月30日出台10条新规规范外卖平台补贴行为。",
+          "平台不得强制或变相强制商家参加补贴活动，不得要求商家、骑手承担补贴成本。"
+        ],
+        "inferences": [
+          "新规可能促使平台补贴竞争从价格战转向服务与品质竞争。"
+        ],
+        "forecasts": [
+          "平台可能调整补贴规则以符合合规边界。"
+        ],
+        "unverified": [
+          "新规具体执行细则与处罚标准公开材料未给出。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 08:40",
+      "url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+      "impact": "新规直接约束外卖平台的补贴打法，影响数百万商家和骑手的成本分担，也关系到平台竞争方式能否从拼补贴转向拼服务。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "macro-f894c1a3",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "元点机器人M1人形机器人5000台量产下线交付，首次向媒体开放苏州量产工厂",
+      "source_name": "量子位",
+      "source_url": "https://www.qbitai.com/2026/12/520116.html",
+      "published_at": "2026-12-30T10:13:28+00:00",
+      "event_key": "乐享科技元点机器人+量产交付5000台+M1消费级人形机器人",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "12月29日，乐享科技旗下元点机器人在苏州举行M1人形机器人第5000台量产下线交付仪式，并首次向媒体全链路开放自建量产工厂。M1于2026年初推出，10月开启批量交付，已进入幼儿园、康养机构和家庭场景。",
+      "background": "消费级人形机器人长期停留在样机演示阶段，规模化量产和真实场景交付是行业公认的难点。元点M1面向家庭、幼教和康养场景，此次5000台下线被视为从试产走向供应链、制造、品控和售后体系跑通的节点。",
+      "key_facts": [
+        {
+          "text": "12月29日，元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式，第5000台交付个人用户。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "time_basis": "2026年12月29日",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "published_at_label": "2026-12-30 18:13"
+        },
+        {
+          "text": "M1于2026年初推出，10月开启批量交付，已部署进入幼儿园、康养机构、家庭等场景。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "time_basis": "2026年10月起",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "published_at_label": "2026-12-30 18:13"
+        },
+        {
+          "text": "乐享科技累计完成百余项原创专利布局，其中发明专利占比超过70%。",
+          "evidence_type": "fact",
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "time_basis": "截至2026年12月30日报道",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "published_at_label": "2026-12-30 18:13"
+        }
+      ],
+      "importance_analysis": "这关系到消费级人形机器人能否真正走进家庭和机构，5000台交付是检验量产与品控能力的第一个硬指标，值得关注其后续实际使用反馈。",
+      "impact_scope": "影响人形机器人整机厂商、供应链企业、幼教与康养机构，以及关注具身智能落地的家庭用户。",
+      "outlook": "后续需观察交付后的故障率、售后成本和复购情况，以及1.5T等更低门槛版本是否推出。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 6,
+        "long_term_impact": 8,
+        "business_value": 8,
+        "follow_up_value": 8
+      },
+      "score_rationale": "量产交付节点具行业标志性，但信息主要来自企业发布会单一来源，实际使用效果尚待独立验证。",
+      "content_labels": {
+        "facts": [
+          "12月29日举行M1第5000台量产下线交付仪式",
+          "M1于2026年初推出、10月开启批量交付"
+        ],
+        "inferences": [
+          "5000台交付意味着供应链、制造与售后体系初步跑通"
+        ],
+        "forecasts": [
+          "后续交付规模与场景渗透将取决于产品稳定性与售后能力"
+        ],
+        "unverified": [
+          "“全球首款达成该量产规模的消费级人形机器人”为企业单方说法，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.qbitai.com/feed",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-30 18:13",
+      "url": "https://www.qbitai.com/2026/12/520116.html",
+      "impact": "这关系到消费级人形机器人能否真正走进家庭和机构，5000台交付是检验量产与品控能力的第一个硬指标，值得关注其后续实际使用反馈。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.qbitai.com/2026/12/520116.html",
+        "method": "HEAD"
+      }
+    }
+  ],
+  "top_3": [
+    {
+      "ref_id": "macro-d6785860",
+      "headline": "中国官方：外卖平台不得强制商家骑手承担补贴成本"
+    },
+    {
+      "ref_id": "finance-5027e8ea",
+      "headline": "以旧换新、贷款贴息，2027如何实施？"
+    },
+    {
+      "ref_id": "macro-f894c1a3",
+      "headline": "元点机器人M1人形机器人5000台量产下线交付，首次向媒体开放苏州量产工厂"
+    },
+    {
+      "ref_id": "business_industry-72f52944",
+      "headline": "华为预计2026年销售收入突破1万亿元，鸿蒙手机平板PC合计超1亿台"
+    },
+    {
+      "ref_id": "tech_ai-4ae238dc",
+      "headline": "中国官媒称智谱等AI企业推进国产芯片适配 近期将有好消息"
+    }
+  ],
+  "top_events": [
+    {
+      "event_title": "中国外卖补贴新规禁止商家骑手承担成本",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        1
+      ],
+      "delta": "市场监管总局12月30日出台10条新规，禁止平台强制或变相强制商家、骑手承担补贴成本，并禁止长期大额补贴排除竞争。",
+      "why_it_happened": "平台长期拼补贴、控流量，监管认为挤压商家骑手利益并加剧非理性竞争。",
+      "impact": "数百万外卖商家和骑手不再被平台转嫁补贴成本，消费者可能面临补贴减少、配送费上涨。",
+      "blindspot": "新规未明确处罚细则和过渡期，平台“拥护”表态与执行力度待观察。",
+      "watch_next": "市场监管总局是否公布首批违规案例或处罚决定；平台补贴规则调整公告。"
+    },
+    {
+      "event_title": "中国2027年以旧换新延续并扩围贷款贴息",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        2
+      ],
+      "delta": "12月29日明确2027年“两新”政策继续并优化范围，四项贷款贴息延期至2027年底，贴息扩至生活类服务业主体。",
+      "why_it_happened": "耐用品消费边际效应下滑，需将补贴转向刚需商品并降低中小微企业融资成本。",
+      "impact": "消费者换新新能源车、适老化改造可获补贴；中小微企业和生活服务业贷款利息负担减轻。",
+      "blindspot": "公开材料未给出2027年以旧换新具体品类清单、补贴标准及贴息申请门槛。",
+      "watch_next": "商务部、财政部发布2027年以旧换新实施细则；贴息政策银行执行口径。"
+    },
+    {
+      "event_title": "华为预计2026年营收破万亿鸿蒙设备超1亿台",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        4
+      ],
+      "delta": "徐直军12月30日新年致辞预计2026年销售收入超1万亿元，鸿蒙手机平板PC合计突破1亿台，昇腾950开始大规模服务互联网企业。",
+      "why_it_happened": "外部供应受限下，华为推进鸿蒙生态和昇腾算力，将算力基础设施视为确定性机会。",
+      "impact": "鸿蒙生态伙伴和昇腾供应链企业订单预期增强；消费者鸿蒙设备选择增多，但先进制程供应紧张或推高成本。",
+      "blindspot": "万亿营收为预计数，未披露各业务线收入及利润；昇腾950客户名单和出货量未公开。",
+      "watch_next": "华为2026年正式年报披露分业务收入；昇腾950系列客户落地案例。"
+    },
+    {
+      "event_title": "美国出口管制扩至租算力中国AI企业推进国产芯片适配",
+      "signal_tag": "博弈升温",
+      "source_ids": [
+        5
+      ],
+      "delta": "央视旗下玉渊谭天称美国《2026年出口管制现代化法案》将限制扩至租用海外算力和芯片维修服务，智谱等企业推进国产芯片适配，近期将有好消息。",
+      "why_it_happened": "美国试图通过卡住算力锁定AI优势，中国AI企业需降低对海外算力依赖。",
+      "impact": "中国大模型企业训练成本可能上升，国产AI芯片厂商订单增加；普通用户AI服务价格和可用性受传导影响。",
+      "blindspot": "国产AI芯片市场份额“去年六成、今年预计80%以上”引自专家分享的行业内部数据，公开材料未给出统计口径和来源。",
+      "watch_next": "智谱等企业公布国产芯片适配具体进展；美国法案实施细则及对租用海外算力的执行方式。"
+    },
+    {
+      "event_title": "甲骨文拟从博通获157亿美元融资租芯片给OpenAI",
+      "signal_tag": "博弈升温",
+      "source_ids": [
+        9
+      ],
+      "delta": "The Information报道甲骨文可能从博通获至多157亿美元融资，用于购买定制芯片并出租给OpenAI，减少推理环节对英伟达依赖。",
+      "why_it_happened": "OpenAI算力需求大，英伟达主导AI芯片，定制处理器可降低推理成本并分散供应风险。",
+      "impact": "AI推理成本若下降，普通用户使用OpenAI服务的价格可能降低；英伟达GPU订单份额面临分流。",
+      "blindspot": "报道未获甲骨文、博通或OpenAI确认，融资规模、芯片性能和交付时间均未公开。",
+      "watch_next": "甲骨文或博通官方公告；OpenAI是否确认采用博通定制芯片。"
+    }
+  ],
+  "folded_ids": [
+    3,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "deep_reports": [
+    {
+      "event_explanation": "2026年12月29日，2027年“两新”政策继续实施并优化支持范围，中小微企业贷款贴息、个人消费贷款贴息等四项贴息政策延期至2027年12月31日。",
+      "background": "“两新”指大规模设备更新和消费品以旧换新，此前补贴主要覆盖耐用消费品；贷款贴息是财政对符合条件贷款给予利息补贴，用以降低融资成本、刺激消费和投资。",
+      "core_logic": "政策延续意在稳住消费与投资预期：以旧换新通过补贴直接降低居民换新成本，并沿供应链带动上下游需求；贴息通过降低中小微企业和个人融资成本，缓解其支出约束。约束在于补贴范围扩大后财政资金需在“商品”与“民生服务”间分配，且效果取决于居民收入预期和企业投资意愿，而非仅靠补贴。",
+      "business_value": "对居民，新能源车、适老化改造等纳入补贴可降低换新支出；对中小微企业和生活类服务业主体，贴息延期与扩围可减少利息负担、改善现金流，但具体贴息比例和申领门槛公开材料未给出。",
+      "expectation_gap": "市场可能预期补贴扩围即带来消费放量，但耐用消费品边际效果已下滑，服务消费供给能力不足可能限制转化；贴息能否转化为新增贷款和投资，取决于银行放贷意愿与企业订单预期。",
+      "independent_judgment": "政策延续稳预期，但效果取决于收入与供给。补贴向民生倾斜可提升边际效果；贴息扩围利好服务业主体；财政资金分配与执行细则仍是关键约束。",
+      "risks": [
+        "补贴范围扩大后财政资金分散，单品类补贴力度可能被稀释。",
+        "服务消费供给能力不足，贴息未必转化为新增投资和消费。",
+        "居民收入预期偏弱时，以旧换新可能只是提前释放需求。"
+      ],
+      "watch_metrics": [
+        "2027年以旧换新补贴品类清单与单件补贴上限。",
+        "四项贴息政策的贴息比例、适用贷款类型与申领门槛。",
+        "生活类服务业主体贷款余额与新增贷款增速。"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "政策落地初期，新能源车与适老化改造相关消费可能率先受益。",
+          "evidence": "专家称新能源车扩围、适老化改造入列，贴息扩围至生活类服务业主体。",
+          "uncertainty": "具体补贴标准与执行细则公开材料未给出，实际拉动幅度待观察。"
+        },
+        "medium_term": {
+          "judgment": "贴息能否带动服务业供给扩张，取决于企业投资意愿与银行放贷。",
+          "evidence": "专家称服务消费占比低与供给能力缺口有关，贴息意在提升服务业主体投资意愿。",
+          "uncertainty": "企业订单预期和银行风险偏好可能限制贷款投放。"
+        },
+        "long_term": {
+          "judgment": "政策重心从“投资于物”向“投资于人”倾斜，消费结构或逐步优化。",
+          "evidence": "专家称财政资金向“投资于人”倾斜，边际成本不高但边际收益较好。",
+          "uncertainty": "老龄化加速与居民消费率偏低的结构性问题非短期补贴可完全解决。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "价格与资金：财政补贴的边际效率",
+          "content": "以旧换新本质是财政对居民换新支出的价格补贴，贴息则是对贷款利息的价格补贴。两者都通过降低实际支出刺激需求，但财政资金有限，范围扩大意味着单位补贴强度可能下降。专家提到耐用消费品边际作用下滑，说明同样资金投向民生刚需和服务消费可能获得更高边际效果，但需观察补贴标准是否足以改变购买决策。",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ]
+        },
+        {
+          "title": "宏观驱动：稳就业与稳内需的政策组合",
+          "content": "中小微企业占市场主体绝大部分并解决绝大部分就业，贴息延期意在稳住其预期和信心，进而支撑就业与内需。以旧换新向民生倾斜，则试图在商品消费之外带动服务消费。两者共同指向“投资于人”，但宏观效果取决于居民收入预期能否改善，以及企业是否将贴息转化为投资而非仅用于周转。",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ]
+        },
+        {
+          "title": "市场结构：商品消费与服务消费的缺口",
+          "content": "专家指出商品消费已占消费较大比例，服务消费占比偏低，且服务消费供给能力存在缺口。贴息扩围至生活类服务业主体，意在提升其投资意愿和高质量服务供给。若供给响应不足，补贴可能推高现有服务价格而非扩大消费量；若供给改善，则可能形成消费与投资的良性循环。",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ]
+        },
+        {
+          "title": "传导路径：从补贴到上下游需求",
+          "content": "以旧换新通过补贴增加某类商品消费，再沿供应链带动上下游需求，专家称之为乘数效应。新能源车扩围可能释放有购买意愿消费者的需求，适老化改造则牵动设备、服务等多个行业。传导能否顺畅，取决于补贴申领便利度、商家备货能力和居民对补贴的感知程度。",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ]
+        },
+        {
+          "title": "金融风险：贴息贷款的道德风险与财政成本",
+          "content": "贴息降低借款成本，可能诱使部分主体过度借贷或银行放松审核，形成财政兜底预期下的道德风险。贴息延期至2027年底意味着财政支出承诺延长，若贷款规模超预期，财政成本可能上升。公开材料未给出贴息比例、贷款类型和风险分担机制，需观察银行风控与财政预算安排。",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "2027年“两新”政策继续实施并优化支持范围。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ],
+          "explanation": "中国新闻网-财经报道明确提及12月29日发布2027年“两新”政策继续实施并优化支持范围。"
+        },
+        {
+          "claim": "四项贷款贴息政策延期至2027年12月31日。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ],
+          "explanation": "报道明确列出中小微企业贷款贴息、个人消费贷款贴息等四项政策延期至2027年12月31日。"
+        },
+        {
+          "claim": "新能源车扩围、适老化改造入列，贴息扩围至生活类服务业主体。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ],
+          "explanation": "报道引述专家解读，明确提及上述扩围方向。"
+        },
+        {
+          "claim": "补贴范围扩大后单位补贴强度可能下降，财政资金需在商品与服务间分配。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ],
+          "explanation": "基于报道中“支持范围优化调整”和专家关于耐用消费品边际作用下滑的表述推断，公开材料未给出具体补贴标准，需核验。"
+        },
+        {
+          "claim": "贴息可能带来道德风险与财政成本上升。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ],
+          "explanation": "基于贴息降低融资成本的一般金融常识推断，公开材料未给出贴息比例和风险分担机制，需核验。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "补贴扩围可能直接带来消费放量。",
+          "explanation": "专家同时指出耐用消费品边际作用下滑、服务消费供给存在缺口，补贴效果可能受供给和收入预期约束，未必线性放量。",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ]
+        },
+        {
+          "claim": "贴息延期必然转化为新增贷款和投资。",
+          "explanation": "贴息降低利息成本，但企业是否新增贷款取决于订单预期和银行放贷意愿，公开材料未给出贷款投放数据。",
+          "evidence_urls": [
+            "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml"
+          ]
+        }
+      ],
+      "enterprise_roles": [],
+      "winners_losers": [],
+      "news_id": "finance-5027e8ea",
+      "status": "complete",
+      "title": "以旧换新、贷款贴息，2027如何实施？",
+      "source_name": "中国新闻网-财经",
+      "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+      "source_evidence": [
+        {
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757633.shtml",
+          "published_at": "2026-12-31T07:17:46+08:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "爱范儿",
+          "source_url": "https://www.ifanr.com/1705285?utm_source=rss&utm_medium=rss&utm_campaign",
+          "published_at": "2026-12-30T00:14:00+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "verification_status": "multi_source"
+    },
+    {
+      "event_explanation": "2026年12月30日，国家市场监督管理总局出台10条新规，规范外卖平台补贴行为，禁止平台强制或变相强制商家、骑手承担补贴成本，并禁止以长期大额补贴排除限制竞争。",
+      "background": "外卖行业长期以“拼补贴、拼价格、控流量”方式竞争，监管认为这种模式可能损害商家、骑手和消费者利益，挤压实体经济并加剧非理性竞争。",
+      "core_logic": "新规直接切断平台把补贴成本转嫁给商家和骑手的通道，使补贴支出必须由平台自身承担，从而抬高持续大额补贴的边际成本；同时禁止长期大额补贴排除竞争，压缩以资本优势换市场份额的空间。约束条件在于新规只划定行为边界，公开材料未给出具体处罚标准、执行细则和过渡安排，实际约束力取决于后续执法力度与平台合规调整速度。",
+      "business_value": "对商家和骑手而言，被强制分摊补贴的成本压力有望下降，经营与收入的可预期性提升；对平台而言，补贴从可转嫁成本变为自身费用，短期营销支出和盈利压力可能上升，竞争重心或从价格补贴转向品质与服务。",
+      "expectation_gap": "市场可能把平台表态拥护理解为竞争强度立即下降，但公开材料未给出具体执行细则和处罚标准，平台也可能通过调整活动设计、流量分配等方式变相维持竞争，实际效果存在落差。",
+      "independent_judgment": "新规约束补贴转嫁，但落地效果取决于执法。平台补贴成本将更多由自身承担，价格战空间收窄；商家骑手议价地位改善，但平台可能转向流量与活动规则变相竞争；公开材料未给出处罚细则，短期难判断竞争强度下降幅度。",
+      "risks": [
+        "平台可能通过调整活动规则、流量分配等方式变相转嫁成本，规避新规约束。",
+        "公开材料未给出处罚标准与过渡安排，执法力度不足会削弱新规实际约束力。",
+        "补贴收缩后平台或提高佣金、配送费等非补贴收费，成本仍可能回流商家。"
+      ],
+      "watch_metrics": [
+        "市场监管总局后续公布的执法案例与处罚金额",
+        "平台补贴活动规则调整及商家实际承担费用变化",
+        "平台佣金、配送费等非补贴收费是否同步上调"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "平台将先调整补贴活动规则与商家协议，补贴强度可能阶段性收敛。",
+          "evidence": "新规明确禁止强制商家、骑手承担补贴成本，三家平台均表态拥护。",
+          "uncertainty": "公开材料未给出执行细则与过渡期，平台调整节奏和力度难以判断。"
+        },
+        "medium_term": {
+          "judgment": "竞争重心或从价格补贴转向品质、服务与履约效率。",
+          "evidence": "美团、京东外卖、淘宝闪购表态均提及品质、服务、履约效率与骑手权益。",
+          "uncertainty": "平台表态能否转化为实际投入，取决于执法持续性与平台盈利压力。"
+        },
+        "long_term": {
+          "judgment": "行业竞争规则趋于规范化，但变相补贴与成本转嫁的博弈可能长期存在。",
+          "evidence": "新规针对长期大额补贴排除竞争等行为设限，监管框架初步建立。",
+          "uncertainty": "公开材料未给出长期执法安排，规则演进方向尚不明确。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "价格与资金：补贴成本归属改变平台支出结构",
+          "content": "新规禁止平台要求商家、骑手承担补贴成本，意味着补贴资金须由平台自行消化，直接改变平台营销费用的承担主体。同时禁止补贴导致平台内经营者低于成本销售，压缩以商家让利换取平台流量的空间。公开材料未给出平台补贴规模与费用占比，无法量化对利润的具体影响，但补贴从可转嫁变为自担，会提高持续大额补贴的资金门槛。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        },
+        {
+          "title": "宏观驱动：遏制内卷式竞争与保护实体经济",
+          "content": "监管将外卖平台“拼补贴、拼价格、控流量”定性为可能损害商家、骑手、消费者利益并挤压实体经济、加剧非理性竞争的行为。新规的驱动逻辑是把平台竞争从资本消耗战拉回公平、合理、无歧视的轨道，减少对实体商户利润和骑手收入的挤压。这一取向与平台经济规范化的监管方向一致，但公开材料未给出配套的宏观政策工具或量化目标。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        },
+        {
+          "title": "市场结构：资本优势受限，竞争维度转移",
+          "content": "新规禁止平台用资本优势实施垄断、不正当竞争，禁止以长期大额补贴排除限制竞争，直接约束以资金实力换市场份额的路径。三家主要平台均表态拥护，并强调品质、服务、履约效率与骑手权益，显示竞争叙事可能从补贴转向服务能力。但公开材料未给出市场份额数据，无法判断新规对不同规模平台的影响差异。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        },
+        {
+          "title": "传导路径：从平台补贴到商家骑手成本的再分配",
+          "content": "传导链条为：平台补贴活动设计→成本分摊对象→商家利润与骑手收入。新规切断强制分摊环节，商家和骑手被要求承担补贴成本的压力下降。但平台可能通过调整活动参与规则、流量分配或非补贴收费项目维持竞争，成本可能以其他形式回流。公开材料未给出商家实际承担费用的数据，传导效果需观察平台规则调整。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        },
+        {
+          "title": "金融风险：平台盈利与合规成本的不确定性",
+          "content": "补贴自担可能推高平台营销费用，压缩短期利润空间；若平台转向提高佣金或配送费，成本可能回流商家，削弱新规效果。公开材料未给出平台财务数据、处罚标准与过渡安排，无法评估合规成本的具体量级。主要风险在于规则执行不一致导致平台间竞争条件差异，以及变相转嫁成本引发的监管与市场博弈。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "国家市场监督管理总局12月30日出台10条新规规范外卖平台补贴行为。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ],
+          "explanation": "联合早报-中国报道明确记载公告时间、主体与10条新规数量。"
+        },
+        {
+          "claim": "平台不得强制或变相强制商家参加补贴活动，不得要求商家、骑手承担补贴成本。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ],
+          "explanation": "报道直接引述新规内容，属单一来源报道，尚待独立核实。"
+        },
+        {
+          "claim": "美团、京东外卖、淘宝闪购均表示拥护新规。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ],
+          "explanation": "报道引述观察者网消息，三家公司分别作出表态。"
+        },
+        {
+          "claim": "补贴成本自担将抬高平台持续大额补贴的资金门槛。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ],
+          "explanation": "依据新规禁止转嫁补贴成本，推断平台补贴支出须自行承担；仍需核验平台实际费用变化。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "平台表态拥护可能只是合规姿态，实际竞争强度未必下降。",
+          "explanation": "三家公司均作出积极表态，但公开材料未给出具体执行方案，表态与实际行为可能存在差距。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        },
+        {
+          "claim": "新规可能通过提高非补贴收费间接转嫁成本。",
+          "explanation": "新规聚焦补贴行为，公开材料未涉及佣金、配送费等收费项目，成本可能以其他形式回流。",
+          "evidence_urls": []
+        }
+      ],
+      "enterprise_roles": [
+        {
+          "company": "美团",
+          "role": "外卖平台运营方",
+          "relationship": "actual_business",
+          "public_evidence": "报道称美团表示拥护新规，将严格对照要求履行主体责任。",
+          "financial_data": "尚未核实",
+          "financial_status": "not_available",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        },
+        {
+          "company": "京东外卖",
+          "role": "外卖平台运营方",
+          "relationship": "actual_business",
+          "public_evidence": "报道称京东外卖表示自觉抵制内卷式竞争，聚焦品质与服务。",
+          "financial_data": "尚未核实",
+          "financial_status": "not_available",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        },
+        {
+          "company": "淘宝闪购",
+          "role": "外卖平台运营方",
+          "relationship": "actual_business",
+          "public_evidence": "报道称淘宝闪购表示将持续聚焦商家经营能力提升与骑手权益保障。",
+          "financial_data": "尚未核实",
+          "financial_status": "not_available",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10227937"
+          ]
+        }
+      ],
+      "winners_losers": [],
+      "news_id": "macro-d6785860",
+      "status": "complete",
+      "title": "中国官方：外卖平台不得强制商家骑手承担补贴成本",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10227937",
+          "published_at": "2026-12-31T00:40:04+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "verification_status": "needs_cross_check"
+    },
+    {
+      "event_explanation": "2026年12月29日，乐享科技旗下元点机器人在苏州举行M1人形机器人第5000台量产下线交付仪式，第5000台交付个人用户，并首次向媒体全链路开放自建量产工厂。",
+      "background": "消费级人形机器人此前多停留在样机演示阶段，规模化量产与真实场景交付是行业公认难点。M1于2026年初推出、10月开启批量交付，已进入幼儿园、康养机构和家庭场景，此次5000台下线被视为供应链、制造、品控与售后体系跑通的节点。",
+      "core_logic": "驱动链条是：小尺寸人形本体加专属小车、充电基站的模块化架构，使产线可并行生产、独立检测、最终协同标定，从而把复杂整机拆成可管理的工位；质量管控前置到零部件与模组工位，用自研工装和分级防返修工艺拦截不良，支撑日产能稳定超过100台。约束条件在于：进入家庭后需面对老人、儿童、宠物和复杂环境，安全性与一致性要求高于传统消费电子；5000台是累计下线量，不等于同期在服数量，也不等于复购或续费。",
+      "business_value": "对产业而言，这是消费级人形机器人从试产走向批量交付的可复制工程样本，验证了模块化产线、自研工装与全链路追溯的可行性；对企业而言，量产规模为后续扩产和满足更大市场需求奠定基础，并借TÜV莱茵认证为拓展全球市场提供支撑。对普通用户，产品以陪伴、提醒、移动看护和成长记录等日常服务切入，价值取决于长期稳定运行而非单次演示。",
+      "expectation_gap": "市场容易把5000台下线理解为需求已被验证，但公开材料未给出具体订单来源、客户结构、复购率与单台售价，也未给出交付后的故障率与退换率；量产节点证明的是制造与品控能力，而非产品在家庭中长期创造价值的程度，两者之间仍有明显落差。",
+      "independent_judgment": "量产跑通不等于需求跑通。5000台证明制造与品控体系可用，但公开材料未给出订单结构、售价与售后数据，真实家庭留存仍待验证；日产能超100台说明产线有余量，能否转化为持续出货取决于场景付费意愿。",
+      "risks": [
+        "公开材料未给出订单来源与客户结构，5000台可能含渠道备货而非终端使用。",
+        "家庭场景故障率、退换率与售后成本未披露，长期运行可靠性尚无法判断。",
+        "轮式小车加双足切换的形态可能被更简单方案替代，场景付费意愿待验证。"
+      ],
+      "watch_metrics": [
+        "后续季度累计交付量与新增场景数量",
+        "家庭用户活跃使用时长与售后返修率",
+        "单台售价、渠道结构与复购或续费情况"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "短期看交付节奏与产线利用率，日产能超100台意味着产能不是瓶颈，出货取决于订单。",
+          "evidence": "报道称工厂日产能已稳定保持超过100台，10月开启批量交付。",
+          "uncertainty": "公开材料未给出月度出货量与在手订单，产能利用率无法核实。"
+        },
+        "medium_term": {
+          "judgment": "中期看真实场景留存与售后成本，决定该模式能否复制到更多客户。",
+          "evidence": "M1已进入幼儿园、康养机构与家庭场景，并获TÜV莱茵多项认证。",
+          "uncertainty": "缺少故障率、退换率与单台服务成本数据，留存与盈利性无法判断。"
+        },
+        "long_term": {
+          "judgment": "长期看消费级人形机器人能否形成稳定付费场景，而非停留在演示与尝鲜。",
+          "evidence": "企业定位为家庭端侧物理AI入口，强调主动感知、自然交互与自主行动。",
+          "uncertainty": "行业尚无公开的规模化家庭付费验证，替代形态与价格下行路径不明。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "技术原理：模块化架构与自主上下车",
+          "content": "M1采用小车、人形本体、充电基站三大模组并行生产的模块化架构，各模块独立检测后协同标定；通过自主上下车技术在双足行走与轮式移动间切换，轮式移动速度可达双足行走速度的8倍，并可在电量不足时自主登车返回充电站补能。这一设计的实质是把高难度双足行走从高频移动任务中剥离，用轮式承担全屋通行，降低对运动控制精度的持续依赖。",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        },
+        {
+          "title": "成熟度：产线、标定与可靠性验证体系",
+          "content": "工厂约2000平方米，覆盖产线制造、零部件组装、出厂标定与可靠性验证；质量管控前置到零部件与模组工位，采用20路舵机预分配ID并行烧录、三重感知标定闭环与成品SN唯一码全生命周期追溯。可靠性方面开展最高15万次手臂压测、30万次单体摇摆疲劳、30万次前进后退行走耐久，以及0℃低温、35℃高温、湿热存储和ISTA包装振动跌落试验。这些数据说明工程化程度已超出样机阶段，但均为厂内测试条件，不等于家庭真实工况下的长期表现。",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        },
+        {
+          "title": "性能瓶颈：家庭复合工况与一致性",
+          "content": "报道明确指出，人形机器人集成复杂机械结构、运动控制、智能感知及交互系统，进入家庭后需面对老人、儿童、宠物及复杂环境，对安全性、稳定性、可靠性和产品一致性要求更高。现场150台同步登车与动作演示验证的是批量一致性，但公开材料未给出家庭环境下的故障率、误动作率与售后返修数据，这是判断性能瓶颈是否真正缓解的关键缺口。",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        },
+        {
+          "title": "商业化路径：场景切入与全球认证",
+          "content": "商业化从幼儿园知识互动与情绪行为辅助、康养日常陪伴与移动看护、家庭全屋移动与成长记录三类场景切入，以真实使用反馈推动迭代；同时获得TÜV莱茵覆盖无线射频、网络安全等维度的多项认证，为拓展全球市场提供支撑。路径逻辑是先以机构场景建立使用频次，再向家庭渗透，但公开材料未给出各场景的客户数量、合同期限与收费方式，收入结构尚不可判断。",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        },
+        {
+          "title": "替代与风险：形态选择与需求真实性",
+          "content": "轮式小车加双足切换的形态是对纯双足路线的折中，优势是效率与自主回充，风险是可能被更简单的轮式陪伴设备或专用看护设备以更低成本替代。另一重风险是需求真实性：陪伴、提醒、看护等功能可由现有智能音箱、平板与摄像头组合部分实现，人形形态的溢价需要明确的价值证明。此外，报道正文标注由元点机器人提供、量子位获授权转载，属于企业自述材料，关键数据尚待独立核实。",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "2026年12月29日，元点机器人在苏州举行M1第5000台量产下线交付仪式，第5000台交付个人用户。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ],
+          "explanation": "报道正文明确记载仪式时间、地点与交付对象。"
+        },
+        {
+          "claim": "M1于2026年初推出，10月开启批量交付，已进入幼儿园、康养机构和家庭场景。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ],
+          "explanation": "报道正文对推出时间、批量交付起点与部署场景有直接表述。"
+        },
+        {
+          "claim": "工厂约2000平方米，日产能稳定超过100台，采用三大模组并行生产的模块化架构。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ],
+          "explanation": "报道正文给出工厂面积、日产能与产线架构描述。"
+        },
+        {
+          "claim": "乐享科技累计完成百余项原创专利布局，发明专利占比超过70%。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ],
+          "explanation": "报道正文给出专利数量与发明专利占比。"
+        },
+        {
+          "claim": "5000台累计下线不等于同期在服数量，也不等于需求已被验证。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ],
+          "explanation": "依据是报道只给出累计下线与交付节点，未给出在服数量、复购率与订单结构；仍需核验实际使用与留存数据。"
+        },
+        {
+          "claim": "报道正文标注由元点机器人提供、量子位获授权转载，关键数据属企业自述。",
+          "classification": "public_support",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ],
+          "explanation": "正文末尾明确说明内容由元点机器人提供，量子位获授权转载，观点归原作者所有。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "5000台可能包含渠道备货或机构批量采购，而非全部终端家庭使用。",
+          "explanation": "报道仅说明第5000台交付个人用户，未披露其余交付的客户结构与使用状态，需观察后续在服数量。",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        },
+        {
+          "claim": "厂内可靠性测试数据不能直接等同于家庭真实工况表现。",
+          "explanation": "压测与耐久试验为厂内条件，公开材料未给出家庭环境下的故障率与返修率。",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        },
+        {
+          "claim": "暂未发现独立第三方对5000台规模与日产能数据的交叉核实。",
+          "explanation": "当前仅有单一来源报道，且正文为企业提供材料，需等待独立核实。",
+          "evidence_urls": []
+        }
+      ],
+      "enterprise_roles": [
+        {
+          "company": "乐享科技（元点机器人）",
+          "role": "消费级人形机器人整机研发与制造方，自建量产工厂",
+          "relationship": "actual_business",
+          "public_evidence": "报道称乐享科技旗下元点机器人在苏州自建约2000平方米量产工厂，M1已批量交付并进入幼儿园、康养机构与家庭场景。",
+          "financial_data": "尚未核实",
+          "financial_status": "not_available",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        },
+        {
+          "company": "TÜV莱茵",
+          "role": "第三方认证机构，对M1全系列产品颁发多项认证",
+          "relationship": "actual_business",
+          "public_evidence": "报道称元点M1获得TÜV莱茵对全系列产品颁发的多项认证，覆盖无线射频、网络安全等维度。",
+          "financial_data": "尚未核实",
+          "financial_status": "not_available",
+          "evidence_urls": [
+            "https://www.qbitai.com/2026/12/520116.html"
+          ]
+        }
+      ],
+      "winners_losers": [],
+      "news_id": "macro-f894c1a3",
+      "status": "complete",
+      "title": "元点机器人M1人形机器人5000台量产下线交付，首次向媒体开放苏州量产工厂",
+      "source_name": "量子位",
+      "source_url": "https://www.qbitai.com/2026/12/520116.html",
+      "source_evidence": [
+        {
+          "source_name": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520116.html",
+          "published_at": "2026-12-30T10:13:28+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "verification_status": "needs_cross_check"
+    }
+  ],
+  "history_followups": [],
+  "industry_chain": {
+    "chain_name": "具身智能三维视觉感知产业链",
+    "knowledge_mode": "news_driven",
+    "background_note": "",
+    "trigger_explanation": "速腾聚创空间相机SC1拿到硅谷AI企业订单，正好用来讲清机器人“眼睛”从传感器到数据再到整机的上下游关系。",
+    "learning_focus": "今天只学一件事：机器人要“看懂”三维世界，钱主要花在传感器、数据采集和整机集成哪一环。",
+    "self_test_question": "如果一家公司只做机器人整机集成、不掌握传感器和数据，它在这条链上议价权更强还是更弱？为什么？",
+    "macro_overview": {
+      "nature": "技术验证与早期订单驱动阶段，具身智能三维数据缺口是当前核心瓶颈。",
+      "profit_pool": "超额利润更可能集中在掌握实测深度感知硬件与高质量三维数据集的环节，因为整机厂商需要靠这些数据训练模型；具体利润率与利润分配比例尚未核实。",
+      "profit_pool_plain": "谁手里有机器人“看得准”的相机和“教得会”的数据，谁更容易赚钱，因为整机厂缺了这两样就训练不出能干活的机器人。",
+      "key_kpi": "空间相机测距精度与功耗、第一视角数据集下载量。",
+      "key_kpi_plain": "看相机测得准不准、省不省电，以及数据集有多少人下载使用，就能判断这条链的需求是不是真的在起来。",
+      "expectation_gap": "大众容易把机器人产业链理解成“造整机最赚钱”，但当前瓶颈在三维感知硬件和数据供给，整机厂反而更依赖上游。"
+    },
+    "core_nodes": [
+      {
+        "stage": "上游",
+        "node_title": "三维视觉传感器（空间相机）",
+        "summary": "为机器人提供彩色图像与实测深度图像的感知硬件。",
+        "plain_explanation": "这是机器人的“眼睛”，负责把周围环境测出距离和形状，眼睛不准机器人就容易撞东西。",
+        "business_model": "硬件销售，按台出货，面向AI企业、大模型公司和人形机器人厂商。",
+        "moat_and_power": "壁垒在实测深度精度、功耗和体积的平衡；公开材料显示SC1全局测距精度5毫米、典型功耗不超过5瓦，但具体议价权强弱尚未核实。",
+        "representative_players": "速腾聚创",
+        "business_evidence": "公开材料明确报道速腾聚创推出空间相机SC1，硅谷多家AI企业、大模型公司和人形机器人厂商已下单。",
+        "evidence_urls": [
+          "https://www.qbitai.com/2026/12/520243.html"
+        ],
+        "news_catalyst": "【实质订单驱动】SC1获硅谷AI企业订单，直接带动三维视觉传感器需求。"
+      },
+      {
+        "stage": "中游",
+        "node_title": "三维数据采集与数据集",
+        "summary": "把真实作业场景录成机器人可训练的数据集。",
+        "plain_explanation": "这是给机器人“上课的教材”，没有足够多的真实三维数据，机器人模型就学不会干活。",
+        "business_model": "数据集开源引流或授权使用，配合硬件销售形成生态。",
+        "moat_and_power": "壁垒在数据规模与真实作业场景覆盖；公开材料显示RoboCap LiDAR-100收录100小时真实作业数据，开源不到两个月在Hugging Face下载量突破7400次，但商业化收入尚未核实。",
+        "representative_players": "速腾聚创、BitRobot",
+        "business_evidence": "公开材料明确报道速腾聚创与BitRobot合作推出第一视角数据集RoboCap LiDAR-100。",
+        "evidence_urls": [
+          "https://www.qbitai.com/2026/12/520243.html"
+        ],
+        "news_catalyst": "【技术验证/远期催化】数据集下载量增长说明三维数据缺口真实存在，但尚未形成可核验的订单收入。"
+      },
+      {
+        "stage": "下游",
+        "node_title": "具身智能模型与机器人整机",
+        "summary": "用三维数据训练模型并集成到人形机器人等整机中。",
+        "plain_explanation": "这是最终把机器人造出来、让它能干活的一环，需要向上游买相机、用数据集训练模型。",
+        "business_model": "整机销售与模型服务，依赖上游感知硬件和数据供给。",
+        "moat_and_power": "壁垒在模型能力和场景落地；公开材料显示英伟达GR00T 2预训练使用超过40万小时人类第一视角视频，但整机厂对上游的议价权强弱尚未核实。",
+        "representative_players": "英伟达、硅谷AI企业及人形机器人厂商（公开材料未具名）",
+        "business_evidence": "公开材料提到英伟达披露GR00T 2预训练数据规模，以及硅谷多家AI企业、大模型公司和人形机器人厂商已向速腾聚创下单；具体企业名称未披露。",
+        "evidence_urls": [
+          "https://www.qbitai.com/2026/12/520243.html"
+        ],
+        "news_catalyst": "【实质订单驱动】下游AI企业与机器人厂商下单SC1，说明整机与模型环节对三维感知硬件的采购需求正在落地。"
+      }
+    ],
+    "cognitive_takeaway": {
+      "tag": "#商业规律",
+      "insight": "新技术早期，利润往往不在最终产品，而在卡住关键输入的上游——谁掌握别人绕不开的“眼睛”和“教材”，谁就更有议价权。"
+    }
+  },
+  "pipeline_health": {
+    "source_attempts": 16,
+    "source_failures": [],
+    "deep_report_failures": 0
+  }
+}
