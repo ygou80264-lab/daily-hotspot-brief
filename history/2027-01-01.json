@@ -1,0 +1,4179 @@
+{
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2027-01-01T09:22:32.422488+08:00",
+  "updated_at": "09:22",
+  "version": 1798766552,
+  "news_items": [
+    {
+      "id": "world-7b1586ad",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "特朗普签署《联网汽车安全法》，禁止中国汽车在美销售至2042年",
+      "source_name": "BBC中文",
+      "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-31T07:27:38+00:00",
+      "event_key": "特朗普+签署+联网汽车安全法禁止中国汽车",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "特朗普签署《联网汽车安全法》，禁止进口、制造和销售中国汽车及相关技术至少至2042年，并允许商务部无限期延长；对华重型卡车和巴士禁令延至2032年。中国外交部表示强烈不满、坚决反对。",
+      "background": "该法案获两党共同支持，12月17日在国会通过，也适用于朝鲜、伊朗和俄罗斯汽车。美国现有高额关税已实际阻止中国汽车进入。",
+      "key_facts": [
+        {
+          "text": "法案禁止中国汽车及相关技术在美销售至少至2042年，商务部可无限期延长。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月31日签署",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "published_at_label": "2026-12-31 15:27"
+        },
+        {
+          "text": "对华重型卡车和巴士禁令延长至2032年。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月31日签署",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "published_at_label": "2026-12-31 15:27"
+        },
+        {
+          "text": "中国外交部发言人毛宁12月31日表示强烈不满、坚决反对。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月31日",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "published_at_label": "2026-12-31 15:27"
+        }
+      ],
+      "importance_analysis": "这关系到中国车企能否进入美国市场，也影响全球汽车供应链和各国对“国家安全”贸易壁垒的跟进。",
+      "impact_scope": "中国汽车出口、全球汽车供应链、中美经贸关系。",
+      "outlook": "禁令长期化，中国车企可能转向其他市场；中方是否采取反制措施值得关注。",
+      "scores": {
+        "news_importance": 9,
+        "reliability": 8,
+        "long_term_impact": 9,
+        "business_value": 8,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：立法级贸易壁垒，影响中国汽车出海与全球供应链，长期信号强；单一来源但事实清晰。",
+      "content_labels": {
+        "facts": [
+          "法案禁止中国汽车在美销售至少至2042年",
+          "中国外交部表示强烈不满、坚决反对"
+        ],
+        "inferences": [
+          "禁令将推动中国车企转向其他市场"
+        ],
+        "forecasts": [
+          "其他国家可能跟进类似安全审查"
+        ],
+        "unverified": [
+          "中方是否采取具体反制措施尚未公布"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 15:27",
+      "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+      "impact": "这关系到中国车企能否进入美国市场，也影响全球汽车供应链和各国对“国家安全”贸易壁垒的跟进。",
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "analysis_framework": [
+        "各方利益",
+        "谈判筹码",
+        "约束条件",
+        "升级风险",
+        "外交影响"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-7adf3a40",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "英伟达2026年股价跌27.69%，市值蒸发2.52万亿美元",
+      "source_name": "IT之家",
+      "source_url": "https://www.ithome.com/1/050/686.htm",
+      "published_at": "2027-01-01T00:42:48+00:00",
+      "event_key": "英伟达+股价年度下跌+2026年",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "截至2026年12月31日美股收盘，英伟达报134.85美元，全年跌27.69%，创2022年以来最差年度表现；市值较10月6日历史高点缩水43.75%，第四季度单季重挫逾41%。",
+      "background": "英伟达是AI芯片核心供应商，其股价常被视为AI投资风向标。2026年10月6日市值曾达5.76万亿美元，随后三个月大幅回落。",
+      "key_facts": [
+        {
+          "text": "2026年全年股价下跌27.69%，为2022年以来最差年度表现。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "time_basis": "2026年全年（截至2026年12月31日美股收盘）",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "published_at_label": "2027-01-01 08:42"
+        },
+        {
+          "text": "当前市值3.24万亿美元，较2026年10月6日历史最高市值5.76万亿美元缩水2.52万亿美元，比例43.75%。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "time_basis": "2026年12月31日对比2026年10月6日",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "published_at_label": "2027-01-01 08:42"
+        },
+        {
+          "text": "大部分跌幅集中在第四季度，单季股价重挫逾41%。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "time_basis": "2026年第四季度",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "published_at_label": "2027-01-01 08:42"
+        }
+      ],
+      "importance_analysis": "英伟达是AI产业链的定价锚，其市值三个月蒸发近半，会直接影响全球科技股估值和AI投资情绪，普通投资者和科技从业者都需关注。",
+      "impact_scope": "全球科技股、AI芯片供应链、持有相关基金的投资者。",
+      "outlook": "市场关注2027年AI资本开支能否支撑估值修复，以及英伟达后续财报表现。",
+      "scores": {
+        "news_importance": 9,
+        "reliability": 8,
+        "long_term_impact": 8,
+        "business_value": 8,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：龙头公司年度跌幅与市值缩水数据具体，对AI板块情绪影响大，但单一来源且属行情回顾，后续需财报验证。",
+      "content_labels": {
+        "facts": [
+          "2026年全年股价下跌27.69%，市值蒸发2.52万亿美元。",
+          "第四季度单季股价重挫逾41%。"
+        ],
+        "inferences": [
+          "股价大跌可能反映市场对AI高估值的重新定价。"
+        ],
+        "forecasts": [
+          "2027年走势取决于AI资本开支与财报表现。"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ithome.com/rss/",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2027-01-01 08:42",
+      "url": "https://www.ithome.com/1/050/686.htm",
+      "impact": "英伟达是AI产业链的定价锚，其市值三个月蒸发近半，会直接影响全球科技股估值和AI投资情绪，普通投资者和科技从业者都需关注。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ithome.com/1/050/686.htm",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-77770094",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "习近平2027年新年贺词聚焦AI发展 谈中俄美会晤与解放军建军百年",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+      "published_at": "2026-12-31T12:34:09+00:00",
+      "event_key": "习近平发表2027年新年贺词聚焦AI发展",
+      "source_type": "original_report",
+      "corroboration_count": 2,
+      "summary": "习近平在约12分钟贺词中称国产智算集群拔地而起、大模型迭代精进，并提及中国发起成立世界AI合作组织；同时预计2026年GDP约148万亿元人民币，展望2027年中共二十一大与解放军建军百年。",
+      "background": "中国央视《新闻联播》2026年12月31日晚播出贺词录像。与去年相比，习近平今年着墨更多谈及AI，视频穿插更多AI画面，背景是中美AI竞争日益白热化。",
+      "key_facts": [
+        {
+          "text": "习近平在贺词中称，中国国产智算集群拔地而起，大模型迭代精进，AI日益走进人们生活。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "time_basis": "2026年12月31日贺词",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "published_at_label": "2026-12-31 20:34"
+        },
+        {
+          "text": "习近平称中国发起成立世界AI合作组织，旨在统筹推动AI发展与治理。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "time_basis": "2026年12月31日贺词",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "published_at_label": "2026-12-31 20:34"
+        },
+        {
+          "text": "习近平预计2026年全年国内生产总值约148万亿元人民币。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "time_basis": "2026年全年预计值",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "published_at_label": "2026-12-31 20:34"
+        }
+      ],
+      "importance_analysis": "这是中国最高层年度政策信号，AI被放在突出位置，投资者、科技企业和地方算力项目都会据此判断2027年政策风向。",
+      "impact_scope": "中国AI算力、大模型产业及地方“算力网”建设；中美科技竞争预期；国防与军队现代化议题。",
+      "outlook": "2027年中共二十一大与解放军建军百年临近，AI发展与治理、国防现代化表述可能进一步细化。",
+      "scores": {
+        "news_importance": 9,
+        "reliability": 8,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：最高层年度讲话定调AI，信号强、覆盖面广；但属讲话表述，具体政策落地仍需观察。",
+      "content_labels": {
+        "facts": [
+          "贺词约12分钟，2026年12月31日晚播出",
+          "预计2026年GDP约148万亿元人民币"
+        ],
+        "inferences": [
+          "AI在贺词中权重上升，反映政策优先级提高"
+        ],
+        "forecasts": [
+          "2027年AI治理与算力建设或继续加码"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [
+        "https://www.bbc.com/zhongwen/articles/c63rr81q0qqqo/trad?at_medium=RSS&at_campaign=rss"
+      ],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/c63rr81q0qqqo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T15:58:46+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "multi_source",
+      "published_at_label": "2026-12-31 20:34",
+      "url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+      "impact": "这是中国最高层年度政策信号，AI被放在突出位置，投资者、科技企业和地方算力项目都会据此判断2027年政策风向。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 9,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "world-10bdce58",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "俄乌新年停火总体维持，双方互指违规",
+      "source_name": "联合早报-国际",
+      "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+      "published_at": "2027-01-01T00:59:41+00:00",
+      "event_key": "俄乌+维持+新年停火",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "由美国斡旋的48小时停火于2026年12月31日格林尼治时间21时01分生效。俄方称前线交火强度下降但记录420起违规；乌方称俄方违规致3名平民死亡、11人受伤，哈尔科夫一名儿童在无人机袭击中死亡。",
+      "background": "这是美国斡旋的第二次节日停火。此前基辅防空警报通常每天响起数次，停火当天法新社记者未听到警报，但哈尔科夫仍多次响起警报。",
+      "key_facts": [
+        {
+          "text": "停火于2026年12月31日格林尼治时间21时01分生效，为期48小时。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+          "time_basis": "2026年12月31日生效",
+          "published_at": "2027-01-01T00:59:41+00:00",
+          "published_at_label": "2027-01-01 08:59"
+        },
+        {
+          "text": "俄方称停火期间记录到420起违规行为，并指责乌克兰发动无人机和炮击。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+          "time_basis": "2027年1月1日俄方说法",
+          "published_at": "2027-01-01T00:59:41+00:00",
+          "published_at_label": "2027-01-01 08:59"
+        },
+        {
+          "text": "乌克兰陆军称俄方违规造成3名平民死亡、11人受伤；哈尔科夫通报无人机袭击致一名儿童死亡。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+          "time_basis": "2027年1月1日乌方说法",
+          "published_at": "2027-01-01T00:59:41+00:00",
+          "published_at_label": "2027-01-01 08:59"
+        }
+      ],
+      "importance_analysis": "这关系到俄乌平民能否获得喘息，也检验美国斡旋的停火能否从48小时延长，影响欧洲安全与能源市场预期。",
+      "impact_scope": "俄乌前线平民、欧洲安全格局、全球能源与粮食市场预期。",
+      "outlook": "停火到期后能否延长取决于双方是否停止互指违规；普京与泽连斯基新年致辞均未释放妥协信号。",
+      "scores": {
+        "news_importance": 9,
+        "reliability": 7,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 9
+      },
+      "score_rationale": "编辑判断：停火生效与互指违规是当日最高信号国际事件，但伤亡与违规数字均为单方说法，可靠性扣分。",
+      "content_labels": {
+        "facts": [
+          "停火于2026年12月31日格林尼治时间21时01分生效，为期48小时",
+          "俄方称记录420起违规，乌方称3名平民死亡、11人受伤"
+        ],
+        "inferences": [
+          "停火总体维持但局部冲突未止"
+        ],
+        "forecasts": [
+          "停火到期后延长前景不明"
+        ],
+        "unverified": [
+          "双方互指的违规行为与伤亡数字均属单方说法，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+          "published_at": "2027-01-01T00:59:41+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/world",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2027-01-01 08:59",
+      "url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+      "impact": "这关系到俄乌平民能否获得喘息，也检验美国斡旋的停火能否从48小时延长，影响欧洲安全与能源市场预期。",
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "analysis_framework": [
+        "各方利益",
+        "谈判筹码",
+        "约束条件",
+        "升级风险",
+        "外交影响"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "macro-3322415d",
+      "category_id": "macro",
+      "category_name": "宏观经济",
+      "title": "医疗保障法今天正式施行 这部新法将如何影响你的就医保障",
+      "source_name": "中国新闻网-时政",
+      "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+      "published_at": "2027-01-01T08:56:27+08:00",
+      "event_key": "医疗保障法正式施行",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "2027年1月1日起医疗保障法施行，明确职工与居民依法参保义务，并为长期护理保险提供上位法依据；同日新版医保药品目录新增107种药品、调出34种，目录总数达3331种。",
+      "background": "这是中国医疗保障领域首部基础性、综合性法律，把多年行之有效的医保制度上升为法律，并明确推进基本医保省级统筹、优化异地就医直接结算。",
+      "key_facts": [
+        {
+          "text": "新版国家基本医保药品目录2027年1月1日起实施，新增107种药品、调出34种，目录内药品总数达3331种。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-时政",
+          "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+          "time_basis": "2027年1月1日起实施",
+          "published_at": "2027-01-01T08:56:27+08:00",
+          "published_at_label": "2027-01-01 08:56"
+        },
+        {
+          "text": "法律明确国家建立健全长期护理保险制度；多地自2027年起实施，目标2028年底基本实现全国全覆盖。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-时政",
+          "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+          "time_basis": "2027年起至2028年底",
+          "published_at": "2027-01-01T08:56:27+08:00",
+          "published_at_label": "2027-01-01 08:56"
+        },
+        {
+          "text": "深圳市长期护理保险实施办法同步落地，居家护理月基金支付限额最高3200元、社区护理3000元、机构护理3700元。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-时政",
+          "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+          "time_basis": "2027年1月1日起",
+          "published_at": "2027-01-01T08:56:27+08:00",
+          "published_at_label": "2027-01-01 08:56"
+        }
+      ],
+      "importance_analysis": "医保从政策文件变成法律，直接关系每个人参保、异地结算和失能照护，也影响药企创新药进医保的节奏。",
+      "impact_scope": "全国参保职工与居民、灵活就业人员、失能老人家庭；创新药与罕见病药企；地方医保基金。",
+      "outlook": "长期护理保险将在2027至2028年扩面，灵活就业人员参保细则和省级统筹进度值得跟踪。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 9,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：首部医保法律施行属制度性节点，覆盖面广、长期影响明确；具体细则仍待地方落地。",
+      "content_labels": {
+        "facts": [
+          "医保药品目录新增107种、调出34种，总数3331种",
+          "深圳长护险居家护理月支付限额最高3200元"
+        ],
+        "inferences": [
+          "创新药进医保节奏加快，患者可及性提升"
+        ],
+        "forecasts": [
+          "2028年底长护险或基本全国覆盖"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "中国新闻网-时政",
+          "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+          "published_at": "2027-01-01T08:56:27+08:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.chinanews.com.cn/rss/china.xml",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2027-01-01 08:56",
+      "url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+      "impact": "医保从政策文件变成法律，直接关系每个人参保、异地结算和失能照护，也影响药企创新药进医保的节奏。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "world-103911f8",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "特朗普称美军空袭古巴哈瓦那海军设施，古巴宣布与美国断交",
+      "source_name": "BBC中文",
+      "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-31T06:02:32+00:00",
+      "event_key": "美国+空袭+古巴哈瓦那海军设施",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "特朗普称美军12月28日对古巴哈瓦那海军设施发动“精确攻击”，投下32枚炸弹，摧毁无人机与导弹计划。古巴总统否认并称空袭“完全没有正当理由”，外长宣布与美国断交；联合国秘书长称空袭违反国际法。",
+      "background": "美方称古巴秘密研发空中无人机、导弹和水下攻击系统，威胁美国安全；特朗普暗示部分武器可能由伊朗提供但未提证据。古巴称美方借口是“诽谤和谎言”。",
+      "key_facts": [
+        {
+          "text": "特朗普称美军12月28日空袭哈瓦那海军设施，投下32枚炸弹。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月28日行动",
+          "published_at": "2026-12-31T06:02:32+00:00",
+          "published_at_label": "2026-12-31 14:02"
+        },
+        {
+          "text": "古巴外长宣布与美国断绝外交关系。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T06:02:32+00:00",
+          "published_at_label": "2026-12-31 14:02"
+        },
+        {
+          "text": "联合国秘书长古特雷斯表示空袭违反国际法。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T06:02:32+00:00",
+          "published_at_label": "2026-12-31 14:02"
+        }
+      ],
+      "importance_analysis": "这关系到加勒比海航道安全与美古关系是否全面破裂，也可能影响拉美国家对美国军事行动的反应。",
+      "impact_scope": "美古关系、加勒比海航道安全、拉美地缘政治、国际法争议。",
+      "outlook": "古巴宣布断交后局势可能升级；美方称卢比奥正与古巴官员会谈，但耐心有限。",
+      "scores": {
+        "news_importance": 9,
+        "reliability": 7,
+        "long_term_impact": 8,
+        "business_value": 6,
+        "follow_up_value": 9
+      },
+      "score_rationale": "编辑判断：军事行动与断交属重大国际事件；武器计划说法为美方单方指控，BBC未能独立证实，可靠性扣分。",
+      "content_labels": {
+        "facts": [
+          "特朗普称美军12月28日空袭哈瓦那海军设施",
+          "古巴外长宣布与美国断交"
+        ],
+        "inferences": [
+          "美古关系全面破裂"
+        ],
+        "forecasts": [
+          "局势可能进一步升级"
+        ],
+        "unverified": [
+          "美方称古巴研发攻击性武器及伊朗提供武器的说法为单方指控，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T06:02:32+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 14:02",
+      "url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+      "impact": "这关系到加勒比海航道安全与美古关系是否全面破裂，也可能影响拉美国家对美国军事行动的反应。",
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "analysis_framework": [
+        "各方利益",
+        "谈判筹码",
+        "约束条件",
+        "升级风险",
+        "外交影响"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-b642f580",
+      "category_id": "politics_policy",
+      "category_name": "国内政治与政策",
+      "title": "中国公布《反间谍法实施条例》，首次纳入AI与无人机情形",
+      "source_name": "德国之声中文",
+      "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+      "published_at": "2026-12-31T15:02:00+00:00",
+      "event_key": "中国+公布反间谍法实施条例+AI与无人机",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "中国在2023年新版《反间谍法》基础上公布实施条例，首次将使用AI、无人机且被视为危害国安的情况纳入。人权团体担忧“危害国安”范围被过度扩张，属单方说法。",
+      "background": "2023年新版《反间谍法》对“间谍行为”的定义较2014年旧版扩大。此次实施条例进一步细化，并首次涉及AI和无人机。",
+      "key_facts": [
+        {
+          "text": "中国公布《反间谍法实施条例》，首次包含使用AI、无人机且被视为危害国安的情况。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T15:02:00+00:00",
+          "published_at_label": "2026-12-31 23:02"
+        },
+        {
+          "text": "2023年新版《反间谍法》对“间谍行为”的定义较2014年旧版更为扩大。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T15:02:00+00:00",
+          "published_at_label": "2026-12-31 23:02"
+        },
+        {
+          "text": "人权团体担忧“危害国安”范围遭过度扩张。",
+          "evidence_type": "unverified",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T15:02:00+00:00",
+          "published_at_label": "2026-12-31 23:02"
+        }
+      ],
+      "importance_analysis": "这条新闻值得今天看，因为在中国使用AI和无人机的企业和个人需要重新评估合规边界，可能影响数据采集、测绘和跨境业务。",
+      "impact_scope": "影响在华运营的科技公司、无人机与AI应用企业、数据服务商，以及相关从业人员的合规判断。",
+      "outlook": "后续需观察执法案例和官方解读，以明确AI与无人机情形的具体认定标准。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：涉及国家安全立法细化，影响面广且长期，但人权团体担忧属单方说法，需独立核实。",
+      "content_labels": {
+        "facts": [
+          "中国公布《反间谍法实施条例》",
+          "条例首次包含使用AI、无人机且被视为危害国安的情况"
+        ],
+        "inferences": [
+          "AI与无人机相关业务合规审查可能趋严"
+        ],
+        "forecasts": [
+          "后续可能出现具体执法案例和官方解读"
+        ],
+        "unverified": [
+          "人权团体关于“危害国安”范围过度扩张的担忧属单方说法，尚待独立核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-31T15:02:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 23:02",
+      "url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+      "impact": "这条新闻值得今天看，因为在中国使用AI和无人机的企业和个人需要重新评估合规边界，可能影响数据采集、测绘和跨境业务。",
+      "news_type": "policy",
+      "news_type_label": "政策新闻",
+      "analysis_framework": [
+        "政策目标",
+        "执行机制",
+        "资金来源",
+        "落地进度",
+        "约束与偏差"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.dw.com/zh/%E4%B8%AD%E5%9B%BD%E5%85%AC%E5%B8%83%E5%8F%8D%E9%97%B4%E8%B0%8D%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B-%E7%BA%B3%E5%85%A5ai%E4%B8%8E%E6%97%A0%E4%BA%BA%E6%9C%BA/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-f4c8e1b2",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "特朗普将加拿大汽车关税上调至35%",
+      "source_name": "CNBC",
+      "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+      "published_at": "2026-12-31T23:22:08+00:00",
+      "event_key": "特朗普上调加拿大汽车关税至35%",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "白宫称特朗普对加拿大汽车加征关税至35%，理由是加方行为损害美国国家安全。公开材料未给出生效日期与覆盖车型范围。",
+      "background": "这是美加贸易摩擦的最新升级。汽车产业链高度跨境，关税变动会传导至整车厂、零部件供应商和北美消费者价格。",
+      "key_facts": [
+        {
+          "text": "白宫表示，特朗普最新对加关税行动是针对加拿大损害美国国家安全的行为。",
+          "evidence_type": "fact",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T23:22:08+00:00",
+          "published_at_label": "2027-01-01 07:22"
+        },
+        {
+          "text": "特朗普将加拿大汽车关税上调至35%。",
+          "evidence_type": "fact",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T23:22:08+00:00",
+          "published_at_label": "2027-01-01 07:22"
+        }
+      ],
+      "importance_analysis": "北美汽车供应链跨国分工，关税上调会推高车价并冲击加拿大出口，也会影响美国车企成本。",
+      "impact_scope": "加拿大汽车出口与就业、美国整车与零部件企业、北美消费者购车成本。",
+      "outlook": "加方是否反制、关税生效时间与豁免范围是后续关键，公开材料未给出。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 8,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：关税幅度大、涉及北美汽车链，商业影响直接；但公开材料仅单一来源且缺生效细节。",
+      "content_labels": {
+        "facts": [
+          "关税上调至35%",
+          "白宫称理由是加拿大损害美国国家安全"
+        ],
+        "inferences": [
+          "北美汽车成本与车价可能上升"
+        ],
+        "forecasts": [
+          "加拿大可能采取反制措施"
+        ],
+        "unverified": [
+          "关税生效日期与覆盖车型范围公开材料未给出"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+          "published_at": "2026-12-31T23:22:08+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2027-01-01 07:22",
+      "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+      "impact": "北美汽车供应链跨国分工，关税上调会推高车价并冲击加拿大出口，也会影响美国车企成本。",
+      "news_type": "policy",
+      "news_type_label": "政策新闻",
+      "analysis_framework": [
+        "政策目标",
+        "执行机制",
+        "资金来源",
+        "落地进度",
+        "约束与偏差"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-5d5266f3",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "SpaceXSI推出Grok 5测试版，首次回复提速约60%",
+      "source_name": "IT之家",
+      "source_url": "https://www.ithome.com/1/050/682.htm",
+      "published_at": "2027-01-01T00:01:35+00:00",
+      "event_key": "SpaceXSI+发布测试版+Grok 5",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "北京时间1月1日凌晨，Grok 5测试版面向Ultra订阅用户和受邀测试者开放，主攻编程与工程；官方称智能指数从34分升至60分，首次回复速度提升约60%。",
+      "background": "Grok 5由SpaceXSI推出，马斯克称其于2026年12月12日开始训练。测试版同时开放API，测试期间半价。",
+      "key_facts": [
+        {
+          "text": "Grok 5在Artificial Analysis智能指数测试中得分从Grok 4.7的34分升至60分，落后Claude Opus 5.6的65分。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/682.htm",
+          "time_basis": "2027年1月1日报道，官方公布成绩",
+          "published_at": "2027-01-01T00:01:35+00:00",
+          "published_at_label": "2027-01-01 08:01"
+        },
+        {
+          "text": "接入Grok 5后，Grok Bot首次回复速度提升约60%，单轮对话速度提升约25%至40%。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/682.htm",
+          "time_basis": "2027年1月1日报道，早期测试结果",
+          "published_at": "2027-01-01T00:01:35+00:00",
+          "published_at_label": "2027-01-01 08:01"
+        },
+        {
+          "text": "API每百万输入Token收费2美元、输出6美元，测试期间半价。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/682.htm",
+          "time_basis": "2027年1月1日公布",
+          "published_at": "2027-01-01T00:01:35+00:00",
+          "published_at_label": "2027-01-01 08:01"
+        }
+      ],
+      "importance_analysis": "Grok 5把编程和工程能力作为卖点，直接与OpenAI、谷歌、Anthropic竞争，开发者会关心它能否降低AI编程成本。",
+      "impact_scope": "AI开发者、编程工具用户、大模型竞争格局。",
+      "outlook": "百万Token上下文版本预计未来几天发布，实际能力仍待更多独立测试。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：头部大模型新版本发布，跑分与价格信息具体，但成绩来自官方公布，需独立评测验证。",
+      "content_labels": {
+        "facts": [
+          "Grok 5测试版面向Ultra订阅用户和受邀测试者开放。",
+          "官方称智能指数从34分升至60分。"
+        ],
+        "inferences": [
+          "编程与工程场景是当前大模型竞争焦点。"
+        ],
+        "forecasts": [
+          "百万Token上下文版本预计未来几天发布。"
+        ],
+        "unverified": [
+          "官方跑分尚未经独立第三方复核。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/682.htm",
+          "published_at": "2027-01-01T00:01:35+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ithome.com/rss/",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2027-01-01 08:01",
+      "url": "https://www.ithome.com/1/050/682.htm",
+      "impact": "Grok 5把编程和工程能力作为卖点，直接与OpenAI、谷歌、Anthropic竞争，开发者会关心它能否降低AI编程成本。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ithome.com/1/050/682.htm",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-e70ad5eb",
+      "category_id": "business_industry",
+      "category_name": "商业与产业",
+      "title": "山东机器人产业从展示转向工厂作业，2026年签约28个项目投资39.5亿元",
+      "source_name": "中国新闻网-财经",
+      "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+      "published_at": "2026-12-31T21:56:01+08:00",
+      "event_key": "山东机器人产业+从展示转向工厂作业+真实生产场景",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "2026年山东机器人从“炫技”转向“干活”，钢厂巡检时间由近两小时缩至约50分钟。泰山赛事期间签约28个项目、总投资39.5亿元，并规划到2028年突破50项核心技术。",
+      "background": "山东推动具身智能在钢铁、港口、电力等场景落地，2026年12月18个部门联合印发行动计划，首批建设26家训练场。",
+      "key_facts": [
+        {
+          "text": "山钢股份炼铁厂四足巡检机器人将单班次全线检测时间从近两小时缩短至约50分钟，测温误差由约±2℃降至±0.5℃以内。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2026-12-31T21:56:01+08:00",
+          "published_at_label": "2026-12-31 21:56"
+        },
+        {
+          "text": "2026年11月首届CMG世界机器人登泰山大赛有89支队伍参赛，整体完赛率86.5%；赛事期间泰安集中签约28个项目、总投资39.5亿元。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+          "time_basis": "2026年11月赛事期间",
+          "published_at": "2026-12-31T21:56:01+08:00",
+          "published_at_label": "2026-12-31 21:56"
+        },
+        {
+          "text": "山东省科技厅等18个部门2026年12月联合印发行动计划，提出到2028年突破50项左右核心技术、研制20款以上核心部件和整机。",
+          "evidence_type": "fact",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+          "time_basis": "2026年12月印发",
+          "published_at": "2026-12-31T21:56:01+08:00",
+          "published_at_label": "2026-12-31 21:56"
+        }
+      ],
+      "importance_analysis": "这条新闻值得今天看，因为机器人是否真能“上班”决定制造业安全与效率，也关系到相关零部件和训练场景的订单机会。",
+      "impact_scope": "影响山东及全国制造业企业、机器人整机与零部件供应商、工业巡检和物流场景运营方。",
+      "outlook": "后续需观察训练场和场景清单能否转化为持续订单，以及机器人长期在岗的稳定性和成本效益。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 8,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：有具体效率数据和投资金额，产业信号较强，但属地方产业报道，单一来源，需跟踪落地效果。",
+      "content_labels": {
+        "facts": [
+          "钢厂巡检机器人将检测时间从近两小时缩短至约50分钟",
+          "泰山赛事期间签约28个项目、总投资39.5亿元",
+          "山东18部门印发行动计划，提出到2028年突破50项左右核心技术"
+        ],
+        "inferences": [
+          "机器人应用正从单点替代走向多工序协同"
+        ],
+        "forecasts": [
+          "训练场和场景清单可能带动后续采购"
+        ],
+        "unverified": [
+          "机器人长期在岗的成本效益尚未核实"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+          "published_at": "2026-12-31T21:56:01+08:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "verification_status": "single_source",
+      "published_at_label": "2026-12-31 21:56",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+      "impact": "这条新闻值得今天看，因为机器人是否真能“上班”决定制造业安全与效率，也关系到相关零部件和训练场景的订单机会。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-a5f75a05",
+      "category_id": "politics_policy",
+      "category_name": "国内政治与政策",
+      "title": "巴特尔任中国自然资源部部长 两解放军将领被免人大职务",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+      "published_at": "2026-12-31T11:59:43+00:00",
+      "event_key": "全国人大常委会任命巴特尔为自然资源部部长",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "十四届全国人大常委会12月31日任命巴特尔为自然资源部部长，免去肖天亮、王小鸣的全国人大专门委员会委员职务；同日通过金融法、新修订银行业监督管理法等法律，并定于2027年3月5日召开全国人大五次会议。",
+      "background": "巴特尔59岁，蒙古族，长期在地质矿产和国土资源系统工作，曾任海南省委常委、常务副省长，2026年12月7日已任自然资源部党组书记。",
+      "key_facts": [
+        {
+          "text": "会议决定任命巴特尔为自然资源部部长。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+          "time_basis": "2026年12月31日",
+          "published_at": "2026-12-31T11:59:43+00:00",
+          "published_at_label": "2026-12-31 19:59"
+        },
+        {
+          "text": "会议表决通过金融法、新修订的银行业监督管理法、关于修改中国人民银行法的决定及国家消防救援人员法。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+          "time_basis": "2026年12月31日",
+          "published_at": "2026-12-31T11:59:43+00:00",
+          "published_at_label": "2026-12-31 19:59"
+        },
+        {
+          "text": "会议决定十四届全国人大五次会议于2027年3月5日在北京召开。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+          "time_basis": "2027年3月5日",
+          "published_at": "2026-12-31T11:59:43+00:00",
+          "published_at_label": "2026-12-31 19:59"
+        }
+      ],
+      "importance_analysis": "一次常委会同时定部长人事、通过金融领域多部法律并确定两会日期，是观察2027年政策与监管框架的窗口。",
+      "impact_scope": "自然资源与矿产管理、金融监管与央行制度、全国人大年度议程。",
+      "outlook": "金融法与新修订银行业监督管理法的实施细则、2027年3月两会政策安排值得跟踪。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 8,
+        "long_term_impact": 7,
+        "business_value": 6,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：人事与多部金融法律同日落地，制度信号强；但公开材料为综合报道，细节有限。",
+      "content_labels": {
+        "facts": [
+          "巴特尔任自然资源部部长",
+          "通过金融法、新修订银行业监督管理法等"
+        ],
+        "inferences": [
+          "金融监管法律框架进一步成形"
+        ],
+        "forecasts": [
+          "2027年3月两会将审议年度政策"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+          "published_at": "2026-12-31T11:59:43+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 19:59",
+      "url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+      "impact": "一次常委会同时定部长人事、通过金融领域多部法律并确定两会日期，是观察2027年政策与监管框架的窗口。",
+      "news_type": "policy",
+      "news_type_label": "政策新闻",
+      "analysis_framework": [
+        "政策目标",
+        "执行机制",
+        "资金来源",
+        "落地进度",
+        "约束与偏差"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-212a22a6",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "美国联邦航空管理局获认股权证，可收购AI空管公司ASI最多10%股份",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+      "published_at": "2027-01-01T00:27:13+00:00",
+      "event_key": "美国联邦航空管理局+获得认股权证+Air Space Intelligence",
+      "source_type": "original_report",
+      "corroboration_count": 2,
+      "summary": "美国联邦航空管理局（FAA）确认获得AI空管公司Air Space Intelligence（ASI）的认股权证，可收购其最多10%股份，行权前无需付费且无行权义务。FAA已是ASI大客户，2026年6月授予其约8.75亿美元、为期12年的合同。",
+      "background": "ASI成立于2018年，其AI软件用于管理空中交通。FAA在2026年6月授予其约8.75亿美元、为期12年的合同，覆盖SMART和Flow Management Data and Services两套系统。该公司2026年10月完成3.25亿美元C轮融资，估值30亿美元。",
+      "key_facts": [
+        {
+          "text": "FAA获得认股权证，可收购ASI最多10%股份，行权前无需付费且无行权义务。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+          "time_basis": "2026年12月31日报道",
+          "published_at": "2027-01-01T00:27:13+00:00",
+          "published_at_label": "2027-01-01 08:27"
+        },
+        {
+          "text": "FAA在2026年6月授予ASI一份约8.75亿美元、为期12年的合同，覆盖SMART和Flow Management Data and Services两套系统。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+          "time_basis": "2026年6月合同，2026年12月31日报道",
+          "published_at": "2027-01-01T00:27:13+00:00",
+          "published_at_label": "2027-01-01 08:27"
+        },
+        {
+          "text": "ASI在2026年10月完成3.25亿美元C轮融资，估值30亿美元，由Spark Capital领投。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+          "time_basis": "2026年10月融资，2026年12月31日报道",
+          "published_at": "2027-01-01T00:27:13+00:00",
+          "published_at_label": "2027-01-01 08:27"
+        }
+      ],
+      "importance_analysis": "这关系到政府如何用股权分享AI技术收益，也影响航空旅客和纳税人：空管系统升级直接关系航班延误与安全，政府持股则可能改变采购与监管关系。",
+      "impact_scope": "美国航空运输业、AI空管供应商、联邦采购与监管政策，以及政府持股科技公司的做法。",
+      "outlook": "FAA是否行权、行权价格与条件尚未披露；政府持股与监管角色重叠可能引发利益冲突讨论，后续需关注合同执行与监督安排。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：政府以认股权证入股AI空管供应商，兼具产业与政策信号；但单一来源报道，行权细节未公开，故未给更高分。",
+      "content_labels": {
+        "facts": [
+          "FAA确认获得ASI认股权证，可收购最多10%股份，行权前无需付费且无行权义务。",
+          "FAA在2026年6月授予ASI约8.75亿美元、为期12年的合同。"
+        ],
+        "inferences": [
+          "政府持股可能使FAA同时扮演客户、监管者与股东角色，带来利益冲突讨论。"
+        ],
+        "forecasts": [
+          "FAA是否行权及行权条件将影响ASI股权结构与政府科技投资模式。"
+        ],
+        "unverified": [
+          "认股权证的具体行权价格、期限与条件未公开。",
+          "报道提及一名空管资深人士提出吹哨人投诉，但公开材料未给出完整指控内容，尚待独立核实。"
+        ]
+      },
+      "merged_source_urls": [
+        "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html"
+      ],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+          "published_at": "2027-01-01T00:27:13+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html",
+          "published_at": "2026-12-31T21:18:13+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://techcrunch.com/feed/",
+      "verification_status": "multi_source",
+      "published_at_label": "2027-01-01 08:27",
+      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+      "impact": "这关系到政府如何用股权分享AI技术收益，也影响航空旅客和纳税人：空管系统升级直接关系航班延误与安全，政府持股则可能改变采购与监管关系。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 9,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "tech_ai-787488f7",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "AI创业退潮：Character.ai申请破产，多家AI初创公司年底关停",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "published_at": "2026-12-31T18:30:00+00:00",
+      "event_key": "多家AI初创公司+关停或破产+AI产品与项目",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "TechCrunch盘点2026年AI项目退潮：Character.ai于2026年10月申请破产；Mem将于2027年1月关闭；Rocket定于2026年12月31日关停；Anything与Sitch计划年底关闭。S&P Global 2025年报告称42%企业在AI项目投产前放弃多数计划。",
+      "background": "报道称，AI初创公司退出的原因包括资金不足、技术挑战、竞争、规模化困难或用户需求疲弱。大型科技公司如谷歌、微软和OpenAI也放弃或重新考虑部分AI押注。",
+      "key_facts": [
+        {
+          "text": "Character.ai于2026年10月申请破产，距其成立仅五年。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "time_basis": "2026年10月，2026年12月31日报道",
+          "published_at": "2026-12-31T18:30:00+00:00",
+          "published_at_label": "2027-01-01 02:30"
+        },
+        {
+          "text": "Anything在2026年12月宣布停止AI应用构建器，其两项服务定于2027年1月4日下线；该公司曾以1亿美元估值融资1100万美元。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "time_basis": "2026年12月宣布，2027年1月4日下线",
+          "published_at": "2026-12-31T18:30:00+00:00",
+          "published_at_label": "2027-01-01 02:30"
+        },
+        {
+          "text": "S&P Global Market Intelligence 2025年报告称，42%的企业在AI项目进入生产前放弃多数AI计划。",
+          "evidence_type": "fact",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "time_basis": "2025年报告，2026年12月31日报道",
+          "published_at": "2026-12-31T18:30:00+00:00",
+          "published_at_label": "2027-01-01 02:30"
+        }
+      ],
+      "importance_analysis": "这关系到AI投资是否过热：创业公司集中关停会影响员工、投资人和企业采购，也提醒读者AI产品从演示到规模化并不容易。",
+      "impact_scope": "AI初创企业、风险投资、企业AI采购与就业，以及大型科技公司的AI产品策略。",
+      "outlook": "2027年初可能继续出现AI项目关停或转型；行业将更关注收入、留存与单位成本，而非仅看融资估值。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：集中关停与42%放弃率提供AI退潮的量化信号，对投资与产业有参考价值；但为盘点式报道，单一来源。",
+      "content_labels": {
+        "facts": [
+          "Character.ai于2026年10月申请破产。",
+          "S&P Global Market Intelligence 2025年报告称42%企业在AI项目投产前放弃多数计划。"
+        ],
+        "inferences": [
+          "AI创业退潮可能促使投资人与企业更重视收入与规模化能力。"
+        ],
+        "forecasts": [
+          "2027年初可能继续出现AI项目关停或转型。"
+        ],
+        "unverified": [
+          "各公司关停的具体原因与未来计划未充分披露。",
+          "42%数据为2025年报告口径，是否适用于2026年全行业尚待核实。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "published_at": "2026-12-31T18:30:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://techcrunch.com/feed/",
+      "verification_status": "single_source",
+      "published_at_label": "2027-01-01 02:30",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "impact": "这关系到AI投资是否过热：创业公司集中关停会影响员工、投资人和企业采购，也提醒读者AI产品从演示到规模化并不容易。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "politics_policy-4db271fe",
+      "category_id": "politics_policy",
+      "category_name": "国内政治与政策",
+      "title": "全国人大常委会公告终止陈吉宁、王忠林等6人人大代表资格",
+      "source_name": "德国之声中文",
+      "source_url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+      "published_at": "2026-12-31T15:18:00+00:00",
+      "event_key": "全国人大常委会+终止+陈吉宁王忠林等6人人大代表资格",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "全国人大常委会12月31日发布公告，宣布前上海市委书记陈吉宁、前湖北省委书记王忠林等6人的全国人大代表资格终止。陈吉宁曾被视为有望晋升政治局常委的人选，2026年11月被宣布接受调查。",
+      "background": "人大代表资格终止通常与接受调查、职务变动或辞职有关。陈吉宁曾任上海市委书记，王忠林曾任湖北省委书记，两人均为地方要员。",
+      "key_facts": [
+        {
+          "text": "全国人大常委会12月31日公告终止陈吉宁、王忠林等6人全国人大代表资格。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年12月31日",
+          "published_at": "2026-12-31T15:18:00+00:00",
+          "published_at_label": "2026-12-31 23:18"
+        },
+        {
+          "text": "陈吉宁2026年11月被宣布接受调查。",
+          "evidence_type": "fact",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+          "time_basis": "2026年11月",
+          "published_at": "2026-12-31T15:18:00+00:00",
+          "published_at_label": "2026-12-31 23:18"
+        }
+      ],
+      "importance_analysis": "这关系到地方高层人事与反腐走向，也影响外界对2027年中共二十一大前领导班子调整的判断。",
+      "impact_scope": "中国地方政治人事、反腐进程、外界对二十一大布局的预期。",
+      "outlook": "后续需关注6人被终止资格的具体原因及是否进入司法程序；公开材料未给出更多细节。",
+      "scores": {
+        "news_importance": 8,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 5,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：涉及前政治局常委热门人选被查，政治信号强；但公开材料正文为空，细节有限，可靠性扣分。",
+      "content_labels": {
+        "facts": [
+          "全国人大常委会12月31日公告终止6人人大代表资格",
+          "陈吉宁2026年11月被宣布接受调查"
+        ],
+        "inferences": [
+          "人事调整与二十一大前布局相关"
+        ],
+        "forecasts": [
+          "后续可能披露更多调查细节"
+        ],
+        "unverified": [
+          "6人被终止资格的具体原因公开材料未给出"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-31T15:18:00+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 23:18",
+      "url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+      "impact": "这关系到地方高层人事与反腐走向，也影响外界对2027年中共二十一大前领导班子调整的判断。",
+      "news_type": "policy",
+      "news_type_label": "政策新闻",
+      "analysis_framework": [
+        "政策目标",
+        "执行机制",
+        "资金来源",
+        "落地进度",
+        "约束与偏差"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.dw.com/zh/%E9%99%88%E5%90%89%E5%AE%81%E7%8E%8B%E5%BF%A0%E6%9E%97%E7%AD%89%E8%A2%AB%E7%BD%A2%E5%85%8D%E4%BA%BA%E5%A4%A7%E4%BB%A3%E8%A1%A8%E8%B5%84%E6%A0%BC/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "business_industry-d8a288ea",
+      "category_id": "business_industry",
+      "category_name": "商业与产业",
+      "title": "雷军称小米汽车2026年全年交付超43万台",
+      "source_name": "IT之家",
+      "source_url": "https://www.ithome.com/1/050/683.htm",
+      "published_at": "2027-01-01T00:13:12+00:00",
+      "event_key": "小米汽车+年度交付+2026年",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "雷军1月1日汇报，小米汽车2026年全年交付超43万台，10月和11月单月交付均超5万台；新一代SU7完成中期改款，称拿下年度20万元以上轿车销量第一。",
+      "background": "小米汽车2026年形成SU7、YU7驾驶系列与澎程系列两大产品线，5月发布YU7 GT和YU7标准版。",
+      "key_facts": [
+        {
+          "text": "2026年全年交付量超过43万台。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/683.htm",
+          "time_basis": "2026年全年",
+          "published_at": "2027-01-01T00:13:12+00:00",
+          "published_at_label": "2027-01-01 08:13"
+        },
+        {
+          "text": "2026年10月、11月单月交付量均超5万台。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/683.htm",
+          "time_basis": "2026年10月至11月",
+          "published_at": "2027-01-01T00:13:12+00:00",
+          "published_at_label": "2027-01-01 08:13"
+        },
+        {
+          "text": "新一代SU7完成中期改款，称拿下年度20万元以上轿车销量第一。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/683.htm",
+          "time_basis": "2026年全年",
+          "published_at": "2027-01-01T00:13:12+00:00",
+          "published_at_label": "2027-01-01 08:13"
+        }
+      ],
+      "importance_analysis": "小米作为造车新入局者年交付超43万台，说明其已跨过规模门槛，会影响国内新能源车竞争格局和供应链订单。",
+      "impact_scope": "新能源汽车市场、小米供应链、竞争对手定价策略。",
+      "outlook": "2027年看逐步提高产量、新车型表现及盈利情况。",
+      "scores": {
+        "news_importance": 7,
+        "reliability": 7,
+        "long_term_impact": 7,
+        "business_value": 7,
+        "follow_up_value": 7
+      },
+      "score_rationale": "编辑判断：交付数据具体且来自企业负责人，但销量第一等排名说法未列统计口径，需后续核实。",
+      "content_labels": {
+        "facts": [
+          "2026年全年交付超43万台。",
+          "10月、11月单月交付均超5万台。"
+        ],
+        "inferences": [
+          "小米汽车已进入规模化交付阶段。"
+        ],
+        "forecasts": [
+          "2027年竞争将聚焦产能与盈利。"
+        ],
+        "unverified": [
+          "“年度20万元以上轿车销量第一”未给出统计口径。"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/683.htm",
+          "published_at": "2027-01-01T00:13:12+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ithome.com/rss/",
+      "verification_status": "single_source",
+      "published_at_label": "2027-01-01 08:13",
+      "url": "https://www.ithome.com/1/050/683.htm",
+      "impact": "小米作为造车新入局者年交付超43万台，说明其已跨过规模门槛，会影响国内新能源车竞争格局和供应链订单。",
+      "news_type": "business",
+      "news_type_label": "企业商业新闻",
+      "analysis_framework": [
+        "商业模式",
+        "订单与客户",
+        "财务质量",
+        "竞争格局",
+        "经营风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 6,
+        "analysis_value": 7
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ithome.com/1/050/683.htm",
+        "method": "HEAD"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "politics_policy",
+      "name": "国内政治与政策",
+      "items": [
+        {
+          "id": "tech_ai-b642f580",
+          "category_id": "politics_policy",
+          "category_name": "国内政治与政策",
+          "title": "中国公布《反间谍法实施条例》，首次纳入AI与无人机情形",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-31T15:02:00+00:00",
+          "event_key": "中国+公布反间谍法实施条例+AI与无人机",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "中国在2023年新版《反间谍法》基础上公布实施条例，首次将使用AI、无人机且被视为危害国安的情况纳入。人权团体担忧“危害国安”范围被过度扩张，属单方说法。",
+          "background": "2023年新版《反间谍法》对“间谍行为”的定义较2014年旧版扩大。此次实施条例进一步细化，并首次涉及AI和无人机。",
+          "key_facts": [
+            {
+              "text": "中国公布《反间谍法实施条例》，首次包含使用AI、无人机且被视为危害国安的情况。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T15:02:00+00:00",
+              "published_at_label": "2026-12-31 23:02"
+            },
+            {
+              "text": "2023年新版《反间谍法》对“间谍行为”的定义较2014年旧版更为扩大。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T15:02:00+00:00",
+              "published_at_label": "2026-12-31 23:02"
+            },
+            {
+              "text": "人权团体担忧“危害国安”范围遭过度扩张。",
+              "evidence_type": "unverified",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T15:02:00+00:00",
+              "published_at_label": "2026-12-31 23:02"
+            }
+          ],
+          "importance_analysis": "这条新闻值得今天看，因为在中国使用AI和无人机的企业和个人需要重新评估合规边界，可能影响数据采集、测绘和跨境业务。",
+          "impact_scope": "影响在华运营的科技公司、无人机与AI应用企业、数据服务商，以及相关从业人员的合规判断。",
+          "outlook": "后续需观察执法案例和官方解读，以明确AI与无人机情形的具体认定标准。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：涉及国家安全立法细化，影响面广且长期，但人权团体担忧属单方说法，需独立核实。",
+          "content_labels": {
+            "facts": [
+              "中国公布《反间谍法实施条例》",
+              "条例首次包含使用AI、无人机且被视为危害国安的情况"
+            ],
+            "inferences": [
+              "AI与无人机相关业务合规审查可能趋严"
+            ],
+            "forecasts": [
+              "后续可能出现具体执法案例和官方解读"
+            ],
+            "unverified": [
+              "人权团体关于“危害国安”范围过度扩张的担忧属单方说法，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+              "published_at": "2026-12-31T15:02:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-31 23:02",
+          "url": "https://www.dw.com/zh/中國公布《反間諜法實施條例》-納入ai與無人機/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+          "impact": "这条新闻值得今天看，因为在中国使用AI和无人机的企业和个人需要重新评估合规边界，可能影响数据采集、测绘和跨境业务。",
+          "news_type": "policy",
+          "news_type_label": "政策新闻",
+          "analysis_framework": [
+            "政策目标",
+            "执行机制",
+            "资金来源",
+            "落地进度",
+            "约束与偏差"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.dw.com/zh/%E4%B8%AD%E5%9B%BD%E5%85%AC%E5%B8%83%E5%8F%8D%E9%97%B4%E8%B0%8D%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B-%E7%BA%B3%E5%85%A5ai%E4%B8%8E%E6%97%A0%E4%BA%BA%E6%9C%BA/a-80324205?maca=chi-rss-chi-all-1127-xml-mrss",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "finance-a5f75a05",
+          "category_id": "politics_policy",
+          "category_name": "国内政治与政策",
+          "title": "巴特尔任中国自然资源部部长 两解放军将领被免人大职务",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+          "published_at": "2026-12-31T11:59:43+00:00",
+          "event_key": "全国人大常委会任命巴特尔为自然资源部部长",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "十四届全国人大常委会12月31日任命巴特尔为自然资源部部长，免去肖天亮、王小鸣的全国人大专门委员会委员职务；同日通过金融法、新修订银行业监督管理法等法律，并定于2027年3月5日召开全国人大五次会议。",
+          "background": "巴特尔59岁，蒙古族，长期在地质矿产和国土资源系统工作，曾任海南省委常委、常务副省长，2026年12月7日已任自然资源部党组书记。",
+          "key_facts": [
+            {
+              "text": "会议决定任命巴特尔为自然资源部部长。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+              "time_basis": "2026年12月31日",
+              "published_at": "2026-12-31T11:59:43+00:00",
+              "published_at_label": "2026-12-31 19:59"
+            },
+            {
+              "text": "会议表决通过金融法、新修订的银行业监督管理法、关于修改中国人民银行法的决定及国家消防救援人员法。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+              "time_basis": "2026年12月31日",
+              "published_at": "2026-12-31T11:59:43+00:00",
+              "published_at_label": "2026-12-31 19:59"
+            },
+            {
+              "text": "会议决定十四届全国人大五次会议于2027年3月5日在北京召开。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+              "time_basis": "2027年3月5日",
+              "published_at": "2026-12-31T11:59:43+00:00",
+              "published_at_label": "2026-12-31 19:59"
+            }
+          ],
+          "importance_analysis": "一次常委会同时定部长人事、通过金融领域多部法律并确定两会日期，是观察2027年政策与监管框架的窗口。",
+          "impact_scope": "自然资源与矿产管理、金融监管与央行制度、全国人大年度议程。",
+          "outlook": "金融法与新修订银行业监督管理法的实施细则、2027年3月两会政策安排值得跟踪。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 7,
+            "business_value": 6,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：人事与多部金融法律同日落地，制度信号强；但公开材料为综合报道，细节有限。",
+          "content_labels": {
+            "facts": [
+              "巴特尔任自然资源部部长",
+              "通过金融法、新修订银行业监督管理法等"
+            ],
+            "inferences": [
+              "金融监管法律框架进一步成形"
+            ],
+            "forecasts": [
+              "2027年3月两会将审议年度政策"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+              "published_at": "2026-12-31T11:59:43+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-31 19:59",
+          "url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+          "impact": "一次常委会同时定部长人事、通过金融领域多部法律并确定两会日期，是观察2027年政策与监管框架的窗口。",
+          "news_type": "policy",
+          "news_type_label": "政策新闻",
+          "analysis_framework": [
+            "政策目标",
+            "执行机制",
+            "资金来源",
+            "落地进度",
+            "约束与偏差"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10231820",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "politics_policy-4db271fe",
+          "category_id": "politics_policy",
+          "category_name": "国内政治与政策",
+          "title": "全国人大常委会公告终止陈吉宁、王忠林等6人人大代表资格",
+          "source_name": "德国之声中文",
+          "source_url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+          "published_at": "2026-12-31T15:18:00+00:00",
+          "event_key": "全国人大常委会+终止+陈吉宁王忠林等6人人大代表资格",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "全国人大常委会12月31日发布公告，宣布前上海市委书记陈吉宁、前湖北省委书记王忠林等6人的全国人大代表资格终止。陈吉宁曾被视为有望晋升政治局常委的人选，2026年11月被宣布接受调查。",
+          "background": "人大代表资格终止通常与接受调查、职务变动或辞职有关。陈吉宁曾任上海市委书记，王忠林曾任湖北省委书记，两人均为地方要员。",
+          "key_facts": [
+            {
+              "text": "全国人大常委会12月31日公告终止陈吉宁、王忠林等6人全国人大代表资格。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年12月31日",
+              "published_at": "2026-12-31T15:18:00+00:00",
+              "published_at_label": "2026-12-31 23:18"
+            },
+            {
+              "text": "陈吉宁2026年11月被宣布接受调查。",
+              "evidence_type": "fact",
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+              "time_basis": "2026年11月",
+              "published_at": "2026-12-31T15:18:00+00:00",
+              "published_at_label": "2026-12-31 23:18"
+            }
+          ],
+          "importance_analysis": "这关系到地方高层人事与反腐走向，也影响外界对2027年中共二十一大前领导班子调整的判断。",
+          "impact_scope": "中国地方政治人事、反腐进程、外界对二十一大布局的预期。",
+          "outlook": "后续需关注6人被终止资格的具体原因及是否进入司法程序；公开材料未给出更多细节。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 5,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：涉及前政治局常委热门人选被查，政治信号强；但公开材料正文为空，细节有限，可靠性扣分。",
+          "content_labels": {
+            "facts": [
+              "全国人大常委会12月31日公告终止6人人大代表资格",
+              "陈吉宁2026年11月被宣布接受调查"
+            ],
+            "inferences": [
+              "人事调整与二十一大前布局相关"
+            ],
+            "forecasts": [
+              "后续可能披露更多调查细节"
+            ],
+            "unverified": [
+              "6人被终止资格的具体原因公开材料未给出"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "德国之声中文",
+              "source_url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+              "published_at": "2026-12-31T15:18:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://rss.dw.com/xml/rss-chi-all",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-31 23:18",
+          "url": "https://www.dw.com/zh/陈吉宁、王忠林等被罢免人大代表资格/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+          "impact": "这关系到地方高层人事与反腐走向，也影响外界对2027年中共二十一大前领导班子调整的判断。",
+          "news_type": "policy",
+          "news_type_label": "政策新闻",
+          "analysis_framework": [
+            "政策目标",
+            "执行机制",
+            "资金来源",
+            "落地进度",
+            "约束与偏差"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.dw.com/zh/%E9%99%88%E5%90%89%E5%AE%81%E7%8E%8B%E5%BF%A0%E6%9E%97%E7%AD%89%E8%A2%AB%E7%BD%A2%E5%85%8D%E4%BA%BA%E5%A4%A7%E4%BB%A3%E8%A1%A8%E8%B5%84%E6%A0%BC/a-80326908?maca=chi-rss-chi-all-1127-xml-mrss",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "name": "国际局势",
+      "items": [
+        {
+          "id": "world-7b1586ad",
+          "category_id": "world",
+          "category_name": "国际局势",
+          "title": "特朗普签署《联网汽车安全法》，禁止中国汽车在美销售至2042年",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "event_key": "特朗普+签署+联网汽车安全法禁止中国汽车",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "特朗普签署《联网汽车安全法》，禁止进口、制造和销售中国汽车及相关技术至少至2042年，并允许商务部无限期延长；对华重型卡车和巴士禁令延至2032年。中国外交部表示强烈不满、坚决反对。",
+          "background": "该法案获两党共同支持，12月17日在国会通过，也适用于朝鲜、伊朗和俄罗斯汽车。美国现有高额关税已实际阻止中国汽车进入。",
+          "key_facts": [
+            {
+              "text": "法案禁止中国汽车及相关技术在美销售至少至2042年，商务部可无限期延长。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年12月31日签署",
+              "published_at": "2026-12-31T07:27:38+00:00",
+              "published_at_label": "2026-12-31 15:27"
+            },
+            {
+              "text": "对华重型卡车和巴士禁令延长至2032年。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年12月31日签署",
+              "published_at": "2026-12-31T07:27:38+00:00",
+              "published_at_label": "2026-12-31 15:27"
+            },
+            {
+              "text": "中国外交部发言人毛宁12月31日表示强烈不满、坚决反对。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年12月31日",
+              "published_at": "2026-12-31T07:27:38+00:00",
+              "published_at_label": "2026-12-31 15:27"
+            }
+          ],
+          "importance_analysis": "这关系到中国车企能否进入美国市场，也影响全球汽车供应链和各国对“国家安全”贸易壁垒的跟进。",
+          "impact_scope": "中国汽车出口、全球汽车供应链、中美经贸关系。",
+          "outlook": "禁令长期化，中国车企可能转向其他市场；中方是否采取反制措施值得关注。",
+          "scores": {
+            "news_importance": 9,
+            "reliability": 8,
+            "long_term_impact": 9,
+            "business_value": 8,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：立法级贸易壁垒，影响中国汽车出海与全球供应链，长期信号强；单一来源但事实清晰。",
+          "content_labels": {
+            "facts": [
+              "法案禁止中国汽车在美销售至少至2042年",
+              "中国外交部表示强烈不满、坚决反对"
+            ],
+            "inferences": [
+              "禁令将推动中国车企转向其他市场"
+            ],
+            "forecasts": [
+              "其他国家可能跟进类似安全审查"
+            ],
+            "unverified": [
+              "中方是否采取具体反制措施尚未公布"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+              "published_at": "2026-12-31T07:27:38+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-31 15:27",
+          "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "impact": "这关系到中国车企能否进入美国市场，也影响全球汽车供应链和各国对“国家安全”贸易壁垒的跟进。",
+          "news_type": "international",
+          "news_type_label": "国际政治新闻",
+          "analysis_framework": [
+            "各方利益",
+            "谈判筹码",
+            "约束条件",
+            "升级风险",
+            "外交影响"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "world-10bdce58",
+          "category_id": "world",
+          "category_name": "国际局势",
+          "title": "俄乌新年停火总体维持，双方互指违规",
+          "source_name": "联合早报-国际",
+          "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+          "published_at": "2027-01-01T00:59:41+00:00",
+          "event_key": "俄乌+维持+新年停火",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "由美国斡旋的48小时停火于2026年12月31日格林尼治时间21时01分生效。俄方称前线交火强度下降但记录420起违规；乌方称俄方违规致3名平民死亡、11人受伤，哈尔科夫一名儿童在无人机袭击中死亡。",
+          "background": "这是美国斡旋的第二次节日停火。此前基辅防空警报通常每天响起数次，停火当天法新社记者未听到警报，但哈尔科夫仍多次响起警报。",
+          "key_facts": [
+            {
+              "text": "停火于2026年12月31日格林尼治时间21时01分生效，为期48小时。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-国际",
+              "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+              "time_basis": "2026年12月31日生效",
+              "published_at": "2027-01-01T00:59:41+00:00",
+              "published_at_label": "2027-01-01 08:59"
+            },
+            {
+              "text": "俄方称停火期间记录到420起违规行为，并指责乌克兰发动无人机和炮击。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-国际",
+              "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+              "time_basis": "2027年1月1日俄方说法",
+              "published_at": "2027-01-01T00:59:41+00:00",
+              "published_at_label": "2027-01-01 08:59"
+            },
+            {
+              "text": "乌克兰陆军称俄方违规造成3名平民死亡、11人受伤；哈尔科夫通报无人机袭击致一名儿童死亡。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-国际",
+              "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+              "time_basis": "2027年1月1日乌方说法",
+              "published_at": "2027-01-01T00:59:41+00:00",
+              "published_at_label": "2027-01-01 08:59"
+            }
+          ],
+          "importance_analysis": "这关系到俄乌平民能否获得喘息，也检验美国斡旋的停火能否从48小时延长，影响欧洲安全与能源市场预期。",
+          "impact_scope": "俄乌前线平民、欧洲安全格局、全球能源与粮食市场预期。",
+          "outlook": "停火到期后能否延长取决于双方是否停止互指违规；普京与泽连斯基新年致辞均未释放妥协信号。",
+          "scores": {
+            "news_importance": 9,
+            "reliability": 7,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 9
+          },
+          "score_rationale": "编辑判断：停火生效与互指违规是当日最高信号国际事件，但伤亡与违规数字均为单方说法，可靠性扣分。",
+          "content_labels": {
+            "facts": [
+              "停火于2026年12月31日格林尼治时间21时01分生效，为期48小时",
+              "俄方称记录420起违规，乌方称3名平民死亡、11人受伤"
+            ],
+            "inferences": [
+              "停火总体维持但局部冲突未止"
+            ],
+            "forecasts": [
+              "停火到期后延长前景不明"
+            ],
+            "unverified": [
+              "双方互指的违规行为与伤亡数字均属单方说法，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-国际",
+              "source_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+              "published_at": "2027-01-01T00:59:41+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/world",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2027-01-01 08:59",
+          "url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+          "impact": "这关系到俄乌平民能否获得喘息，也检验美国斡旋的停火能否从48小时延长，影响欧洲安全与能源市场预期。",
+          "news_type": "international",
+          "news_type_label": "国际政治新闻",
+          "analysis_framework": [
+            "各方利益",
+            "谈判筹码",
+            "约束条件",
+            "升级风险",
+            "外交影响"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/world/story20270101-10232574",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "world-103911f8",
+          "category_id": "world",
+          "category_name": "国际局势",
+          "title": "特朗普称美军空袭古巴哈瓦那海军设施，古巴宣布与美国断交",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T06:02:32+00:00",
+          "event_key": "美国+空袭+古巴哈瓦那海军设施",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "特朗普称美军12月28日对古巴哈瓦那海军设施发动“精确攻击”，投下32枚炸弹，摧毁无人机与导弹计划。古巴总统否认并称空袭“完全没有正当理由”，外长宣布与美国断交；联合国秘书长称空袭违反国际法。",
+          "background": "美方称古巴秘密研发空中无人机、导弹和水下攻击系统，威胁美国安全；特朗普暗示部分武器可能由伊朗提供但未提证据。古巴称美方借口是“诽谤和谎言”。",
+          "key_facts": [
+            {
+              "text": "特朗普称美军12月28日空袭哈瓦那海军设施，投下32枚炸弹。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年12月28日行动",
+              "published_at": "2026-12-31T06:02:32+00:00",
+              "published_at_label": "2026-12-31 14:02"
+            },
+            {
+              "text": "古巴外长宣布与美国断绝外交关系。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T06:02:32+00:00",
+              "published_at_label": "2026-12-31 14:02"
+            },
+            {
+              "text": "联合国秘书长古特雷斯表示空袭违反国际法。",
+              "evidence_type": "fact",
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T06:02:32+00:00",
+              "published_at_label": "2026-12-31 14:02"
+            }
+          ],
+          "importance_analysis": "这关系到加勒比海航道安全与美古关系是否全面破裂，也可能影响拉美国家对美国军事行动的反应。",
+          "impact_scope": "美古关系、加勒比海航道安全、拉美地缘政治、国际法争议。",
+          "outlook": "古巴宣布断交后局势可能升级；美方称卢比奥正与古巴官员会谈，但耐心有限。",
+          "scores": {
+            "news_importance": 9,
+            "reliability": 7,
+            "long_term_impact": 8,
+            "business_value": 6,
+            "follow_up_value": 9
+          },
+          "score_rationale": "编辑判断：军事行动与断交属重大国际事件；武器计划说法为美方单方指控，BBC未能独立证实，可靠性扣分。",
+          "content_labels": {
+            "facts": [
+              "特朗普称美军12月28日空袭哈瓦那海军设施",
+              "古巴外长宣布与美国断交"
+            ],
+            "inferences": [
+              "美古关系全面破裂"
+            ],
+            "forecasts": [
+              "局势可能进一步升级"
+            ],
+            "unverified": [
+              "美方称古巴研发攻击性武器及伊朗提供武器的说法为单方指控，尚待独立核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+              "published_at": "2026-12-31T06:02:32+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2026-12-31 14:02",
+          "url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+          "impact": "这关系到加勒比海航道安全与美古关系是否全面破裂，也可能影响拉美国家对美国军事行动的反应。",
+          "news_type": "international",
+          "news_type_label": "国际政治新闻",
+          "analysis_framework": [
+            "各方利益",
+            "谈判筹码",
+            "约束条件",
+            "升级风险",
+            "外交影响"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.bbc.com/zhongwen/articles/ckreeq9wlpe4o/trad?at_medium=RSS&at_campaign=rss",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "macro",
+      "name": "宏观经济",
+      "items": [
+        {
+          "id": "macro-3322415d",
+          "category_id": "macro",
+          "category_name": "宏观经济",
+          "title": "医疗保障法今天正式施行 这部新法将如何影响你的就医保障",
+          "source_name": "中国新闻网-时政",
+          "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+          "published_at": "2027-01-01T08:56:27+08:00",
+          "event_key": "医疗保障法正式施行",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "2027年1月1日起医疗保障法施行，明确职工与居民依法参保义务，并为长期护理保险提供上位法依据；同日新版医保药品目录新增107种药品、调出34种，目录总数达3331种。",
+          "background": "这是中国医疗保障领域首部基础性、综合性法律，把多年行之有效的医保制度上升为法律，并明确推进基本医保省级统筹、优化异地就医直接结算。",
+          "key_facts": [
+            {
+              "text": "新版国家基本医保药品目录2027年1月1日起实施，新增107种药品、调出34种，目录内药品总数达3331种。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-时政",
+              "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+              "time_basis": "2027年1月1日起实施",
+              "published_at": "2027-01-01T08:56:27+08:00",
+              "published_at_label": "2027-01-01 08:56"
+            },
+            {
+              "text": "法律明确国家建立健全长期护理保险制度；多地自2027年起实施，目标2028年底基本实现全国全覆盖。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-时政",
+              "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+              "time_basis": "2027年起至2028年底",
+              "published_at": "2027-01-01T08:56:27+08:00",
+              "published_at_label": "2027-01-01 08:56"
+            },
+            {
+              "text": "深圳市长期护理保险实施办法同步落地，居家护理月基金支付限额最高3200元、社区护理3000元、机构护理3700元。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-时政",
+              "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+              "time_basis": "2027年1月1日起",
+              "published_at": "2027-01-01T08:56:27+08:00",
+              "published_at_label": "2027-01-01 08:56"
+            }
+          ],
+          "importance_analysis": "医保从政策文件变成法律，直接关系每个人参保、异地结算和失能照护，也影响药企创新药进医保的节奏。",
+          "impact_scope": "全国参保职工与居民、灵活就业人员、失能老人家庭；创新药与罕见病药企；地方医保基金。",
+          "outlook": "长期护理保险将在2027至2028年扩面，灵活就业人员参保细则和省级统筹进度值得跟踪。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 9,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：首部医保法律施行属制度性节点，覆盖面广、长期影响明确；具体细则仍待地方落地。",
+          "content_labels": {
+            "facts": [
+              "医保药品目录新增107种、调出34种，总数3331种",
+              "深圳长护险居家护理月支付限额最高3200元"
+            ],
+            "inferences": [
+              "创新药进医保节奏加快，患者可及性提升"
+            ],
+            "forecasts": [
+              "2028年底长护险或基本全国覆盖"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "中国新闻网-时政",
+              "source_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+              "published_at": "2027-01-01T08:56:27+08:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.chinanews.com.cn/rss/china.xml",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2027-01-01 08:56",
+          "url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+          "impact": "医保从政策文件变成法律，直接关系每个人参保、异地结算和失能照护，也影响药企创新药进医保的节奏。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.chinanews.com.cn/gn/2027/01-01/10758307.shtml",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财经与金融",
+      "items": [
+        {
+          "id": "finance-7adf3a40",
+          "category_id": "finance",
+          "category_name": "财经与金融",
+          "title": "英伟达2026年股价跌27.69%，市值蒸发2.52万亿美元",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "event_key": "英伟达+股价年度下跌+2026年",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "截至2026年12月31日美股收盘，英伟达报134.85美元，全年跌27.69%，创2022年以来最差年度表现；市值较10月6日历史高点缩水43.75%，第四季度单季重挫逾41%。",
+          "background": "英伟达是AI芯片核心供应商，其股价常被视为AI投资风向标。2026年10月6日市值曾达5.76万亿美元，随后三个月大幅回落。",
+          "key_facts": [
+            {
+              "text": "2026年全年股价下跌27.69%，为2022年以来最差年度表现。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/686.htm",
+              "time_basis": "2026年全年（截至2026年12月31日美股收盘）",
+              "published_at": "2027-01-01T00:42:48+00:00",
+              "published_at_label": "2027-01-01 08:42"
+            },
+            {
+              "text": "当前市值3.24万亿美元，较2026年10月6日历史最高市值5.76万亿美元缩水2.52万亿美元，比例43.75%。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/686.htm",
+              "time_basis": "2026年12月31日对比2026年10月6日",
+              "published_at": "2027-01-01T00:42:48+00:00",
+              "published_at_label": "2027-01-01 08:42"
+            },
+            {
+              "text": "大部分跌幅集中在第四季度，单季股价重挫逾41%。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/686.htm",
+              "time_basis": "2026年第四季度",
+              "published_at": "2027-01-01T00:42:48+00:00",
+              "published_at_label": "2027-01-01 08:42"
+            }
+          ],
+          "importance_analysis": "英伟达是AI产业链的定价锚，其市值三个月蒸发近半，会直接影响全球科技股估值和AI投资情绪，普通投资者和科技从业者都需关注。",
+          "impact_scope": "全球科技股、AI芯片供应链、持有相关基金的投资者。",
+          "outlook": "市场关注2027年AI资本开支能否支撑估值修复，以及英伟达后续财报表现。",
+          "scores": {
+            "news_importance": 9,
+            "reliability": 8,
+            "long_term_impact": 8,
+            "business_value": 8,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：龙头公司年度跌幅与市值缩水数据具体，对AI板块情绪影响大，但单一来源且属行情回顾，后续需财报验证。",
+          "content_labels": {
+            "facts": [
+              "2026年全年股价下跌27.69%，市值蒸发2.52万亿美元。",
+              "第四季度单季股价重挫逾41%。"
+            ],
+            "inferences": [
+              "股价大跌可能反映市场对AI高估值的重新定价。"
+            ],
+            "forecasts": [
+              "2027年走势取决于AI资本开支与财报表现。"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/686.htm",
+              "published_at": "2027-01-01T00:42:48+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.ithome.com/rss/",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2027-01-01 08:42",
+          "url": "https://www.ithome.com/1/050/686.htm",
+          "impact": "英伟达是AI产业链的定价锚，其市值三个月蒸发近半，会直接影响全球科技股估值和AI投资情绪，普通投资者和科技从业者都需关注。",
+          "news_type": "finance",
+          "news_type_label": "财经金融新闻",
+          "analysis_framework": [
+            "价格与资金",
+            "宏观驱动",
+            "市场结构",
+            "传导路径",
+            "金融风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.ithome.com/1/050/686.htm",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "finance-f4c8e1b2",
+          "category_id": "finance",
+          "category_name": "财经与金融",
+          "title": "特朗普将加拿大汽车关税上调至35%",
+          "source_name": "CNBC",
+          "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+          "published_at": "2026-12-31T23:22:08+00:00",
+          "event_key": "特朗普上调加拿大汽车关税至35%",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "白宫称特朗普对加拿大汽车加征关税至35%，理由是加方行为损害美国国家安全。公开材料未给出生效日期与覆盖车型范围。",
+          "background": "这是美加贸易摩擦的最新升级。汽车产业链高度跨境，关税变动会传导至整车厂、零部件供应商和北美消费者价格。",
+          "key_facts": [
+            {
+              "text": "白宫表示，特朗普最新对加关税行动是针对加拿大损害美国国家安全的行为。",
+              "evidence_type": "fact",
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T23:22:08+00:00",
+              "published_at_label": "2027-01-01 07:22"
+            },
+            {
+              "text": "特朗普将加拿大汽车关税上调至35%。",
+              "evidence_type": "fact",
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T23:22:08+00:00",
+              "published_at_label": "2027-01-01 07:22"
+            }
+          ],
+          "importance_analysis": "北美汽车供应链跨国分工，关税上调会推高车价并冲击加拿大出口，也会影响美国车企成本。",
+          "impact_scope": "加拿大汽车出口与就业、美国整车与零部件企业、北美消费者购车成本。",
+          "outlook": "加方是否反制、关税生效时间与豁免范围是后续关键，公开材料未给出。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 8,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：关税幅度大、涉及北美汽车链，商业影响直接；但公开材料仅单一来源且缺生效细节。",
+          "content_labels": {
+            "facts": [
+              "关税上调至35%",
+              "白宫称理由是加拿大损害美国国家安全"
+            ],
+            "inferences": [
+              "北美汽车成本与车价可能上升"
+            ],
+            "forecasts": [
+              "加拿大可能采取反制措施"
+            ],
+            "unverified": [
+              "关税生效日期与覆盖车型范围公开材料未给出"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+              "published_at": "2026-12-31T23:22:08+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2027-01-01 07:22",
+          "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+          "impact": "北美汽车供应链跨国分工，关税上调会推高车价并冲击加拿大出口，也会影响美国车企成本。",
+          "news_type": "policy",
+          "news_type_label": "政策新闻",
+          "analysis_framework": [
+            "政策目标",
+            "执行机制",
+            "资金来源",
+            "落地进度",
+            "约束与偏差"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tech_ai",
+      "name": "科技与人工智能",
+      "items": [
+        {
+          "id": "tech_ai-77770094",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "习近平2027年新年贺词聚焦AI发展 谈中俄美会晤与解放军建军百年",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "event_key": "习近平发表2027年新年贺词聚焦AI发展",
+          "source_type": "original_report",
+          "corroboration_count": 2,
+          "summary": "习近平在约12分钟贺词中称国产智算集群拔地而起、大模型迭代精进，并提及中国发起成立世界AI合作组织；同时预计2026年GDP约148万亿元人民币，展望2027年中共二十一大与解放军建军百年。",
+          "background": "中国央视《新闻联播》2026年12月31日晚播出贺词录像。与去年相比，习近平今年着墨更多谈及AI，视频穿插更多AI画面，背景是中美AI竞争日益白热化。",
+          "key_facts": [
+            {
+              "text": "习近平在贺词中称，中国国产智算集群拔地而起，大模型迭代精进，AI日益走进人们生活。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+              "time_basis": "2026年12月31日贺词",
+              "published_at": "2026-12-31T12:34:09+00:00",
+              "published_at_label": "2026-12-31 20:34"
+            },
+            {
+              "text": "习近平称中国发起成立世界AI合作组织，旨在统筹推动AI发展与治理。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+              "time_basis": "2026年12月31日贺词",
+              "published_at": "2026-12-31T12:34:09+00:00",
+              "published_at_label": "2026-12-31 20:34"
+            },
+            {
+              "text": "习近平预计2026年全年国内生产总值约148万亿元人民币。",
+              "evidence_type": "fact",
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+              "time_basis": "2026年全年预计值",
+              "published_at": "2026-12-31T12:34:09+00:00",
+              "published_at_label": "2026-12-31 20:34"
+            }
+          ],
+          "importance_analysis": "这是中国最高层年度政策信号，AI被放在突出位置，投资者、科技企业和地方算力项目都会据此判断2027年政策风向。",
+          "impact_scope": "中国AI算力、大模型产业及地方“算力网”建设；中美科技竞争预期；国防与军队现代化议题。",
+          "outlook": "2027年中共二十一大与解放军建军百年临近，AI发展与治理、国防现代化表述可能进一步细化。",
+          "scores": {
+            "news_importance": 9,
+            "reliability": 8,
+            "long_term_impact": 8,
+            "business_value": 7,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：最高层年度讲话定调AI，信号强、覆盖面广；但属讲话表述，具体政策落地仍需观察。",
+          "content_labels": {
+            "facts": [
+              "贺词约12分钟，2026年12月31日晚播出",
+              "预计2026年GDP约148万亿元人民币"
+            ],
+            "inferences": [
+              "AI在贺词中权重上升，反映政策优先级提高"
+            ],
+            "forecasts": [
+              "2027年AI治理与算力建设或继续加码"
+            ],
+            "unverified": []
+          },
+          "merged_source_urls": [
+            "https://www.bbc.com/zhongwen/articles/c63rr81q0qqqo/trad?at_medium=RSS&at_campaign=rss"
+          ],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "联合早报-中国",
+              "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+              "published_at": "2026-12-31T12:34:09+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            },
+            {
+              "source_name": "BBC中文",
+              "source_url": "https://www.bbc.com/zhongwen/articles/c63rr81q0qqqo/trad?at_medium=RSS&at_campaign=rss",
+              "published_at": "2026-12-31T15:58:46+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+          "verification_status": "multi_source",
+          "published_at_label": "2026-12-31 20:34",
+          "url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "impact": "这是中国最高层年度政策信号，AI被放在突出位置，投资者、科技企业和地方算力项目都会据此判断2027年政策风向。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 9,
+            "analysis_value": 8
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "finance-5d5266f3",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "SpaceXSI推出Grok 5测试版，首次回复提速约60%",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/682.htm",
+          "published_at": "2027-01-01T00:01:35+00:00",
+          "event_key": "SpaceXSI+发布测试版+Grok 5",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "北京时间1月1日凌晨，Grok 5测试版面向Ultra订阅用户和受邀测试者开放，主攻编程与工程；官方称智能指数从34分升至60分，首次回复速度提升约60%。",
+          "background": "Grok 5由SpaceXSI推出，马斯克称其于2026年12月12日开始训练。测试版同时开放API，测试期间半价。",
+          "key_facts": [
+            {
+              "text": "Grok 5在Artificial Analysis智能指数测试中得分从Grok 4.7的34分升至60分，落后Claude Opus 5.6的65分。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/682.htm",
+              "time_basis": "2027年1月1日报道，官方公布成绩",
+              "published_at": "2027-01-01T00:01:35+00:00",
+              "published_at_label": "2027-01-01 08:01"
+            },
+            {
+              "text": "接入Grok 5后，Grok Bot首次回复速度提升约60%，单轮对话速度提升约25%至40%。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/682.htm",
+              "time_basis": "2027年1月1日报道，早期测试结果",
+              "published_at": "2027-01-01T00:01:35+00:00",
+              "published_at_label": "2027-01-01 08:01"
+            },
+            {
+              "text": "API每百万输入Token收费2美元、输出6美元，测试期间半价。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/682.htm",
+              "time_basis": "2027年1月1日公布",
+              "published_at": "2027-01-01T00:01:35+00:00",
+              "published_at_label": "2027-01-01 08:01"
+            }
+          ],
+          "importance_analysis": "Grok 5把编程和工程能力作为卖点，直接与OpenAI、谷歌、Anthropic竞争，开发者会关心它能否降低AI编程成本。",
+          "impact_scope": "AI开发者、编程工具用户、大模型竞争格局。",
+          "outlook": "百万Token上下文版本预计未来几天发布，实际能力仍待更多独立测试。",
+          "scores": {
+            "news_importance": 8,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 8
+          },
+          "score_rationale": "编辑判断：头部大模型新版本发布，跑分与价格信息具体，但成绩来自官方公布，需独立评测验证。",
+          "content_labels": {
+            "facts": [
+              "Grok 5测试版面向Ultra订阅用户和受邀测试者开放。",
+              "官方称智能指数从34分升至60分。"
+            ],
+            "inferences": [
+              "编程与工程场景是当前大模型竞争焦点。"
+            ],
+            "forecasts": [
+              "百万Token上下文版本预计未来几天发布。"
+            ],
+            "unverified": [
+              "官方跑分尚未经独立第三方复核。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/682.htm",
+              "published_at": "2027-01-01T00:01:35+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.ithome.com/rss/",
+          "verification_status": "needs_cross_check",
+          "published_at_label": "2027-01-01 08:01",
+          "url": "https://www.ithome.com/1/050/682.htm",
+          "impact": "Grok 5把编程和工程能力作为卖点，直接与OpenAI、谷歌、Anthropic竞争，开发者会关心它能否降低AI编程成本。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 4,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.ithome.com/1/050/682.htm",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-212a22a6",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "美国联邦航空管理局获认股权证，可收购AI空管公司ASI最多10%股份",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+          "published_at": "2027-01-01T00:27:13+00:00",
+          "event_key": "美国联邦航空管理局+获得认股权证+Air Space Intelligence",
+          "source_type": "original_report",
+          "corroboration_count": 2,
+          "summary": "美国联邦航空管理局（FAA）确认获得AI空管公司Air Space Intelligence（ASI）的认股权证，可收购其最多10%股份，行权前无需付费且无行权义务。FAA已是ASI大客户，2026年6月授予其约8.75亿美元、为期12年的合同。",
+          "background": "ASI成立于2018年，其AI软件用于管理空中交通。FAA在2026年6月授予其约8.75亿美元、为期12年的合同，覆盖SMART和Flow Management Data and Services两套系统。该公司2026年10月完成3.25亿美元C轮融资，估值30亿美元。",
+          "key_facts": [
+            {
+              "text": "FAA获得认股权证，可收购ASI最多10%股份，行权前无需付费且无行权义务。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2027-01-01T00:27:13+00:00",
+              "published_at_label": "2027-01-01 08:27"
+            },
+            {
+              "text": "FAA在2026年6月授予ASI一份约8.75亿美元、为期12年的合同，覆盖SMART和Flow Management Data and Services两套系统。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+              "time_basis": "2026年6月合同，2026年12月31日报道",
+              "published_at": "2027-01-01T00:27:13+00:00",
+              "published_at_label": "2027-01-01 08:27"
+            },
+            {
+              "text": "ASI在2026年10月完成3.25亿美元C轮融资，估值30亿美元，由Spark Capital领投。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+              "time_basis": "2026年10月融资，2026年12月31日报道",
+              "published_at": "2027-01-01T00:27:13+00:00",
+              "published_at_label": "2027-01-01 08:27"
+            }
+          ],
+          "importance_analysis": "这关系到政府如何用股权分享AI技术收益，也影响航空旅客和纳税人：空管系统升级直接关系航班延误与安全，政府持股则可能改变采购与监管关系。",
+          "impact_scope": "美国航空运输业、AI空管供应商、联邦采购与监管政策，以及政府持股科技公司的做法。",
+          "outlook": "FAA是否行权、行权价格与条件尚未披露；政府持股与监管角色重叠可能引发利益冲突讨论，后续需关注合同执行与监督安排。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：政府以认股权证入股AI空管供应商，兼具产业与政策信号；但单一来源报道，行权细节未公开，故未给更高分。",
+          "content_labels": {
+            "facts": [
+              "FAA确认获得ASI认股权证，可收购最多10%股份，行权前无需付费且无行权义务。",
+              "FAA在2026年6月授予ASI约8.75亿美元、为期12年的合同。"
+            ],
+            "inferences": [
+              "政府持股可能使FAA同时扮演客户、监管者与股东角色，带来利益冲突讨论。"
+            ],
+            "forecasts": [
+              "FAA是否行权及行权条件将影响ASI股权结构与政府科技投资模式。"
+            ],
+            "unverified": [
+              "认股权证的具体行权价格、期限与条件未公开。",
+              "报道提及一名空管资深人士提出吹哨人投诉，但公开材料未给出完整指控内容，尚待独立核实。"
+            ]
+          },
+          "merged_source_urls": [
+            "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html"
+          ],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+              "published_at": "2027-01-01T00:27:13+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            },
+            {
+              "source_name": "CNBC",
+              "source_url": "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html",
+              "published_at": "2026-12-31T21:18:13+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://techcrunch.com/feed/",
+          "verification_status": "multi_source",
+          "published_at_label": "2027-01-01 08:27",
+          "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+          "impact": "这关系到政府如何用股权分享AI技术收益，也影响航空旅客和纳税人：空管系统升级直接关系航班延误与安全，政府持股则可能改变采购与监管关系。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 9,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "tech_ai-787488f7",
+          "category_id": "tech_ai",
+          "category_name": "科技与人工智能",
+          "title": "AI创业退潮：Character.ai申请破产，多家AI初创公司年底关停",
+          "source_name": "TechCrunch",
+          "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "published_at": "2026-12-31T18:30:00+00:00",
+          "event_key": "多家AI初创公司+关停或破产+AI产品与项目",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "TechCrunch盘点2026年AI项目退潮：Character.ai于2026年10月申请破产；Mem将于2027年1月关闭；Rocket定于2026年12月31日关停；Anything与Sitch计划年底关闭。S&P Global 2025年报告称42%企业在AI项目投产前放弃多数计划。",
+          "background": "报道称，AI初创公司退出的原因包括资金不足、技术挑战、竞争、规模化困难或用户需求疲弱。大型科技公司如谷歌、微软和OpenAI也放弃或重新考虑部分AI押注。",
+          "key_facts": [
+            {
+              "text": "Character.ai于2026年10月申请破产，距其成立仅五年。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+              "time_basis": "2026年10月，2026年12月31日报道",
+              "published_at": "2026-12-31T18:30:00+00:00",
+              "published_at_label": "2027-01-01 02:30"
+            },
+            {
+              "text": "Anything在2026年12月宣布停止AI应用构建器，其两项服务定于2027年1月4日下线；该公司曾以1亿美元估值融资1100万美元。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+              "time_basis": "2026年12月宣布，2027年1月4日下线",
+              "published_at": "2026-12-31T18:30:00+00:00",
+              "published_at_label": "2027-01-01 02:30"
+            },
+            {
+              "text": "S&P Global Market Intelligence 2025年报告称，42%的企业在AI项目进入生产前放弃多数AI计划。",
+              "evidence_type": "fact",
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+              "time_basis": "2025年报告，2026年12月31日报道",
+              "published_at": "2026-12-31T18:30:00+00:00",
+              "published_at_label": "2027-01-01 02:30"
+            }
+          ],
+          "importance_analysis": "这关系到AI投资是否过热：创业公司集中关停会影响员工、投资人和企业采购，也提醒读者AI产品从演示到规模化并不容易。",
+          "impact_scope": "AI初创企业、风险投资、企业AI采购与就业，以及大型科技公司的AI产品策略。",
+          "outlook": "2027年初可能继续出现AI项目关停或转型；行业将更关注收入、留存与单位成本，而非仅看融资估值。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：集中关停与42%放弃率提供AI退潮的量化信号，对投资与产业有参考价值；但为盘点式报道，单一来源。",
+          "content_labels": {
+            "facts": [
+              "Character.ai于2026年10月申请破产。",
+              "S&P Global Market Intelligence 2025年报告称42%企业在AI项目投产前放弃多数计划。"
+            ],
+            "inferences": [
+              "AI创业退潮可能促使投资人与企业更重视收入与规模化能力。"
+            ],
+            "forecasts": [
+              "2027年初可能继续出现AI项目关停或转型。"
+            ],
+            "unverified": [
+              "各公司关停的具体原因与未来计划未充分披露。",
+              "42%数据为2025年报告口径，是否适用于2026年全行业尚待核实。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "TechCrunch",
+              "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+              "published_at": "2026-12-31T18:30:00+00:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://techcrunch.com/feed/",
+          "verification_status": "single_source",
+          "published_at_label": "2027-01-01 02:30",
+          "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "impact": "这关系到AI投资是否过热：创业公司集中关停会影响员工、投资人和企业采购，也提醒读者AI产品从演示到规模化并不容易。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+            "method": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "business_industry",
+      "name": "商业与产业",
+      "items": [
+        {
+          "id": "tech_ai-e70ad5eb",
+          "category_id": "business_industry",
+          "category_name": "商业与产业",
+          "title": "山东机器人产业从展示转向工厂作业，2026年签约28个项目投资39.5亿元",
+          "source_name": "中国新闻网-财经",
+          "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+          "published_at": "2026-12-31T21:56:01+08:00",
+          "event_key": "山东机器人产业+从展示转向工厂作业+真实生产场景",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "2026年山东机器人从“炫技”转向“干活”，钢厂巡检时间由近两小时缩至约50分钟。泰山赛事期间签约28个项目、总投资39.5亿元，并规划到2028年突破50项核心技术。",
+          "background": "山东推动具身智能在钢铁、港口、电力等场景落地，2026年12月18个部门联合印发行动计划，首批建设26家训练场。",
+          "key_facts": [
+            {
+              "text": "山钢股份炼铁厂四足巡检机器人将单班次全线检测时间从近两小时缩短至约50分钟，测温误差由约±2℃降至±0.5℃以内。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+              "time_basis": "2026年12月31日报道",
+              "published_at": "2026-12-31T21:56:01+08:00",
+              "published_at_label": "2026-12-31 21:56"
+            },
+            {
+              "text": "2026年11月首届CMG世界机器人登泰山大赛有89支队伍参赛，整体完赛率86.5%；赛事期间泰安集中签约28个项目、总投资39.5亿元。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+              "time_basis": "2026年11月赛事期间",
+              "published_at": "2026-12-31T21:56:01+08:00",
+              "published_at_label": "2026-12-31 21:56"
+            },
+            {
+              "text": "山东省科技厅等18个部门2026年12月联合印发行动计划，提出到2028年突破50项左右核心技术、研制20款以上核心部件和整机。",
+              "evidence_type": "fact",
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+              "time_basis": "2026年12月印发",
+              "published_at": "2026-12-31T21:56:01+08:00",
+              "published_at_label": "2026-12-31 21:56"
+            }
+          ],
+          "importance_analysis": "这条新闻值得今天看，因为机器人是否真能“上班”决定制造业安全与效率，也关系到相关零部件和训练场景的订单机会。",
+          "impact_scope": "影响山东及全国制造业企业、机器人整机与零部件供应商、工业巡检和物流场景运营方。",
+          "outlook": "后续需观察训练场和场景清单能否转化为持续订单，以及机器人长期在岗的稳定性和成本效益。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 8,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：有具体效率数据和投资金额，产业信号较强，但属地方产业报道，单一来源，需跟踪落地效果。",
+          "content_labels": {
+            "facts": [
+              "钢厂巡检机器人将检测时间从近两小时缩短至约50分钟",
+              "泰山赛事期间签约28个项目、总投资39.5亿元",
+              "山东18部门印发行动计划，提出到2028年突破50项左右核心技术"
+            ],
+            "inferences": [
+              "机器人应用正从单点替代走向多工序协同"
+            ],
+            "forecasts": [
+              "训练场和场景清单可能带动后续采购"
+            ],
+            "unverified": [
+              "机器人长期在岗的成本效益尚未核实"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "mainstream",
+          "source_evidence": [
+            {
+              "source_name": "中国新闻网-财经",
+              "source_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+              "published_at": "2026-12-31T21:56:01+08:00",
+              "source_tier": "mainstream",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.chinanews.com.cn/rss/finance.xml",
+          "verification_status": "single_source",
+          "published_at_label": "2026-12-31 21:56",
+          "url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+          "impact": "这条新闻值得今天看，因为机器人是否真能“上班”决定制造业安全与效率，也关系到相关零部件和训练场景的订单机会。",
+          "news_type": "technology",
+          "news_type_label": "科技突破新闻",
+          "analysis_framework": [
+            "技术原理",
+            "成熟度",
+            "性能瓶颈",
+            "商业化路径",
+            "替代与风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 7,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml",
+            "method": "HEAD"
+          }
+        },
+        {
+          "id": "business_industry-d8a288ea",
+          "category_id": "business_industry",
+          "category_name": "商业与产业",
+          "title": "雷军称小米汽车2026年全年交付超43万台",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/683.htm",
+          "published_at": "2027-01-01T00:13:12+00:00",
+          "event_key": "小米汽车+年度交付+2026年",
+          "source_type": "original_report",
+          "corroboration_count": 1,
+          "summary": "雷军1月1日汇报，小米汽车2026年全年交付超43万台，10月和11月单月交付均超5万台；新一代SU7完成中期改款，称拿下年度20万元以上轿车销量第一。",
+          "background": "小米汽车2026年形成SU7、YU7驾驶系列与澎程系列两大产品线，5月发布YU7 GT和YU7标准版。",
+          "key_facts": [
+            {
+              "text": "2026年全年交付量超过43万台。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/683.htm",
+              "time_basis": "2026年全年",
+              "published_at": "2027-01-01T00:13:12+00:00",
+              "published_at_label": "2027-01-01 08:13"
+            },
+            {
+              "text": "2026年10月、11月单月交付量均超5万台。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/683.htm",
+              "time_basis": "2026年10月至11月",
+              "published_at": "2027-01-01T00:13:12+00:00",
+              "published_at_label": "2027-01-01 08:13"
+            },
+            {
+              "text": "新一代SU7完成中期改款，称拿下年度20万元以上轿车销量第一。",
+              "evidence_type": "fact",
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/683.htm",
+              "time_basis": "2026年全年",
+              "published_at": "2027-01-01T00:13:12+00:00",
+              "published_at_label": "2027-01-01 08:13"
+            }
+          ],
+          "importance_analysis": "小米作为造车新入局者年交付超43万台，说明其已跨过规模门槛，会影响国内新能源车竞争格局和供应链订单。",
+          "impact_scope": "新能源汽车市场、小米供应链、竞争对手定价策略。",
+          "outlook": "2027年看逐步提高产量、新车型表现及盈利情况。",
+          "scores": {
+            "news_importance": 7,
+            "reliability": 7,
+            "long_term_impact": 7,
+            "business_value": 7,
+            "follow_up_value": 7
+          },
+          "score_rationale": "编辑判断：交付数据具体且来自企业负责人，但销量第一等排名说法未列统计口径，需后续核实。",
+          "content_labels": {
+            "facts": [
+              "2026年全年交付超43万台。",
+              "10月、11月单月交付均超5万台。"
+            ],
+            "inferences": [
+              "小米汽车已进入规模化交付阶段。"
+            ],
+            "forecasts": [
+              "2027年竞争将聚焦产能与盈利。"
+            ],
+            "unverified": [
+              "“年度20万元以上轿车销量第一”未给出统计口径。"
+            ]
+          },
+          "merged_source_urls": [],
+          "source_tier": "vertical",
+          "source_evidence": [
+            {
+              "source_name": "IT之家",
+              "source_url": "https://www.ithome.com/1/050/683.htm",
+              "published_at": "2027-01-01T00:13:12+00:00",
+              "source_tier": "vertical",
+              "report_type": "original_report"
+            }
+          ],
+          "feed_url": "https://www.ithome.com/rss/",
+          "verification_status": "single_source",
+          "published_at_label": "2027-01-01 08:13",
+          "url": "https://www.ithome.com/1/050/683.htm",
+          "impact": "小米作为造车新入局者年交付超43万台，说明其已跨过规模门槛，会影响国内新能源车竞争格局和供应链订单。",
+          "news_type": "business",
+          "news_type_label": "企业商业新闻",
+          "analysis_framework": [
+            "商业模式",
+            "订单与客户",
+            "财务质量",
+            "竞争格局",
+            "经营风险"
+          ],
+          "quality_scores": {
+            "source_reliability": 5,
+            "information_completeness": 8,
+            "fact_verification": 6,
+            "analysis_value": 7
+          },
+          "link_health": {
+            "status": "ok",
+            "status_code": 200,
+            "final_url": "https://www.ithome.com/1/050/683.htm",
+            "method": "HEAD"
+          }
+        }
+      ]
+    }
+  ],
+  "focus_items": [
+    {
+      "id": "tech_ai-77770094",
+      "category_id": "tech_ai",
+      "category_name": "科技与人工智能",
+      "title": "习近平2027年新年贺词聚焦AI发展 谈中俄美会晤与解放军建军百年",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+      "published_at": "2026-12-31T12:34:09+00:00",
+      "event_key": "习近平发表2027年新年贺词聚焦AI发展",
+      "source_type": "original_report",
+      "corroboration_count": 2,
+      "summary": "习近平在约12分钟贺词中称国产智算集群拔地而起、大模型迭代精进，并提及中国发起成立世界AI合作组织；同时预计2026年GDP约148万亿元人民币，展望2027年中共二十一大与解放军建军百年。",
+      "background": "中国央视《新闻联播》2026年12月31日晚播出贺词录像。与去年相比，习近平今年着墨更多谈及AI，视频穿插更多AI画面，背景是中美AI竞争日益白热化。",
+      "key_facts": [
+        {
+          "text": "习近平在贺词中称，中国国产智算集群拔地而起，大模型迭代精进，AI日益走进人们生活。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "time_basis": "2026年12月31日贺词",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "published_at_label": "2026-12-31 20:34"
+        },
+        {
+          "text": "习近平称中国发起成立世界AI合作组织，旨在统筹推动AI发展与治理。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "time_basis": "2026年12月31日贺词",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "published_at_label": "2026-12-31 20:34"
+        },
+        {
+          "text": "习近平预计2026年全年国内生产总值约148万亿元人民币。",
+          "evidence_type": "fact",
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "time_basis": "2026年全年预计值",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "published_at_label": "2026-12-31 20:34"
+        }
+      ],
+      "importance_analysis": "这是中国最高层年度政策信号，AI被放在突出位置，投资者、科技企业和地方算力项目都会据此判断2027年政策风向。",
+      "impact_scope": "中国AI算力、大模型产业及地方“算力网”建设；中美科技竞争预期；国防与军队现代化议题。",
+      "outlook": "2027年中共二十一大与解放军建军百年临近，AI发展与治理、国防现代化表述可能进一步细化。",
+      "scores": {
+        "news_importance": 9,
+        "reliability": 8,
+        "long_term_impact": 8,
+        "business_value": 7,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：最高层年度讲话定调AI，信号强、覆盖面广；但属讲话表述，具体政策落地仍需观察。",
+      "content_labels": {
+        "facts": [
+          "贺词约12分钟，2026年12月31日晚播出",
+          "预计2026年GDP约148万亿元人民币"
+        ],
+        "inferences": [
+          "AI在贺词中权重上升，反映政策优先级提高"
+        ],
+        "forecasts": [
+          "2027年AI治理与算力建设或继续加码"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [
+        "https://www.bbc.com/zhongwen/articles/c63rr81q0qqqo/trad?at_medium=RSS&at_campaign=rss"
+      ],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/c63rr81q0qqqo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T15:58:46+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+      "verification_status": "multi_source",
+      "published_at_label": "2026-12-31 20:34",
+      "url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+      "impact": "这是中国最高层年度政策信号，AI被放在突出位置，投资者、科技企业和地方算力项目都会据此判断2027年政策风向。",
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "analysis_framework": [
+        "技术原理",
+        "成熟度",
+        "性能瓶颈",
+        "商业化路径",
+        "替代与风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 9,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "world-7b1586ad",
+      "category_id": "world",
+      "category_name": "国际局势",
+      "title": "特朗普签署《联网汽车安全法》，禁止中国汽车在美销售至2042年",
+      "source_name": "BBC中文",
+      "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-31T07:27:38+00:00",
+      "event_key": "特朗普+签署+联网汽车安全法禁止中国汽车",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "特朗普签署《联网汽车安全法》，禁止进口、制造和销售中国汽车及相关技术至少至2042年，并允许商务部无限期延长；对华重型卡车和巴士禁令延至2032年。中国外交部表示强烈不满、坚决反对。",
+      "background": "该法案获两党共同支持，12月17日在国会通过，也适用于朝鲜、伊朗和俄罗斯汽车。美国现有高额关税已实际阻止中国汽车进入。",
+      "key_facts": [
+        {
+          "text": "法案禁止中国汽车及相关技术在美销售至少至2042年，商务部可无限期延长。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月31日签署",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "published_at_label": "2026-12-31 15:27"
+        },
+        {
+          "text": "对华重型卡车和巴士禁令延长至2032年。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月31日签署",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "published_at_label": "2026-12-31 15:27"
+        },
+        {
+          "text": "中国外交部发言人毛宁12月31日表示强烈不满、坚决反对。",
+          "evidence_type": "fact",
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "time_basis": "2026年12月31日",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "published_at_label": "2026-12-31 15:27"
+        }
+      ],
+      "importance_analysis": "这关系到中国车企能否进入美国市场，也影响全球汽车供应链和各国对“国家安全”贸易壁垒的跟进。",
+      "impact_scope": "中国汽车出口、全球汽车供应链、中美经贸关系。",
+      "outlook": "禁令长期化，中国车企可能转向其他市场；中方是否采取反制措施值得关注。",
+      "scores": {
+        "news_importance": 9,
+        "reliability": 8,
+        "long_term_impact": 9,
+        "business_value": 8,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：立法级贸易壁垒，影响中国汽车出海与全球供应链，长期信号强；单一来源但事实清晰。",
+      "content_labels": {
+        "facts": [
+          "法案禁止中国汽车在美销售至少至2042年",
+          "中国外交部表示强烈不满、坚决反对"
+        ],
+        "inferences": [
+          "禁令将推动中国车企转向其他市场"
+        ],
+        "forecasts": [
+          "其他国家可能跟进类似安全审查"
+        ],
+        "unverified": [
+          "中方是否采取具体反制措施尚未公布"
+        ]
+      },
+      "merged_source_urls": [],
+      "source_tier": "mainstream",
+      "source_evidence": [
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2026-12-31 15:27",
+      "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+      "impact": "这关系到中国车企能否进入美国市场，也影响全球汽车供应链和各国对“国家安全”贸易壁垒的跟进。",
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "analysis_framework": [
+        "各方利益",
+        "谈判筹码",
+        "约束条件",
+        "升级风险",
+        "外交影响"
+      ],
+      "quality_scores": {
+        "source_reliability": 7,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "finance-7adf3a40",
+      "category_id": "finance",
+      "category_name": "财经与金融",
+      "title": "英伟达2026年股价跌27.69%，市值蒸发2.52万亿美元",
+      "source_name": "IT之家",
+      "source_url": "https://www.ithome.com/1/050/686.htm",
+      "published_at": "2027-01-01T00:42:48+00:00",
+      "event_key": "英伟达+股价年度下跌+2026年",
+      "source_type": "original_report",
+      "corroboration_count": 1,
+      "summary": "截至2026年12月31日美股收盘，英伟达报134.85美元，全年跌27.69%，创2022年以来最差年度表现；市值较10月6日历史高点缩水43.75%，第四季度单季重挫逾41%。",
+      "background": "英伟达是AI芯片核心供应商，其股价常被视为AI投资风向标。2026年10月6日市值曾达5.76万亿美元，随后三个月大幅回落。",
+      "key_facts": [
+        {
+          "text": "2026年全年股价下跌27.69%，为2022年以来最差年度表现。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "time_basis": "2026年全年（截至2026年12月31日美股收盘）",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "published_at_label": "2027-01-01 08:42"
+        },
+        {
+          "text": "当前市值3.24万亿美元，较2026年10月6日历史最高市值5.76万亿美元缩水2.52万亿美元，比例43.75%。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "time_basis": "2026年12月31日对比2026年10月6日",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "published_at_label": "2027-01-01 08:42"
+        },
+        {
+          "text": "大部分跌幅集中在第四季度，单季股价重挫逾41%。",
+          "evidence_type": "fact",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "time_basis": "2026年第四季度",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "published_at_label": "2027-01-01 08:42"
+        }
+      ],
+      "importance_analysis": "英伟达是AI产业链的定价锚，其市值三个月蒸发近半，会直接影响全球科技股估值和AI投资情绪，普通投资者和科技从业者都需关注。",
+      "impact_scope": "全球科技股、AI芯片供应链、持有相关基金的投资者。",
+      "outlook": "市场关注2027年AI资本开支能否支撑估值修复，以及英伟达后续财报表现。",
+      "scores": {
+        "news_importance": 9,
+        "reliability": 8,
+        "long_term_impact": 8,
+        "business_value": 8,
+        "follow_up_value": 8
+      },
+      "score_rationale": "编辑判断：龙头公司年度跌幅与市值缩水数据具体，对AI板块情绪影响大，但单一来源且属行情回顾，后续需财报验证。",
+      "content_labels": {
+        "facts": [
+          "2026年全年股价下跌27.69%，市值蒸发2.52万亿美元。",
+          "第四季度单季股价重挫逾41%。"
+        ],
+        "inferences": [
+          "股价大跌可能反映市场对AI高估值的重新定价。"
+        ],
+        "forecasts": [
+          "2027年走势取决于AI资本开支与财报表现。"
+        ],
+        "unverified": []
+      },
+      "merged_source_urls": [],
+      "source_tier": "vertical",
+      "source_evidence": [
+        {
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "feed_url": "https://www.ithome.com/rss/",
+      "verification_status": "needs_cross_check",
+      "published_at_label": "2027-01-01 08:42",
+      "url": "https://www.ithome.com/1/050/686.htm",
+      "impact": "英伟达是AI产业链的定价锚，其市值三个月蒸发近半，会直接影响全球科技股估值和AI投资情绪，普通投资者和科技从业者都需关注。",
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "analysis_framework": [
+        "价格与资金",
+        "宏观驱动",
+        "市场结构",
+        "传导路径",
+        "金融风险"
+      ],
+      "quality_scores": {
+        "source_reliability": 5,
+        "information_completeness": 8,
+        "fact_verification": 4,
+        "analysis_value": 8
+      },
+      "link_health": {
+        "status": "ok",
+        "status_code": 200,
+        "final_url": "https://www.ithome.com/1/050/686.htm",
+        "method": "HEAD"
+      }
+    }
+  ],
+  "top_3": [
+    {
+      "ref_id": "world-7b1586ad",
+      "headline": "特朗普签署《联网汽车安全法》，禁止中国汽车在美销售至2042年"
+    },
+    {
+      "ref_id": "finance-7adf3a40",
+      "headline": "英伟达2026年股价跌27.69%，市值蒸发2.52万亿美元"
+    },
+    {
+      "ref_id": "tech_ai-77770094",
+      "headline": "习近平2027年新年贺词聚焦AI发展 谈中俄美会晤与解放军建军百年"
+    },
+    {
+      "ref_id": "world-10bdce58",
+      "headline": "俄乌新年停火总体维持，双方互指违规"
+    },
+    {
+      "ref_id": "macro-3322415d",
+      "headline": "医疗保障法今天正式施行 这部新法将如何影响你的就医保障"
+    }
+  ],
+  "top_events": [
+    {
+      "event_title": "特朗普签署联网汽车安全法禁售中国车至2042年",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        1
+      ],
+      "delta": "特朗普签署《联网汽车安全法》，禁止中国汽车及相关技术在美销售至少至2042年，商务部可无限期延长；对华重型卡车和巴士禁令延至2032年。",
+      "why_it_happened": "美国两党以国家安全和就业为由推动立法，现有高额关税已实际阻止中国汽车进入，法案将临时措施长期化。",
+      "impact": "中国车企及零部件供应商对美出口路径被法律封死，美国消费者购车选择减少、车价可能被推高。",
+      "blindspot": "公开材料未给出法案对已签合同、在途货物及第三国转口的处理细则，也未说明商务部延长禁令的触发条件。",
+      "watch_next": "美国商务部是否发布实施细则或延长禁令；中国是否出台反制措施。"
+    },
+    {
+      "event_title": "英伟达全年股价跌27.69%市值蒸发2.52万亿美元",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        2
+      ],
+      "delta": "截至2026年12月31日收盘，英伟达全年跌27.69%，市值较10月6日高点缩水43.75%，第四季度单季重挫逾41%。",
+      "why_it_happened": "AI芯片需求预期降温与估值回调叠加，市场对AI投资回报的耐心在第四季度集中释放。",
+      "impact": "持有美股科技基金或AI主题产品的投资者账户缩水，AI芯片产业链从业者面临招聘与预算收紧。",
+      "blindspot": "公开材料未给出第四季度下跌的具体触发事件、机构持仓变化及英伟达自身业绩指引调整。",
+      "watch_next": "英伟达下一份财报的营收指引；美股AI板块是否出现资金持续流出。"
+    },
+    {
+      "event_title": "习近平新年贺词突出AI并预计GDP约148万亿元",
+      "signal_tag": "情绪嘴炮",
+      "source_ids": [
+        3
+      ],
+      "delta": "习近平在2027年新年贺词中称国产智算集群拔地而起、大模型迭代精进，提及中国发起成立世界AI合作组织，并预计2026年GDP约148万亿元。",
+      "why_it_happened": "中美AI竞争白热化，最高层借年度贺词释放政策优先级信号，为2027年产业政策定调。",
+      "impact": "地方算力项目与AI企业将据此判断2027年政策风向，相关从业者面临新一轮项目申报与资源倾斜。",
+      "blindspot": "公开材料未给出世界AI合作组织的成员、章程与资金安排，GDP为预计值而非统计公报数据。",
+      "watch_next": "2027年全国两会政府工作报告对AI的表述；世界AI合作组织是否公布首批成员。"
+    },
+    {
+      "event_title": "中国医疗保障法施行并新增107种医保药品",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        5
+      ],
+      "delta": "2027年1月1日起医疗保障法施行，明确职工与居民依法参保义务，为长期护理保险提供上位法依据…",
+      "why_it_happened": "将多年运行的医保制度上升为法律，并同步调整药品目录以覆盖更多创新药与临床需求。",
+      "impact": "参保人异地就医结算与失能照护有了法律依据，深圳居家护理月基金支付限额最高3200元；药企创新药进医保节奏加快。",
+      "blindspot": "公开材料未给出新增107种药品的具体名单、调出34种药品的过渡期安排及各省省级统筹时间表。",
+      "watch_next": "各省长期护理保险实施细则落地进度；2027年医保目录谈判结果。"
+    },
+    {
+      "event_title": "特朗普将加拿大汽车关税上调至35%",
+      "signal_tag": "实质落地",
+      "source_ids": [
+        8
+      ],
+      "delta": "白宫称特朗普对加拿大汽车加征关税至35%，理由是加方行为损害美国国家安全。",
+      "why_it_happened": "美加贸易摩擦升级，白宫以国家安全为由对跨境汽车产业链施压。",
+      "impact": "北美整车厂与零部件供应商成本上升，加拿大汽车出口受冲击，美国消费者购车价格面临上涨压力。",
+      "blindspot": "公开材料未给出生效日期、覆盖车型范围及是否包含零部件，也未说明加方回应。",
+      "watch_next": "美国海关与边境保护局是否发布执行公告；加拿大是否宣布对等反制。"
+    }
+  ],
+  "folded_ids": [
+    4,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "deep_reports": [
+    {
+      "event_explanation": "2026年12月31日，习近平发表2027年新年贺词，称国产智算集群拔地而起、大模型迭代精进，并提及中国发起成立世界AI合作组织。",
+      "background": "中美AI竞争白热化，中国将算力网列入“六张网”建设，2026年10月习近平参访内蒙古乌兰察布算力中心，上海世界AI大会成为治理议题平台。",
+      "core_logic": "贺词把算力集群、大模型与AI治理组织并列为国家叙事，意味着政策资源继续向算力基础设施和国产模型倾斜；但算力扩张受电力、芯片供给和利用率约束，治理组织能否形成规则影响力取决于成员参与度。",
+      "business_value": "算力网建设利好数据中心、电力配套和通信设备需求；大模型进入生活场景意味着应用侧试错成本下降，但企业盈利仍取决于付费意愿和推理成本。",
+      "expectation_gap": "市场容易把贺词表述当作订单和补贴信号，但公开材料未给出具体项目、投资额或采购安排，政策表态与可落地商业合同之间仍有距离。",
+      "independent_judgment": "贺词是方向确认，不是订单确认。算力与模型被抬到国家叙事高度，政策资源倾斜概率上升；但公开材料未给出投资规模、芯片来源和利用率，短期难以量化到企业收入。",
+      "risks": [
+        "算力集群扩张若快于电力与芯片供给，可能出现建成但利用率不足。",
+        "世界AI合作组织成员与规则未明，治理话语权可能停留在倡议层面。",
+        "大模型进入生活场景的付费模式未验证，推理成本可能压制盈利。"
+      ],
+      "watch_metrics": [
+        "“六张网”中算力网的年度投资与开工项目数量。",
+        "世界AI合作组织首批成员名单与实质规则文件。",
+        "国产智算集群的上架率与电力配套进度。"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "2027年初政策表述密集，算力网和AI治理组织进入落地筹备期。",
+          "evidence": "贺词将算力网列入“六张网”，并提及世界AI合作组织。",
+          "uncertainty": "公开材料未给出具体项目清单和时间表。"
+        },
+        "medium_term": {
+          "judgment": "算力基础设施和国产大模型应用继续扩张，但盈利模式仍待验证。",
+          "evidence": "贺词称国产智算集群拔地而起、大模型迭代精进。",
+          "uncertainty": "芯片供给、电力约束和付费意愿决定扩张质量。"
+        },
+        "long_term": {
+          "judgment": "AI治理组织若形成实质规则，可能影响跨境AI合作与标准竞争。",
+          "evidence": "中国发起成立世界AI合作组织，旨在统筹推动AI发展与治理。",
+          "uncertainty": "成员参与度和规则约束力目前无法判断。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "技术原理：算力集群与大模型迭代的耦合",
+          "content": "智算集群提供训练和推理算力，大模型迭代依赖集群规模与互联效率；贺词把两者并列，说明政策关注点从单点技术转向算力底座与模型能力的协同。但公开材料未给出集群规模、芯片型号和互联架构，无法判断技术路线是自主芯片还是混合方案。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ]
+        },
+        {
+          "title": "成熟度：从示范集群到规模化运营的距离",
+          "content": "贺词称集群“拔地而起”、大模型“迭代精进”，属于方向性描述而非成熟度指标。乌兰察布算力中心被形容为从塞外边城转型为草原“云谷”，显示地方示范项目已运行，但公开材料未给出上架率、利用率和故障率，难以判断是否达到规模化运营水平。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ]
+        },
+        {
+          "title": "性能瓶颈：电力、芯片与利用率三重约束",
+          "content": "算力集群扩张首先受电力供应和散热条件约束，其次受高端芯片供给约束，最后受实际利用率约束。贺词把算力网列入“六张网”，说明电力与通信配套被同步考虑；但公开材料未给出电力增容规模和芯片来源，瓶颈是否缓解无法量化。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ]
+        },
+        {
+          "title": "商业化路径：从生活场景到付费闭环",
+          "content": "贺词称AI日益走进人们生活，指向应用侧普及；但普及不等于付费。商业化路径取决于推理成本下降、企业客户采购和消费者订阅意愿。公开材料未给出具体应用案例、用户规模或收入数据，短期只能观察应用落地数量而非盈利。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ]
+        },
+        {
+          "title": "替代与风险：治理组织与外部竞争",
+          "content": "世界AI合作组织旨在统筹发展与治理，若成员有限则规则影响力有限；同时中美AI竞争白热化，外部技术限制可能影响芯片和工具链供给。贺词未提及具体应对措施，替代方案和风险缓释效果目前无法判断。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "习近平在2027年新年贺词中称国产智算集群拔地而起、大模型迭代精进。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ],
+          "explanation": "联合早报报道贺词原文表述。"
+        },
+        {
+          "claim": "中国发起成立世界AI合作组织，旨在统筹推动AI发展与治理。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ],
+          "explanation": "联合早报报道贺词提及该组织。"
+        },
+        {
+          "claim": "算力扩张受电力、芯片供给和利用率约束。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ],
+          "explanation": "依据贺词将算力网列入“六张网”及行业常识推断，仍需核验具体电力与芯片数据。"
+        },
+        {
+          "claim": "贺词表述不等于具体订单或投资承诺。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ],
+          "explanation": "公开材料未给出项目清单、投资额或采购安排，故不能视为订单确认。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "贺词可能只是年度叙事，未必带来新增资源。",
+          "explanation": "公开材料未给出新增预算或项目安排，政策表态与资源投入之间需观察后续文件。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ]
+        },
+        {
+          "claim": "世界AI合作组织可能停留在倡议层面。",
+          "explanation": "公开材料未给出成员名单、章程或约束性规则，实际影响力尚待观察。",
+          "evidence_urls": [
+            "https://www.zaobao.com.sg/news/china/story20261231-10231843"
+          ]
+        }
+      ],
+      "enterprise_roles": [],
+      "winners_losers": [],
+      "news_id": "tech_ai-77770094",
+      "status": "complete",
+      "title": "习近平2027年新年贺词聚焦AI发展 谈中俄美会晤与解放军建军百年",
+      "source_name": "联合早报-中国",
+      "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+      "source_evidence": [
+        {
+          "source_name": "联合早报-中国",
+          "source_url": "https://www.zaobao.com.sg/news/china/story20261231-10231843",
+          "published_at": "2026-12-31T12:34:09+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        },
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/c63rr81q0qqqo/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T15:58:46+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "technology",
+      "news_type_label": "科技突破新闻",
+      "verification_status": "multi_source"
+    },
+    {
+      "event_explanation": "2026年12月31日，美国总统特朗普签署《联网汽车安全法》，禁止进口、制造和销售中国汽车及相关技术至少至2042年，并允许商务部无限期延长；对华重型卡车和巴士禁令延至2032年。中国外交部当日表示强烈不满、坚决反对。",
+      "background": "美国此前已对中国汽车征收高额关税，实际阻止其进入美国市场；该法案获两党共同支持，12月17日在国会通过，也适用于朝鲜、伊朗和俄罗斯汽车。",
+      "core_logic": "驱动链条是：美国立法者将联网汽车的数据采集与远程控制功能视为国家安全载体，而非普通商品，因此以立法形式把市场准入从商业竞争问题转为安全审查问题。约束条件在于：高关税已使中国汽车实际被排除，禁令的边际经济影响有限；但法案允许商务部无限期延长，且以立法锁定至2042年，使中国车企通过常规商业手段进入美国市场的路径被长期封堵。",
+      "business_value": "美国是全球重要汽车市场，法案若生效将直接关闭中国车企进入该市场的通道，影响其海外收入来源和全球化布局；但公开材料未给出中国车企在美国市场的具体销量或收入占比，目前无法判断禁令对其整体收入的量化影响。对中资持股比例较高的跨国车企而言，即使车辆在第三国生产也可能被禁售，需重新评估股权结构和生产布局。",
+      "expectation_gap": "市场此前可能预期中国车企可通过在美建厂或第三国生产规避限制，但法案以股权比例为标准，且允许商务部无限期延长禁令，规避空间小于预期。不过法案最终版本的门槛和豁免条款仍存在变数。",
+      "independent_judgment": "禁令象征意义大于实际经济冲击。高关税已使中国汽车实际被排除在美市场之外，禁令的边际影响有限。但立法锁定至2042年，信号意义强，可能产生示范效应。最终门槛与豁免条款仍存变数，总统签署环节是关键。",
+      "risks": [
+        "最终版本中中资持股门槛与豁免条款可能变化，目前无法判断生效版本的具体适用范围。",
+        "中资持股比例接近门槛的跨国车企可能被意外纳入禁令，条款设计存在博弈空间。",
+        "中方已表达反对，若法案生效，中美汽车领域摩擦可能升级，影响相关企业在华业务。"
+      ],
+      "watch_metrics": [
+        "最终版本中中资持股门槛的具体数值及商务部豁免条款。",
+        "中国商务部后续反制措施及对美国车企在华业务的影响。",
+        "其他市场是否跟进类似立法，形成示范效应。"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "总统签署是短期关键节点，法案最终版本的门槛和豁免条款可能调整。",
+          "evidence": "法案已送交特朗普决定是否签署，特朗普曾在9月表示不反对中国车企在美建厂造车。",
+          "uncertainty": "总统签署意愿尚不确定，最终条款可能变化。"
+        },
+        "medium_term": {
+          "judgment": "若法案生效，中国车企进入美国市场的通道被立法封堵，第三国生产规避空间有限。",
+          "evidence": "法案以立法形式禁止中国汽车及相关技术至2042年，且适用于俄罗斯、伊朗与朝鲜公司。",
+          "uncertainty": "最终门槛数值和豁免安排尚不明确，中国车企的应对策略尚未公开。"
+        },
+        "long_term": {
+          "judgment": "禁令持续至2042年，可能影响全球汽车产业布局和中美汽车领域长期摩擦态势。",
+          "evidence": "法案拟禁止中国汽车输美直至2042年，中方已表达反对。",
+          "uncertainty": "法案能否最终成法、后续是否修订，以及中方反制措施的具体形式尚不确定。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "各方利益：两党共识与产业保护诉求",
+          "content": "法案获共和党与民主党共同支持，说明对华汽车限制在美国国内已形成跨党派共识，立法者主要关切国家安全与就业。对中方而言，禁令直接压缩其车企的海外市场空间，因此外交部以“将经贸问题政治化、武器化”定性回应。对第三方市场而言，美国立法可能被视为政策风向标，影响其对中国汽车的安全审查取向。",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ]
+        },
+        {
+          "title": "谈判筹码：立法锁定与无限期延长",
+          "content": "法案将禁令锁定至2042年，并授权商务部无限期延长，等于把时间筹码交给行政部门，使中方难以通过短期谈判换取市场准入。对华重型卡车和巴士禁令延至2032年，显示限制范围从乘用车扩展至商用车。中方目前公开表态以反对为主，公开材料未给出具体反制措施，谈判筹码的对称性尚不明确。",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ]
+        },
+        {
+          "title": "约束条件：高关税已先行排除市场",
+          "content": "美国现有高额关税已实际阻止中国汽车进入，因此禁令的边际经济影响有限，更多是立法层面的确认。约束在于：法案以股权比例为标准，可能波及在第三国生产但中资持股较高的跨国车企；同时公开材料未给出具体门槛数值与豁免机制，执行层面的适用范围仍待明确。",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ]
+        },
+        {
+          "title": "升级风险与外交影响",
+          "content": "中方已表达强烈不满，若法案生效，中美汽车领域摩擦可能升级，并波及美国车企在华业务。法案也适用于朝鲜、伊朗和俄罗斯汽车，显示美国将联网汽车安全审查扩展至多个被制裁国家，可能引发相关国家的外交回应。公开材料未给出中方具体反制形式，升级路径目前无法判断。",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "特朗普签署《联网汽车安全法》，禁止中国汽车及相关技术在美销售至少至2042年，商务部可无限期延长。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ],
+          "explanation": "BBC中文报道，单一来源，尚待独立核实。"
+        },
+        {
+          "claim": "对华重型卡车和巴士禁令延长至2032年。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ],
+          "explanation": "BBC中文报道，单一来源，尚待独立核实。"
+        },
+        {
+          "claim": "中国外交部发言人毛宁12月31日表示强烈不满、坚决反对。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ],
+          "explanation": "BBC中文报道，单一来源，尚待独立核实。"
+        },
+        {
+          "claim": "高关税已使中国汽车实际被排除在美市场之外，因此禁令象征意义较大。",
+          "classification": "public_support",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ],
+          "explanation": "BBC中文报道中的背景说明，单一来源，尚待独立核实。"
+        },
+        {
+          "claim": "法案以立法形式锁定长期禁入，可能产生示范效应，影响其他市场的政策取向。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ],
+          "explanation": "基于法案长期性和两党支持的合理推断，仍需观察其他市场政策反应。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "高关税已使中国汽车实际被排除在美市场之外，禁令的边际经济影响有限。",
+          "explanation": "BBC中文报道指出禁令象征意义较大，实际市场影响有限。",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ]
+        },
+        {
+          "claim": "特朗普曾在9月表示不反对中国车企在美建厂造车，总统环节存在变数。",
+          "explanation": "公开报道显示总统签署意愿曾存在不确定性，最终条款可能调整。",
+          "evidence_urls": [
+            "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss"
+          ]
+        }
+      ],
+      "enterprise_roles": [],
+      "winners_losers": [],
+      "news_id": "world-7b1586ad",
+      "status": "complete",
+      "title": "特朗普签署《联网汽车安全法》，禁止中国汽车在美销售至2042年",
+      "source_name": "BBC中文",
+      "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+      "source_evidence": [
+        {
+          "source_name": "BBC中文",
+          "source_url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T07:27:38+00:00",
+          "source_tier": "mainstream",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "international",
+      "news_type_label": "国际政治新闻",
+      "verification_status": "needs_cross_check"
+    },
+    {
+      "event_explanation": "截至2026年12月31日美股收盘，英伟达报134.85美元，全年下跌27.69%，市值降至3.24万亿美元，较10月6日历史高点缩水2.52万亿美元。",
+      "background": "英伟达是AI芯片核心供应商，其股价长期被视为AI投资风向标。2026年10月6日市值曾达5.76万亿美元，随后三个月大幅回落，第四季度单季跌幅逾41%，为2022年以来最差年度表现。",
+      "core_logic": "市值从高点大幅回撤，直接原因是股价在第四季度集中下跌，而全年跌幅小于第四季度跌幅，说明前三季度仍有支撑。约束条件在于：公开材料只给出价格与市值数据，未给出盈利、订单或资金流向，因此无法判断下跌是估值收缩还是基本面预期下修；同时英伟达作为AI风向标，其回撤可能通过指数权重和风险偏好影响更广的市场。",
+      "business_value": "对英伟达而言，市值缩水本身不改变已签合同和已交付芯片的收入，但会抬高股权融资成本、压缩以股票支付员工薪酬的吸引力，并影响客户与供应商对其长期投入能力的信心。对普通人而言，若英伟达在指数中权重较高，其下跌会通过基金净值传导至持有美股或科技主题基金的投资者。",
+      "expectation_gap": "市场此前把英伟达视为AI投资风向标，10月市值高点隐含了持续高增长的预期；但第四季度逾41%的跌幅显示，价格对增长预期的修正远快于公开材料中任何基本面数据的披露。公开材料未给出盈利、订单或指引变化，因此当前无法判断这是预期过度还是基本面确实转弱。",
+      "independent_judgment": "英伟达回撤是估值与风险偏好重定价，尚不能证明AI需求转弱。理由：跌幅集中在第四季度，全年跌幅小于单季跌幅；公开材料未给出盈利或订单恶化证据；作为AI风向标，其下跌可能放大市场情绪。",
+      "risks": [
+        "公开材料未给出盈利与订单数据，无法排除基本面预期下修。",
+        "英伟达权重较高，继续下跌可能拖累指数与科技主题基金净值。",
+        "第四季度跌幅集中，若资金持续流出，波动可能延续。"
+      ],
+      "watch_metrics": [
+        "英伟达后续季度财报中的营收与数据中心业务收入。",
+        "英伟达股价能否守住2026年第四季度低点。",
+        "美股科技板块指数与AI相关ETF的资金流向。"
+      ],
+      "trends": {
+        "short_term": {
+          "judgment": "短期波动可能延续，方向取决于资金是否继续撤离高权重科技股。",
+          "evidence": "第四季度单季重挫逾41%，跌幅集中释放。",
+          "uncertainty": "公开材料未给出资金流向与成交量数据，无法判断抛压是否衰竭。"
+        },
+        "medium_term": {
+          "judgment": "中期走势取决于盈利能否支撑当前市值，而非股价本身。",
+          "evidence": "当前市值3.24万亿美元，仍处高位，但公开材料未给出盈利数据。",
+          "uncertainty": "公开材料未给出订单、毛利率或客户资本开支变化。"
+        },
+        "long_term": {
+          "judgment": "长期仍取决于AI芯片需求周期，单年股价表现不足以定论。",
+          "evidence": "英伟达是AI芯片核心供应商，股价常被视为AI投资风向标。",
+          "uncertainty": "公开材料未给出行业需求、竞争格局或政策变化信息。"
+        }
+      },
+      "analysis_sections": [
+        {
+          "title": "价格与资金：跌幅集中在第四季度",
+          "content": "全年下跌27.69%，但第四季度单季跌幅逾41%，说明前三季度仍有正收益或较小跌幅，抛压主要在年末三个月释放。这种时间分布意味着下跌更可能是集中重定价而非全年持续阴跌。公开材料未给出成交量、资金流向或机构持仓变化，因此无法判断是主动减仓还是被动指数调整所致。",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ]
+        },
+        {
+          "title": "宏观驱动：公开材料未给出利率与政策信息",
+          "content": "公开材料未给出2026年利率、通胀或科技监管政策的具体变化，因此无法把下跌归因于宏观驱动。可确认的只有价格与市值数据。若后续要判断宏观因素，需要观察美联储利率路径、科技出口管制变化以及AI资本开支指引，这些均不在当前材料中。",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ]
+        },
+        {
+          "title": "市场结构：高权重股的指数传导",
+          "content": "英伟达市值3.24万亿美元，仍属美股超大市值公司，其股价波动会通过指数权重影响科技板块和宽基指数。公开材料提到其股价常被视为AI投资风向标，这意味着其回撤可能改变市场对AI主题的风险偏好，进而影响同类芯片股和AI相关资产的定价。公开材料未给出指数权重和同类公司表现。",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ]
+        },
+        {
+          "title": "传导路径：从股价到融资与薪酬",
+          "content": "市值缩水2.52万亿美元会抬高股权融资的相对成本，并降低以股票支付员工薪酬的吸引力，可能影响人才留存与研发投入节奏。但这一传导需要时间，且公开材料未给出英伟达的融资计划、薪酬结构或研发支出变化，因此目前只能作为合理推断，不能视为已发生的事实。",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ]
+        },
+        {
+          "title": "金融风险：集中回撤与情绪放大",
+          "content": "第四季度逾41%的跌幅显示价格调整剧烈，若资金持续流出，可能引发被动基金减仓和波动率上升的连锁反应。风险在于英伟达作为AI风向标，其下跌可能被市场解读为AI投资周期见顶，从而放大同类资产抛售。公开材料未给出杠杆资金、期权持仓或做空数据，无法量化这一风险。",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ]
+        }
+      ],
+      "claim_evidence": [
+        {
+          "claim": "英伟达2026年全年股价下跌27.69%，为2022年以来最差年度表现。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ],
+          "explanation": "IT之家报道明确给出全年跌幅与年度表现对比。"
+        },
+        {
+          "claim": "市值较2026年10月6日历史高点缩水2.52万亿美元，比例43.75%。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ],
+          "explanation": "IT之家报道给出当前市值3.24万亿美元与高点5.76万亿美元及缩水比例。"
+        },
+        {
+          "claim": "大部分跌幅集中在第四季度，单季股价重挫逾41%。",
+          "classification": "verified_fact",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ],
+          "explanation": "IT之家报道明确给出第四季度单季跌幅。"
+        },
+        {
+          "claim": "下跌可能抬高股权融资成本并影响股票薪酬吸引力。",
+          "classification": "reasonable_inference",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ],
+          "explanation": "依据市值大幅缩水这一事实推断融资与薪酬影响，公开材料未给出具体融资计划或薪酬结构，仍需核验。"
+        },
+        {
+          "claim": "英伟达股价常被视为AI投资风向标。",
+          "classification": "public_support",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ],
+          "explanation": "新闻背景部分给出该表述，属于公开公开材料支持。"
+        }
+      ],
+      "counter_evidence": [
+        {
+          "claim": "全年跌幅小于第四季度跌幅，说明前三季度仍有支撑，不能简单认定为全年持续恶化。",
+          "explanation": "全年跌27.69%而第四季度跌逾41%，时间分布显示下跌集中在年末。",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ]
+        },
+        {
+          "claim": "市值缩水不等于收入或订单减少。",
+          "explanation": "公开材料未给出盈利、订单或客户资本开支数据，股价下跌可能只是估值收缩。",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ]
+        },
+        {
+          "claim": "暂未发现相反证据表明AI需求已经转弱。",
+          "explanation": "公开材料未提供行业需求或竞争格局变化信息。",
+          "evidence_urls": []
+        }
+      ],
+      "enterprise_roles": [
+        {
+          "company": "英伟达公司",
+          "role": "AI芯片核心供应商，股价被视为AI投资风向标",
+          "relationship": "concept_only",
+          "public_evidence": "概念关联（背景知识）：新闻背景称英伟达是AI芯片核心供应商，其股价常被视为AI投资风向标；公开材料未给出具体采购、供货或订单关系。",
+          "financial_data": "2026年12月31日收盘价134.85美元，全年跌27.69%；市值3.24万亿美元，较2026年10月6日高点5.76万亿美元缩水2.52万亿美元，比例43.75%；第四季度单季跌逾41%。",
+          "financial_status": "supported",
+          "evidence_urls": [
+            "https://www.ithome.com/1/050/686.htm"
+          ]
+        }
+      ],
+      "winners_losers": [],
+      "news_id": "finance-7adf3a40",
+      "status": "complete",
+      "title": "英伟达2026年股价跌27.69%，市值蒸发2.52万亿美元",
+      "source_name": "IT之家",
+      "source_url": "https://www.ithome.com/1/050/686.htm",
+      "source_evidence": [
+        {
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/050/686.htm",
+          "published_at": "2027-01-01T00:42:48+00:00",
+          "source_tier": "vertical",
+          "report_type": "original_report"
+        }
+      ],
+      "news_type": "finance",
+      "news_type_label": "财经金融新闻",
+      "verification_status": "needs_cross_check"
+    }
+  ],
+  "history_followups": [
+    {
+      "prior_claim": "此前判断认为，法案已获国会通过但尚待总统签署，总统签署环节是关键变数；特朗普曾在9月表示不反对中国车企在美建厂造车，最终版本的门槛和豁免条款可能调整。",
+      "new_fact": "2026年12月31日，特朗普签署《联网汽车安全法》，禁止进口、制造和销售中国汽车及相关技术至少至2042年，并允许商务部无限期延长；对华重型卡车和巴士禁令延至2032年。中国外交部当日表示强烈不满、坚决反对。",
+      "result": "hit",
+      "explanation": "此前判断将总统签署列为短期关键节点，并提示签署意愿和最终条款存在变数。当前事实确认特朗普已签署法案，且禁令期限、商务部无限期延长权及重型卡车和巴士禁令延至2032年等条款落地，验证了签署环节是核心变量、最终条款确有具体化。此前对签署结果持不确定态度，未明确预测会签署，因此属于方向性命中而非精确预测。",
+      "next_watch": [
+        "最终版本中中资持股门槛的具体数值及商务部豁免条款",
+        "中国外交部表态后是否出台具体反制措施及对美国车企在华业务的影响",
+        "其他市场是否跟进类似立法，形成示范效应",
+        "中资持股比例较高的跨国车企是否调整股权结构和生产布局"
+      ]
+    }
+  ],
+  "industry_chain": {
+    "chain_name": "工业巡检机器人产业链",
+    "knowledge_mode": "background",
+    "background_note": "背景知识，非本次公开材料直接支持",
+    "trigger_explanation": "今天山东机器人新闻提到四足巡检机器人在钢厂把巡检时间从近两小时缩到约50分钟，但公开材料没有披露具体采购订单，因此借这条热点科普工业巡检机器人从零部件到工厂应用的上下游常识。",
+    "learning_focus": "今天只学一件事：工业巡检机器人产业链里，核心零部件、整机制造和工厂应用三个环节，谁更容易赚钱、为什么。",
+    "self_test_question": "如果一家工厂想用巡检机器人替代人工巡检，它最该先算清楚的是机器人售价，还是机器人能省下多少人工和停机损失？为什么？",
+    "macro_overview": {
+      "nature": "工业巡检机器人属于智能制造装备，驱动力来自工厂降本增效和危险岗位替代，目前处于从展示演示走向工厂实际作业的早期放量阶段。",
+      "profit_pool": "超额利润更可能集中在核心零部件和具备场景数据的整机环节，因为零部件技术壁垒高、整机靠行业数据形成粘性；工厂应用端主要赚效率提升的钱，具体利润率尚未核实。",
+      "profit_pool_plain": "卖关键零件和能真正在工厂干活的整机公司更容易赚钱，因为别人不容易替代它们；用机器人的工厂主要赚省人工和少停机的钱。",
+      "key_kpi": "单班次巡检时间、测温误差等作业精度指标。",
+      "key_kpi_plain": "普通人看机器人好不好，就看它能不能把巡检时间明显缩短、把测量误差压小，这决定工厂愿不愿意买单。",
+      "expectation_gap": "大众容易把机器人当成炫技表演，但工厂真正关心的是能不能稳定干活、省下多少人工和停机损失，这才是订单能否落地的关键。"
+    },
+    "core_nodes": [
+      {
+        "stage": "上游",
+        "node_title": "核心零部件（传感器、电机、减速器、控制器）",
+        "summary": "为巡检机器人提供感知、运动和控制的底层部件。",
+        "plain_explanation": "这些零件相当于机器人的眼睛、关节和大脑，决定它能不能走稳、看准、测对。",
+        "business_model": "向整机厂销售标准化或定制化零部件，靠技术壁垒和规模出货盈利。",
+        "moat_and_power": "高精度传感器和关节部件技术门槛高，供应商议价权较强；具体国产化率和利润率尚未核实。",
+        "representative_players": "公开材料未点名具体零部件企业，属概念关联（背景知识，非本次公开材料直接支持）。",
+        "business_evidence": "概念关联（背景知识，非本次公开材料直接支持）：公开材料只提到山东规划到2028年研制20款以上核心部件和整机，未披露具体企业采购或供货关系。",
+        "evidence_urls": [
+          "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml"
+        ],
+        "news_catalyst": "【技术验证/远期催化】山东行动计划提出到2028年突破50项左右核心技术、研制20款以上核心部件和整机，属于政策规划层面的远期催化，并非实质订单。"
+      },
+      {
+        "stage": "中游",
+        "node_title": "巡检机器人整机制造与系统集成",
+        "summary": "把零部件组装成能在工厂巡检的机器人，并配套软件系统。",
+        "plain_explanation": "整机厂负责把零件变成能实际干活的机器人，还要针对钢厂等场景做适配，这是把技术变成产品的关键一环。",
+        "business_model": "销售整机加软件服务，部分按项目交付，靠行业场景经验和客户粘性盈利。",
+        "moat_and_power": "壁垒在于行业场景数据和交付经验，能进入钢厂等复杂环境的厂商议价权更强；具体毛利率尚未核实。",
+        "representative_players": "公开材料未点名具体整机企业，属概念关联（背景知识，非本次公开材料直接支持）。",
+        "business_evidence": "概念关联（背景知识，非本次公开材料直接支持）：公开材料提到山钢股份炼铁厂使用四足巡检机器人，但未披露机器人由哪家企业供应。",
+        "evidence_urls": [
+          "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml"
+        ],
+        "news_catalyst": "【技术验证/远期催化】山钢股份炼铁厂四足巡检机器人把单班次全线检测时间从近两小时缩短至约50分钟、测温误差从约±2℃降至±0.5℃以内，属于应用效果验证，未披露采购订单。"
+      },
+      {
+        "stage": "下游",
+        "node_title": "工厂巡检应用（钢铁、制造等工业场景）",
+        "summary": "工厂采购并使用巡检机器人替代或辅助人工巡检。",
+        "plain_explanation": "工厂是最终买单的人，它买机器人是为了省人工、减少停机、提高巡检精度。",
+        "business_model": "工厂通过采购或租赁机器人降低巡检成本，收益来自人工替代和停机损失减少。",
+        "moat_and_power": "工厂作为买方议价权较强，但复杂场景对机器人稳定性要求高，能达标的供应商较少；具体投资回报率尚未核实。",
+        "representative_players": "山钢股份（公开材料明确提到其炼铁厂使用四足巡检机器人）。",
+        "business_evidence": "公开材料明确提到山钢股份炼铁厂四足巡检机器人将单班次全线检测时间从近两小时缩短至约50分钟，测温误差由约±2℃降至±0.5℃以内，属于实际应用证据，但未披露采购金额或供应商。",
+        "evidence_urls": [
+          "https://www.chinanews.com.cn/cj/2026/12-31/10758228.shtml"
+        ],
+        "news_catalyst": "【技术验证/远期催化】山钢股份炼铁厂的实际应用效果说明巡检机器人已从展示转向工厂作业，但公开材料没有披露具体订单或采购关系。"
+      }
+    ],
+    "cognitive_takeaway": {
+      "tag": "#商业规律",
+      "insight": "一项新技术能不能赚钱，不只看它演示得多炫，而要看它能否在真实场景里稳定替代人工、省下可计算的成本；越靠近核心零部件和场景数据，越容易留住利润。"
+    }
+  },
+  "pipeline_health": {
+    "source_attempts": 16,
+    "source_failures": [],
+    "deep_report_failures": 0
+  }
+}

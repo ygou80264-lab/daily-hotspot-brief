@@ -1,6 +1,19 @@
 {
   "dates": [
     {
+      "date": "2027-01-01",
+      "news_count": 15,
+      "deep_report_count": 3,
+      "categories": [
+        "business_industry",
+        "finance",
+        "macro",
+        "politics_policy",
+        "tech_ai",
+        "world"
+      ]
+    },
+    {
       "date": "2026-12-31",
       "news_count": 15,
       "deep_report_count": 3,
