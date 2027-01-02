@@ -1194,6 +1194,31 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertIn("[国内政策]", msg)
         self.assertIn("[海外政策]", msg)
 
+        # Conflict dedup catches "遭袭/战况" vs "空袭/伤亡" on the same US-Israel-Iran strike
+        self.assertTrue(
+            ai_analysis._share_policy_topic(
+                "特朗普发布地图称伊朗27省159个地点遭袭，美以通报战况",
+                "伊朗卫生部称美以空袭已致至少97人死亡、389人受伤",
+            )
+        )
+        # Failed deep report cards are hidden when complete reports exist
+        filtered_html = generate_brief.render_static_deep_reports(
+            {
+                "deep_reports": [
+                    {"status": "failed", "title": "失败条目", "error": "timeout"},
+                    {
+                        "status": "complete",
+                        "deep_track": "policy",
+                        "policy_scope": "domestic",
+                        "title": "国务院办公厅部署污染源普查",
+                        "independent_judgment": "普查成败取决于数据质量。",
+                    },
+                ]
+            }
+        )
+        self.assertNotIn("失败条目", filtered_html)
+        self.assertIn("国务院办公厅部署污染源普查", filtered_html)
+
 
 if __name__ == "__main__":
     unittest.main()
