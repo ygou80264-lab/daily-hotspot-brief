@@ -806,6 +806,114 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertIn("一句本质", html)
         self.assertIn("房企风险处置从展期拖延正式进入出清核销阶段。", html)
 
+    def test_authoritative_json_feeds_cross_language_corroboration_and_period_digests(self):
+        import period_digest
+
+        # 1. Gov.cn official JSON parser
+        gov_payload = json.dumps(
+            [
+                {
+                    "TITLE": "国务院关于修改和废止部分行政法规的决定",
+                    "SUB_TITLE": "优化营商环境配套法规调整",
+                    "URL": "https://www.gov.cn/zhengce/content/202612/content_7090197.htm",
+                    "DOCRELPUBTIME": "2026-12-31",
+                }
+            ],
+            ensure_ascii=False,
+        )
+        gov_items = news_sources.parse_gov_cn_policies(
+            gov_payload,
+            "中国政府网-最新政策",
+            "politics_policy",
+        )
+        self.assertEqual(len(gov_items), 1)
+        self.assertEqual(gov_items[0].source_tier, "official")
+        self.assertEqual(gov_items[0].report_type, "official_announcement")
+        self.assertEqual(gov_items[0].source_score, 100)
+
+        # 2. WallstreetCN JSON parser
+        wscn_payload = json.dumps(
+            {
+                "data": {
+                    "items": [
+                        {
+                            "resource": {
+                                "title": "民主党接管国会，市场担心党争僵局，现实却可能是共同增支？",
+                                "uri": "https://wallstreetcn.com/articles/3789428",
+                                "display_time": 1798873662,
+                                "content_short": "分裂政府未必带来财政收敛，财政赤字仍有扩大风险。",
+                            }
+                        }
+                    ]
+                }
+            },
+            ensure_ascii=False,
+        )
+        wscn_items = news_sources.parse_wallstreetcn_items(
+            wscn_payload,
+            "华尔街见闻-要闻",
+            "macro",
+        )
+        self.assertEqual(len(wscn_items), 1)
+        self.assertEqual(wscn_items[0].source_tier, "mainstream")
+        self.assertIn("wallstreetcn.com", wscn_items[0].source_url)
+
+        # 3. Cross-language Chinese <-> English event corroboration & multi-source rank boost
+        en_item = news_sources.RawNews(
+            title="Trump says US launches airstrikes against Iran, warns on energy assets",
+            summary="President Trump said US military carried out airstrikes on Iran.",
+            source_name="CNBC",
+            source_url="https://www.cnbc.com/2027/01/01/us-launches-airstrikes-iran.html",
+            category_id="world",
+            published_at="2027-01-02T01:00:00+00:00",
+            source_tier="mainstream",
+            source_score=75,
+        )
+        zh_item = news_sources.RawNews(
+            title="特朗普称美军已对伊朗发动空袭并警告能源资产风险",
+            summary="美军空袭伊朗，特朗普警告若伊朗报复地区能源设施将遭打击。",
+            source_name="华尔街见闻-要闻",
+            source_url="https://wallstreetcn.com/articles/999001",
+            category_id="world",
+            published_at="2027-01-02T01:15:00+00:00",
+            source_tier="mainstream",
+            source_score=75,
+        )
+        self.assertTrue(news_sources.is_same_event(en_item, zh_item))
+        deduped = news_sources.deduplicate_news([en_item, zh_item])
+        self.assertEqual(len(deduped), 1)
+        self.assertEqual(len(deduped[0].source_evidence), 2)
+        self.assertGreater(
+            news_sources._rank_score(deduped[0]),
+            news_sources._rank_score(en_item),
+        )
+
+        # 4. Multi-horizon period_digest over real archived history
+        digests = period_digest.build_period_digests(ROOT / "history", anchor_date="2027-01-02")
+        keys = [p["key"] for p in digests["periods"]]
+        self.assertEqual(keys, ["week", "month", "quarter", "year"])
+        week = digests["periods"][0]
+        self.assertGreaterEqual(week["days_count"], 5)
+        self.assertTrue(week["recurring_threads"])
+        self.assertTrue(week["milestones"])
+        self.assertTrue(week["industry_chains"])
+
+        # 5. HTML renders 5-tab bar with Macro Cycle tab and upgraded full-brief controls
+        sample = dict(generate_brief.SAMPLE_DATA)
+        sample["period_digests"] = digests
+        html = generate_brief.render_html(sample)
+        self.assertIn('data-tab-btn="macro"', html)
+        self.assertIn('data-tab-panel="macro"', html)
+        self.assertIn('class="period-hub"', html)
+        self.assertIn("周度复盘", html)
+        self.assertIn("月度复盘", html)
+        self.assertIn("季度复盘", html)
+        self.assertIn("年度脉络", html)
+        self.assertIn("is-smart-multi", html)
+        self.assertIn("is-smart-policy", html)
+        self.assertIn("news-policy-strip", html)
+        self.assertIn("card-direct-links", html)
+
 
 if __name__ == "__main__":
     unittest.main()
