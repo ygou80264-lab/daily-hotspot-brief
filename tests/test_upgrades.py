@@ -979,6 +979,30 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertIn("★★★★★ [实质落地] 重磅政策正式落地", body)
         self.assertIn("★★ [情绪嘴炮] 高层口头喊话", body)
 
+    def test_paper_journal_continuous_layout_and_minimal_css(self):
+        css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertIn("--bg: #fbf9f5;", css)
+        self.assertIn(".chapter-head", css)
+        self.assertIn(".period-bar-track {\n  display: none;", css)
+        self.assertIn(".signal-filter-bar {\n  display: none;", css)
+
+        sample = dict(generate_brief.SAMPLE_DATA)
+        sample["deep_reports"] = [
+            {
+                "status": "complete",
+                "title": "示例深读",
+                "independent_judgment": "核心判断一句话。",
+            }
+        ]
+        html = generate_brief.render_html(sample)
+        # Continuous journal chapters visible without tab hiding
+        self.assertIn('<section class="tab-panel" data-tab-panel="deep">', html)
+        self.assertIn('<section class="tab-panel" data-tab-panel="chain">', html)
+        self.assertIn('<details class="full-brief-drawer" id="fullBrief">', html)
+        self.assertIn('class="chain-more-drawer"', html)
+        self.assertIn("壹</span>", html)
+        self.assertIn("伍</span>", html)
+
 
 if __name__ == "__main__":
     unittest.main()
