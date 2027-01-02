@@ -897,14 +897,21 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertTrue(week["recurring_threads"])
         self.assertTrue(week["milestones"])
         self.assertTrue(week["industry_chains"])
+        # Strict hard caps ensure long horizons (quarter/year) never grow unbounded
+        for p in digests["periods"]:
+            self.assertLessEqual(len(p["domain_distribution"]), 4)
+            self.assertLessEqual(len(p["recurring_threads"]), 3)
+            self.assertLessEqual(len(p["milestones"]), 8)
+            self.assertLessEqual(len(p["industry_chains"]), 8)
 
-        # 5. HTML renders 5-tab bar with Macro Cycle tab and upgraded full-brief controls
+        # 5. HTML renders 5-tab bar with Macro Cycle tab and compact drawers
         sample = dict(generate_brief.SAMPLE_DATA)
         sample["period_digests"] = digests
         html = generate_brief.render_html(sample)
         self.assertIn('data-tab-btn="macro"', html)
         self.assertIn('data-tab-panel="macro"', html)
         self.assertIn('class="period-hub"', html)
+        self.assertIn('class="period-drawer"', html)
         self.assertIn("周度复盘", html)
         self.assertIn("月度复盘", html)
         self.assertIn("季度复盘", html)
