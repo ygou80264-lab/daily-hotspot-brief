@@ -385,6 +385,144 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertNotIn("36氪", feed_names)
         self.assertNotIn("机器之心", feed_names)
 
+    def test_editorial_ui_elements_and_top5_deep_jump_link(self):
+        data = {
+            "date": "2027-01-02",
+            "updated_at": "09:12",
+            "news_items": [
+                {
+                    "id": "policy-01",
+                    "category_id": "politics_policy",
+                    "title": "中国AI法草案征求意见",
+                    "source_name": "联合早报",
+                    "source_url": "https://example.com/ai-law",
+                    "summary": "草案提出高风险场景监管与处置要求。",
+                }
+            ],
+            "sections": [],
+            "top_events": [
+                {
+                    "event_title": "中国AI法草案征求意见",
+                    "signal_tag": "实质落地",
+                    "source_ids": [1],
+                    "delta": "草案公开征求意见。",
+                    "why_it_happened": "补齐高风险AI监管框架。",
+                    "impact": "模型厂商需加强安全评估。",
+                    "blindspot": "实施细则尚未发布。",
+                    "watch_next": "征求意见截止后的修订稿。",
+                }
+            ],
+            "deep_reports": [
+                {
+                    "status": "complete",
+                    "news_id": "policy-01",
+                    "title": "中国AI法草案征求意见",
+                    "news_type_label": "政策新闻",
+                    "source_name": "联合早报",
+                    "source_url": "https://example.com/ai-law",
+                    "independent_judgment": "高风险AI监管正式进入立法轨道。后续关注细则落地。",
+                }
+            ],
+            "industry_chain": {
+                "chain_name": "新能源储能产业链",
+                "core_nodes": [
+                    {"stage": "上游", "node_title": "锂电材料"},
+                    {"stage": "中游", "node_title": "电芯与系统集成"},
+                    {"stage": "下游", "node_title": "电网与户储"},
+                ],
+                "trigger_explanation": "借储能订单增长学习该链条。",
+                "learning_focus": "利润集中在电芯与BMS环节。",
+            },
+        }
+        html = generate_brief.render_html(data)
+        self.assertIn('id="readProgressBar"', html)
+        self.assertIn('id="fontBtn"', html)
+        self.assertIn('id="bottomNav"', html)
+        self.assertIn('class="signal-tag">实质落地</span>', html)
+        self.assertIn("核心变化", html)
+        self.assertIn('data-jump-deep="deep-report-1"', html)
+        self.assertIn('id="deep-report-1"', html)
+        self.assertIn('class="chain-flow-nodes"', html)
+
+        _, msg = notify_wechat.format_wechat_message(data)
+        self.assertIn("### 今日深度一句看", msg)
+        self.assertIn("高风险AI监管正式进入立法轨道。", msg)
+
+    def test_top5_deep_alignment_policy_dedup_and_7day_chain_avoid(self):
+        import content_schema
+
+        self.assertEqual(
+            content_schema.determine_news_type("tech_ai", "习近平2027年新年贺词聚焦AI发展"),
+            "policy",
+        )
+        self.assertEqual(
+            content_schema.determine_news_type("tech_ai", "美国候任众议长呼吁暂停先进AI模型研发"),
+            "policy",
+        )
+        self.assertEqual(
+            content_schema.determine_news_type("tech_ai", "中国AI法草案征求意见"),
+            "policy",
+        )
+
+        base = {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 8,
+            "business_value": 8,
+            "follow_up_value": 8,
+        }
+        items = [
+            {
+                "id": "r-1",
+                "category_id": "tech_ai",
+                "title": "美国候任众议长呼吁暂停先进AI模型研发",
+                "summary": "口头呼吁。",
+                "event_key": "众议长+呼吁暂停AI研发",
+                "scores": dict(base),
+            },
+            {
+                "id": "g-1",
+                "category_id": "macro",
+                "title": "手机、冰箱等品类2027年退出中国国补范围",
+                "summary": "2027年国补目录调整。",
+                "event_key": "手机冰箱+退出国补",
+                "scores": dict(base),
+            },
+            {
+                "id": "g-2",
+                "category_id": "business_industry",
+                "title": "中国2027年国补新增扫地机器人与新能源车补贴",
+                "summary": "2027年国补新增品类。",
+                "event_key": "扫地机器人+纳入国补",
+                "scores": dict(base),
+            },
+            {
+                "id": "top-1",
+                "category_id": "finance",
+                "title": "恒大地产破产且碧桂园暂停外债偿还",
+                "summary": "两家头部房企债务出清加速。",
+                "event_key": "恒大破产+碧桂园暂停外债",
+                "scores": dict(base),
+            },
+        ]
+        top_events = [{"signal_tag": "实质落地", "source_ids": [4]}]
+        chosen = ai_analysis.select_deep_news(items, limit=2, min_score=20.0, top_events=top_events)
+        chosen_ids = [item["id"] for item in chosen]
+        self.assertEqual(chosen_ids[0], "top-1")
+        # Cannot select both g-1 and g-2 (same policy topic: 国补)
+        self.assertFalse("g-1" in chosen_ids and "g-2" in chosen_ids)
+
+        chain_prompt = ai_analysis.build_industry_chain_prompt(
+            items,
+            recent_chains=["AI算力芯片与服务器产业链", "工业巡检机器人产业链"],
+        )
+        self.assertIn("7天防重复要求", chain_prompt)
+        self.assertIn("AI算力芯片与服务器产业链", chain_prompt)
+
+        news_prompt = ai_analysis.build_news_prompt(item_count=5)
+        self.assertIn("反例（禁止）", news_prompt)
+        self.assertIn("正例（要求）", news_prompt)
+
 
 if __name__ == "__main__":
     unittest.main()
