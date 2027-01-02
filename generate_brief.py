@@ -44,8 +44,8 @@ PWA_MANIFEST = {
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
-    "background_color": "#fbf9f5",
-    "theme_color": "#fbf9f5",
+    "background_color": "#f8f9fa",
+    "theme_color": "#2563eb",
     "icons": [
         {
             "src": f"./icon-{size}.png",
@@ -58,7 +58,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v24";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v25";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -1871,16 +1871,7 @@ def render_unified_industry_chain(chain: dict | None) -> str:
             '</section>'
         )
 
-    deep_tail = f"{nodes_html}{macro_html}{quiz_html}"
-    detail_drawer = (
-        '<details class="chain-more-drawer">'
-        '<summary>展开上中下游商业模式、利润池与费曼自测 ▾</summary>'
-        f'<div class="chain-more-body">{deep_tail}</div>'
-        '</details>'
-        if deep_tail else ""
-    )
-
-    return f'<div class="chain-hub" aria-label="今日产业链小课">{hero_html}{thinking_html}{detail_drawer}</div>'
+    return f'<div class="chain-hub" aria-label="今日产业链小课">{hero_html}{thinking_html}{nodes_html}{macro_html}{quiz_html}</div>'
 
 
 def render_chain_lesson(chain: dict | None) -> str:
@@ -2352,7 +2343,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#fbf9f5" />
+  <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="洞见" />
   <meta name="description" content="{share_description_attr}" />
@@ -2412,67 +2403,40 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
     </div>
 
-    <nav class="tab-bar" id="tabBar" aria-label="本期目录">
-      <button type="button" class="tab-btn is-active" aria-selected="true" data-tab-btn="signals">今日重点<span class="tab-count" id="tabCountSignals">{static_signal_count or len(focus_items)}</span></button>
-      <button type="button" class="tab-btn" aria-selected="false" data-tab-btn="deep">重点深读<span class="tab-count" id="tabCountDeep">{deep_count}</span></button>
-      <button type="button" class="tab-btn" aria-selected="false" data-tab-btn="chain"{"" if has_chain else " hidden"}>今日行业</button>
-      <button type="button" class="tab-btn" aria-selected="false" data-tab-btn="macro"{"" if has_period else " hidden"}>周期脉络</button>
-      <button type="button" class="tab-btn" aria-selected="false" data-tab-btn="all">全部快讯<span class="tab-count" id="fullCount">{total_items}</span></button>
+    <nav class="tab-bar" id="tabBar" role="tablist" aria-label="简报板块">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="signals">今日信号<span class="tab-count" id="tabCountSignals">{static_signal_count or len(focus_items)}</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="deep">深度拆解<span class="tab-count" id="tabCountDeep">{deep_count}</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="chain"{"" if has_chain else " hidden"}>产业链</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="macro"{"" if has_period else " hidden"}>宏观周期</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="all">全部快讯<span class="tab-count" id="fullCount">{total_items}</span></button>
     </nav>
 
     <section class="tab-panel" data-tab-panel="signals">
-      <div class="chapter-head">
-        <span class="chapter-num">壹</span>
-        <h2>今日重点</h2>
-        <span class="chapter-note">星级标重 · 先看变化与影响</span>
-      </div>
       <div id="signalMount">{static_top_events}</div>
       <div id="focusMount">{static_focus}</div>
       <div id="historyFollowupsMount">{static_history_followups}</div>
     </section>
 
-    <section class="tab-panel" data-tab-panel="deep"{"" if deep_count else " hidden"}>
-      <div class="chapter-head">
-        <span class="chapter-num">贰</span>
-        <h2>重点深读</h2>
-        <span class="chapter-note">点击条目展开第一性与费曼拆解</span>
-      </div>
+    <section class="tab-panel" data-tab-panel="deep" hidden>
       <div id="deepReportsMount">{static_deep_reports}</div>
     </section>
 
-    <section class="tab-panel" data-tab-panel="chain"{"" if has_chain else " hidden"}>
-      <div class="chapter-head">
-        <span class="chapter-num">叁</span>
-        <h2>今日行业</h2>
-        <span class="chapter-note">每天读懂一条产业链的底层逻辑</span>
-      </div>
+    <section class="tab-panel" data-tab-panel="chain" hidden>
       <div id="industryMount">{static_chain_lesson}{static_industry}</div>
     </section>
 
-    <section class="tab-panel" data-tab-panel="macro"{"" if has_period else " hidden"}>
-      <div class="chapter-head">
-        <span class="chapter-num">肆</span>
-        <h2>周期脉络</h2>
-        <span class="chapter-note">跳出单日波动，看周月季年大势</span>
-      </div>
+    <section class="tab-panel" data-tab-panel="macro" hidden>
       <div id="periodMount">{static_period_digests}</div>
     </section>
 
-    <section class="tab-panel" data-tab-panel="all">
-      <details class="full-brief-drawer" id="fullBrief">
-        <summary class="chapter-head">
-          <span class="chapter-num">伍</span>
-          <h2>全部快讯</h2>
-          <span class="chapter-note">翻阅今日全部 <span id="fullDrawerCount">{total_items}</span> 条（官方 · 多源 · 政策） ▾</span>
-        </summary>
-        <div class="full-brief-inner">
-          <nav class="cat-nav" id="navMount" aria-label="分类筛选">
-            <button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部</button>
-            {category_buttons}
-          </nav>
-          <main id="mainMount"></main>
-        </div>
-      </details>
+    <section class="tab-panel" data-tab-panel="all" hidden>
+      <div class="full-brief" id="fullBrief">
+        <nav class="cat-nav" id="navMount" aria-label="分类筛选">
+          <button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部</button>
+          {category_buttons}
+        </nav>
+        <main id="mainMount"></main>
+      </div>
     </section>
 
     <dialog class="history-dialog" id="historyDialog">
@@ -3046,11 +3010,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             : "";
           quizHTML = `<section class="chain-quiz"><span class="chain-quiz-kicker">费曼输出自测 · 用自己的话试着答一遍</span><p class="chain-quiz-q">${{esc(chain.self_test_question)}}</p>${{ansHTML}}</section>`;
         }}
-        const deepTail = `${{nodesHTML}}${{macroHTML}}${{quizHTML}}`;
-        const detailDrawer = deepTail
-          ? `<details class="chain-more-drawer"><summary>展开上中下游商业模式、利润池与费曼自测 ▾</summary><div class="chain-more-body">${{deepTail}}</div></details>`
-          : "";
-        return `<div class="chain-hub" aria-label="今日产业链小课">${{heroHTML}}${{thinkingHTML}}${{detailDrawer}}</div>`;
+        return `<div class="chain-hub" aria-label="今日产业链小课">${{heroHTML}}${{thinkingHTML}}${{nodesHTML}}${{macroHTML}}${{quizHTML}}</div>`;
       }};
 
       const renderChainLesson = (chain) => {{
@@ -3819,24 +3779,18 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           }}).join("")}}</section>` : "";
       }}
 
-      function setActiveChapter(tabName) {{
-        document.querySelectorAll("[data-tab-btn]").forEach((btn) => {{
+      function activateTab(tabName) {{
+        const buttons = [...document.querySelectorAll("[data-tab-btn]")];
+        const panels = [...document.querySelectorAll("[data-tab-panel]")];
+        buttons.forEach((btn) => {{
           const active = btn.dataset.tabBtn === tabName;
           btn.classList.toggle("is-active", active);
           btn.setAttribute("aria-selected", String(active));
         }});
-      }}
-
-      function activateTab(tabName) {{
-        setActiveChapter(tabName);
-        if (tabName === "all") {{
-          const drawer = document.getElementById("fullBrief");
-          if (drawer) drawer.open = true;
-        }}
-        const panel = document.querySelector(`[data-tab-panel="${{tabName}}"]`);
-        if (panel && !panel.hidden) {{
-          panel.scrollIntoView({{ behavior: "smooth", block: "start" }});
-        }}
+        panels.forEach((panel) => {{
+          panel.hidden = panel.dataset.tabPanel !== tabName;
+        }});
+        window.scrollTo({{ top: 0, behavior: "auto" }});
         if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
       }}
 
@@ -3865,28 +3819,17 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const tabDeepEl = document.getElementById("tabCountDeep");
         if (tabDeepEl) tabDeepEl.textContent = String(deepCount);
         document.getElementById("fullCount").textContent = String(total);
-        const fullDrawerCount = document.getElementById("fullDrawerCount");
-        if (fullDrawerCount) fullDrawerCount.textContent = String(total);
         document.getElementById("signalMount").innerHTML = renderTopEvents(data);
         const chainHTML = renderUnifiedIndustryChain(data.industry_chain);
         document.getElementById("industryMount").innerHTML = chainHTML;
-        const hasChainNow = Boolean(chainHTML.trim());
         const chainTabBtn = document.querySelector('[data-tab-btn="chain"]');
-        if (chainTabBtn) chainTabBtn.hidden = !hasChainNow;
-        const chainPanel = document.querySelector('[data-tab-panel="chain"]');
-        if (chainPanel) chainPanel.hidden = !hasChainNow;
+        if (chainTabBtn) chainTabBtn.hidden = !chainHTML.trim();
         const periodHTML = renderPeriodDigests(data);
         const periodMount = document.getElementById("periodMount");
         if (periodMount) periodMount.innerHTML = periodHTML;
-        const hasPeriodNow = Boolean(periodHTML.trim());
         const periodTabBtn = document.querySelector('[data-tab-btn="macro"]');
-        if (periodTabBtn) periodTabBtn.hidden = !hasPeriodNow;
-        const periodPanel = document.querySelector('[data-tab-panel="macro"]');
-        if (periodPanel) periodPanel.hidden = !hasPeriodNow;
-        const deepHTML = renderDeepReports(data);
-        document.getElementById("deepReportsMount").innerHTML = deepHTML;
-        const deepPanel = document.querySelector('[data-tab-panel="deep"]');
-        if (deepPanel) deepPanel.hidden = !deepHTML.trim();
+        if (periodTabBtn) periodTabBtn.hidden = !periodHTML.trim();
+        document.getElementById("deepReportsMount").innerHTML = renderDeepReports(data);
         document.getElementById("historyFollowupsMount").innerHTML = renderFollowupsOnly(data);
         renderDateSwitcher(data);
         loadingSkeleton.hidden = true;
@@ -4177,7 +4120,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}
         const jumpBtn = e.target.closest("[data-jump-deep]");
         if (jumpBtn) {{
-          setActiveChapter("deep");
+          activateTab("deep");
           const target = document.getElementById(jumpBtn.dataset.jumpDeep);
           if (target) {{
             target.open = true;
@@ -4193,12 +4136,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         if (chainNodeBtn) {{
           const target = document.getElementById(chainNodeBtn.dataset.chainNode);
           if (target) {{
-            const parentDrawer = target.closest(".chain-more-drawer");
-            if (parentDrawer) parentDrawer.open = true;
             target.open = true;
-            setTimeout(() => {{
-              target.scrollIntoView({{ behavior: "smooth", block: "nearest" }});
-            }}, 30);
+            target.scrollIntoView({{ behavior: "smooth", block: "nearest" }});
           }}
           return;
         }}
@@ -4320,14 +4259,6 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
           progressBar.style.width = `${{pct.toFixed(1)}}%`;
         }}
-        const panels = [...document.querySelectorAll("[data-tab-panel]")].filter((p) => !p.hidden);
-        let activeKey = panels[0]?.dataset.tabPanel || "signals";
-        for (const panel of panels) {{
-          if (panel.getBoundingClientRect().top <= 140) {{
-            activeKey = panel.dataset.tabPanel;
-          }}
-        }}
-        setActiveChapter(activeKey);
       }};
       window.addEventListener("scroll", syncScrollUI, {{ passive: true }});
       window.addEventListener("resize", syncScrollUI, {{ passive: true }});
