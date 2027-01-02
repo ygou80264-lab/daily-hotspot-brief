@@ -473,39 +473,127 @@ header {
 .focus-item p { margin: 5px 0 0; color: var(--muted); font-size: var(--fs-sm); }
 .focus-item .src-link { display: inline-block; margin-top: 6px; }
 
-/* Top 5 Signal Cards — Ultra-Compact 2-Line Editorial Scan */
+/* Top 5 Signal Cards — Compact Editorial Scan + Quick Filter */
 .signal-section { margin-bottom: 12px; }
+.signal-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.signal-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.signal-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.signal-filter-btn:hover,
+.signal-filter-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.signal-filter-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tag-green-text);
+}
+.signal-filter-btn.is-rising .signal-filter-dot { background: var(--tag-amber-text); }
+.signal-filter-btn.is-talk .signal-filter-dot { background: var(--tag-slate-text); }
+.signal-filter-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+}
 .signal-grid { display: grid; gap: 10px; }
 .signal-card {
   position: relative;
   padding: 13px 15px;
   border: 1px solid var(--border);
+  border-left: 3px solid var(--tag-green-border);
   border-radius: 12px;
   background: var(--card);
   box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease;
 }
+.signal-card.is-rising { border-left-color: var(--tag-amber-border); }
+.signal-card.is-talk { border-left-color: var(--tag-slate-border); }
+.signal-card.is-lead {
+  background: linear-gradient(180deg, var(--high-bg) 0%, var(--card) 55%);
+}
 .signal-card:hover { border-color: var(--border-strong); }
+.signal-card.is-landed:hover { border-left-color: var(--tag-green-text); }
+.signal-card.is-rising:hover { border-left-color: var(--tag-amber-text); }
 .signal-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.signal-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 .signal-index {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
+  min-width: 22px;
   height: 20px;
-  padding: 0 6px;
+  padding: 0 5px;
   border-radius: 5px;
   background: var(--bg);
   color: var(--muted);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 750;
   font-variant-numeric: tabular-nums;
+}
+.signal-card.is-lead .signal-index {
+  background: var(--accent);
+  color: #ffffff;
+}
+.signal-domain {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 650;
+}
+.signal-src-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.signal-src-meta.is-multi {
+  color: var(--ok);
+  font-weight: 650;
 }
 .signal-tag {
   display: inline-flex;
@@ -538,7 +626,7 @@ header {
 }
 .signal-fields {
   display: grid;
-  gap: 5px;
+  gap: 6px;
 }
 .signal-field {
   display: grid;
@@ -551,11 +639,15 @@ header {
   text-align: center;
   padding: 1px 0;
   border-radius: 4px;
-  background: var(--high-bg);
+  background: var(--accent-soft);
   color: var(--accent);
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
+}
+.signal-field.is-impact > span {
+  background: var(--chain-accent-soft);
+  color: var(--chain-accent);
 }
 .signal-field p {
   margin: 0;
@@ -587,18 +679,64 @@ header {
   list-style-position: inside;
 }
 .signal-detail summary:hover { color: var(--accent); }
-.signal-detail p {
-  margin: 5px 0 0;
-  color: var(--muted);
+.signal-detail-body {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.signal-detail-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
   font-size: 12.5px;
   line-height: 1.58;
+  color: var(--muted);
 }
-.signal-detail p b { margin-right: 7px; color: var(--text); }
+.signal-detail-row > b {
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--text);
+  white-space: nowrap;
+}
+.signal-detail-row.is-essence > b { color: var(--fp-accent); }
+.signal-detail-row.is-essence > span { color: var(--text); font-weight: 500; }
+.signal-detail-row.is-blindspot > b { color: var(--tag-amber-text); }
+.signal-detail-row > span { min-width: 0; }
+.signal-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.signal-src-link {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.signal-src-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .signal-sources {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 7px;
+  margin-top: 2px;
   padding-top: 6px;
   border-top: 1px dashed var(--border);
 }
@@ -2157,6 +2295,7 @@ footer a { color: var(--accent); text-decoration: none; }
   .masthead-brand h1 { font-size: 19px; }
   .tab-btn { font-size: 12px; gap: 3px; padding: 0 4px; }
   .tab-count { min-width: 16px; font-size: 10.5px; }
+  .signal-filter-hint { display: none; }
   .signal-card { padding: 12px 13px; }
   .signal-field { grid-template-columns: 42px minmax(0, 1fr); gap: 7px; }
   .deep-insight-row { grid-template-columns: 44px minmax(0, 1fr); gap: 7px; }
