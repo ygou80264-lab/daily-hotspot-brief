@@ -38,7 +38,7 @@ PWA_ICON_SIZES = (192, 512)
 PWA_MANIFEST = {
     "name": "洞见",
     "short_name": "洞见",
-    "description": "每日信号、第一性深度拆解、产业链小课与宏观周期",
+    "description": "每日信号、深度拆解、产业链与宏观周期",
     "lang": "zh-CN",
     "id": "./",
     "start_url": "./",
@@ -58,7 +58,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v25";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v26";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -1142,7 +1142,7 @@ def _render_thinking_pair(first_principles, feynman_explanation) -> str:
             constraint = first_principles.get("hard_constraint") or first_principles.get("constraint") or ""
             if not _is_placeholder_content(essence):
                 rows.append(
-                    f'<div class="thinking-row"><b>底层本质</b><span>{_deep_nested_display(essence)}</span></div>'
+                    f'<div class="thinking-row"><b>本质</b><span>{_deep_nested_display(essence)}</span></div>'
                 )
             if not _is_placeholder_content(constraint):
                 rows.append(
@@ -1153,14 +1153,14 @@ def _render_thinking_pair(first_principles, feynman_explanation) -> str:
         if rows:
             cards.append(
                 '<article class="thinking-card is-fp">'
-                '<span class="thinking-badge">第一性原理</span>'
+                '<span class="thinking-badge">底层逻辑</span>'
                 f'{"".join(rows)}'
                 '</article>'
             )
     if not _is_placeholder_content(feynman_explanation):
         cards.append(
             '<article class="thinking-card is-feynman">'
-            '<span class="thinking-badge">费曼白话讲透</span>'
+            '<span class="thinking-badge">通俗解读</span>'
             f'<p class="thinking-prose">{_deep_nested_display(feynman_explanation)}</p>'
             '</article>'
         )
@@ -1858,14 +1858,14 @@ def render_unified_industry_chain(chain: dict | None) -> str:
             ans = " ".join(dict.fromkeys(fallback_parts))
         answer_html = (
             '<details class="chain-quiz-answer">'
-            '<summary>想完 10 秒后，点击对照参考思路</summary>'
+            '<summary>先想几秒，点击看参考思路</summary>'
             f'<p>{escape(str(ans), quote=True)}</p>'
             '</details>'
             if not _is_placeholder_content(ans) else ""
         )
         quiz_html = (
             '<section class="chain-quiz">'
-            '<span class="chain-quiz-kicker">费曼输出自测 · 用自己的话试着答一遍</span>'
+            '<span class="chain-quiz-kicker">延伸思考</span>'
             f'<p class="chain-quiz-q">{escape(str(self_test_q), quote=True)}</p>'
             f'{answer_html}'
             '</section>'
@@ -2865,7 +2865,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             const essence = firstPrinciples.core_essence || firstPrinciples.essence || "";
             const constraint = firstPrinciples.hard_constraint || firstPrinciples.constraint || "";
             if (!isPlaceholderValue(essence)) {{
-              rows.push(`<div class="thinking-row"><b>底层本质</b><span>${{deepNestedDisplay(essence)}}</span></div>`);
+              rows.push(`<div class="thinking-row"><b>本质</b><span>${{deepNestedDisplay(essence)}}</span></div>`);
             }}
             if (!isPlaceholderValue(constraint)) {{
               rows.push(`<div class="thinking-row"><b>硬约束</b><span>${{deepNestedDisplay(constraint)}}</span></div>`);
@@ -2874,11 +2874,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             rows.push(`<p class="thinking-prose">${{deepNestedDisplay(firstPrinciples)}}</p>`);
           }}
           if (rows.length) {{
-            cards.push(`<article class="thinking-card is-fp"><span class="thinking-badge">第一性原理</span>${{rows.join("")}}</article>`);
+            cards.push(`<article class="thinking-card is-fp"><span class="thinking-badge">底层逻辑</span>${{rows.join("")}}</article>`);
           }}
         }}
         if (!isPlaceholderValue(feynmanExplanation)) {{
-          cards.push(`<article class="thinking-card is-feynman"><span class="thinking-badge">费曼白话讲透</span><p class="thinking-prose">${{deepNestedDisplay(feynmanExplanation)}}</p></article>`);
+          cards.push(`<article class="thinking-card is-feynman"><span class="thinking-badge">通俗解读</span><p class="thinking-prose">${{deepNestedDisplay(feynmanExplanation)}}</p></article>`);
         }}
         return cards.length ? `<div class="thinking-grid">${{cards.join("")}}</div>` : "";
       }};
@@ -3006,9 +3006,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             ans = [...new Set(fb.map((v) => String(v).trim()))].join(" ");
           }}
           const ansHTML = !isPlaceholderValue(ans)
-            ? `<details class="chain-quiz-answer"><summary>想完 10 秒后，点击对照参考思路</summary><p>${{esc(ans)}}</p></details>`
+            ? `<details class="chain-quiz-answer"><summary>先想几秒，点击看参考思路</summary><p>${{esc(ans)}}</p></details>`
             : "";
-          quizHTML = `<section class="chain-quiz"><span class="chain-quiz-kicker">费曼输出自测 · 用自己的话试着答一遍</span><p class="chain-quiz-q">${{esc(chain.self_test_question)}}</p>${{ansHTML}}</section>`;
+          quizHTML = `<section class="chain-quiz"><span class="chain-quiz-kicker">延伸思考</span><p class="chain-quiz-q">${{esc(chain.self_test_question)}}</p>${{ansHTML}}</section>`;
         }}
         return `<div class="chain-hub" aria-label="今日产业链小课">${{heroHTML}}${{thinkingHTML}}${{nodesHTML}}${{macroHTML}}${{quizHTML}}</div>`;
       }};
