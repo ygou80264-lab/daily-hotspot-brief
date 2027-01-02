@@ -984,6 +984,202 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertIn("★★★★★ [实质落地] 重磅政策正式落地", body)
         self.assertIn("★★ [情绪嘴炮] 高层口头喊话", body)
 
+    def test_plan_d_balanced_policy_quota_strict_dedup_and_ui_filter(self):
+        base = {
+            "news_importance": 8,
+            "reliability": 8,
+            "long_term_impact": 8,
+            "business_value": 8,
+            "follow_up_value": 8,
+        }
+        items = [
+            # Domestic official policy
+            {
+                "id": "pol-dom-1",
+                "category_id": "politics_policy",
+                "news_type": "policy",
+                "source_tier": "official",
+                "source_name": "中国政府网-最新政策",
+                "source_url": "https://www.gov.cn/zhengce/1.htm",
+                "title": "国务院印发2027年人工智能安全与数据合规行政法规",
+                "summary": "明确高风险模型备案与评估要求。",
+                "policy_note": "国务院发布新行政法规，年内实施。",
+                "event_key": "国务院+人工智能安全行政法规",
+                "scores": dict(base),
+            },
+            # Duplicate angle of domestic AI policy (must be deduped across BOTH policy & general!)
+            {
+                "id": "pol-dom-dup",
+                "category_id": "tech_ai",
+                "news_type": "policy",
+                "source_tier": "mainstream",
+                "source_name": "联合早报",
+                "source_url": "https://www.zaobao.com/ai-reg",
+                "title": "中国人工智能安全法与数据合规草案细则引发大模型厂商关注",
+                "summary": "企业评估合规成本。",
+                "event_key": "人工智能安全法+厂商关注",
+                "scores": dict(base),
+            },
+            # Global policy (US chip export bill)
+            {
+                "id": "pol-glo-1",
+                "category_id": "world",
+                "news_type": "policy",
+                "source_tier": "mainstream",
+                "source_name": "路透社",
+                "source_url": "https://www.reuters.com/chip-bill",
+                "title": "美国涉华芯片出口管制法案未签署生效",
+                "summary": "要求追踪芯片防走私并推动盟友收紧设备出口。",
+                "policy_note": "美方涉华芯片法案生效。",
+                "event_key": "美国+芯片出口管制法案生效",
+                "scores": dict(base),
+            },
+            # Reaction duplicate of the same US chip bill (must NOT enter general OR 2nd policy!)
+            {
+                "id": "pol-glo-dup",
+                "category_id": "politics_policy",
+                "news_type": "policy",
+                "source_tier": "mainstream",
+                "source_name": "华尔街见闻",
+                "source_url": "https://wallstreetcn.com/chip-react",
+                "title": "中国商务部回应美国芯片出口禁令并警告采取反制措施",
+                "summary": "商务部回应涉华芯片法案。",
+                "event_key": "商务部+回应芯片法案反制",
+                "scores": dict(base),
+            },
+            # 3 distinct general deep candidates
+            {
+                "id": "gen-1",
+                "category_id": "tech_ai",
+                "news_type": "technology",
+                "source_tier": "mainstream",
+                "source_name": "量子位",
+                "source_url": "https://example.com/gen-1",
+                "title": "英伟达新一代推理集群实测成本下降四成",
+                "summary": "新型互联架构降低单位推理能耗。",
+                "event_key": "英伟达+推理集群降本",
+                "scores": dict(base),
+            },
+            {
+                "id": "gen-2",
+                "category_id": "finance",
+                "news_type": "finance",
+                "source_tier": "mainstream",
+                "source_name": "华尔街见闻",
+                "source_url": "https://example.com/gen-2",
+                "title": "HBM存储芯片现货报价季度涨幅扩大至五成",
+                "summary": "AI服务器需求推动存储大厂满产。",
+                "event_key": "HBM存储芯片+涨价五成",
+                "scores": dict(base),
+            },
+            {
+                "id": "gen-3",
+                "category_id": "business_industry",
+                "news_type": "business",
+                "source_tier": "mainstream",
+                "source_name": "BBC中文",
+                "source_url": "https://example.com/gen-3",
+                "title": "国产宽体客机C929进入机身大部件联合制造阶段",
+                "summary": "多家航空复合材料供应商进入验证名单。",
+                "event_key": "C929+大部件联合制造",
+                "scores": dict(base),
+            },
+        ]
+
+        selected = ai_analysis.select_deep_news(
+            items,
+            limit=3,
+            policy_limit=2,
+            min_score=20.0,
+        )
+        self.assertEqual(len(selected), 5)
+        ids = [item["id"] for item in selected]
+        # Zero duplicates: neither duplicate reaction/angle enters ANY of the 5 slots
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertNotIn("pol-dom-dup", ids)
+        self.assertNotIn("pol-glo-dup", ids)
+
+        general_picks = [item for item in selected if item["deep_track"] == "general"]
+        policy_picks = [item for item in selected if item["deep_track"] == "policy"]
+        self.assertEqual(len(general_picks), 3)
+        self.assertEqual(len(policy_picks), 2)
+        self.assertEqual(
+            {p["policy_scope"] for p in policy_picks},
+            {"domestic", "global"},
+        )
+        self.assertEqual({p["id"] for p in policy_picks}, {"pol-dom-1", "pol-glo-1"})
+
+        # Policy prompt includes dedicated policy_breakdown schema
+        pol_prompt = ai_analysis.build_deep_report_prompt(policy_picks[0])
+        self.assertIn("policy_breakdown", pol_prompt)
+        self.assertIn("政策专解专属字段", pol_prompt)
+
+        # Render UI filter bar + scope pills + policy_breakdown card
+        rendered = generate_brief.render_static_deep_reports(
+            {
+                "deep_reports": [
+                    {
+                        "status": "complete",
+                        "deep_track": "general",
+                        "title": "英伟达新一代推理集群实测成本下降四成",
+                        "news_type_label": "科技新闻",
+                        "source_name": "量子位",
+                        "source_url": "https://example.com/gen-1",
+                        "independent_judgment": "推理效率继续抬升。",
+                    },
+                    {
+                        "status": "complete",
+                        "deep_track": "policy",
+                        "policy_scope": "domestic",
+                        "title": "国务院印发2027年人工智能安全与数据合规行政法规",
+                        "news_type_label": "政策专解",
+                        "source_name": "中国政府网-最新政策",
+                        "source_url": "https://www.gov.cn/zhengce/1.htm",
+                        "independent_judgment": "国内AI合规从软指引转向硬约束。",
+                        "policy_breakdown": {
+                            "policy_action": "国务院正式出台AI安全行政法规。",
+                            "real_intent": "补齐高风险模型落地前的责任边界。",
+                            "rule_change": "新增上线前安全评测与备案要求。",
+                            "execution_timeline": "年内分阶段实施，配套标准待发布。",
+                            "who_affected": "头部模型厂商合规成本上升，评测服务商受益。",
+                        },
+                    },
+                ]
+            }
+        )
+        self.assertIn('class="deep-filter-bar"', rendered)
+        self.assertIn('data-deep-filter="policy"', rendered)
+        self.assertIn("政策专解 1", rendered)
+        self.assertIn("国内政策", rendered)
+        self.assertIn('class="policy-breakdown"', rendered)
+        self.assertIn("政策要点速拆", rendered)
+        self.assertIn("真实意图", rendered)
+
+        # WeChat summary tags domestic/global policy deep reports cleanly
+        _, msg = notify_wechat.format_wechat_message(
+            {
+                "date": "2027-01-02",
+                "deep_reports": [
+                    {
+                        "status": "complete",
+                        "deep_track": "policy",
+                        "policy_scope": "domestic",
+                        "title": "国务院印发AI安全行政法规",
+                        "independent_judgment": "国内AI合规进入硬约束阶段。",
+                    },
+                    {
+                        "status": "complete",
+                        "deep_track": "policy",
+                        "policy_scope": "global",
+                        "title": "美国涉华芯片出口法案生效",
+                        "independent_judgment": "海外供应链约束进一步收紧。",
+                    },
+                ],
+            }
+        )
+        self.assertIn("[国内政策]", msg)
+        self.assertIn("[海外政策]", msg)
+
 
 if __name__ == "__main__":
     unittest.main()
