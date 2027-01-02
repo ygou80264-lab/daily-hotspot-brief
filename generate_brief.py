@@ -36,9 +36,9 @@ CANONICAL_SECTIONS = {
 PWA_ICON_SIZES = (192, 512)
 
 PWA_MANIFEST = {
-    "name": "每日热点简报",
-    "short_name": "每日热点",
-    "description": "每天自动更新的五类热点简报",
+    "name": "洞见",
+    "short_name": "洞见",
+    "description": "每日信号、第一性深度拆解、产业链小课与宏观周期",
     "lang": "zh-CN",
     "id": "./",
     "start_url": "./",
@@ -58,7 +58,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v21";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v22";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -2260,7 +2260,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         for sec in sections if sec.get("items")
     )
     page_date = str(data.get("date", ""))
-    page_title = f"{page_date} 每日热点简报"
+    page_title = f"{page_date} · 洞见"
     page_updated = str(data.get("updated_at", ""))
     headline_text = "；".join(
         str(item.get("title", "")).strip()
@@ -2279,10 +2279,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="每日简报" />
+  <meta name="apple-mobile-web-app-title" content="洞见" />
   <meta name="description" content="{share_description_attr}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="每日热点简报" />
+  <meta property="og:site_name" content="洞见" />
   <meta property="og:title" content="{share_title}" />
   <meta property="og:description" content="{share_description_attr}" />
   <meta property="og:url" content="{page_url}" />
@@ -2302,7 +2302,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     <header>
       <div class="masthead-top">
         <div class="masthead-brand">
-          <h1 id="pageTitle">每日热点简报</h1>
+          <h1 id="pageTitle">洞见</h1>
           {static_date_switcher}
         </div>
         <div class="toolbar">
@@ -2532,7 +2532,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           </details>
         `).join("");
         const dialog = document.getElementById("historyDialog");
-        document.getElementById("historyDialogTitle").textContent = `${{data.date}} 每日热点简报`;
+        document.getElementById("historyDialogTitle").textContent = `${{data.date}} · 洞见`;
         document.getElementById("historyDialogMeta").textContent = `更新于 ${{data.updated_at || "--:--"}}`;
         document.getElementById("historyDialogBody").innerHTML = `
           <section><h3>焦点新闻</h3>${{news}}</section>
@@ -3703,7 +3703,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const sections = data.sections || [];
         const total = sections.reduce((sum, s) => sum + (s.items || []).length, 0);
 
-        document.title = `${{data.date}} 每日热点简报`;
+        document.title = `${{data.date}} · 洞见`;
         document.getElementById("liveStatus").innerHTML =
           `<span class="live-dot"></span>更新于 ${{esc(data.updated_at || "--:--")}}`;
         const allItems = sections.flatMap((s) => s.items || []);
@@ -3858,7 +3858,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       function buildPlainText(data) {{
-        const lines = [`# ${{data.date}} 每日热点简报（更新于 ${{data.updated_at}}）`, ""];
+        const lines = [`# ${{data.date}} · 洞见（更新于 ${{data.updated_at}}）`, ""];
         if ((data.top_3 || []).length) {{
           lines.push("## 今日 Top 3");
           data.top_3.forEach((t, i) => lines.push(`${{i + 1}}. ${{t.headline}}`));

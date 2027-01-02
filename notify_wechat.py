@@ -66,15 +66,15 @@ def format_wechat_message(
     )
 
     if top_events:
-        title = f"{date} 每日热点简报（Top {len(top_events)}）"
+        title = f"洞见 · {date}（Top {len(top_events)}）"
     else:
-        title = f"{date} 每日热点简报"
+        title = f"洞见 · {date}"
 
     header_parts = [f"更新于 {updated_at}" if updated_at else "每日更新"]
     if total:
         header_parts.append(f"共 {total} 条")
     lines = [
-        f"## {date} 每日热点简报",
+        f"## 洞见 · {date}",
         f"> {' · '.join(header_parts)}",
         "",
     ]
