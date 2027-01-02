@@ -316,6 +316,7 @@ def run_pipeline(
     selected = ai_analysis.select_deep_news(
         news_items,
         limit=3,
+        policy_limit=2,
         min_score=28.0,
         history_dir=history_dir,
         today=today_str,
@@ -328,20 +329,27 @@ def run_pipeline(
             item,
             json.dumps(related, ensure_ascii=False),
         )
+        is_policy_track = item.get("deep_track") == "policy"
         report.update(
             {
                 "title": item.get("title", ""),
                 "source_name": item.get("source_name", ""),
                 "source_url": item.get("source_url", ""),
                 "source_evidence": item.get("source_evidence", []),
-                "news_type": item.get("news_type", "society"),
-                "news_type_label": item.get("news_type_label", "社会民生新闻"),
+                "news_type": "policy" if is_policy_track else item.get("news_type", "society"),
+                "news_type_label": (
+                    "政策专解"
+                    if is_policy_track
+                    else item.get("news_type_label", "社会民生新闻")
+                ),
+                "deep_track": item.get("deep_track", "general"),
+                "policy_scope": item.get("policy_scope", ""),
                 "verification_status": item.get("verification_status", "single_source"),
             }
         )
         return report
 
-    with ThreadPoolExecutor(max_workers=min(3, len(selected))) as executor:
+    with ThreadPoolExecutor(max_workers=min(5, max(1, len(selected)))) as executor:
         deep_reports = list(executor.map(analyze_item, selected))
 
     for item in news_items:

@@ -113,16 +113,24 @@ def format_wechat_message(
         if isinstance(report, dict)
         and report.get("status") != "failed"
         and report.get("independent_judgment")
-    ][:3]
+    ][:5]
     if deep_reports:
         lines.append("### 今日深度一句看")
         for idx, report in enumerate(deep_reports, start=1):
             r_title = str(report.get("title") or "重点事件").strip()
             if len(r_title) > 22:
                 r_title = r_title[:21].rstrip("，、：: ") + "…"
+            scope_prefix = ""
+            if report.get("deep_track") == "policy":
+                scope = str(report.get("policy_scope") or "")
+                scope_prefix = (
+                    "[国内政策] "
+                    if scope == "domestic"
+                    else ("[海外政策] " if scope == "global" else "[政策专解] ")
+                )
             judgment = re.sub(r"\s+", " ", str(report.get("independent_judgment", ""))).strip()
             lead = re.split(r"(?<=[。！？])", judgment, maxsplit=1)[0].strip()
-            lines.append(f"{idx}. **{r_title}**：{lead}")
+            lines.append(f"{idx}. **{scope_prefix}{r_title}**：{lead}")
         lines.append("")
 
     chain = data.get("industry_chain")

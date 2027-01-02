@@ -1213,20 +1213,222 @@ SHARED_TOPIC_ANCHORS = (
     "国补",
     "以旧换新",
     "芯片出口管制",
+    "涉华芯片",
+    "芯片出口法案",
     "网联汽车",
     "联网汽车",
     "外卖补贴",
     "人工智能法",
     "AI安全法",
+    "AI法草案",
     "恒大",
     "碧桂园",
+    "美联储利率",
+    "美联储降息",
+    "美联储加息",
+    "对华关税",
+    "关税加征",
+    "稀土出口管制",
+    "数据跨境",
+)
+
+COMPOSITE_TOPIC_PAIRS = (
+    (("芯片", "半导体", "光刻机"), ("法案", "出口管制", "禁令", "反制", "制裁")),
+    (("美联储", "央行"), ("降息", "加息", "利率决议", "缩表", "维持利率")),
+    (("关税", "贸易战"), ("加征", "反制", "豁免", "听证")),
+    (("伊朗", "美以"), ("空袭", "打击", "核设施", "报复")),
+    (("人工智能", "AI"), ("安全法", "监管法案", "草案", "立法")),
+    (("补贴", "消费券"), ("退出", "扩围", "目录", "新规")),
+)
+
+DOMESTIC_POLICY_MARKERS = (
+    "中国政府网",
+    "国务院",
+    "全国人大",
+    "发改委",
+    "财政部",
+    "工信部",
+    "证监会",
+    "银保监",
+    "金管局",
+    "国家金融监督管理总局",
+    "医保局",
+    "人社部",
+    "市监总局",
+    "市场监管总局",
+    "网信办",
+    "国补",
+    "以旧换新",
+    "中国ai法",
+    "中国人工智能法",
+    "十四五",
+    "十五五",
+    "行政法规",
+    "地方债",
+    "两会",
+    "国内",
+    "中国央行",
+    "人民银行",
+    "央行宣布",
+)
+
+GLOBAL_POLICY_MARKERS = (
+    "美联储",
+    "federal reserve",
+    "白宫",
+    "特朗普",
+    "美国国会",
+    "参议院",
+    "众议院",
+    "美国政府",
+    "美方",
+    "美国",
+    "欧盟",
+    "欧洲央行",
+    "日本央行",
+    "英国央行",
+    "涉华",
+    "对华",
+    "g7",
+    "wto",
+    "imf",
+    "世界银行",
+    "北约",
+    "荷兰",
+    "英国",
+    "德国",
+    "法国",
+    "日本",
+    "韩国",
+    "联合国",
+)
+
+POLICY_CANDIDATE_MARKERS = (
+    "法案",
+    "草案",
+    "征求意见",
+    "行政法规",
+    "国务院",
+    "立法",
+    "修例",
+    "新规",
+    "条例",
+    "监管",
+    "出口管制",
+    "禁令",
+    "制裁",
+    "关税",
+    "补贴",
+    "国补",
+    "以旧换新",
+    "美联储",
+    "央行",
+    "降息",
+    "加息",
+    "利率决议",
+    "财政",
+    "税改",
+    "反倾销",
+    "反垄断",
+    "商务部",
+    "发改委",
+    "工信部",
+    "证监会",
+    "网信办",
+    "欧盟委员会",
 )
 
 
 def _share_policy_topic(first_title: str, second_title: str) -> bool:
     a = str(first_title or "")
     b = str(second_title or "")
-    return any(anchor in a and anchor in b for anchor in SHARED_TOPIC_ANCHORS)
+    if any(anchor in a and anchor in b for anchor in SHARED_TOPIC_ANCHORS):
+        return True
+    al = a.lower()
+    bl = b.lower()
+    for subj_group, act_group in COMPOSITE_TOPIC_PAIRS:
+        a_hit = any(s.lower() in al for s in subj_group) and any(act.lower() in al for act in act_group)
+        b_hit = any(s.lower() in bl for s in subj_group) and any(act.lower() in bl for act in act_group)
+        if a_hit and b_hit:
+            return True
+    return False
+
+
+def _item_all_urls(item: dict) -> set[str]:
+    urls: set[str] = set()
+    for raw in (
+        item.get("source_url"),
+        item.get("url"),
+        *(item.get("merged_source_urls") or []),
+        *(
+            ref.get("source_url")
+            for ref in (item.get("source_evidence") or [])
+            if isinstance(ref, dict)
+        ),
+    ):
+        clean = str(raw or "").strip().rstrip("/")
+        if clean:
+            urls.add(clean)
+    return urls
+
+
+def _is_duplicate_deep_item(candidate: dict, chosen_items: list[dict]) -> bool:
+    cand_id = str(candidate.get("id") or "").strip()
+    cand_urls = _item_all_urls(candidate)
+    cand_title = str(candidate.get("title") or "")
+    for chosen in chosen_items:
+        chosen_id = str(chosen.get("id") or "").strip()
+        if cand_id and chosen_id and cand_id == chosen_id:
+            return True
+        if cand_urls and (cand_urls & _item_all_urls(chosen)):
+            return True
+        chosen_title = str(chosen.get("title") or "")
+        if (
+            _deep_events_related(candidate, chosen)
+            or _titles_same_event(cand_title, chosen_title)
+            or _share_policy_topic(cand_title, chosen_title)
+        ):
+            return True
+    return False
+
+
+def is_policy_deep_candidate(item: dict) -> bool:
+    title = str(item.get("title") or "")
+    summary = str(item.get("summary") or "")
+    if any(m in title for m in ("新年贺词", "贺词", "座谈", "走访", "逆回购", "中间价", "图集", "一图读懂")):
+        return False
+    if item.get("source_tier") == "official":
+        return True
+    if item.get("news_type") == "policy" or item.get("category_id") == "politics_policy":
+        return True
+    if str(item.get("policy_note") or "").strip():
+        return True
+    combined = f"{title} {summary}"
+    return any(marker in combined for marker in POLICY_CANDIDATE_MARKERS)
+
+
+def classify_policy_scope(item: dict) -> str:
+    source_name = str(item.get("source_name") or "").lower()
+    source_url = str(item.get("source_url") or item.get("url") or "").lower()
+    title = str(item.get("title") or "").lower()
+    summary = str(item.get("summary") or "").lower()
+    if "gov.cn" in source_url or "中国政府网" in source_name:
+        return "domestic"
+    if "federalreserve.gov" in source_url or "美联储" in source_name:
+        return "global"
+    has_global_title = any(m in title for m in GLOBAL_POLICY_MARKERS)
+    has_domestic_title = any(m in title for m in DOMESTIC_POLICY_MARKERS)
+    if has_global_title and not any(
+        m in title for m in ("国务院", "全国人大", "发改委", "财政部", "工信部", "国补", "以旧换新", "中国ai法", "中国人工智能法", "行政法规")
+    ):
+        return "global"
+    if has_domestic_title:
+        return "domestic"
+    if any(m in summary for m in GLOBAL_POLICY_MARKERS):
+        return "global"
+    if any(m in summary for m in DOMESTIC_POLICY_MARKERS) or "中国" in title:
+        return "domestic"
+    return "global"
 
 
 def select_deep_news(
@@ -1234,6 +1436,7 @@ def select_deep_news(
     limit: int = 3,
     min_score: float = 28.0,
     *,
+    policy_limit: int = 0,
     history_dir: Path | None = None,
     today: str = "",
     top_events: list[dict] | None = None,
@@ -1332,39 +1535,146 @@ def select_deep_news(
             weighted -= 80
         return weighted
 
+    def is_recent_repeat(item: dict) -> bool:
+        if not recent_titles:
+            return False
+        title = str(item.get("title", ""))
+        return any(
+            _titles_same_event(title, prev_title)
+            or _share_policy_topic(title, prev_title)
+            for prev_title in recent_titles
+        )
+
+    def policy_priority(item: dict) -> float:
+        score = priority(item)
+        if item.get("source_tier") == "official":
+            score += 8.0
+        if str(item.get("policy_note") or "").strip():
+            score += 3.5
+        if item.get("news_type") == "policy" or item.get("category_id") == "politics_policy":
+            score += 3.0
+        if is_recent_repeat(item):
+            score -= 6.0
+        return score
+
+    policy_selected: list[dict] = []
+    if policy_limit > 0:
+        policy_pool = [
+            item for item in news_items
+            if is_policy_deep_candidate(item) and policy_priority(item) >= min_score
+        ]
+        policy_pool.sort(key=policy_priority, reverse=True)
+        milestone_markers = ("生效", "正式", "签署", "发布", "通过", "实施", "落地", "裁定", "公布")
+
+        def pick_policy_for_scope(target_scope: str | None, *, allow_recent: bool) -> dict | None:
+            for item in policy_pool:
+                if _is_duplicate_deep_item(item, policy_selected):
+                    continue
+                scope = classify_policy_scope(item)
+                if target_scope and scope != target_scope:
+                    continue
+                if not allow_recent and is_recent_repeat(item):
+                    continue
+                if allow_recent and is_recent_repeat(item):
+                    title_sum = str(item.get("title", "")) + str(item.get("summary", ""))
+                    if not any(m in title_sum for m in milestone_markers):
+                        continue
+                tagged = dict(item)
+                tagged["deep_track"] = "policy"
+                tagged["policy_scope"] = scope
+                return tagged
+            return None
+
+        for desired_scope in ("domestic", "global"):
+            if len(policy_selected) >= policy_limit:
+                break
+            picked = pick_policy_for_scope(desired_scope, allow_recent=False)
+            if picked is None:
+                picked = pick_policy_for_scope(desired_scope, allow_recent=True)
+            if picked is not None:
+                policy_selected.append(picked)
+
+        for allow_recent in (False, True):
+            while len(policy_selected) < policy_limit:
+                picked = pick_policy_for_scope(None, allow_recent=allow_recent)
+                if picked is None:
+                    break
+                policy_selected.append(picked)
+
     ranked = sorted(news_items, key=priority, reverse=True)
-    selected = []
+    general_selected: list[dict] = []
     category_counts: dict[str, int] = {}
     for item in ranked:
         score = priority(item)
         if score < min_score:
             continue
-        if any(
-            _deep_events_related(item, chosen)
-            or _titles_same_event(item.get("title", ""), chosen.get("title", ""))
-            or _share_policy_topic(item.get("title", ""), chosen.get("title", ""))
-            for chosen in selected
-        ):
+        if _is_duplicate_deep_item(item, policy_selected + general_selected):
             continue
         category = item.get("category_id", "")
         if category_counts.get(category, 0) >= 2:
             continue
-        selected.append(item)
+        tagged = dict(item)
+        tagged.setdefault("deep_track", "general")
+        tagged.setdefault("policy_scope", "")
+        general_selected.append(tagged)
         category_counts[category] = category_counts.get(category, 0) + 1
-        if len(selected) >= limit:
+        if len(general_selected) >= limit:
             break
-    return selected
+    return general_selected + policy_selected
 
 
 def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
-    news_type = news_item.get("news_type") or determine_news_type(
-        news_item.get("category_id", ""),
-        news_item.get("title", ""),
-        news_item.get("summary", ""),
+    is_policy_deep = news_item.get("deep_track") == "policy"
+    policy_scope = str(news_item.get("policy_scope") or "")
+    scope_label = {
+        "domestic": "国内政策 / 产业法规",
+        "global": "海外政策 / 央行 / 国际规则",
+    }.get(policy_scope, "重大政策与监管")
+    news_type = (
+        "policy"
+        if is_policy_deep
+        else (
+            news_item.get("news_type")
+            or determine_news_type(
+                news_item.get("category_id", ""),
+                news_item.get("title", ""),
+                news_item.get("summary", ""),
+            )
+        )
     )
     framework = "、".join(ANALYSIS_FRAMEWORKS[news_type])
+    role_desc = (
+        f"你是资深政策与产业研究员（专攻{scope_label}拆解）。只使用当前新闻及其公开素材，禁止补造未披露条款、生效日期、百分比、订单或企业关系。"
+        if is_policy_deep
+        else "你是严谨的产业研究员。只使用当前新闻及其公开素材，禁止补造事实、百分比、订单、公司关系或来源。"
+    )
+    policy_guidance = (
+        f"""
+# 政策专解专属字段（policy_breakdown，核心必写，零复述）
+当前为【{scope_label}】专解，请额外输出 policy_breakdown 对象，帮助读者一眼看透政策真意图与落地节奏：
+- policy_action（<=55字）：发布主体、文件/法案名与核心动作一句话定位。
+- real_intent（<=65字）：政策表面表述背后，真正要解决的现实痛点或战略意图。
+- rule_change（<=75字）：规则具体动了哪一刀（相比旧规收紧/放宽/新增了什么，素材未披露细则请明确标注）。
+- execution_timeline（<=70字）：生效节点、配套细则进度以及最容易卡住的执行阻力。
+- who_affected（<=75字）：直接受益与承压的行业或群体，以及对企业/普通人的实际传导。
+"""
+        if is_policy_deep
+        else ""
+    )
+    policy_schema_snippet = (
+        """  "policy_breakdown": {
+    "policy_action": "发布主体、法案/文件与核心动作定位（<=55字）",
+    "real_intent": "背后真正要解决的痛点或战略意图（<=65字）",
+    "rule_change": "规则具体改了哪一刀（<=75字）",
+    "execution_timeline": "生效节点与落地执行卡点（<=70字）",
+    "who_affected": "直接受益/承压对象及切身传导（<=75字）"
+  },
+"""
+        if is_policy_deep
+        else ""
+    )
     return f"""# Role
-你是严谨的产业研究员。只使用当前新闻及其公开素材，禁止补造事实、百分比、订单、公司关系或来源。
+{role_desc}
 
 # Language
 所有面向读者的字段必须使用简体中文。必要的外国公司名、产品名或缩写可在简体中文
@@ -1415,7 +1725,7 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 - feynman_explanation（通俗解读，<=120字）：用克制、自然、成熟的日常汉语把这件事的来龙去脉和真实影响讲明白，
   不堆砌专业术语，严禁强行套用“就像班里学霸/做菜/买菜/开店”这类幼稚或生硬的比喻，末尾自然收束到真正要看什么。
 
-# 字段边界与分工（严格零复述，控制篇幅）
+{policy_guidance}# 字段边界与分工（严格零复述，控制篇幅）
 - independent_judgment：先给不超过 35 字的一句话核心结论，再用“理由：一是…；二是…；三是…”列出 2 至 3 条最硬理由（全文<=200字）。
 - core_logic（<=100字）：只拆解驱动事件演化的底层因果链与核心制约，严禁照抄 independent_judgment 的理由原句。
 - expectation_gap（<=85字）：直接按“市场容易误以为……，但实际约束在于……”点破认知误区。
@@ -1457,7 +1767,7 @@ financial_status 写 not_available。
     "hard_constraint": "决定走向、不可绕开的硬约束或底线（<=55字）"
   }},
   "feynman_explanation": "平实克制的通俗解读：零术语讲清核心机制与真实影响，不硬套幼稚比喻，末尾点明真正要看什么（<=120字）",
-  "risks": ["具体风险1（<=60字）", "具体风险2"],
+{policy_schema_snippet}  "risks": ["具体风险1（<=60字）", "具体风险2"],
   "watch_metrics": ["具体可验证指标1（<=48字）", "具体指标2"],
   "trends": {{
     "short_term": {{"judgment": "短期判断", "evidence": "依据", "uncertainty": "不确定性"}},
@@ -1593,6 +1903,24 @@ def _normalize_first_principles(value) -> dict:
             "hard_constraint": "",
         }
     return {}
+
+
+def _normalize_policy_breakdown(value) -> dict:
+    if not isinstance(value, dict):
+        return {}
+    fields = (
+        ("policy_action", 75),
+        ("real_intent", 85),
+        ("rule_change", 95),
+        ("execution_timeline", 90),
+        ("who_affected", 95),
+    )
+    cleaned: dict[str, str] = {}
+    for key, limit in fields:
+        text = _trim_reader_text(value.get(key), limit)
+        if text:
+            cleaned[key] = text
+    return cleaned
 
 
 def _normalize_feynman_text(value, *, limit: int = 150) -> str:
@@ -1870,6 +2198,11 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
         normalized["feynman_explanation"] = feynman
     elif "feynman_explanation" in normalized:
         normalized.pop("feynman_explanation", None)
+    policy_bd = _normalize_policy_breakdown(normalized.get("policy_breakdown"))
+    if policy_bd:
+        normalized["policy_breakdown"] = policy_bd
+    elif "policy_breakdown" in normalized:
+        normalized.pop("policy_breakdown", None)
     return _normalize_content_tree(normalized)
 
 

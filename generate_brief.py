@@ -58,7 +58,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v26";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v27";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -1230,11 +1230,54 @@ def _render_deep_value(
     return _deep_nested_display(value)
 
 
+def _render_policy_breakdown(value) -> str:
+    if not isinstance(value, dict):
+        return ""
+    rows = []
+    for label, key in (
+        ("政策动作", "policy_action"),
+        ("真实意图", "real_intent"),
+        ("规则变化", "rule_change"),
+        ("落地卡点", "execution_timeline"),
+        ("切身影响", "who_affected"),
+    ):
+        val = value.get(key)
+        if not _is_placeholder_content(val):
+            rows.append(
+                '<div class="policy-bd-row">'
+                f'<b>{label}</b>'
+                f'<span>{_deep_nested_display(val)}</span>'
+                '</div>'
+            )
+    if not rows:
+        return ""
+    return (
+        '<div class="policy-breakdown">'
+        '<span class="policy-bd-title">政策要点速拆</span>'
+        f'{"".join(rows)}'
+        '</div>'
+    )
+
+
 def render_static_deep_reports(data: dict) -> str:
     reports = data.get("deep_reports", [])
     if not reports:
         return ""
+    gen_count = sum(1 for r in reports if isinstance(r, dict) and r.get("deep_track") != "policy")
+    pol_count = sum(1 for r in reports if isinstance(r, dict) and r.get("deep_track") == "policy")
+    filter_bar = (
+        '<div class="deep-filter-bar">'
+        '<div class="deep-filters" role="group" aria-label="按深度类型筛选">'
+        f'<button type="button" class="signal-filter-btn is-active" data-deep-filter="all" aria-pressed="true">全部 {len(reports)}</button>'
+        f'<button type="button" class="signal-filter-btn" data-deep-filter="general" aria-pressed="false">综合深度 {gen_count}</button>'
+        f'<button type="button" class="signal-filter-btn is-policy" data-deep-filter="policy" aria-pressed="false">政策专解 {pol_count}</button>'
+        '</div>'
+        '</div>'
+        if gen_count > 0 and pol_count > 0 else ""
+    )
     cards = []
+    gen_idx = 0
+    pol_idx = 0
     for index, report in enumerate(reports, start=1):
         title = escape(str(report.get("title", f"重点新闻 {index}")), quote=True)
         raw_source_url = str(report.get("source_url", ""))
@@ -1267,6 +1310,10 @@ def render_static_deep_reports(data: dict) -> str:
             )
             if thinking_html:
                 parts.append(thinking_html)
+
+            policy_bd_html = _render_policy_breakdown(report.get("policy_breakdown"))
+            if policy_bd_html:
+                parts.append(policy_bd_html)
 
             insight_rows = []
             for label, key, cls in (
@@ -1379,16 +1426,29 @@ def render_static_deep_reports(data: dict) -> str:
             f'rel="noopener noreferrer">查看{source_name}原文 ↗</a></div>'
             if source_url else ""
         )
-        type_label = escape(str(report.get("news_type_label", "")).strip(), quote=True)
-        type_badge = f'<span class="deep-type-pill">{type_label}</span>' if type_label else ""
-        deep_stars = 5 if (index == 1 or report.get("verification_status") == "multi_source") else 4
+        is_policy_track = report.get("deep_track") == "policy"
+        track = "policy" if is_policy_track else "general"
+        scope = str(report.get("policy_scope") or "")
+        if is_policy_track:
+            pol_idx += 1
+            kicker_label = f"政策 {pol_idx:02d}"
+            scope_text = "国内政策" if scope == "domestic" else ("海外政策" if scope == "global" else "政策专解")
+            scope_cls = "is-domestic" if scope == "domestic" else "is-global"
+            type_badge = f'<span class="deep-scope-pill {scope_cls}">{scope_text}</span>'
+        else:
+            gen_idx += 1
+            kicker_label = f"深度 {gen_idx:02d}"
+            type_label = escape(str(report.get("news_type_label", "")).strip(), quote=True)
+            type_badge = f'<span class="deep-type-pill">{type_label}</span>' if type_label else ""
+        deep_stars = 5 if (index == 1 or is_policy_track or report.get("verification_status") == "multi_source") else 4
         deep_star_html = render_star_rating(deep_stars)
+        policy_cls = " is-policy" if is_policy_track else ""
         cards.append(
             f"""
-            <details class="deep-report" id="deep-report-{index}">
+            <details class="deep-report{policy_cls}" id="deep-report-{index}" data-deep-track="{track}" data-policy-scope="{escape(scope, quote=True)}">
               <summary>
                 <span class="deep-summary-main">
-                  <span class="deep-summary-kicker"><span>深度 {index:02d}</span>{type_badge}{deep_star_html}</span>
+                  <span class="deep-summary-kicker"><span>{kicker_label}</span>{type_badge}{deep_star_html}</span>
                   <span class="deep-summary-title">{title}</span>
                   {quick_take_html}
                 </span>
@@ -1399,7 +1459,7 @@ def render_static_deep_reports(data: dict) -> str:
         )
     return f"""
       <section class="deep-section" aria-label="重点深度分析">
-        {''.join(cards)}
+        {filter_bar}{''.join(cards)}
       </section>"""
 
 
@@ -3546,12 +3606,37 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         return `<div class="deep-verdict"><span class="deep-verdict-label">核心判断</span><p class="deep-verdict-lead">${{esc(lead)}}</p>${{reasonsHTML}}</div>`;
       }};
 
+      const renderPolicyBreakdown = (bd) => {{
+        if (!bd || typeof bd !== "object" || Array.isArray(bd)) return "";
+        const rows = [
+          ["政策动作", "policy_action"],
+          ["真实意图", "real_intent"],
+          ["规则变化", "rule_change"],
+          ["落地卡点", "execution_timeline"],
+          ["切身影响", "who_affected"]
+        ]
+          .filter(([, key]) => !isPlaceholderValue(bd[key]))
+          .map(([label, key]) => `<div class="policy-bd-row"><b>${{label}}</b><span>${{deepNestedDisplay(bd[key])}}</span></div>`)
+          .join("");
+        return rows ? `<div class="policy-breakdown"><span class="policy-bd-title">政策要点速拆</span>${{rows}}</div>` : "";
+      }};
+
       function renderDeepReports(data) {{
         const reports = data.deep_reports || [];
         if (!reports.length) return "";
+        const genCount = reports.filter((r) => r && r.deep_track !== "policy").length;
+        const polCount = reports.filter((r) => r && r.deep_track === "policy").length;
+        const filterBar = (genCount > 0 && polCount > 0)
+          ? `<div class="deep-filter-bar"><div class="deep-filters" role="group" aria-label="按深度类型筛选"><button type="button" class="signal-filter-btn is-active" data-deep-filter="all" aria-pressed="true">全部 ${{reports.length}}</button><button type="button" class="signal-filter-btn" data-deep-filter="general" aria-pressed="false">综合深度 ${{genCount}}</button><button type="button" class="signal-filter-btn is-policy" data-deep-filter="policy" aria-pressed="false">政策专解 ${{polCount}}</button></div></div>`
+          : "";
+        let genIdx = 0;
+        let polIdx = 0;
         const cards = reports.map((report, index) => {{
+          const isPolicyTrack = report.deep_track === "policy";
+          const track = isPolicyTrack ? "policy" : "general";
+          const scope = String(report.policy_scope || "");
           if (report.status === "failed") {{
-            return `<details class="deep-report"><summary><span>${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body"><p class="deep-failure">本期深度分析生成失败，${{esc(report.error || "原因未知")}}</p></div></details>`;
+            return `<details class="deep-report" data-deep-track="${{track}}"><summary><span>${{String(index + 1).padStart(2, "0")}} · ${{esc(report.title || "重点新闻")}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body"><p class="deep-failure">本期深度分析生成失败，${{esc(report.error || "原因未知")}}</p></div></details>`;
           }}
           const primaryUrl = String(report.source_url || "");
           const sourceMap = Object.fromEntries(
@@ -3568,6 +3653,9 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             report.feynman_explanation
           );
           if (thinkingHTML) parts.push(thinkingHTML);
+
+          const policyBdHTML = renderPolicyBreakdown(report.policy_breakdown);
+          if (policyBdHTML) parts.push(policyBdHTML);
 
           const insightRows = [
             ["逻辑", "core_logic", "is-logic"],
@@ -3650,11 +3738,24 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             ? `<div class="deep-foot"><a class="src-link" href="${{esc(primaryUrl)}}" target="_blank" rel="noopener noreferrer">查看${{esc(report.source_name || "原文")}}原文 ↗</a></div>`
             : "";
           const quickTake = deepQuickTake(report);
-          const typeBadge = report.news_type_label ? `<span class="deep-type-pill">${{esc(report.news_type_label)}}</span>` : "";
-          const deepStarHTML = renderStarRating((index === 0 || report.verification_status === "multi_source") ? 5 : 4);
-          return `<details class="deep-report" id="deep-report-${{index + 1}}"><summary><span class="deep-summary-main"><span class="deep-summary-kicker"><span>深度 ${{String(index + 1).padStart(2, "0")}}</span>${{typeBadge}}${{deepStarHTML}}</span><span class="deep-summary-title">${{esc(report.title || "重点新闻")}}</span>${{quickTake ? `<span class="deep-quick-take">${{esc(quickTake)}}</span>` : ""}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{parts.join("")}}${{source}}</div></details>`;
+          let kickerLabel = "";
+          let typeBadge = "";
+          if (isPolicyTrack) {{
+            polIdx += 1;
+            kickerLabel = `政策 ${{String(polIdx).padStart(2, "0")}}`;
+            const scopeText = scope === "domestic" ? "国内政策" : (scope === "global" ? "海外政策" : "政策专解");
+            const scopeCls = scope === "domestic" ? "is-domestic" : "is-global";
+            typeBadge = `<span class="deep-scope-pill ${{scopeCls}}">${{scopeText}}</span>`;
+          }} else {{
+            genIdx += 1;
+            kickerLabel = `深度 ${{String(genIdx).padStart(2, "0")}}`;
+            typeBadge = report.news_type_label ? `<span class="deep-type-pill">${{esc(report.news_type_label)}}</span>` : "";
+          }}
+          const deepStarHTML = renderStarRating((index === 0 || isPolicyTrack || report.verification_status === "multi_source") ? 5 : 4);
+          const policyCls = isPolicyTrack ? " is-policy" : "";
+          return `<details class="deep-report${{policyCls}}" id="deep-report-${{index + 1}}" data-deep-track="${{track}}" data-policy-scope="${{esc(scope)}}"><summary><span class="deep-summary-main"><span class="deep-summary-kicker"><span>${{kickerLabel}}</span>${{typeBadge}}${{deepStarHTML}}</span><span class="deep-summary-title">${{esc(report.title || "重点新闻")}}</span>${{quickTake ? `<span class="deep-quick-take">${{esc(quickTake)}}</span>` : ""}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{parts.join("")}}${{source}}</div></details>`;
         }}).join("");
-        return `<section class="deep-section" aria-label="重点深度分析">${{cards}}</section>`;
+        return `<section class="deep-section" aria-label="重点深度分析">${{filterBar}}${{cards}}</section>`;
       }}
 
       function renderDateSwitcher(data) {{
@@ -4057,6 +4158,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           activateTab(tabBtn.dataset.tabBtn);
           return;
         }}
+        const deepFilterBtn = e.target.closest("[data-deep-filter]");
+        if (deepFilterBtn) {{
+          const selected = deepFilterBtn.dataset.deepFilter;
+          document.querySelectorAll("[data-deep-filter]").forEach((btn) => {{
+            const active = btn === deepFilterBtn;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          }});
+          document.querySelectorAll(".deep-report[data-deep-track]").forEach((card) => {{
+            card.hidden = selected !== "all" && card.dataset.deepTrack !== selected;
+          }});
+          if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
+          return;
+        }}
         const signalFilterBtn = e.target.closest("[data-signal-filter]");
         if (signalFilterBtn) {{
           const selected = signalFilterBtn.dataset.signalFilter;
@@ -4120,6 +4235,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}
         const jumpBtn = e.target.closest("[data-jump-deep]");
         if (jumpBtn) {{
+          const allDeepBtn = document.querySelector('[data-deep-filter="all"]');
+          if (allDeepBtn && !allDeepBtn.classList.contains("is-active")) {{
+            allDeepBtn.click();
+          }}
           activateTab("deep");
           const target = document.getElementById(jumpBtn.dataset.jumpDeep);
           if (target) {{
