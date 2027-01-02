@@ -10,6 +10,7 @@ import re
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
@@ -692,12 +693,39 @@ def parse_wallstreetcn_items(
     return items
 
 
-def collect_news(enrich: bool = False, limit_per_feed: int = 8) -> CollectionResult:
+def enrich_news_items(
+    items: list[RawNews],
+    *,
+    max_workers: int = 8,
+) -> list[RawNews]:
+    """Concurrently fetch article excerpts for selected candidates only."""
+    if not items:
+        return []
+
+    def _enrich_one(entry: RawNews) -> RawNews:
+        if entry.content_text:
+            return entry
+        excerpt = fetch_article_excerpt(entry.source_url)
+        if not excerpt:
+            return entry
+        return replace(entry, content_text=excerpt)
+
+    with ThreadPoolExecutor(max_workers=min(max_workers, len(items))) as executor:
+        return list(executor.map(_enrich_one, items))
+
+
+def collect_news(
+    enrich: bool = False,
+    limit_per_feed: int = 8,
+    *,
+    max_workers: int = 8,
+) -> CollectionResult:
     collected: list[RawNews] = []
     failures: list[str] = []
-    attempts = 0
-    for source_name, url, category_hint in FEED_DEFINITIONS:
-        attempts += 1
+    attempts = len(FEED_DEFINITIONS)
+
+    def _fetch_feed(feed_spec: tuple[str, str, str]) -> tuple[list[RawNews], str | None]:
+        source_name, url, category_hint = feed_spec
         try:
             request = urllib.request.Request(
                 url,
@@ -729,19 +757,20 @@ def collect_news(enrich: bool = False, limit_per_feed: int = 8) -> CollectionRes
                     limit=limit_per_feed,
                     feed_url=url,
                 )
-            if enrich:
-                entries = [
-                    RawNews(
-                        **{
-                            **entry.__dict__,
-                            "content_text": fetch_article_excerpt(entry.source_url),
-                        }
-                    )
-                    for entry in entries
-                ]
-            collected.extend(entries)
+            return entries, None
         except Exception as exc:
-            failures.append(f"{source_name}: {exc}")
+            return [], f"{source_name}: {exc}"
+
+    with ThreadPoolExecutor(max_workers=min(max_workers, max(1, attempts))) as executor:
+        for entries, err in executor.map(_fetch_feed, FEED_DEFINITIONS):
+            if err:
+                failures.append(err)
+            else:
+                collected.extend(entries)
+
+    if enrich and collected:
+        collected = enrich_news_items(collected, max_workers=max_workers)
+
     return CollectionResult(
         items=collected,
         source_attempts=attempts,

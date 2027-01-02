@@ -253,17 +253,33 @@ def run_pipeline(
 ) -> dict:
     now = datetime.now(SHANGHAI_TZ)
     collection = news_sources.collect_news(
-        enrich=enrich,
+        enrich=False,
         limit_per_feed=8,
     )
     if not collection.items:
         raise RuntimeError("all news feeds failed")
     ranked = news_sources.rank_news(collection.items, limit=32)
+    if enrich:
+        ranked = news_sources.enrich_news_items(ranked)
     structured = ai_analysis.generate_structured_news(
         ranked,
         now.strftime("%Y-%m-%d"),
     )
-    news_items = normalize_news_items(structured, ranked)[:15]
+    normalized_all = normalize_news_items(structured, ranked)
+
+    def _final_priority(item: dict) -> float:
+        scores = item.get("scores") or {}
+        base = sum(
+            float(v) for v in scores.values() if isinstance(v, (int, float))
+        )
+        if item.get("source_tier") == "official":
+            base += 6.0
+        if item.get("verification_status") == "multi_source":
+            base += 5.0
+        return base
+
+    normalized_all.sort(key=_final_priority, reverse=True)
+    news_items = normalized_all[:15]
     if len(news_items) < 10:
         raise RuntimeError(
             f"structured news count must be at least 10, got {len(news_items)}"

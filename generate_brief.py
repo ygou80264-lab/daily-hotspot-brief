@@ -58,7 +58,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v22";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v23";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -434,6 +434,59 @@ SHORT_CATEGORY_LABELS = {
 }
 
 
+def compute_signal_stars(
+    event: dict,
+    *,
+    rank_index: int = 1,
+    corrob_count: int = 1,
+    is_official: bool = False,
+    has_deep: bool = False,
+) -> int:
+    tag = str(event.get("signal_tag", ""))
+    stars = {"实质落地": 4, "博弈升温": 3, "情绪嘴炮": 2}.get(tag, 3)
+    if tag == "实质落地" and (rank_index <= 2 or corrob_count >= 2 or is_official or has_deep):
+        stars += 1
+    elif tag == "博弈升温" and (corrob_count >= 2 or is_official or has_deep):
+        stars += 1
+    return max(2, min(5, stars))
+
+
+def compute_news_stars(item: dict) -> int:
+    scores = item.get("scores") if isinstance(item.get("scores"), dict) else {}
+    imp = scores.get("news_importance")
+    lt = scores.get("long_term_impact")
+    biz = scores.get("business_value")
+    if all(isinstance(v, (int, float)) for v in (imp, lt, biz)):
+        weighted = (float(imp) * 1.4 + float(lt) * 1.2 + float(biz) * 1.0) / 3.6
+    else:
+        weighted = 7.4 if item.get("importance") == "high" else 6.4
+    if item.get("importance") == "high":
+        weighted += 0.6
+    if item.get("source_tier") == "official":
+        weighted += 0.6
+    if (
+        item.get("verification_status") == "multi_source"
+        or int(item.get("corroboration_count") or 0) >= 2
+    ):
+        weighted += 0.5
+    if weighted >= 8.7:
+        return 5
+    if weighted >= 7.7:
+        return 4
+    if weighted >= 6.6:
+        return 3
+    return 2
+
+
+def render_star_rating(stars: int) -> str:
+    n = max(1, min(5, int(stars or 3)))
+    cls = " is-top" if n >= 5 else ""
+    return (
+        f'<span class="star-rating{cls}" title="重点指数：{n}/5 星" '
+        f'aria-label="重点指数 {n} 星（满分 5 星）">{"★" * n}</span>'
+    )
+
+
 def render_static_top_events(data: dict) -> str:
     events = data.get("top_events", [])
     if not isinstance(events, list) or not events:
@@ -555,6 +608,14 @@ def render_static_top_events(data: dict) -> str:
             if len(source_links) > 1 or not primary_link_html else ""
         )
         deep_idx = _match_deep_report_index(event, all_items, deep_reports)
+        stars = compute_signal_stars(
+            event,
+            rank_index=index,
+            corrob_count=corrob,
+            is_official=bool(primary_src and primary_src.get("source_tier") == "official"),
+            has_deep=bool(deep_idx),
+        )
+        star_html = render_star_rating(stars)
         jump_btn = (
             f'<button type="button" class="signal-deep-jump" data-jump-deep="deep-report-{deep_idx}">看深度拆解 →</button>'
             if deep_idx else ""
@@ -569,7 +630,10 @@ def render_static_top_events(data: dict) -> str:
                   {domain_html}
                   {src_meta_html}
                 </div>
-                <span class="signal-tag">{escape(tag, quote=True)}</span>
+                <div class="signal-head-right">
+                  {star_html}
+                  <span class="signal-tag">{escape(tag, quote=True)}</span>
+                </div>
               </div>
               <h3>{escape(str(title), quote=True)}</h3>
               <div class="signal-fields">{field_html}</div>
@@ -1317,12 +1381,14 @@ def render_static_deep_reports(data: dict) -> str:
         )
         type_label = escape(str(report.get("news_type_label", "")).strip(), quote=True)
         type_badge = f'<span class="deep-type-pill">{type_label}</span>' if type_label else ""
+        deep_stars = 5 if (index == 1 or report.get("verification_status") == "multi_source") else 4
+        deep_star_html = render_star_rating(deep_stars)
         cards.append(
             f"""
             <details class="deep-report" id="deep-report-{index}">
               <summary>
                 <span class="deep-summary-main">
-                  <span class="deep-summary-kicker"><span>深度 {index:02d}</span>{type_badge}</span>
+                  <span class="deep-summary-kicker"><span>深度 {index:02d}</span>{type_badge}{deep_star_html}</span>
                   <span class="deep-summary-title">{title}</span>
                   {quick_take_html}
                 </span>
@@ -3316,6 +3382,33 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         environment: "环境自然"
       }};
 
+      const computeSignalStars = (event, rankIndex, corrobCount, isOfficial, hasDeep) => {{
+        const tag = String(event?.signal_tag || "");
+        let stars = {{"实质落地": 4, "博弈升温": 3, "情绪嘴炮": 2}}[tag] || 3;
+        if (tag === "实质落地" && (rankIndex <= 2 || corrobCount >= 2 || isOfficial || hasDeep)) stars += 1;
+        else if (tag === "博弈升温" && (corrobCount >= 2 || isOfficial || hasDeep)) stars += 1;
+        return Math.max(2, Math.min(5, stars));
+      }};
+      const computeNewsStars = (item) => {{
+        const scores = item?.scores || {{}};
+        const hasScores = ["news_importance", "long_term_impact", "business_value"].every((k) => typeof scores[k] === "number");
+        let w = hasScores
+          ? (scores.news_importance * 1.4 + scores.long_term_impact * 1.2 + scores.business_value * 1.0) / 3.6
+          : (item?.importance === "high" ? 7.4 : 6.4);
+        if (item?.importance === "high") w += 0.6;
+        if (item?.source_tier === "official") w += 0.6;
+        if (item?.verification_status === "multi_source" || Number(item?.corroboration_count || 0) >= 2) w += 0.5;
+        if (w >= 8.7) return 5;
+        if (w >= 7.7) return 4;
+        if (w >= 6.6) return 3;
+        return 2;
+      }};
+      const renderStarRating = (stars) => {{
+        const n = Math.max(1, Math.min(5, Number(stars || 3)));
+        const cls = n >= 5 ? " is-top" : "";
+        return `<span class="star-rating${{cls}}" title="重点指数：${{n}}/5 星" aria-label="重点指数 ${{n}} 星（满分 5 星）">${{"★".repeat(n)}}</span>`;
+      }};
+
       const renderTopEvents = (data) => {{
         const events = Array.isArray(data.top_events) ? data.top_events.slice(0, 5) : [];
         if (!events.length) return "";
@@ -3393,11 +3486,19 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             ? `<div class="signal-sources">${{sourceLinks.join("")}}</div>`
             : "";
           const deepIdx = matchDeepReportIndex(event, allItems, deepReports);
+          const stars = computeSignalStars(
+            event,
+            index + 1,
+            corrob,
+            primarySrc?.source_tier === "official",
+            Boolean(deepIdx)
+          );
+          const starHTML = renderStarRating(stars);
           const jumpBtn = deepIdx
             ? `<button type="button" class="signal-deep-jump" data-jump-deep="deep-report-${{deepIdx}}">看深度拆解 →</button>`
             : "";
           const leadCls = index === 0 ? " is-lead" : "";
-          return `<article class="signal-card ${{tagClasses[tag]}}${{leadCls}}" data-signal-tag="${{esc(tag)}}"><div class="signal-card-head"><div class="signal-head-left"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span>${{domainHTML}}${{srcMetaHTML}}</div><span class="signal-tag">${{esc(tag)}}</span></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><div class="signal-card-foot"><details class="signal-detail"><summary>拆解、观察与盲区</summary><div class="signal-detail-body">${{extraRows}}${{extraSourcesHTML}}</div></details><div class="signal-actions">${{primaryLinkHTML}}${{jumpBtn}}</div></div></article>`;
+          return `<article class="signal-card ${{tagClasses[tag]}}${{leadCls}}" data-signal-tag="${{esc(tag)}}"><div class="signal-card-head"><div class="signal-head-left"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span>${{domainHTML}}${{srcMetaHTML}}</div><div class="signal-head-right">${{starHTML}}<span class="signal-tag">${{esc(tag)}}</span></div></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><div class="signal-card-foot"><details class="signal-detail"><summary>拆解、观察与盲区</summary><div class="signal-detail-body">${{extraRows}}${{extraSourcesHTML}}</div></details><div class="signal-actions">${{primaryLinkHTML}}${{jumpBtn}}</div></div></article>`;
         }}).join("");
         if (!cards) return "";
         return `<section class="signal-section" aria-label="今日 Top 5 信号">${{filterBar}}<div class="signal-grid">${{cards}}</div></section>`;
@@ -3550,7 +3651,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             : "";
           const quickTake = deepQuickTake(report);
           const typeBadge = report.news_type_label ? `<span class="deep-type-pill">${{esc(report.news_type_label)}}</span>` : "";
-          return `<details class="deep-report" id="deep-report-${{index + 1}}"><summary><span class="deep-summary-main"><span class="deep-summary-kicker"><span>深度 ${{String(index + 1).padStart(2, "0")}}</span>${{typeBadge}}</span><span class="deep-summary-title">${{esc(report.title || "重点新闻")}}</span>${{quickTake ? `<span class="deep-quick-take">${{esc(quickTake)}}</span>` : ""}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{parts.join("")}}${{source}}</div></details>`;
+          const deepStarHTML = renderStarRating((index === 0 || report.verification_status === "multi_source") ? 5 : 4);
+          return `<details class="deep-report" id="deep-report-${{index + 1}}"><summary><span class="deep-summary-main"><span class="deep-summary-kicker"><span>深度 ${{String(index + 1).padStart(2, "0")}}</span>${{typeBadge}}${{deepStarHTML}}</span><span class="deep-summary-title">${{esc(report.title || "重点新闻")}}</span>${{quickTake ? `<span class="deep-quick-take">${{esc(quickTake)}}</span>` : ""}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{parts.join("")}}${{source}}</div></details>`;
         }}).join("");
         return `<section class="deep-section" aria-label="重点深度分析">${{cards}}</section>`;
       }}
@@ -3818,6 +3920,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                 if (ref && ref.source_url) addDirect(ref.source_name || "互证源", ref.source_url);
               }});
 
+              const newsStarHTML = renderStarRating(computeNewsStars(it));
               return `
                 <article class="news-card ${{isOfficial ? "is-official" : (isHigh ? "is-high" : "")}}" id="${{esc(it.id)}}" data-id="${{esc(it.id)}}" data-is-multi="${{isMulti}}" data-is-policy="${{isPolicy}}">
                   <div class="card-head">
@@ -3826,6 +3929,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
                     <button type="button" class="read-btn" data-toggle-read="${{esc(it.id)}}">未读</button>
                   </div>
                   <div class="news-meta">
+                    ${{newsStarHTML}}
                     ${{credBadge}}
                     <span>${{esc(it.source_name || "原文")}}</span>
                     <span>·</span>

@@ -84,7 +84,14 @@ def format_wechat_message(
         for idx, event in enumerate(top_events, start=1):
             tag = str(event.get("signal_tag", "")).strip()
             tag_prefix = f"[{tag}] " if tag else ""
-            lines.append(f"**{idx}. {tag_prefix}{event['event_title']}**")
+            base_stars = {"实质落地": 4, "博弈升温": 3, "情绪嘴炮": 2}.get(tag, 3)
+            src_ids = event.get("source_ids") or []
+            if tag == "实质落地" and (idx <= 2 or len(src_ids) >= 2):
+                base_stars = 5
+            elif tag == "博弈升温" and len(src_ids) >= 2:
+                base_stars = 4
+            stars = "★" * base_stars
+            lines.append(f"**{idx}. {stars} {tag_prefix}{event['event_title']}**")
             delta = str(event.get("delta", "")).strip()
             impact = str(event.get("impact", "")).strip()
             if delta:
