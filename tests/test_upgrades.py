@@ -921,6 +921,64 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertIn("news-policy-strip", html)
         self.assertIn("card-direct-links", html)
 
+    def test_star_ratings_scale_by_importance_in_web_and_wechat(self):
+        top_sig_stars = generate_brief.compute_signal_stars(
+            {"signal_tag": "实质落地"},
+            rank_index=1,
+            corrob_count=2,
+            is_official=True,
+            has_deep=True,
+        )
+        mid_sig_stars = generate_brief.compute_signal_stars(
+            {"signal_tag": "博弈升温"},
+            rank_index=4,
+            corrob_count=1,
+            is_official=False,
+            has_deep=False,
+        )
+        talk_sig_stars = generate_brief.compute_signal_stars(
+            {"signal_tag": "情绪嘴炮"},
+            rank_index=5,
+            corrob_count=1,
+        )
+        self.assertEqual(top_sig_stars, 5)
+        self.assertEqual(mid_sig_stars, 3)
+        self.assertEqual(talk_sig_stars, 2)
+        self.assertGreater(top_sig_stars, mid_sig_stars)
+        self.assertGreater(mid_sig_stars, talk_sig_stars)
+
+        high_news_stars = generate_brief.compute_news_stars(
+            {
+                "importance": "high",
+                "source_tier": "official",
+                "verification_status": "multi_source",
+                "scores": {"news_importance": 9, "long_term_impact": 9, "business_value": 8},
+            }
+        )
+        low_news_stars = generate_brief.compute_news_stars(
+            {
+                "importance": "normal",
+                "source_tier": "vertical",
+                "verification_status": "single_source",
+                "scores": {"news_importance": 6, "long_term_impact": 5, "business_value": 5},
+            }
+        )
+        self.assertEqual(high_news_stars, 5)
+        self.assertLessEqual(low_news_stars, 3)
+
+        title, body = notify_wechat.format_wechat_message(
+            {
+                "date": "2027-01-02",
+                "top_events": [
+                    {"event_title": "重磅政策正式落地", "signal_tag": "实质落地", "source_ids": [1, 2]},
+                    {"event_title": "高层口头喊话", "signal_tag": "情绪嘴炮", "source_ids": [3]},
+                ],
+            }
+        )
+        self.assertIn("洞见 · 2027-01-02", title)
+        self.assertIn("★★★★★ [实质落地] 重磅政策正式落地", body)
+        self.assertIn("★★ [情绪嘴炮] 高层口头喊话", body)
+
 
 if __name__ == "__main__":
     unittest.main()
