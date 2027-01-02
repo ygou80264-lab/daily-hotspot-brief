@@ -20,7 +20,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from content_schema import CATEGORIES
 
-HISTORY_RECENT_LIMIT = 14
+HISTORY_RECENT_LIMIT = 7
 
 TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
@@ -1103,6 +1103,10 @@ def render_history_followups(data: dict) -> str:
       </section>"""
 
 
+def _short_history_label(date_str: str) -> str:
+    return date_str[5:] if len(date_str) == 10 and date_str[4] == "-" else date_str
+
+
 def render_history_index(
     data: dict,
     *,
@@ -1123,22 +1127,22 @@ def render_history_index(
 
     def render_pill(date_str: str) -> str:
         safe_date = escape(date_str, quote=True)
+        short_label = escape(_short_history_label(date_str), quote=True)
         if date_str == current_date:
-            return f'<span class="history-pill is-current" aria-current="page">{safe_date}</span>'
-        return f'<a href="{escape(history_prefix, quote=True)}{safe_date}.html">{safe_date}</a>'
+            return f'<span class="history-pill is-current" aria-current="page" title="{safe_date}">{short_label}</span>'
+        return f'<a href="{escape(history_prefix, quote=True)}{safe_date}.html" title="{safe_date}">{short_label}</a>'
 
     recent = unique_dates[:HISTORY_RECENT_LIMIT]
-    older = unique_dates[HISTORY_RECENT_LIMIT:]
     recent_links = "".join(render_pill(date_str) for date_str in recent)
-    older_block = ""
-    if older:
-        older_links = "".join(render_pill(date_str) for date_str in older)
-        older_block = (
-            f'<details class="history-more">'
-            f'<summary>展开更早 {len(older)} 期历史</summary>'
-            f'<div class="history-links">{older_links}</div>'
-            f'</details>'
-        )
+    options = "".join(
+        f'<option value="{escape(history_prefix, quote=True)}{escape(d, quote=True)}.html"'
+        f'{" selected" if d == current_date else ""}>{escape(d, quote=True)}</option>'
+        for d in unique_dates
+    )
+    select_html = (
+        f'<select class="history-select" data-history-select aria-label="选择历史简报日期">{options}</select>'
+        if len(unique_dates) > 1 else ""
+    )
     back_link = (
         f'<a class="history-back-link" href="{escape(home_href, quote=True)}">返回今日</a>'
         if home_href else ""
@@ -1146,14 +1150,16 @@ def render_history_index(
     return f"""
       <section class="history-index">
         <div class="history-index-head">
-          <h2>历史简报</h2>
-          <div class="history-index-meta">
+          <div class="history-index-title">
+            <h2>历史简报</h2>
             <span class="history-total">共 {len(unique_dates)} 期</span>
+          </div>
+          <div class="history-index-meta">
+            {select_html}
             {back_link}
           </div>
         </div>
         <div class="history-links">{recent_links}</div>
-        {older_block}
       </section>"""
 
 
@@ -2561,21 +2567,28 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           ...localDates,
           ...(data.date ? [String(data.date).trim()] : [])
         ])].filter(Boolean).sort().reverse();
+        const shortDate = (date) => (date.length === 10 && date[4] === "-" ? date.slice(5) : date);
         const renderPill = (date) => {{
           const safeDate = esc(date);
+          const shortLabel = esc(shortDate(date));
           if (date === data.date) {{
-            return `<span class="history-pill is-current" aria-current="page">${{safeDate}}</span>`;
+            return `<span class="history-pill is-current" aria-current="page" title="${{safeDate}}">${{shortLabel}}</span>`;
           }}
           if (serverDateSet.has(date)) {{
-            return `<a href="${{HISTORY_PREFIX}}${{safeDate}}.html">${{safeDate}}</a>`;
+            return `<a href="${{HISTORY_PREFIX}}${{safeDate}}.html" title="${{safeDate}}">${{shortLabel}}</a>`;
           }}
-          return `<button type="button" data-history-date="${{safeDate}}">${{safeDate}}</button>`;
+          return `<button type="button" data-history-date="${{safeDate}}" title="${{safeDate}}">${{shortLabel}}</button>`;
         }};
         const recent = allDates.slice(0, HISTORY_RECENT_LIMIT);
-        const older = allDates.slice(HISTORY_RECENT_LIMIT);
         const recentHTML = recent.map(renderPill).join("");
-        const olderHTML = older.length
-          ? `<details class="history-more"><summary>展开更早 ${{older.length}} 期历史</summary><div class="history-links">${{older.map(renderPill).join("")}}</div></details>`
+        const optionsHTML = allDates.map((date) => {{
+          const safeDate = esc(date);
+          const val = serverDateSet.has(date) ? `url:${{HISTORY_PREFIX}}${{safeDate}}.html` : `local:${{safeDate}}`;
+          const selected = date === data.date ? " selected" : "";
+          return `<option value="${{esc(val)}}"${{selected}}>${{safeDate}}</option>`;
+        }}).join("");
+        const selectHTML = allDates.length > 1
+          ? `<select class="history-select" data-history-select aria-label="选择历史简报日期">${{optionsHTML}}</select>`
           : "";
         const backHTML = HOME_HREF
           ? `<a class="history-back-link" href="${{HOME_HREF}}">返回今日</a>`
@@ -2583,14 +2596,16 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const indexHTML = allDates.length ? `
           <section class="history-index">
             <div class="history-index-head">
-              <h2>历史简报</h2>
-              <div class="history-index-meta">
+              <div class="history-index-title">
+                <h2>历史简报</h2>
                 <span class="history-total">共 ${{allDates.length}} 期</span>
+              </div>
+              <div class="history-index-meta">
+                ${{selectHTML}}
                 ${{backHTML}}
               </div>
             </div>
             <div class="history-links">${{recentHTML}}</div>
-            ${{olderHTML}}
           </section>` : "";
         return followupHTML + indexHTML;
       }}
@@ -2847,6 +2862,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         if (link) {{
           readSet.add(link.dataset.markRead);
           syncReadUI();
+        }}
+      }});
+
+      document.addEventListener("change", (e) => {{
+        const select = e.target.closest("[data-history-select]");
+        if (!select) return;
+        const val = String(select.value || "");
+        if (val.startsWith("url:")) {{
+          location.href = val.slice(4);
+        }} else if (val.startsWith("local:")) {{
+          const archived = loadLocalHistory()[val.slice(6)];
+          if (archived) renderArchivedBrief(archived);
+        }} else if (val) {{
+          location.href = val;
         }}
       }});
 
