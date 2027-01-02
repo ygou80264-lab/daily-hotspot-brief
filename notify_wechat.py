@@ -101,6 +101,23 @@ def format_wechat_message(
                 lines.append(f"- {summary}")
             lines.append("")
 
+    deep_reports = [
+        report for report in (data.get("deep_reports") or [])
+        if isinstance(report, dict)
+        and report.get("status") != "failed"
+        and report.get("independent_judgment")
+    ][:3]
+    if deep_reports:
+        lines.append("### 今日深度一句看")
+        for idx, report in enumerate(deep_reports, start=1):
+            r_title = str(report.get("title") or "重点事件").strip()
+            if len(r_title) > 22:
+                r_title = r_title[:21].rstrip("，、：: ") + "…"
+            judgment = re.sub(r"\s+", " ", str(report.get("independent_judgment", ""))).strip()
+            lead = re.split(r"(?<=[。！？])", judgment, maxsplit=1)[0].strip()
+            lines.append(f"{idx}. **{r_title}**：{lead}")
+        lines.append("")
+
     chain = data.get("industry_chain")
     if isinstance(chain, dict) and chain.get("chain_name"):
         lines.append(f"### 今日产业链小课：{chain['chain_name']}")

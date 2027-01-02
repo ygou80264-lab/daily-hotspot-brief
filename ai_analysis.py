@@ -271,7 +271,9 @@ def build_news_prompt(item_count: int = 5) -> str:
 2. 每条保留真实标题、来源名称、原始 URL 和发布时间；无发布时间时写“发布时间未知”。
    标题严禁以“BBC中文报道：”“德国之声转述：”“CNBC称：”等媒体名称作为前缀（出处已单独展示）；
    仅在涉及未证实指控或单方争议时在标题内写明涉事主体（如“某方指控/某国称”）。
-3. summary 不超过 100 字，严禁换语序复述标题原句！必须直接补充标题未展开的具体数字、核心动因、时间节点或实际后果。
+3. summary 不超过 100 字，严禁换语序复述标题原句！必须直接补充标题未展开的具体数字、核心动因、时间节点或实际后果：
+   - 反例（禁止）：标题“中国11月工业利润增速骤降至4.9%”，摘要写“中国11月规上工业企业利润增速大幅回落至4.9%。”
+   - 正例（要求）：标题已给出4.9%，摘要直接写“电子制造业利润同比翻倍撑住大盘，但汽车业利润下滑28.5%拖累整体，PPI低迷叠加内需偏弱是主因。”
 4. 每条提供 background、key_facts、importance_analysis、impact_scope、outlook。
 5. 关键事实必须来自素材。无法核实的内容放入 content_labels.unverified。
 6. content_labels 必须区分 facts、inferences、forecasts、unverified。
@@ -883,7 +885,45 @@ def derive_top_3(news_items: list[dict]) -> list[dict]:
     ]
 
 
-def build_industry_chain_prompt(news_items: list[dict]) -> str:
+def _recent_industry_chain_names(
+    history_dir: Path | None,
+    *,
+    today: str = "",
+    days: int = 7,
+) -> list[str]:
+    if not history_dir:
+        return []
+    path = Path(history_dir)
+    if not path.exists():
+        return []
+    files = sorted(
+        (
+            f for f in path.glob("*.json")
+            if f.name != "index.json" and (not today or f.stem < today)
+        ),
+        key=lambda f: f.stem,
+        reverse=True,
+    )[:days]
+    seen: set[str] = set()
+    names: list[str] = []
+    for file_path in files:
+        try:
+            payload = json.loads(file_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        chain = payload.get("industry_chain")
+        if isinstance(chain, dict):
+            name = str(chain.get("chain_name") or "").strip()
+            if name and name not in seen:
+                seen.add(name)
+                names.append(name)
+    return names
+
+
+def build_industry_chain_prompt(
+    news_items: list[dict],
+    recent_chains: list[str] | None = None,
+) -> str:
     compact = json.dumps(
         [
             {
@@ -898,13 +938,22 @@ def build_industry_chain_prompt(news_items: list[dict]) -> str:
         ],
         ensure_ascii=False,
     )
+    avoid_block = ""
+    if recent_chains:
+        avoid_lines = "、".join(recent_chains[:7])
+        avoid_block = (
+            f"\n# 7天防重复要求\n"
+            f"近 7 天已经讲过的产业链包括：{avoid_lines}。\n"
+            f"今天必须换一条不同的细分赛道或产业环节（不要重复讲上述同一条或高度重合的产业链，"
+            f"例如近 7 天已讲过“AI算力芯片/大模型算力”就改选当天新闻涉及的医药、汽车、机器人、能源、金融科技、网络安全或消费等其他产业链）。\n"
+        )
     return f"""# Role
 你是严谨的产业研究员。只根据下面的当日新闻标题和事实摘要选择一条最适合讲清
 上下游关系的产业链。不得补造百分比、订单、企业关系或来源。
 
 # Language
 所有产业链名称、节点、说明和结论必须使用简体中文。必要的外国公司名、产品名或
-缩写可在简体中文名称后用括号保留。
+缩写可在简体中文名称后用括号保留。{avoid_block}
 
 # Enterprise evidence discipline
 企业只有在素材明确提到采购、供货、合作、订单或实际产品时才可写为真实业务关系；
@@ -1036,7 +1085,17 @@ def should_generate_industry_chain(news_items: list[dict]) -> bool:
         return False
 
 
-def generate_industry_chain(news_items: list[dict]) -> dict:
+def generate_industry_chain(
+    news_items: list[dict],
+    *,
+    history_dir: Path | None = None,
+    today: str = "",
+) -> dict:
+    recent_chains = _recent_industry_chain_names(
+        history_dir,
+        today=today,
+        days=7,
+    )
     allowed_urls = {
         str(url)
         for item in news_items
@@ -1056,7 +1115,10 @@ def generate_industry_chain(news_items: list[dict]) -> dict:
                 [
                     {
                         "role": "system",
-                        "content": build_industry_chain_prompt(news_items),
+                        "content": build_industry_chain_prompt(
+                            news_items,
+                            recent_chains=recent_chains,
+                        ),
                     },
                     {"role": "user", "content": "生成产业链 JSON。"},
                 ],
@@ -1106,6 +1168,26 @@ def _recent_deep_report_titles(
     return titles
 
 
+SHARED_TOPIC_ANCHORS = (
+    "国补",
+    "以旧换新",
+    "芯片出口管制",
+    "网联汽车",
+    "联网汽车",
+    "外卖补贴",
+    "人工智能法",
+    "AI安全法",
+    "恒大",
+    "碧桂园",
+)
+
+
+def _share_policy_topic(first_title: str, second_title: str) -> bool:
+    a = str(first_title or "")
+    b = str(second_title or "")
+    return any(anchor in a and anchor in b for anchor in SHARED_TOPIC_ANCHORS)
+
+
 def select_deep_news(
     news_items: list[dict],
     limit: int = 3,
@@ -1113,6 +1195,7 @@ def select_deep_news(
     *,
     history_dir: Path | None = None,
     today: str = "",
+    top_events: list[dict] | None = None,
 ) -> list[dict]:
     low_value_markers = (
         "图集",
@@ -1134,7 +1217,29 @@ def select_deep_news(
         "塔罗牌",
     )
     verbal_blurb_markers = ("称将", "誓言", "宣称", "放话", "表态", "无意允许")
+    derivative_reaction_markers = ("商会反对", "发文反对", "呼吁暂停", "批评", "驳斥", "回应称")
     recent_titles = _recent_deep_report_titles(history_dir, today=today, days=2)
+
+    # Map Top 5 signal items so deep analysis stays tightly aligned with today's top signals
+    top_event_bonus_by_idx: dict[int, float] = {}
+    for event in (top_events or []):
+        if not isinstance(event, dict):
+            continue
+        tag = str(event.get("signal_tag", ""))
+        bonus = 12.0 if tag in {"实质落地", "博弈升温"} else 3.0
+        for sid in event.get("source_ids", []):
+            try:
+                idx = int(sid) - 1
+            except (TypeError, ValueError):
+                continue
+            if 0 <= idx < len(news_items):
+                top_event_bonus_by_idx[idx] = max(
+                    top_event_bonus_by_idx.get(idx, 0.0),
+                    bonus,
+                )
+    index_by_id = {
+        id(item): idx for idx, item in enumerate(news_items)
+    }
 
     def priority(item):
         scores = item.get("scores", {})
@@ -1145,6 +1250,7 @@ def select_deep_news(
             + scores.get("business_value", 0) * 1.4
             + scores.get("follow_up_value", 0)
         )
+        weighted += top_event_bonus_by_idx.get(index_by_id.get(id(item), -1), 0.0)
         if item.get("verification_status") == "multi_source":
             weighted += 5
         category_id = item.get("category_id", "")
@@ -1170,10 +1276,14 @@ def select_deep_news(
             and not re.search(r"\d", title + summary)
         ):
             weighted -= 9.0
+        if any(marker in title for marker in derivative_reaction_markers):
+            weighted -= 10.0
 
         # 48-hour cross-day anti-repeat penalty
         if recent_titles and any(
-            _titles_same_event(title, prev_title) for prev_title in recent_titles
+            _titles_same_event(title, prev_title)
+            or _share_policy_topic(title, prev_title)
+            for prev_title in recent_titles
         ):
             weighted -= 18.0
 
@@ -1191,6 +1301,7 @@ def select_deep_news(
         if any(
             _deep_events_related(item, chosen)
             or _titles_same_event(item.get("title", ""), chosen.get("title", ""))
+            or _share_policy_topic(item.get("title", ""), chosen.get("title", ""))
             for chosen in selected
         ):
             continue

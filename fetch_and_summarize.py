@@ -289,14 +289,20 @@ def run_pipeline(
         raise RuntimeError("; ".join(provenance_errors[:20]))
     news_items = attach_link_health(news_items)
     signal_cards = ai_analysis.generate_signal_cards(news_items)
-    industry_chain = ai_analysis.generate_industry_chain(news_items)
+    today_str = now.strftime("%Y-%m-%d")
+    industry_chain = ai_analysis.generate_industry_chain(
+        news_items,
+        history_dir=history_dir,
+        today=today_str,
+    )
 
     selected = ai_analysis.select_deep_news(
         news_items,
         limit=3,
         min_score=28.0,
         history_dir=history_dir,
-        today=now.strftime("%Y-%m-%d"),
+        today=today_str,
+        top_events=signal_cards.get("top_events", []),
     )
 
     def analyze_item(item):
