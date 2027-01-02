@@ -374,8 +374,8 @@ def validate_deep_report(
             )
 
     sections = report.get("analysis_sections", [])
-    if not isinstance(sections, list) or len(sections) < 3:
-        errors.append("analysis_sections must contain at least 3 items")
+    if not isinstance(sections, list) or len(sections) < 2:
+        errors.append("analysis_sections must contain at least 2 items")
     else:
         for index, section in enumerate(sections):
             if not isinstance(section, dict):

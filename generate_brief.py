@@ -57,7 +57,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v16";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v17";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -678,6 +678,16 @@ def _render_claim_evidence(
     )
 
 
+def _is_filler_analysis_section(title: str, content: str) -> bool:
+    t = str(title or "").strip()
+    c = str(content or "").strip()
+    if "公开材料未给出" in t or "未给出" in t or "信息不足" in t:
+        return True
+    if c.startswith(("公开材料未给出", "公开材料没有披露", "目前无法判断", "尚未核实")):
+        return True
+    return False
+
+
 def _render_analysis_sections(
     value,
     *,
@@ -686,13 +696,18 @@ def _render_analysis_sections(
 ) -> str:
     if not isinstance(value, list):
         return _deep_nested_display(value)
+    valid = [
+        item for item in value
+        if isinstance(item, dict) and not _is_placeholder_content(item.get("content", "尚未核实"))
+    ]
+    non_filler = [
+        item for item in valid
+        if not _is_filler_analysis_section(item.get("title", ""), item.get("content", ""))
+    ]
+    chosen = non_filler if non_filler else valid
     cards = []
-    for item in value:
-        if not isinstance(item, dict):
-            continue
+    for item in chosen:
         content = item.get("content", "尚未核实")
-        if _is_placeholder_content(content):
-            continue
         cards.append(
             '<article class="analysis-section-card">'
             f'<h5>{_deep_nested_display(item.get("title", "分析"))}</h5>'
@@ -887,24 +902,79 @@ def _render_winners_losers(value) -> str:
     return f'<div class="impact-list">{"".join(rows)}</div>'
 
 
+def _split_deep_verdict(text: str) -> tuple[str, list[str]]:
+    clean = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not clean:
+        return "", []
+    match = re.match(r"^(.+?[。！？!?])(.*)$", clean)
+    if not match:
+        return clean, []
+    lead = match.group(1).strip()
+    rest = match.group(2).strip()
+    if not rest:
+        return lead, []
+    rest = re.sub(r"^(?:理由|原因|依据|核心理由)\s*[:：]\s*", "", rest)
+    if "；" in rest or ";" in rest:
+        raw_parts = re.split(r"[；;]+", rest)
+    elif re.search(r"(?:一是|二是|三是|第一[，,、：:]|第二[，,、：:]|第三[，,、：:])", rest):
+        raw_parts = re.split(r"(?=(?:[一二三四五]是|第[一二三四五][，,、：:]))", rest)
+    else:
+        raw_parts = re.findall(r".+?(?:[。！？!?]|$)", rest)
+    reasons: list[str] = []
+    for part in raw_parts:
+        item = re.sub(
+            r"^(?:(?:理由|原因)\s*[:：]\s*)?(?:[一二三四五]是|第[一二三四五][，,、：:]?|[1-9][.、）)])\s*",
+            "",
+            part.strip(),
+        ).strip(" ；;。")
+        if item and item != lead.rstrip("。！？!?"):
+            reasons.append(item)
+        if len(reasons) >= 4:
+            break
+    return lead, reasons
+
+
+def _render_deep_verdict(value) -> str:
+    if _is_placeholder_content(value):
+        return ""
+    lead, reasons = _split_deep_verdict(str(value))
+    if not lead:
+        return ""
+    reasons_html = (
+        '<ul class="deep-verdict-reasons">'
+        + "".join(f"<li>{escape(item, quote=True)}</li>" for item in reasons)
+        + "</ul>"
+        if reasons else ""
+    )
+    return (
+        '<div class="deep-verdict">'
+        '<span class="deep-verdict-label">核心判断</span>'
+        f'<p class="deep-verdict-lead">{escape(lead, quote=True)}</p>'
+        f"{reasons_html}"
+        "</div>"
+    )
+
+
 def _render_trends(value) -> str:
     if not isinstance(value, dict):
         return _deep_nested_display(value)
-    labels = (("短期 · 1至7天", "short_term"), ("中期 · 1至3个月", "medium_term"), ("长期 · 1至3年", "long_term"))
+    labels = (("短期 · 1–7天", "short_term"), ("中期 · 1–3月", "medium_term"), ("长期 · 1–3年", "long_term"))
     cards = []
     for label, key in labels:
         item = value.get(key)
         if _is_placeholder_content(item):
             continue
         if isinstance(item, dict):
-            rows = "".join(
-                f'<p class="trend-line"><b>{DEEP_VALUE_LABELS.get(sub_key, sub_key)}</b>{_deep_nested_display(item.get(sub_key))}</p>'
-                for sub_key in ("judgment", "evidence", "uncertainty")
-                if not _is_placeholder_content(item.get(sub_key))
-            )
-            inner = rows or _deep_nested_display(item)
+            judgment = item.get("judgment")
+            uncertainty = item.get("uncertainty")
+            inner_parts = []
+            if not _is_placeholder_content(judgment):
+                inner_parts.append(f'<p class="trend-judgment">{_deep_nested_display(judgment)}</p>')
+            if not _is_placeholder_content(uncertainty):
+                inner_parts.append(f'<p class="trend-note"><span>变数</span>{_deep_nested_display(uncertainty)}</p>')
+            inner = "".join(inner_parts) or _deep_nested_display(item)
         else:
-            inner = _deep_nested_display(item)
+            inner = f'<p class="trend-judgment">{_deep_nested_display(item)}</p>'
         cards.append(f'<article class="trend-card"><h5>{label}</h5>{inner}</article>')
     return f'<div class="trend-grid">{"".join(cards)}</div>' if cards else _deep_nested_display(value)
 
@@ -973,53 +1043,90 @@ def render_static_deep_reports(data: dict) -> str:
             )
         else:
             parts: list[str] = []
-            if not _is_placeholder_content(report.get("independent_judgment")):
-                parts.append(
-                    '<div class="deep-verdict">'
-                    '<span class="deep-verdict-label">核心判断</span>'
-                    f'<p>{_deep_nested_display(report.get("independent_judgment"))}</p>'
-                    '</div>'
-                )
-            core_rows = []
-            for label, key in (
-                ("核心逻辑", "core_logic"),
-                ("市场预期差", "expectation_gap"),
-                ("商业与现实影响", "business_value"),
-                ("事件脉络", "event_explanation"),
-                ("背景前提", "background"),
+            verdict_html = _render_deep_verdict(report.get("independent_judgment"))
+            if verdict_html:
+                parts.append(verdict_html)
+
+            insight_rows = []
+            for label, key, cls in (
+                ("逻辑", "core_logic", "is-logic"),
+                ("预期差", "expectation_gap", "is-gap"),
+                ("影响", "business_value", "is-impact"),
             ):
                 if not _is_placeholder_content(report.get(key)):
-                    core_rows.append(
-                        f'<p><span class="deep-sub-label">{label}</span>'
-                        f'{_deep_nested_display(report.get(key))}</p>'
+                    insight_rows.append(
+                        f'<div class="deep-insight-row {cls}">'
+                        f'<span>{label}</span>'
+                        f'<p>{_deep_nested_display(report.get(key))}</p>'
+                        '</div>'
                     )
-            if core_rows:
-                parts.append(f'<div class="deep-prose-card">{"".join(core_rows)}</div>')
+            if insight_rows:
+                parts.append(f'<div class="deep-insights">{"".join(insight_rows)}</div>')
 
             two_col = []
             if not _is_placeholder_content(report.get("risks")):
                 two_col.append(
-                    f'<div class="deep-box"><h4>核心风险</h4>{_render_simple_list(report.get("risks"))}</div>'
+                    f'<div class="deep-box is-risk"><h4>核心风险</h4>{_render_simple_list(report.get("risks"))}</div>'
                 )
             if not _is_placeholder_content(report.get("watch_metrics")):
                 two_col.append(
-                    f'<div class="deep-box"><h4>后续观察指标</h4>{_render_simple_list(report.get("watch_metrics"))}</div>'
+                    f'<div class="deep-box is-watch"><h4>后续观察</h4>{_render_simple_list(report.get("watch_metrics"))}</div>'
                 )
             if two_col:
                 parts.append(f'<div class="deep-two-col">{"".join(two_col)}</div>')
 
+            if not _is_placeholder_content(report.get("trends")):
+                parts.append(
+                    '<section><h4>趋势推演</h4><div>'
+                    f'{_render_deep_value("trends", report.get("trends", ""), primary_url=raw_source_url, source_map=source_map)}'
+                    '</div></section>'
+                )
+
+            more_sections = []
+            more_count = 0
+            context_rows = []
+            for label, key in (("事件脉络", "event_explanation"), ("背景前提", "background")):
+                if not _is_placeholder_content(report.get(key)):
+                    context_rows.append(
+                        f'<p><b>{label}</b>{_deep_nested_display(report.get(key))}</p>'
+                    )
+            if context_rows:
+                more_count += 1
+                more_sections.append(
+                    '<section><h4>事件背景</h4>'
+                    f'<div class="deep-context-box">{"".join(context_rows)}</div>'
+                    '</section>'
+                )
             for label, key in (
                 ("分维度拆解", "analysis_sections"),
                 ("产业链影响", "industry_chain"),
                 ("受益方与承压方", "winners_losers"),
-                ("未来趋势", "trends"),
             ):
-                if not _is_placeholder_content(report.get(key)):
-                    parts.append(
+                val = report.get(key)
+                if not _is_placeholder_content(val):
+                    if isinstance(val, list):
+                        non_filler = [
+                            s for s in val
+                            if isinstance(s, dict)
+                            and not _is_placeholder_content(s.get("content"))
+                            and not _is_filler_analysis_section(s.get("title", ""), s.get("content", ""))
+                        ]
+                        more_count += len(non_filler) if (key == "analysis_sections" and non_filler) else len(val)
+                    else:
+                        more_count += 1
+                    more_sections.append(
                         f'<section><h4>{label}</h4><div>'
-                        f'{_render_deep_value(key, report.get(key, ""), primary_url=raw_source_url, source_map=source_map)}'
+                        f'{_render_deep_value(key, val, primary_url=raw_source_url, source_map=source_map)}'
                         '</div></section>'
                     )
+            if more_sections:
+                more_suffix = f"（{more_count} 节）" if more_count else ""
+                parts.append(
+                    '<details class="deep-more">'
+                    f'<summary>展开详细拆解与事件背景{more_suffix}</summary>'
+                    f'<div class="deep-more-body">{"".join(more_sections)}</div>'
+                    '</details>'
+                )
 
             audit_sections = []
             audit_count = 0
@@ -1041,7 +1148,7 @@ def render_static_deep_reports(data: dict) -> str:
                 count_suffix = f"（共 {audit_count} 项）" if audit_count else ""
                 parts.append(
                     '<details class="deep-audit">'
-                    f'<summary>查看证据溯源、反证与主体核实{count_suffix}</summary>'
+                    f'<summary>证据溯源、反证与主体核实{count_suffix}</summary>'
                     f'<div class="deep-audit-body">{"".join(audit_sections)}</div>'
                     '</details>'
                 )
@@ -2324,18 +2431,22 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }};
       const renderDeepTrends = (value) => {{
         if (!value || typeof value !== "object" || Array.isArray(value)) return deepNestedDisplay(value);
-        const rows = [["短期 · 1至7天", "short_term"], ["中期 · 1至3个月", "medium_term"], ["长期 · 1至3年", "long_term"]]
+        const rows = [["短期 · 1–7天", "short_term"], ["中期 · 1–3月", "medium_term"], ["长期 · 1–3年", "long_term"]]
           .filter(([, key]) => !isPlaceholderValue(value[key]))
           .map(([label, key]) => {{
             const item = value[key];
             let inner = "";
             if (item && typeof item === "object" && !Array.isArray(item)) {{
-              inner = ["judgment", "evidence", "uncertainty"]
-                .filter((subKey) => !isPlaceholderValue(item[subKey]))
-                .map((subKey) => `<p class="trend-line"><b>${{esc(DEEP_VALUE_LABELS[subKey] || subKey)}}</b>${{deepNestedDisplay(item[subKey])}}</p>`)
-                .join("") || deepNestedDisplay(item);
+              const parts = [];
+              if (!isPlaceholderValue(item.judgment)) {{
+                parts.push(`<p class="trend-judgment">${{deepNestedDisplay(item.judgment)}}</p>`);
+              }}
+              if (!isPlaceholderValue(item.uncertainty)) {{
+                parts.push(`<p class="trend-note"><span>变数</span>${{deepNestedDisplay(item.uncertainty)}}</p>`);
+              }}
+              inner = parts.join("") || deepNestedDisplay(item);
             }} else {{
-              inner = deepNestedDisplay(item);
+              inner = `<p class="trend-judgment">${{deepNestedDisplay(item)}}</p>`;
             }}
             return `<article class="trend-card"><h5>${{label}}</h5>${{inner}}</article>`;
           }}).join("");
@@ -2381,10 +2492,18 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}).join("");
         return cards ? `<div class="evidence-list">${{cards}}</div>` : '<span class="deep-empty">暂无证据记录</span>';
       }};
+      const isFillerAnalysisSection = (item) => {{
+        const title = String(item?.title || "").trim();
+        const content = String(item?.content || "").trim();
+        if (title.includes("公开材料未给出") || title.includes("未给出") || title.includes("信息不足")) return true;
+        return /^(?:公开材料未给出|公开材料没有披露|目前无法判断|尚未核实)/.test(content);
+      }};
       const renderAnalysisSections = (value, primaryUrl = "", sourceMap = {{}}) => {{
         if (!Array.isArray(value)) return deepNestedDisplay(value);
-        const cards = value
-          .filter((item) => item && typeof item === "object" && !isPlaceholderValue(item.content))
+        const valid = value.filter((item) => item && typeof item === "object" && !isPlaceholderValue(item.content));
+        const nonFiller = valid.filter((item) => !isFillerAnalysisSection(item));
+        const chosen = nonFiller.length ? nonFiller : valid;
+        const cards = chosen
           .map((item) => `<article class="analysis-section-card"><h5>${{deepNestedDisplay(item.title || "分析")}}</h5><p>${{deepNestedDisplay(item.content)}}</p>${{renderEvidenceLinks(item.evidence_urls || [], primaryUrl, sourceMap)}}</article>`)
           .join("");
         return `<div class="analysis-section-list">${{cards}}</div>`;
@@ -2511,6 +2630,44 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         ? `<details class="advanced-section"><summary>${{esc(title)}}</summary><div class="advanced-body">${{body}}</div></details>`
         : "";
 
+      const splitDeepVerdict = (text) => {{
+        const clean = String(text || "").replace(/\\s+/g, " ").trim();
+        if (!clean) return {{ lead: "", reasons: [] }};
+        const m = clean.match(/^(.+?[。！？!?])(.*)$/);
+        if (!m) return {{ lead: clean, reasons: [] }};
+        const lead = m[1].trim();
+        let rest = m[2].trim().replace(/^(?:理由|原因|依据|核心理由)\\s*[:：]\\s*/, "");
+        if (!rest) return {{ lead, reasons: [] }};
+        let rawParts;
+        if (/[；;]/.test(rest)) {{
+          rawParts = rest.split(/[；;]+/);
+        }} else if (/(?:一是|二是|三是|第一[，,、：:]|第二[，,、：:]|第三[，,、：:])/.test(rest)) {{
+          rawParts = rest.split(/(?=(?:[一二三四五]是|第[一二三四五][，,、：:]))/);
+        }} else {{
+          rawParts = rest.match(/.+?(?:[。！？!?]|$)/g) || [];
+        }}
+        const leadBare = lead.replace(/[。！？!?]+$/, "");
+        const reasons = [];
+        for (const part of rawParts) {{
+          const item = part.trim()
+            .replace(/^(?:(?:理由|原因)\\s*[:：]\\s*)?(?:[一二三四五]是|第[一二三四五][，,、：:]?|[1-9][.、）)])\\s*/, "")
+            .replace(/^[\\s；;。]+|[\\s；;。]+$/g, "");
+          if (item && item !== leadBare) reasons.push(item);
+          if (reasons.length >= 4) break;
+        }}
+        return {{ lead, reasons }};
+      }};
+
+      const renderDeepVerdict = (value) => {{
+        if (isPlaceholderValue(value)) return "";
+        const {{ lead, reasons }} = splitDeepVerdict(value);
+        if (!lead) return "";
+        const reasonsHTML = reasons.length
+          ? `<ul class="deep-verdict-reasons">${{reasons.map((r) => `<li>${{esc(r)}}</li>`).join("")}}</ul>`
+          : "";
+        return `<div class="deep-verdict"><span class="deep-verdict-label">核心判断</span><p class="deep-verdict-lead">${{esc(lead)}}</p>${{reasonsHTML}}</div>`;
+      }};
+
       function renderDeepReports(data) {{
         const reports = data.deep_reports || [];
         if (!reports.length) return "";
@@ -2525,40 +2682,67 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
               .map((ref) => [normUrl(ref.source_url), String(ref.source_name).trim()])
           );
           const parts = [];
-          if (!isPlaceholderValue(report.independent_judgment)) {{
-            parts.push(`<div class="deep-verdict"><span class="deep-verdict-label">核心判断</span><p>${{deepNestedDisplay(report.independent_judgment)}}</p></div>`);
+          const verdictHTML = renderDeepVerdict(report.independent_judgment);
+          if (verdictHTML) parts.push(verdictHTML);
+
+          const insightRows = [
+            ["逻辑", "core_logic", "is-logic"],
+            ["预期差", "expectation_gap", "is-gap"],
+            ["影响", "business_value", "is-impact"]
+          ]
+            .filter(([, key]) => !isPlaceholderValue(report[key]))
+            .map(([label, key, cls]) => `<div class="deep-insight-row ${{cls}}"><span>${{label}}</span><p>${{deepNestedDisplay(report[key])}}</p></div>`)
+            .join("");
+          if (insightRows) parts.push(`<div class="deep-insights">${{insightRows}}</div>`);
+
+          const twoCol = [];
+          if (!isPlaceholderValue(report.risks)) {{
+            twoCol.push(`<div class="deep-box is-risk"><h4>核心风险</h4>${{renderDeepList(report.risks)}}</div>`);
           }}
-          const coreRows = [
-            ["核心逻辑", "core_logic"],
-            ["市场预期差", "expectation_gap"],
-            ["商业与现实影响", "business_value"],
+          if (!isPlaceholderValue(report.watch_metrics)) {{
+            twoCol.push(`<div class="deep-box is-watch"><h4>后续观察</h4>${{renderDeepList(report.watch_metrics)}}</div>`);
+          }}
+          if (twoCol.length) parts.push(`<div class="deep-two-col">${{twoCol.join("")}}</div>`);
+
+          if (!isPlaceholderValue(report.trends)) {{
+            parts.push(`<section><h4>趋势推演</h4><div>${{renderDeepField("trends", report.trends, primaryUrl, sourceMap)}}</div></section>`);
+          }}
+
+          const moreSections = [];
+          let moreCount = 0;
+          const contextRows = [
             ["事件脉络", "event_explanation"],
             ["背景前提", "background"]
           ]
             .filter(([, key]) => !isPlaceholderValue(report[key]))
-            .map(([label, key]) => `<p><span class="deep-sub-label">${{label}}</span>${{deepNestedDisplay(report[key])}}</p>`)
+            .map(([label, key]) => `<p><b>${{label}}</b>${{deepNestedDisplay(report[key])}}</p>`)
             .join("");
-          if (coreRows) parts.push(`<div class="deep-prose-card">${{coreRows}}</div>`);
-
-          const twoCol = [];
-          if (!isPlaceholderValue(report.risks)) {{
-            twoCol.push(`<div class="deep-box"><h4>核心风险</h4>${{renderDeepList(report.risks)}}</div>`);
+          if (contextRows) {{
+            moreCount += 1;
+            moreSections.push(`<section><h4>事件背景</h4><div class="deep-context-box">${{contextRows}}</div></section>`);
           }}
-          if (!isPlaceholderValue(report.watch_metrics)) {{
-            twoCol.push(`<div class="deep-box"><h4>后续观察指标</h4>${{renderDeepList(report.watch_metrics)}}</div>`);
-          }}
-          if (twoCol.length) parts.push(`<div class="deep-two-col">${{twoCol.join("")}}</div>`);
-
           [
             ["分维度拆解", "analysis_sections"],
             ["产业链影响", "industry_chain"],
-            ["受益方与承压方", "winners_losers"],
-            ["未来趋势", "trends"]
-          ]
-            .filter(([, key]) => !isPlaceholderValue(report[key]))
-            .forEach(([label, key]) => {{
-              parts.push(`<section><h4>${{label}}</h4><div>${{renderDeepField(key, report[key], primaryUrl, sourceMap)}}</div></section>`);
-            }});
+            ["受益方与承压方", "winners_losers"]
+          ].forEach(([label, key]) => {{
+            const val = report[key];
+            if (!isPlaceholderValue(val)) {{
+              if (Array.isArray(val)) {{
+                const nonFiller = key === "analysis_sections"
+                  ? val.filter((s) => s && typeof s === "object" && !isPlaceholderValue(s.content) && !isFillerAnalysisSection(s))
+                  : [];
+                moreCount += nonFiller.length || val.length;
+              }} else {{
+                moreCount += 1;
+              }}
+              moreSections.push(`<section><h4>${{label}}</h4><div>${{renderDeepField(key, val, primaryUrl, sourceMap)}}</div></section>`);
+            }}
+          }});
+          if (moreSections.length) {{
+            const moreSuffix = moreCount ? `（${{moreCount}} 节）` : "";
+            parts.push(`<details class="deep-more"><summary>展开详细拆解与事件背景${{moreSuffix}}</summary><div class="deep-more-body">${{moreSections.join("")}}</div></details>`);
+          }}
 
           const auditSections = [];
           let auditCount = 0;
@@ -2575,7 +2759,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           }});
           if (auditSections.length) {{
             const countSuffix = auditCount ? `（共 ${{auditCount}} 项）` : "";
-            parts.push(`<details class="deep-audit"><summary>查看证据溯源、反证与主体核实${{countSuffix}}</summary><div class="deep-audit-body">${{auditSections.join("")}}</div></details>`);
+            parts.push(`<details class="deep-audit"><summary>证据溯源、反证与主体核实${{countSuffix}}</summary><div class="deep-audit-body">${{auditSections.join("")}}</div></details>`);
           }}
 
           const source = primaryUrl
@@ -2899,6 +3083,15 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           syncReadUI();
         }}
       }});
+
+      document.addEventListener("toggle", (e) => {{
+        const detail = e.target;
+        if (!detail || !detail.classList || !detail.classList.contains("deep-report") || !detail.open) return;
+        document.querySelectorAll("details.deep-report[open]").forEach((other) => {{
+          if (other !== detail) other.open = false;
+        }});
+        if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
+      }}, true);
 
       document.addEventListener("change", (e) => {{
         const select = e.target.closest("[data-history-select]");

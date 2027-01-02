@@ -1366,15 +1366,15 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 5. 单一来源的重大政治、外交、企业或个人指控必须写明“单一来源、尚待独立核实”，
    并列出争议点，不得改写成已经证实的事实。
 
-# 字段边界与分工（禁止各字段互相复述）
-- event_explanation：只用 1 至 2 句简明交代发生了什么、时间与直接主体。
-- background：交代事件所处的历史脉络或行业前提，不重复 event_explanation。
-- core_logic：只拆解驱动事件演化的核心因果链与约束条件。
-- business_value：只说明对产业、企业盈利或普通人/市场成本的实际影响。
-- expectation_gap：只写当前市场一致预期与真实约束之间的落差。
-- analysis_sections：包含 3 至 5 个对象（title、content、evidence_urls），严格围绕
-  上面的分析框架（{framework}）展开递进拆解，严禁原文照抄或复述 event_explanation、
-  core_logic、business_value、expectation_gap 的内容。
+# 字段边界与分工（严格零复述，控制篇幅）
+- independent_judgment：先给不超过 35 字的一句话核心结论，再用“理由：一是…；二是…；三是…”列出 2 至 3 条最硬理由（全文<=200字）。
+- core_logic（<=100字）：只拆解驱动事件演化的底层因果链与核心制约，严禁照抄 independent_judgment 的理由原句。
+- expectation_gap（<=85字）：直接按“市场容易误以为……，但实际约束在于……”点破认知误区。
+- business_value（<=85字）：只写谁受益、谁承压，以及对企业盈利或普通人成本/体验的直接影响。
+- event_explanation（<=75字）：1 句简明交代时间、主体与核心动作。
+- background（<=75字）：1 句交代历史脉络或行业前提，不重复 event_explanation。
+- analysis_sections：从上面分析框架（{framework}）中只精选 2 至 3 个素材真正有干货支撑的维度深挖（每段<=120字），严禁复述前面字段；**素材未涉及的维度直接跳过，严禁为了凑框架写“公开材料未给出某某信息”的水段落**。
+- trends：short_term / medium_term / long_term 每期 judgment 不超过 45 字、evidence 和 uncertainty 各不超过 35 字，给出真正随时间递进的推演，不重复上文。
 只有企业商业新闻或科技突破新闻确实存在清晰上下游关系时，才可附加 industry_chain；
 其他类型不得为了凑格式强行分析产业链。
 
@@ -1411,9 +1411,8 @@ financial_status 写 not_available。
     "long_term": {{"judgment": "长期判断", "evidence": "依据", "uncertainty": "不确定性"}}
   }},
   "analysis_sections": [
-    {{"title": "紧扣框架维度1", "content": "不复述前面字段的深入拆解", "evidence_urls": ["来源链接"]}},
-    {{"title": "紧扣框架维度2", "content": "深入拆解", "evidence_urls": ["来源链接"]}},
-    {{"title": "紧扣框架维度3", "content": "深入拆解", "evidence_urls": ["来源链接"]}}
+    {{"title": "精选框架维度1（素材有实料支撑）", "content": "不复述前面字段的深入拆解（<=120字）", "evidence_urls": ["来源链接"]}},
+    {{"title": "精选框架维度2（素材有实料支撑）", "content": "深入拆解（<=120字）", "evidence_urls": ["来源链接"]}}
   ],
   "claim_evidence": [
     {{"claim": "核心论断", "classification": "verified_fact", "evidence_urls": ["来源链接"], "explanation": "依据说明"}}
@@ -1688,6 +1687,13 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
             }
         )
     normalized["enterprise_roles"] = normalized_roles
+    def _is_filler_section(sec: dict) -> bool:
+        t = str(sec.get("title", "")).strip()
+        c = str(sec.get("content", "")).strip()
+        if any(m in t for m in ("公开材料未给出", "未给出", "信息不足")):
+            return True
+        return c.startswith(("公开材料未给出", "公开材料没有披露", "目前无法判断", "尚未核实"))
+
     sections = normalized.get("analysis_sections", [])
     normalized_sections = []
     if isinstance(sections, list):
@@ -1706,7 +1712,12 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
                     ),
                 }
             )
-    if len(normalized_sections) < 3:
+    substantive_sections = [
+        sec for sec in normalized_sections if not _is_filler_section(sec)
+    ]
+    if len(substantive_sections) >= 2:
+        normalized_sections = substantive_sections[:4]
+    elif len(normalized_sections) < 2:
         news_type = news_item.get("news_type", "society")
         framework = ANALYSIS_FRAMEWORKS.get(news_type, ANALYSIS_FRAMEWORKS["society"])
         candidates = [
@@ -1716,8 +1727,9 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
             normalized.get("independent_judgment", ""),
             normalized.get("event_explanation", ""),
         ]
-        normalized_sections = []
-        for index, title in enumerate(framework[:3]):
+        for index, title in enumerate(framework[:2]):
+            if len(normalized_sections) >= 2:
+                break
             content = str(candidates[index] or "尚未核实")
             normalized_sections.append(
                 {
@@ -1726,7 +1738,7 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
                     "evidence_urls": list(default_urls),
                 }
             )
-    normalized["analysis_sections"] = normalized_sections
+    normalized["analysis_sections"] = normalized_sections[:4]
 
     for field in (
         "event_explanation",
