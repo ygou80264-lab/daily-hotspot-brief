@@ -58,7 +58,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v27";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v28";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -388,12 +388,19 @@ def get_all_news_items(data: dict) -> list[dict]:
     ]
 
 
+def _visible_deep_reports(data: dict) -> list[dict]:
+    reports = [r for r in (data.get("deep_reports") or []) if isinstance(r, dict)]
+    complete = [r for r in reports if r.get("status") != "failed"]
+    return complete if complete else reports
+
+
 def _match_deep_report_index(
     event: dict,
     all_items: list[dict],
     deep_reports: list[dict],
 ) -> int:
-    if not deep_reports:
+    visible = [r for r in (deep_reports or []) if isinstance(r, dict) and r.get("status") != "failed"]
+    if not visible:
         return 0
     candidate_ids: set[str] = set()
     candidate_urls: set[str] = set()
@@ -409,9 +416,7 @@ def _match_deep_report_index(
             url = _norm_url(src.get("source_url") or src.get("url") or "")
             if url:
                 candidate_urls.add(url)
-    for r_idx, report in enumerate(deep_reports, start=1):
-        if not isinstance(report, dict) or report.get("status") == "failed":
-            continue
+    for r_idx, report in enumerate(visible, start=1):
         if str(report.get("news_id", "")) in candidate_ids:
             return r_idx
         if _norm_url(report.get("source_url", "")) in candidate_urls:
@@ -1260,7 +1265,7 @@ def _render_policy_breakdown(value) -> str:
 
 
 def render_static_deep_reports(data: dict) -> str:
-    reports = data.get("deep_reports", [])
+    reports = _visible_deep_reports(data)
     if not reports:
         return ""
     gen_count = sum(1 for r in reports if isinstance(r, dict) and r.get("deep_track") != "policy")
@@ -2376,7 +2381,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         history_prefix=history_prefix,
         home_href=home_href,
     )
-    deep_count = len(data.get("deep_reports", []))
+    deep_count = len(_visible_deep_reports(data))
     has_chain = bool(static_chain_lesson or static_industry)
     has_period = bool(static_period_digests)
     category_buttons = "".join(
@@ -3408,8 +3413,15 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         return "";
       }};
 
+      const visibleDeepReports = (reports) => {{
+        const list = Array.isArray(reports) ? reports.filter((r) => r && typeof r === "object") : [];
+        const complete = list.filter((r) => r.status !== "failed");
+        return complete.length ? complete : list;
+      }};
+
       const matchDeepReportIndex = (event, allItems, deepReports) => {{
-        if (!Array.isArray(deepReports) || !deepReports.length) return 0;
+        const visible = visibleDeepReports(deepReports).filter((r) => r.status !== "failed");
+        if (!visible.length) return 0;
         const ids = new Set();
         const urls = new Set();
         (event.source_ids || []).forEach((sourceId) => {{
@@ -3419,9 +3431,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const u = normUrl(src.source_url || src.url || "");
           if (u) urls.add(u);
         }});
-        for (let i = 0; i < deepReports.length; i += 1) {{
-          const report = deepReports[i];
-          if (!report || report.status === "failed") continue;
+        for (let i = 0; i < visible.length; i += 1) {{
+          const report = visible[i];
           if (report.news_id && ids.has(String(report.news_id))) return i + 1;
           if (report.source_url && urls.has(normUrl(report.source_url))) return i + 1;
         }}
@@ -3622,7 +3633,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }};
 
       function renderDeepReports(data) {{
-        const reports = data.deep_reports || [];
+        const reports = visibleDeepReports(data.deep_reports);
         if (!reports.length) return "";
         const genCount = reports.filter((r) => r && r.deep_track !== "policy").length;
         const polCount = reports.filter((r) => r && r.deep_track === "policy").length;
@@ -3912,7 +3923,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const allItems = sections.flatMap((s) => s.items || []);
         const focusItems = data.focus_items?.length ? data.focus_items : allItems.slice(0, 5);
         const sigCount = data.top_events?.length || focusItems.length;
-        const deepCount = (data.deep_reports || []).length;
+        const deepCount = visibleDeepReports(data.deep_reports).length;
         document.getElementById("metaCount").textContent =
           `${{sigCount}} 信号 · ${{deepCount}} 深度 · ${{total}} 快讯`;
         const tabSigEl = document.getElementById("tabCountSignals");

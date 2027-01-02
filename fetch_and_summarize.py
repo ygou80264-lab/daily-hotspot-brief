@@ -350,7 +350,9 @@ def run_pipeline(
         return report
 
     with ThreadPoolExecutor(max_workers=min(5, max(1, len(selected)))) as executor:
-        deep_reports = list(executor.map(analyze_item, selected))
+        raw_deep_reports = list(executor.map(analyze_item, selected))
+    complete_reports = [r for r in raw_deep_reports if isinstance(r, dict) and r.get("status") != "failed"]
+    deep_reports = complete_reports if complete_reports else raw_deep_reports
 
     for item in news_items:
         item.pop("source_excerpt", None)
