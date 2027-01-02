@@ -57,7 +57,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v15";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v16";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -426,21 +426,28 @@ def render_static_top_events(data: dict) -> str:
                 if source_url else
                 f'<span>#{source_index + 1} {escape(str(source_name), quote=True)}</span>'
             )
-        fields = (
-            ("核心变化", "delta"),
-            ("底层原因", "why_it_happened"),
-            ("现实影响", "impact"),
-            ("后续观察", "watch_next"),
+        primary_fields = (
+            ("变化", "delta"),
+            ("影响", "impact"),
         )
         field_html = "".join(
             f'<div class="signal-field"><span>{label}</span>'
             f'<p>{escape(str(event.get(key, "")), quote=True)}</p></div>'
-            for label, key in fields
+            for label, key in primary_fields
+            if not _is_placeholder_content(event.get(key))
+        )
+        extra_details = "".join(
+            f'<p><b>{label}</b>{escape(str(event.get(key)), quote=True)}</p>'
+            for label, key in (
+                ("底层原因", "why_it_happened"),
+                ("后续观察", "watch_next"),
+                ("报道盲区", "blindspot"),
+            )
             if not _is_placeholder_content(event.get(key))
         )
         deep_idx = _match_deep_report_index(event, all_items, deep_reports)
         jump_btn = (
-            f'<button type="button" class="signal-deep-jump" data-jump-deep="deep-report-{deep_idx}">看深度拆解 ↓</button>'
+            f'<button type="button" class="signal-deep-jump" data-jump-deep="deep-report-{deep_idx}">看深度拆解 →</button>'
             if deep_idx else ""
         )
         cards.append(
@@ -454,8 +461,8 @@ def render_static_top_events(data: dict) -> str:
               <div class="signal-fields">{field_html}</div>
               <div class="signal-card-foot">
                 <details class="signal-detail">
-                  <summary>依据与盲区</summary>
-                  {f'<p><b>报道盲区</b>{escape(str(event.get("blindspot")), quote=True)}</p>' if not _is_placeholder_content(event.get("blindspot")) else ""}
+                  <summary>原因、观察与来源</summary>
+                  {extra_details}
                   <div class="signal-sources">{''.join(source_links)}</div>
                 </details>
                 {jump_btn}
@@ -464,17 +471,8 @@ def render_static_top_events(data: dict) -> str:
         )
     if not cards:
         return ""
-    folded_count = len(data.get("folded_ids", []))
-    folded = (
-        f'<span>其余 {folded_count} 条已放在完整列表中</span>'
-        if folded_count else ""
-    )
     return f"""
       <section class="signal-section" aria-label="今日 Top 5 信号">
-        <div class="signal-heading">
-          <div><h2>今日 Top 5 信号</h2><p>先看变化，再决定是否深挖</p></div>
-          {folded}
-        </div>
         <div class="signal-grid">{''.join(cards)}</div>
       </section>"""
 
@@ -1071,7 +1069,6 @@ def render_static_deep_reports(data: dict) -> str:
         )
     return f"""
       <section class="deep-section" aria-label="重点深度分析">
-        <div class="deep-heading"><h2>重点深度分析</h2><span>{len(reports)} 份</span></div>
         {''.join(cards)}
       </section>"""
 
@@ -1105,6 +1102,40 @@ def render_history_followups(data: dict) -> str:
 
 def _short_history_label(date_str: str) -> str:
     return date_str[5:] if len(date_str) == 10 and date_str[4] == "-" else date_str
+
+
+def render_header_date_switcher(
+    data: dict,
+    *,
+    history_prefix: str = "./history/",
+    home_href: str = "",
+) -> str:
+    raw_dates = [
+        str(entry.get("date", "")).strip()
+        for entry in data.get("history_index", {}).get("dates", [])
+        if isinstance(entry, dict) and str(entry.get("date", "")).strip()
+    ]
+    current_date = str(data.get("date", "")).strip()
+    if current_date and current_date not in raw_dates:
+        raw_dates.append(current_date)
+    unique_dates = sorted(set(raw_dates), reverse=True)
+    if not unique_dates:
+        return ""
+    options = "".join(
+        f'<option value="{escape(history_prefix, quote=True)}{escape(d, quote=True)}.html"'
+        f'{" selected" if d == current_date else ""}>{escape(d, quote=True)}</option>'
+        for d in unique_dates
+    )
+    back_link = (
+        f'<a class="history-back-link" href="{escape(home_href, quote=True)}">今日</a>'
+        if home_href else ""
+    )
+    return (
+        f'<div class="date-switcher" id="dateSwitcherMount">'
+        f'<select class="history-select" data-history-select aria-label="切换历史简报日期（共 {len(unique_dates)} 期）">{options}</select>'
+        f'{back_link}'
+        f'</div>'
+    )
 
 
 def render_history_index(
@@ -1555,11 +1586,13 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     )
     static_deep_reports = render_static_deep_reports(data)
     static_history_followups = render_history_followups(data)
-    static_history_index = render_history_index(
+    static_date_switcher = render_header_date_switcher(
         data,
         history_prefix=history_prefix,
         home_href=home_href,
     )
+    deep_count = len(data.get("deep_reports", []))
+    has_chain = bool(static_chain_lesson or static_industry)
     category_buttons = "".join(
         f'<button type="button" class="category-filter" '
         f'data-category-filter="{escape(item["id"], quote=True)}" '
@@ -1607,20 +1640,26 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
   <div class="read-progress-bar" id="readProgressBar" aria-hidden="true"></div>
   <div class="wrap">
     <header>
-      <div class="eyebrow">
-        <span id="liveStatus"><span class="live-dot"></span>更新于 {escape(page_updated or "--:--", quote=True)}</span>
+      <div class="masthead-top">
+        <div class="masthead-brand">
+          <h1 id="pageTitle">每日热点简报</h1>
+          {static_date_switcher}
+        </div>
         <div class="toolbar">
           <button type="button" class="tool-btn" id="fontBtn" aria-pressed="false" title="切换标准/大字号">A+</button>
-          <button type="button" class="tool-btn" id="refreshBtn">检查更新</button>
+          <button type="button" class="tool-btn" id="refreshBtn">刷新</button>
           <button type="button" class="tool-btn" id="copyBtn">复制</button>
           <button type="button" class="tool-btn" id="themeBtn">主题</button>
         </div>
       </div>
-      <h1 id="pageTitle">{share_title}</h1>
-      <p class="meta">
-        <span id="metaCount">今天先看 {static_signal_count or len(focus_items)} {"个信号" if static_signal_count else "条"} · 共 {total_items} 条</span>
-        <span id="progressText" hidden>已读 0/0</span>
-      </p>
+      <div class="eyebrow">
+        <div class="eyebrow-left">
+          <span id="liveStatus"><span class="live-dot"></span>更新于 {escape(page_updated or "--:--", quote=True)}</span>
+          <span class="eyebrow-sep">·</span>
+          <span id="metaCount">{static_signal_count or len(focus_items)} 信号 · {deep_count} 深度 · {total_items} 快讯</span>
+          <span id="progressText" hidden></span>
+        </div>
+      </div>
       <button type="button" class="install-btn" id="installBtn" hidden>安装到桌面</button>
       <p class="install-hint" id="installHint" hidden></p>
     </header>
@@ -1636,22 +1675,39 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     <div class="skeleton-list" id="loadingSkeleton" aria-label="正在加载简报" hidden>
       <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div>
       <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
-      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
-      <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div>
     </div>
 
-    <div id="signalMount" class="section-anchor">{static_top_events}
-    </div>
-    <div id="industryMount" class="section-anchor">{static_chain_lesson}{static_industry}
-    </div>
-    <div id="focusMount">{static_focus}
-    </div>
-    <div id="deepReportsMount" class="section-anchor">{static_deep_reports}
-    </div>
-    <div id="historyFollowupsMount" class="section-anchor">{static_history_followups}
-    </div>
-    <div id="historyIndexMount">{static_history_index}
-    </div>
+    <nav class="tab-bar" id="tabBar" role="tablist" aria-label="简报板块">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="signals">今日信号<span class="tab-count" id="tabCountSignals">{static_signal_count or len(focus_items)}</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="deep">深度拆解<span class="tab-count" id="tabCountDeep">{deep_count}</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="chain"{"" if has_chain else " hidden"}>产业链小课</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="all">全部快讯<span class="tab-count" id="fullCount">{total_items}</span></button>
+    </nav>
+
+    <section class="tab-panel" data-tab-panel="signals">
+      <div id="signalMount">{static_top_events}</div>
+      <div id="focusMount">{static_focus}</div>
+      <div id="historyFollowupsMount">{static_history_followups}</div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="deep" hidden>
+      <div id="deepReportsMount">{static_deep_reports}</div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="chain" hidden>
+      <div id="industryMount">{static_chain_lesson}{static_industry}</div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="all" hidden>
+      <div class="full-brief" id="fullBrief">
+        <nav class="cat-nav" id="navMount" aria-label="分类筛选">
+          <button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部</button>
+          {category_buttons}
+        </nav>
+        <main id="mainMount"></main>
+      </div>
+    </section>
+
     <dialog class="history-dialog" id="historyDialog">
       <div class="history-dialog-head">
         <div><h2 id="historyDialogTitle">历史简报</h2><p id="historyDialogMeta"></p></div>
@@ -1659,27 +1715,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       </div>
       <div class="history-dialog-body" id="historyDialogBody"></div>
     </dialog>
-    <details class="full-brief section-anchor" id="fullBrief">
-      <summary>展开全部新闻 <span class="full-count" id="fullCount">{total_items} 条</span></summary>
-      <nav class="cat-nav" id="navMount" aria-label="分类筛选">
-        <button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部</button>
-        {category_buttons}
-      </nav>
-      <main id="mainMount"></main>
-    </details>
 
     <footer>
       来源链接均已清洗核验 · 打开页面时检查更新 · <a href="#top">返回顶部 ↑</a>
     </footer>
   </div>
-
-  <nav class="bottom-nav" id="bottomNav" aria-label="快捷导航">
-    <a href="#signalMount" class="is-active" data-nav-target="signalMount">信号</a>
-    <a href="#industryMount" data-nav-target="industryMount">小课</a>
-    <a href="#deepReportsMount" data-nav-target="deepReportsMount">深度</a>
-    <a href="#fullBrief" data-nav-target="fullBrief" data-open-full="true">全部</a>
-    <a href="#historyFollowupsMount" data-nav-target="historyFollowupsMount">历史</a>
-  </nav>
 
   <script>
     (function () {{
@@ -2430,10 +2470,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const deepReports = data.deep_reports || [];
         const tagClasses = {{"实质落地": "is-landed", "博弈升温": "is-rising", "情绪嘴炮": "is-talk"}};
         const fields = [
-          ["核心变化", "delta"],
-          ["底层原因", "why_it_happened"],
-          ["现实影响", "impact"],
-          ["后续观察", "watch_next"]
+          ["变化", "delta"],
+          ["影响", "impact"]
         ];
         const cards = events.map((event, index) => {{
           const tag = String(event.signal_tag || "");
@@ -2451,20 +2489,22 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             isPlaceholderValue(event[key]) ? "" :
               `<div class="signal-field"><span>${{label}}</span><p>${{esc(event[key])}}</p></div>`
           ).join("");
-          const blindspot = isPlaceholderValue(event.blindspot)
-            ? ""
-            : `<p><b>报道盲区</b>${{esc(event.blindspot)}}</p>`;
+          const extraDetails = [
+            ["底层原因", "why_it_happened"],
+            ["后续观察", "watch_next"],
+            ["报道盲区", "blindspot"]
+          ]
+            .filter(([, key]) => !isPlaceholderValue(event[key]))
+            .map(([label, key]) => `<p><b>${{label}}</b>${{esc(event[key])}}</p>`)
+            .join("");
           const deepIdx = matchDeepReportIndex(event, allItems, deepReports);
           const jumpBtn = deepIdx
-            ? `<button type="button" class="signal-deep-jump" data-jump-deep="deep-report-${{deepIdx}}">看深度拆解 ↓</button>`
+            ? `<button type="button" class="signal-deep-jump" data-jump-deep="deep-report-${{deepIdx}}">看深度拆解 →</button>`
             : "";
-          return `<article class="signal-card ${{tagClasses[tag]}}"><div class="signal-card-head"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span><span class="signal-tag">${{esc(tag)}}</span></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><div class="signal-card-foot"><details class="signal-detail"><summary>依据与盲区</summary>${{blindspot}}<div class="signal-sources">${{sourceLinks}}</div></details>${{jumpBtn}}</div></article>`;
+          return `<article class="signal-card ${{tagClasses[tag]}}"><div class="signal-card-head"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span><span class="signal-tag">${{esc(tag)}}</span></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><div class="signal-card-foot"><details class="signal-detail"><summary>原因、观察与来源</summary>${{extraDetails}}<div class="signal-sources">${{sourceLinks}}</div></details>${{jumpBtn}}</div></article>`;
         }}).join("");
         if (!cards) return "";
-        const folded = (data.folded_ids || []).length
-          ? `<span>其余 ${{data.folded_ids.length}} 条已放在完整列表中</span>`
-          : "";
-        return `<section class="signal-section" aria-label="今日 Top 5 信号"><div class="signal-heading"><div><h2>今日 Top 5 信号</h2><p>先看变化，再决定是否深挖</p></div>${{folded}}</div><div class="signal-grid">${{cards}}</div></section>`;
+        return `<section class="signal-section" aria-label="今日 Top 5 信号"><div class="signal-grid">${{cards}}</div></section>`;
       }};
 
       const wrapAdvanced = (title, body) => body
@@ -2545,17 +2585,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const typeBadge = report.news_type_label ? `<span class="deep-type-pill">${{esc(report.news_type_label)}}</span>` : "";
           return `<details class="deep-report" id="deep-report-${{index + 1}}"><summary><span class="deep-summary-main"><span class="deep-summary-kicker"><span>深度 ${{String(index + 1).padStart(2, "0")}}</span>${{typeBadge}}</span><span class="deep-summary-title">${{esc(report.title || "重点新闻")}}</span>${{quickTake ? `<span class="deep-quick-take">${{esc(quickTake)}}</span>` : ""}}</span><span class="node-chevron">⌄</span></summary><div class="deep-report-body">${{parts.join("")}}${{source}}</div></details>`;
         }}).join("");
-        return `<section class="deep-section" aria-label="重点深度分析"><div class="deep-heading"><h2>重点深度分析</h2><span>${{reports.length}} 份</span></div>${{cards}}</section>`;
+        return `<section class="deep-section" aria-label="重点深度分析">${{cards}}</section>`;
       }}
 
-      function renderHistory(data) {{
-        const followups = data.history_followups || [];
-        const followupHTML = followups.length ? `
-          <section class="history-section"><h2>今日判断复盘</h2>
-          ${{followups.map((item) => {{
-            const label = {{hit: "判断命中", miss: "判断偏差", unclear: "证据不足"}}[item.result] || "证据不足";
-            return `<article class="history-followup"><strong>${{label}}</strong><p><b>此前判断</b>${{displayValue(item.prior_claim || "")}}</p><p><b>新增事实</b>${{displayValue(item.new_fact || "")}}</p><p><b>复盘说明</b>${{displayValue(item.explanation || "")}}</p></article>`;
-          }}).join("")}}</section>` : "";
+      function renderDateSwitcher(data) {{
         const serverDates = (data.history_index?.dates || [])
           .map((entry) => String(entry?.date || "").trim())
           .filter(Boolean);
@@ -2567,47 +2600,43 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           ...localDates,
           ...(data.date ? [String(data.date).trim()] : [])
         ])].filter(Boolean).sort().reverse();
-        const shortDate = (date) => (date.length === 10 && date[4] === "-" ? date.slice(5) : date);
-        const renderPill = (date) => {{
-          const safeDate = esc(date);
-          const shortLabel = esc(shortDate(date));
-          if (date === data.date) {{
-            return `<span class="history-pill is-current" aria-current="page" title="${{safeDate}}">${{shortLabel}}</span>`;
-          }}
-          if (serverDateSet.has(date)) {{
-            return `<a href="${{HISTORY_PREFIX}}${{safeDate}}.html" title="${{safeDate}}">${{shortLabel}}</a>`;
-          }}
-          return `<button type="button" data-history-date="${{safeDate}}" title="${{safeDate}}">${{shortLabel}}</button>`;
-        }};
-        const recent = allDates.slice(0, HISTORY_RECENT_LIMIT);
-        const recentHTML = recent.map(renderPill).join("");
+        const mount = document.getElementById("dateSwitcherMount");
+        if (!mount || !allDates.length) return;
         const optionsHTML = allDates.map((date) => {{
           const safeDate = esc(date);
           const val = serverDateSet.has(date) ? `url:${{HISTORY_PREFIX}}${{safeDate}}.html` : `local:${{safeDate}}`;
           const selected = date === data.date ? " selected" : "";
           return `<option value="${{esc(val)}}"${{selected}}>${{safeDate}}</option>`;
         }}).join("");
-        const selectHTML = allDates.length > 1
-          ? `<select class="history-select" data-history-select aria-label="选择历史简报日期">${{optionsHTML}}</select>`
-          : "";
         const backHTML = HOME_HREF
-          ? `<a class="history-back-link" href="${{HOME_HREF}}">返回今日</a>`
+          ? `<a class="history-back-link" href="${{HOME_HREF}}">今日</a>`
           : "";
-        const indexHTML = allDates.length ? `
-          <section class="history-index">
-            <div class="history-index-head">
-              <div class="history-index-title">
-                <h2>历史简报</h2>
-                <span class="history-total">共 ${{allDates.length}} 期</span>
-              </div>
-              <div class="history-index-meta">
-                ${{selectHTML}}
-                ${{backHTML}}
-              </div>
-            </div>
-            <div class="history-links">${{recentHTML}}</div>
-          </section>` : "";
-        return followupHTML + indexHTML;
+        mount.innerHTML = `<select class="history-select" data-history-select aria-label="切换历史简报日期（共 ${{allDates.length}} 期）">${{optionsHTML}}</select>${{backHTML}}`;
+      }}
+
+      function renderFollowupsOnly(data) {{
+        const followups = data.history_followups || [];
+        return followups.length ? `
+          <section class="history-section"><h2>今日判断复盘</h2>
+          ${{followups.map((item) => {{
+            const label = {{hit: "判断命中", miss: "判断偏差", unclear: "证据不足"}}[item.result] || "证据不足";
+            return `<article class="history-followup"><strong>${{label}}</strong><p><b>此前判断</b>${{displayValue(item.prior_claim || "")}}</p><p><b>新增事实</b>${{displayValue(item.new_fact || "")}}</p><p><b>复盘说明</b>${{displayValue(item.explanation || "")}}</p></article>`;
+          }}).join("")}}</section>` : "";
+      }}
+
+      function activateTab(tabName) {{
+        const buttons = [...document.querySelectorAll("[data-tab-btn]")];
+        const panels = [...document.querySelectorAll("[data-tab-panel]")];
+        buttons.forEach((btn) => {{
+          const active = btn.dataset.tabBtn === tabName;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        }});
+        panels.forEach((panel) => {{
+          panel.hidden = panel.dataset.tabPanel !== tabName;
+        }});
+        window.scrollTo({{ top: 0, behavior: "auto" }});
+        if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
       }}
 
       function renderBrief(data) {{
@@ -2622,27 +2651,31 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const total = sections.reduce((sum, s) => sum + (s.items || []).length, 0);
 
         document.title = `${{data.date}} 每日热点简报`;
-        document.getElementById("pageTitle").textContent = `${{data.date}} 每日热点简报`;
         document.getElementById("liveStatus").innerHTML =
           `<span class="live-dot"></span>更新于 ${{esc(data.updated_at || "--:--")}}`;
         const allItems = sections.flatMap((s) => s.items || []);
         const focusItems = data.focus_items?.length ? data.focus_items : allItems.slice(0, 5);
+        const sigCount = data.top_events?.length || focusItems.length;
+        const deepCount = (data.deep_reports || []).length;
         document.getElementById("metaCount").textContent =
-          data.top_events?.length
-            ? `今天先看 ${{data.top_events.length}} 个信号 · 共 ${{total}} 条`
-            : `今天先看 ${{focusItems.length}} 条 · 共 ${{total}} 条`;
-        document.getElementById("fullCount").textContent = `${{total}} 条`;
+          `${{sigCount}} 信号 · ${{deepCount}} 深度 · ${{total}} 快讯`;
+        const tabSigEl = document.getElementById("tabCountSignals");
+        if (tabSigEl) tabSigEl.textContent = String(sigCount);
+        const tabDeepEl = document.getElementById("tabCountDeep");
+        if (tabDeepEl) tabDeepEl.textContent = String(deepCount);
+        document.getElementById("fullCount").textContent = String(total);
         document.getElementById("signalMount").innerHTML = renderTopEvents(data);
-        document.getElementById("industryMount").innerHTML =
-          renderChainLesson(data.industry_chain) +
+        const chainHTML = renderChainLesson(data.industry_chain) +
           wrapAdvanced(
             "展开看完整上下游与利润分配",
             renderIndustry(data.industry_chain)
           );
+        document.getElementById("industryMount").innerHTML = chainHTML;
+        const chainTabBtn = document.querySelector('[data-tab-btn="chain"]');
+        if (chainTabBtn) chainTabBtn.hidden = !chainHTML.trim();
         document.getElementById("deepReportsMount").innerHTML = renderDeepReports(data);
-        const historyHTML = renderHistory(data);
-        document.getElementById("historyFollowupsMount").innerHTML = historyHTML;
-        document.getElementById("historyIndexMount").innerHTML = "";
+        document.getElementById("historyFollowupsMount").innerHTML = renderFollowupsOnly(data);
+        renderDateSwitcher(data);
         loadingSkeleton.hidden = true;
         syncSpoilers();
         syncCognitiveTagUI();
@@ -2800,11 +2833,16 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }} finally {{
           updateInFlight = false;
           loadingSkeleton.hidden = true;
-          if (manual) setTimeout(() => (refreshBtn.textContent = "检查更新"), 1600);
+          if (manual) setTimeout(() => (refreshBtn.textContent = "刷新"), 1600);
         }}
       }}
 
       document.addEventListener("click", (e) => {{
+        const tabBtn = e.target.closest("[data-tab-btn]");
+        if (tabBtn) {{
+          activateTab(tabBtn.dataset.tabBtn);
+          return;
+        }}
         const categoryButton = e.target.closest("[data-category-filter]");
         if (categoryButton) {{
           const selected = categoryButton.dataset.categoryFilter;
@@ -2816,7 +2854,6 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           document.querySelectorAll(".news-section").forEach((section) => {{
             section.hidden = selected !== "all" && section.id !== `sec-${{selected}}`;
           }});
-          document.getElementById("fullBrief").open = true;
           return;
         }}
         const historyButton = e.target.closest("[data-history-date]");
@@ -2827,19 +2864,17 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         }}
         const jumpBtn = e.target.closest("[data-jump-deep]");
         if (jumpBtn) {{
+          activateTab("deep");
           const target = document.getElementById(jumpBtn.dataset.jumpDeep);
           if (target) {{
             target.open = true;
-            target.scrollIntoView({{ behavior: "smooth", block: "start" }});
-            target.classList.add("is-highlighted");
-            setTimeout(() => target.classList.remove("is-highlighted"), 1600);
+            setTimeout(() => {{
+              target.scrollIntoView({{ behavior: "smooth", block: "start" }});
+              target.classList.add("is-highlighted");
+              setTimeout(() => target.classList.remove("is-highlighted"), 1600);
+            }}, 40);
           }}
           return;
-        }}
-        const navOpenFull = e.target.closest("[data-open-full]");
-        if (navOpenFull) {{
-          const fullEl = document.getElementById("fullBrief");
-          if (fullEl) fullEl.open = true;
         }}
         const spoiler = e.target.closest("[data-spoiler-key]");
         if (spoiler && !spoiler.classList.contains("revealed")) {{
@@ -2881,22 +2916,6 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
       document.addEventListener("keydown", (e) => {{
         if (e.key !== "Enter" && e.key !== " ") return;
-        const jumpBtn = e.target.closest("[data-jump-deep]");
-        if (jumpBtn) {{
-          const target = document.getElementById(jumpBtn.dataset.jumpDeep);
-          if (target) {{
-            target.open = true;
-            target.scrollIntoView({{ behavior: "smooth", block: "start" }});
-            target.classList.add("is-highlighted");
-            setTimeout(() => target.classList.remove("is-highlighted"), 1600);
-          }}
-          return;
-        }}
-        const navOpenFull = e.target.closest("[data-open-full]");
-        if (navOpenFull) {{
-          const fullEl = document.getElementById("fullBrief");
-          if (fullEl) fullEl.open = true;
-        }}
         const spoiler = e.target.closest("[data-spoiler-key]");
         if (!spoiler) return;
         e.preventDefault();
@@ -2951,7 +2970,6 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
       }}
 
       const progressBar = document.getElementById("readProgressBar");
-      const navLinks = [...document.querySelectorAll("#bottomNav a[data-nav-target]")];
       const syncScrollUI = () => {{
         const doc = document.documentElement;
         const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
@@ -2959,17 +2977,6 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
           progressBar.style.width = `${{pct.toFixed(1)}}%`;
         }}
-        let activeId = navLinks[0]?.dataset.navTarget || "";
-        const anchorY = window.scrollY + 140;
-        for (const link of navLinks) {{
-          const el = document.getElementById(link.dataset.navTarget);
-          if (el && el.offsetHeight > 0 && el.offsetTop <= anchorY) {{
-            activeId = link.dataset.navTarget;
-          }}
-        }}
-        navLinks.forEach((link) => {{
-          link.classList.toggle("is-active", link.dataset.navTarget === activeId);
-        }});
       }};
       window.addEventListener("scroll", syncScrollUI, {{ passive: true }});
       window.addEventListener("resize", syncScrollUI, {{ passive: true }});
