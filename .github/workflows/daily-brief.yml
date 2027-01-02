@@ -204,7 +204,7 @@ jobs:
         run: |
           gh issue create \
             --repo "${{ github.repository }}" \
-            --title "每日简报在 3 次尝试后仍未更新" \
+            --title "洞见在 3 次尝试后仍未更新" \
             --body "GitHub Actions 自动部署连续失败。请检查运行日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: 发送微信失败提醒
@@ -219,6 +219,6 @@ jobs:
         run: |
           run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           python notify_wechat.py \
-            --alert-title "每日简报自动更新连续失败" \
-            --alert-body "每日热点简报连续 3 次构建仍未成功，请点击查看运行日志：${run_url}" \
+            --alert-title "洞见自动更新连续失败" \
+            --alert-body "洞见连续 3 次构建仍未成功，请点击查看运行日志：${run_url}" \
             --page-url "${run_url}"
