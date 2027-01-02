@@ -1647,6 +1647,30 @@ details.node-item[open] .node-chevron {
   font-size: 11.5px;
   color: var(--muted);
 }
+.deep-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.deep-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.signal-filter-btn.is-policy.is-active {
+  background: var(--fp-bg);
+  border-color: var(--fp-border);
+  color: var(--fp-accent);
+}
+.deep-report.is-policy {
+  border-left: 3px solid var(--fp-accent);
+}
+.deep-report[hidden] {
+  display: none !important;
+}
 .deep-type-pill {
   padding: 1px 8px;
   border-radius: 999px;
@@ -1655,6 +1679,55 @@ details.node-item[open] .node-chevron {
   font-size: 11px;
   font-weight: 700;
 }
+.deep-scope-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--fp-border);
+  background: var(--fp-badge-bg);
+  color: var(--fp-accent);
+}
+.deep-scope-pill.is-domestic {
+  border-color: var(--tag-green-border);
+  background: var(--tag-green-bg);
+  color: var(--tag-green-text);
+}
+.policy-breakdown {
+  padding: 11px 14px;
+  border: 1px solid var(--fp-border);
+  border-left: 3.5px solid var(--fp-accent);
+  border-radius: 10px;
+  background: var(--fp-bg);
+  display: grid;
+  gap: 7px;
+}
+.policy-bd-title {
+  align-self: flex-start;
+  display: inline-flex;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--fp-badge-bg);
+  color: var(--fp-accent);
+  font-size: 11px;
+  font-weight: 750;
+}
+.policy-bd-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--text);
+}
+.policy-bd-row b {
+  font-size: 11.5px;
+  font-weight: 750;
+  color: var(--fp-accent);
+  white-space: nowrap;
+}
+.policy-bd-row span { min-width: 0; }
 .deep-summary-title {
   color: var(--text);
   font-size: 16.5px;
@@ -2874,6 +2947,9 @@ footer a { color: var(--accent); text-decoration: none; }
   .thinking-row { display: block; font-size: 14px; line-height: 1.62; }
   .thinking-row b { display: inline; margin-right: 6px; font-size: 12px; }
   .thinking-prose { font-size: 14px; line-height: 1.64; }
+  .policy-breakdown { padding: 11px 12px; }
+  .policy-bd-row { display: block; font-size: 13.5px; line-height: 1.62; }
+  .policy-bd-row b { display: inline; margin-right: 6px; font-size: 12px; }
   .deep-report summary { padding: 12px 13px; }
   .deep-report-body { padding: 0 13px 14px; }
   .deep-insight-row { display: block; line-height: 1.62; }
