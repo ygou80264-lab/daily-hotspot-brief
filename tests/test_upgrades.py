@@ -31,7 +31,7 @@ class SharedStyleAndUxTests(unittest.TestCase):
         self.assertIn("const IS_HISTORY_PAGE = true;", history_html)
         self.assertIn('href="../"', history_html)
 
-    def test_history_index_collapses_after_14_items_and_marks_current(self):
+    def test_history_index_compact_single_row_and_dropdown_selector(self):
         dates = [{"date": f"2026-12-{day:02d}"} for day in range(20, 0, -1)]
         data = {
             "date": "2026-12-20",
@@ -43,17 +43,19 @@ class SharedStyleAndUxTests(unittest.TestCase):
             home_href="",
         )
         self.assertIn("共 20 期", html_index)
-        self.assertIn('class="history-pill is-current" aria-current="page">2026-12-20</span>', html_index)
-        self.assertIn('<a href="./history/2026-12-19.html">2026-12-19</a>', html_index)
-        self.assertIn('<details class="history-more">', html_index)
-        self.assertIn("展开更早 6 期历史", html_index)
+        self.assertIn('class="history-pill is-current" aria-current="page" title="2026-12-20">12-20</span>', html_index)
+        self.assertIn('<a href="./history/2026-12-19.html" title="2026-12-19">12-19</a>', html_index)
+        self.assertIn('class="history-select"', html_index)
+        self.assertIn(">2026-12-01</option>", html_index)
+        # Only 7 recent pills rendered in the single-row strip
+        self.assertNotIn('title="2026-12-13">12-13</a>', html_index)
 
         html_hist = generate_brief.render_history_index(
             data,
             history_prefix="./",
             home_href="../",
         )
-        self.assertIn('<a href="./2026-12-19.html">2026-12-19</a>', html_hist)
+        self.assertIn('<a href="./2026-12-19.html" title="2026-12-19">12-19</a>', html_hist)
         self.assertNotIn("./history/2026-12-19.html", html_hist)
         self.assertIn('href="../">返回今日</a>', html_hist)
 
@@ -79,7 +81,7 @@ class SharedStyleAndUxTests(unittest.TestCase):
 
             generate_brief.write_pwa_assets(dist)
             self.assertTrue((dist / "style.css").exists())
-            self.assertIn(".history-more", (dist / "style.css").read_text(encoding="utf-8"))
+            self.assertIn(".history-select", (dist / "style.css").read_text(encoding="utf-8"))
 
     def test_deep_report_conclusion_first_audit_collapsed_and_primary_url_deduped(self):
         primary = "https://www.bbc.com/zhongwen/articles/demo"
