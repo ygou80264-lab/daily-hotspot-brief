@@ -2869,7 +2869,11 @@ footer a { color: var(--accent); text-decoration: none; }
   .signal-src-link,
   .signal-deep-jump { height: 28px; padding: 0 11px; font-size: 12px; }
 
-  /* Deep reports: full-width inline insight rows & comfortable padding */
+  /* Deep reports & thinking cards: full-width inline prose on phones */
+  .thinking-card { padding: 12px 13px; }
+  .thinking-row { display: block; font-size: 14px; line-height: 1.62; }
+  .thinking-row b { display: inline; margin-right: 6px; font-size: 12px; }
+  .thinking-prose { font-size: 14px; line-height: 1.64; }
   .deep-report summary { padding: 12px 13px; }
   .deep-report-body { padding: 0 13px 14px; }
   .deep-insight-row { display: block; line-height: 1.62; }
