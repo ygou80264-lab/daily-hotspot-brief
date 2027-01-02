@@ -969,6 +969,16 @@ def build_industry_chain_prompt(
   background_note 写“背景知识，非本次素材直接支持”，trigger_explanation 自然说明从哪条热点延伸出该科普背景，
   严禁硬凑因果或把行业常识写成新闻中的真实订单。
 
+# 第一性原理 + 费曼学习法（核心必写）
+1. first_principles（第一性原理拆解）：剥离新闻热度和概念炒作，回到物理规律、供需成本或不可替代的资源约束：
+   - core_essence（<=60字）：从物理/经济/供需第一性讲清“这条产业链本质上是在把什么变成什么、为什么利润会天然流向某一环”。
+   - hard_constraint（<=60字）：整条链最难绕开、决定天花板或议价权的硬约束（如物理能耗、良率、算力供给、资质壁垒）。
+2. feynman_explanation（费曼学习法白话讲透，<=130字）：假设向一个完全不懂该行业的高中生讲解，
+   必须用 1 个日常生活类比（如开奶茶店、盖房子、挖金矿卖铲子、小区装电表等）把上中下游分工和谁先赚钱一次说透，
+   严禁堆砌行业术语，最后用一句“所以看这条链最关键是看……”收尾。
+3. self_test_question + self_test_answer：出一道让读者用自己的话复述或判断的自测题，
+   并在 self_test_answer 中给 1 至 2 句简明参考思路（<=85字），完成费曼输出闭环。
+
 # Readability
 目标读者是没有相关专业背景的学生，确保没有相关专业背景的学生也能看懂。
 专业结构必须保留，但关键判断旁边要有一句白话解释，说明谁更容易赚钱、为什么重要。
@@ -989,7 +999,13 @@ profit_pool、profit_pool_plain 和节点议价权判断必须先给出有依据
     "background_note": "news_driven 时为空；background 时必须明确标注",
     "trigger_explanation": "今天为什么学这条链，和哪条新闻有关，一句白话",
     "learning_focus": "今天只学一个上下游或利润分配关系，一句白话",
-    "self_test_question": "一道可自行判断的自测题",
+    "first_principles": {{
+      "core_essence": "第一性原理：这条产业链最底层的物理/供需/利润本质（<=60字）",
+      "hard_constraint": "整条链不可绕开的硬约束或卡脖子环节（<=60字）"
+    }},
+    "feynman_explanation": "费曼学习法白话讲解：用1个日常生活类比零术语讲透上中下游与赚钱逻辑，末尾点明最该看什么（<=130字）",
+    "self_test_question": "一道可自行用白话复述或判断的费曼自测题",
+    "self_test_answer": "自测题的简明参考思路（1至2句白话，<=85字）",
     "macro_overview": {{
       "nature": "驱动力与阶段定性",
       "profit_pool": "超额利润集中在哪一环及原因",
@@ -1131,7 +1147,17 @@ def generate_industry_chain(
                 and chain.get("chain_name")
                 and not validate_industry_chain(chain, allowed_urls)
             ):
-                return _normalize_content_tree(chain)
+                chain = _normalize_content_tree(chain)
+                fp = _normalize_first_principles(chain.get("first_principles"))
+                if fp:
+                    chain["first_principles"] = fp
+                feynman = _normalize_feynman_text(chain.get("feynman_explanation"), limit=160)
+                if feynman:
+                    chain["feynman_explanation"] = feynman
+                answer = _normalize_feynman_text(chain.get("self_test_answer"), limit=110)
+                if answer:
+                    chain["self_test_answer"] = answer
+                return chain
         except Exception:
             continue
     return {}
@@ -1366,6 +1392,15 @@ def build_deep_report_prompt(news_item: dict, related_context: str = "") -> str:
 5. 单一来源的重大政治、外交、企业或个人指控必须写明“单一来源、尚待独立核实”，
    并列出争议点，不得改写成已经证实的事实。
 
+# 第一性原理 + 费曼学习法（核心必写）
+- first_principles（第一性原理拆解）：剥离情绪、立场口号和表面新闻热词，直接还原到最底层的物理规律、供需成本、资金账本或制度激励：
+  - core_essence（<=55字）：这件事剥掉表面包装后，最底层的本质矛盾是什么？
+  - hard_constraint（<=55字）：决定它能不能落地、不可绕开的硬约束/底线是什么？
+  严禁直接照抄 independent_judgment 或 core_logic 原句。
+- feynman_explanation（费曼学习法讲解，<=120字）：假设向一个完全不懂该行业的高中生或家人讲明白这件事：
+  必须用 1 个具体的日常生活类比（如修路、开店、租房、装电表、买菜等）把核心因果讲透，
+  零专业术语，最后用一句“所以真正要看的是……”自然收尾。
+
 # 字段边界与分工（严格零复述，控制篇幅）
 - independent_judgment：先给不超过 35 字的一句话核心结论，再用“理由：一是…；二是…；三是…”列出 2 至 3 条最硬理由（全文<=200字）。
 - core_logic（<=100字）：只拆解驱动事件演化的底层因果链与核心制约，严禁照抄 independent_judgment 的理由原句。
@@ -1403,6 +1438,11 @@ financial_status 写 not_available。
   "business_value": "实际商业或现实影响",
   "expectation_gap": "市场预期差",
   "independent_judgment": "不超过35字的首句核心判断。随后最多3条短理由，全文<=220字。",
+  "first_principles": {{
+    "core_essence": "剥离情绪表象后，这件事最底层的物理/经济/博弈本质（<=55字）",
+    "hard_constraint": "决定走向、不可绕开的硬约束或底线（<=55字）"
+  }},
+  "feynman_explanation": "费曼学习法讲解：用1个日常生活类比零术语向高中生讲透核心机制，末尾点明真正要看什么（<=120字）",
   "risks": ["具体风险1（<=60字）", "具体风险2"],
   "watch_metrics": ["具体可验证指标1（<=48字）", "具体指标2"],
   "trends": {{
@@ -1509,6 +1549,43 @@ def _string_list(value) -> list[str]:
     if value:
         return [str(value)]
     return []
+
+
+def _normalize_first_principles(value) -> dict:
+    if isinstance(value, dict):
+        essence = _trim_reader_text(
+            value.get("core_essence")
+            or value.get("essence")
+            or value.get("root_cause")
+            or "",
+            75,
+        )
+        constraint = _trim_reader_text(
+            value.get("hard_constraint")
+            or value.get("constraint")
+            or value.get("bottleneck")
+            or "",
+            75,
+        )
+        if essence or constraint:
+            return {
+                "core_essence": essence,
+                "hard_constraint": constraint,
+            }
+        return {}
+    if isinstance(value, str) and value.strip():
+        return {
+            "core_essence": _trim_reader_text(value, 110),
+            "hard_constraint": "",
+        }
+    return {}
+
+
+def _normalize_feynman_text(value, *, limit: int = 150) -> str:
+    if not isinstance(value, str):
+        return ""
+    text = _trim_reader_text(value, limit)
+    return text
 
 
 def normalize_deep_report(report: dict, news_item: dict) -> dict:
@@ -1766,6 +1843,19 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
         limit=3,
         item_limit=48,
     )
+    fp = _normalize_first_principles(normalized.get("first_principles"))
+    if fp:
+        normalized["first_principles"] = fp
+    elif "first_principles" in normalized:
+        normalized.pop("first_principles", None)
+    feynman = _normalize_feynman_text(
+        normalized.get("feynman_explanation"),
+        limit=150,
+    )
+    if feynman:
+        normalized["feynman_explanation"] = feynman
+    elif "feynman_explanation" in normalized:
+        normalized.pop("feynman_explanation", None)
     return _normalize_content_tree(normalized)
 
 

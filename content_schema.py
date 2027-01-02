@@ -478,6 +478,12 @@ def validate_deep_report(
                 for url in evidence_urls
                 if allowed_source_urls is not None and str(url) not in allowed_source_urls
             )
+    fp = report.get("first_principles")
+    if fp is not None and not isinstance(fp, (dict, str)):
+        errors.append("first_principles must be an object or string")
+    feynman = report.get("feynman_explanation")
+    if feynman is not None and not isinstance(feynman, str):
+        errors.append("feynman_explanation must be a string")
     return errors
 
 
@@ -513,6 +519,15 @@ def validate_industry_chain(
             for url in urls
             if allowed_source_urls is not None and str(url) not in allowed_source_urls
         )
+    fp = chain.get("first_principles")
+    if fp is not None and not isinstance(fp, (dict, str)):
+        errors.append("industry_chain.first_principles must be an object or string")
+    feynman = chain.get("feynman_explanation")
+    if feynman is not None and not isinstance(feynman, str):
+        errors.append("industry_chain.feynman_explanation must be a string")
+    answer = chain.get("self_test_answer")
+    if answer is not None and not isinstance(answer, str):
+        errors.append("industry_chain.self_test_answer must be a string")
     return errors
 
 

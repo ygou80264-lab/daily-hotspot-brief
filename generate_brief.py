@@ -57,7 +57,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v17";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v18";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -201,6 +201,35 @@ def find_chain_trigger_item(chain: dict, focus_items: list[dict], all_items: lis
     if referenced:
         return referenced
 
+    # Prioritize exact URL match against core_nodes[].evidence_urls so the
+    # linked trigger article matches the actual news driving the industry chain.
+    node_urls: list[str] = []
+    for node in chain.get("core_nodes", []):
+        if not isinstance(node, dict):
+            continue
+        for url in node.get("evidence_urls", []):
+            norm = _norm_url(url)
+            if norm and norm not in node_urls:
+                node_urls.append(norm)
+    if node_urls:
+        url_to_item: dict[str, dict] = {}
+        for item in all_items:
+            for u in [
+                item.get("source_url", ""),
+                item.get("url", ""),
+                *[
+                    ref.get("source_url", "")
+                    for ref in (item.get("source_evidence") or [])
+                    if isinstance(ref, dict)
+                ],
+            ]:
+                norm = _norm_url(u)
+                if norm and norm not in url_to_item:
+                    url_to_item[norm] = item
+        for u in node_urls:
+            if u in url_to_item:
+                return url_to_item[u]
+
     chain_name = str(chain.get("chain_name") or chain.get("title") or "").lower()
     terms = set(re.findall(r"[a-z0-9]{2,}", chain_name))
     chinese_text = re.sub(r"(产业链|供应链|产业|链|与|和|及|的)", " ", chain_name)
@@ -328,9 +357,9 @@ def clean_and_validate(
 
         trigger_item = find_chain_trigger_item(chain, data["focus_items"], all_items)
         if trigger_item:
-            chain.setdefault("news_title", trigger_item.get("title", ""))
-            chain.setdefault("source_name", trigger_item.get("source_name", "原文"))
-            chain.setdefault("source_url", trigger_item.get("url", ""))
+            chain["news_title"] = trigger_item.get("title", "")
+            chain["source_name"] = trigger_item.get("source_name", "原文")
+            chain["source_url"] = trigger_item.get("url") or trigger_item.get("source_url", "")
     return data, warnings
 
 
@@ -955,6 +984,42 @@ def _render_deep_verdict(value) -> str:
     )
 
 
+def _render_thinking_pair(first_principles, feynman_explanation) -> str:
+    cards: list[str] = []
+    if not _is_placeholder_content(first_principles):
+        rows: list[str] = []
+        if isinstance(first_principles, dict):
+            essence = first_principles.get("core_essence") or first_principles.get("essence") or ""
+            constraint = first_principles.get("hard_constraint") or first_principles.get("constraint") or ""
+            if not _is_placeholder_content(essence):
+                rows.append(
+                    f'<div class="thinking-row"><b>底层本质</b><span>{_deep_nested_display(essence)}</span></div>'
+                )
+            if not _is_placeholder_content(constraint):
+                rows.append(
+                    f'<div class="thinking-row"><b>硬约束</b><span>{_deep_nested_display(constraint)}</span></div>'
+                )
+        else:
+            rows.append(f'<p class="thinking-prose">{_deep_nested_display(first_principles)}</p>')
+        if rows:
+            cards.append(
+                '<article class="thinking-card is-fp">'
+                '<span class="thinking-badge">第一性原理</span>'
+                f'{"".join(rows)}'
+                '</article>'
+            )
+    if not _is_placeholder_content(feynman_explanation):
+        cards.append(
+            '<article class="thinking-card is-feynman">'
+            '<span class="thinking-badge">费曼白话讲透</span>'
+            f'<p class="thinking-prose">{_deep_nested_display(feynman_explanation)}</p>'
+            '</article>'
+        )
+    if not cards:
+        return ""
+    return f'<div class="thinking-grid">{"".join(cards)}</div>'
+
+
 def _render_trends(value) -> str:
     if not isinstance(value, dict):
         return _deep_nested_display(value)
@@ -1046,6 +1111,13 @@ def render_static_deep_reports(data: dict) -> str:
             verdict_html = _render_deep_verdict(report.get("independent_judgment"))
             if verdict_html:
                 parts.append(verdict_html)
+
+            thinking_html = _render_thinking_pair(
+                report.get("first_principles"),
+                report.get("feynman_explanation"),
+            )
+            if thinking_html:
+                parts.append(thinking_html)
 
             insight_rows = []
             for label, key, cls in (
@@ -1317,6 +1389,7 @@ def resolve_default_chain_node(chain: dict | None) -> str:
 def split_catalyst(text: str) -> tuple[str, str, str]:
     value = str(text or "").strip()
     classifications = (
+        ("【实质订单驱动】", "is-order", "实质订单驱动"),
         ("【业绩/订单驱动】", "is-order", "业绩/订单驱动"),
         ("【技术验证/远期催化】", "is-forward", "技术验证/远期催化"),
     )
@@ -1420,6 +1493,234 @@ def _chain_lesson_flow_html(chain: dict) -> str:
     if not pills:
         return ""
     return '<div class="chain-flow-nodes">' + '<span class="chain-flow-arrow" aria-hidden="true">→</span>'.join(pills) + '</div>'
+
+
+def _chain_flow_buttons_html(chain: dict) -> str:
+    stages_data = chain.get("stages")
+    if not isinstance(stages_data, list) or not stages_data:
+        stages_data = [
+            {
+                "stage_name": node.get("stage", ""),
+                "nodes": [node],
+            }
+            for node in chain.get("core_nodes", [])
+        ]
+    pills = []
+    node_idx = 0
+    for stage in stages_data:
+        nodes = stage.get("nodes", [])
+        if not nodes:
+            continue
+        node_idx += 1
+        node_title = nodes[0].get("node_title") or nodes[0].get("name")
+        stage_name = stage.get("stage_name") or stage.get("stage") or "环节"
+        if node_title:
+            pills.append(
+                f'<button type="button" class="chain-flow-pill" data-chain-node="chain-node-{node_idx}">'
+                f'<em>{escape(str(stage_name), quote=True)}</em>'
+                f'{escape(str(node_title), quote=True)}</button>'
+            )
+    if not pills:
+        return ""
+    return '<div class="chain-flow-nodes">' + '<span class="chain-flow-arrow" aria-hidden="true">→</span>'.join(pills) + '</div>'
+
+
+def _compact_player_badge(text: str) -> str:
+    raw = str(text or "").strip()
+    if not raw or raw.startswith(("公开材料未", "暂无", "尚未核实")):
+        return ""
+    cleaned = re.sub(r"（[^）]*背景知识[^）]*）", "", raw).strip(" ，、。")
+    if not cleaned:
+        return ""
+    return cleaned[:24] + ("…" if len(cleaned) > 24 else "")
+
+
+def render_unified_industry_chain(chain: dict | None) -> str:
+    if not isinstance(chain, dict) or not chain:
+        return ""
+    chain_name = chain.get("chain_name") or chain.get("title")
+    if _is_placeholder_content(chain_name):
+        return ""
+
+    mode = str(chain.get("knowledge_mode", "")).strip()
+    mode_label = (
+        '<span class="chain-lesson-mode">延伸科普</span>'
+        if mode == "background" else ""
+    )
+    background_note = (
+        f'<p class="chain-lesson-note">{escape(str(chain.get("background_note", "")), quote=True)}</p>'
+        if mode == "background" and not _is_placeholder_content(chain.get("background_note"))
+        else ""
+    )
+    source_url = escape(str(chain.get("source_url", "")), quote=True)
+    source_name = escape(str(chain.get("source_name", "原文")), quote=True)
+    source_link = (
+        f'<a class="chain-hero-source" href="{source_url}" target="_blank" rel="noopener noreferrer">'
+        f'触发新闻：{source_name} ↗</a>'
+        if source_url else ""
+    )
+    trigger = chain.get("trigger_explanation")
+    if _is_placeholder_content(trigger):
+        trigger = chain.get("news_title")
+    flow_html = _chain_flow_buttons_html(chain)
+    focus = chain.get("learning_focus")
+    if _is_placeholder_content(focus):
+        focus = (chain.get("cognitive_takeaway") or {}).get("insight")
+
+    hero_html = (
+        '<section class="chain-hero">'
+        '<div class="chain-hero-top">'
+        f'<div class="chain-hero-badges"><span class="chain-lesson-kicker">今日产业链小课</span>{mode_label}</div>'
+        f'{source_link}'
+        '</div>'
+        f'<h2>{escape(str(chain_name), quote=True)}</h2>'
+        f'{background_note}'
+        f'{f"<p class=chain-hero-trigger>{escape(str(trigger), quote=True)}</p>" if not _is_placeholder_content(trigger) else ""}'
+        f'{flow_html}'
+        f'{f"<div class=chain-focus-strip><span>核心关系</span><p>{escape(str(focus), quote=True)}</p></div>" if not _is_placeholder_content(focus) else ""}'
+        '</section>'
+    )
+
+    thinking_html = _render_thinking_pair(
+        chain.get("first_principles"),
+        chain.get("feynman_explanation"),
+    )
+
+    stages_data = chain.get("stages")
+    if not isinstance(stages_data, list) or not stages_data:
+        stages_data = [
+            {"stage_name": node.get("stage", ""), "nodes": [node]}
+            for node in chain.get("core_nodes", [])
+        ]
+    node_cards = []
+    node_idx = 0
+    for stage in stages_data:
+        stage_name = str(stage.get("stage_name") or stage.get("stage") or "环节")
+        for node in stage.get("nodes", []):
+            node_idx += 1
+            title = str(node.get("node_title") or node.get("name") or "")
+            if not title:
+                continue
+            plain_raw = str(node.get("plain_explanation") or node.get("summary") or "").strip()
+            player_badge = _compact_player_badge(node.get("representative_players", ""))
+            player_html = (
+                f'<span class="chain-node-player">{escape(player_badge, quote=True)}</span>'
+                if player_badge else ""
+            )
+            catalyst_class, catalyst_label, catalyst_text = split_catalyst(
+                str(node.get("news_catalyst", ""))
+            )
+            detail_rows = []
+            if not _is_placeholder_content(node.get("business_model")):
+                detail_rows.append(
+                    f'<div class="detail-row"><span class="detail-label">盈利模式</span>'
+                    f'<span class="detail-text">{escape(str(node.get("business_model")), quote=True)}</span></div>'
+                )
+            if not _is_placeholder_content(node.get("moat_and_power")):
+                detail_rows.append(
+                    f'<div class="detail-row"><span class="detail-label is-moat">壁垒议价</span>'
+                    f'<span class="detail-text">{escape(str(node.get("moat_and_power")), quote=True)}</span></div>'
+                )
+            if not _is_placeholder_content(node.get("representative_players")):
+                detail_rows.append(
+                    f'<div class="detail-row"><span class="detail-label is-players">核心代表</span>'
+                    f'<span class="detail-text">{escape(str(node.get("representative_players")), quote=True)}</span></div>'
+                )
+            if not _is_placeholder_content(catalyst_text):
+                detail_rows.append(
+                    f'<div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span>'
+                    f'<span class="detail-text"><span class="catalyst-badge {catalyst_class}">{catalyst_label}</span>'
+                    f'{escape(catalyst_text, quote=True)}</span></div>'
+                )
+            if not _is_placeholder_content(node.get("business_evidence")):
+                ev_links = _render_evidence_links(node.get("evidence_urls", []), primary_url=str(chain.get("source_url", "")))
+                detail_rows.append(
+                    f'<div class="detail-row"><span class="detail-label">业务依据</span>'
+                    f'<span class="detail-text">{escape(str(node.get("business_evidence")), quote=True)}{ev_links}</span></div>'
+                )
+            node_cards.append(
+                f'<details class="chain-node" id="chain-node-{node_idx}"{" open" if node_idx == 1 else ""}>'
+                '<summary>'
+                '<div class="chain-node-head">'
+                f'<div class="chain-node-top"><span class="stage-badge">{node_idx:02d} {escape(stage_name, quote=True)}</span>'
+                f'<span class="chain-node-title">{escape(title, quote=True)}</span>{player_html}</div>'
+                f'{f"<p class=chain-node-plain>{escape(plain_raw, quote=True)}</p>" if plain_raw else ""}'
+                '</div>'
+                '<span class="node-chevron" aria-hidden="true">⌄</span>'
+                '</summary>'
+                f'<div class="chain-node-body">{"".join(detail_rows)}</div>'
+                '</details>'
+            )
+    nodes_html = (
+        '<section class="chain-nodes-block">'
+        '<div class="chain-section-title"><h3>上中下游拆解</h3><span>点击节点展开商业模式与壁垒</span></div>'
+        f'{"".join(node_cards)}'
+        '</section>'
+        if node_cards else ""
+    )
+
+    macro = chain.get("macro_overview") or {}
+    takeaway = chain.get("cognitive_takeaway") or {}
+    macro_rows = []
+    if not _is_placeholder_content(macro.get("profit_pool")):
+        plain = _macro_plain_text(macro, "profit_pool")
+        macro_rows.append(
+            '<div class="chain-macro-row"><span>利润池</span><div class="chain-macro-val">'
+            f'<p>{escape(str(macro.get("profit_pool")), quote=True)}</p>'
+            f'{f"<p class=chain-macro-plain>{escape(plain, quote=True)}</p>" if plain else ""}'
+            '</div></div>'
+        )
+    if not _is_placeholder_content(macro.get("key_kpi")):
+        plain = _macro_plain_text(macro, "key_kpi")
+        macro_rows.append(
+            '<div class="chain-macro-row"><span>跟踪指标</span><div class="chain-macro-val">'
+            f'<p>{escape(str(macro.get("key_kpi")), quote=True)}</p>'
+            f'{f"<p class=chain-macro-plain>{escape(plain, quote=True)}</p>" if plain else ""}'
+            '</div></div>'
+        )
+    if not _is_placeholder_content(macro.get("expectation_gap")):
+        macro_rows.append(
+            '<div class="chain-macro-row is-gap"><span>预期差</span><div class="chain-macro-val">'
+            f'<p>{escape(str(macro.get("expectation_gap")), quote=True)}</p>'
+            '</div></div>'
+        )
+    if not _is_placeholder_content(takeaway.get("insight")):
+        tag_text = escape(str(takeaway.get("tag") or "#商业规律"), quote=True)
+        macro_rows.append(
+            '<div class="chain-macro-row is-rule"><span>商业规律</span><div class="chain-macro-val">'
+            f'<p>{escape(str(takeaway.get("insight")), quote=True)}</p>'
+            f'<div class="chain-rule-foot"><button type="button" class="cognitive-tag" data-cognitive-tag="{tag_text}" aria-pressed="false">{tag_text} · 标记本日规律</button></div>'
+            '</div></div>'
+        )
+    macro_html = f'<section class="chain-macro">{"".join(macro_rows)}</section>' if macro_rows else ""
+
+    quiz_html = ""
+    self_test_q = chain.get("self_test_question")
+    if not _is_placeholder_content(self_test_q):
+        ans = chain.get("self_test_answer")
+        if _is_placeholder_content(ans):
+            fallback_parts = [
+                str(p).strip()
+                for p in (focus, macro.get("profit_pool_plain"))
+                if not _is_placeholder_content(p)
+            ]
+            ans = " ".join(dict.fromkeys(fallback_parts))
+        answer_html = (
+            '<details class="chain-quiz-answer">'
+            '<summary>想完 10 秒后，点击对照参考思路</summary>'
+            f'<p>{escape(str(ans), quote=True)}</p>'
+            '</details>'
+            if not _is_placeholder_content(ans) else ""
+        )
+        quiz_html = (
+            '<section class="chain-quiz">'
+            '<span class="chain-quiz-kicker">费曼输出自测 · 用自己的话试着答一遍</span>'
+            f'<p class="chain-quiz-q">{escape(str(self_test_q), quote=True)}</p>'
+            f'{answer_html}'
+            '</section>'
+        )
+
+    return f'<div class="chain-hub" aria-label="今日产业链小课">{hero_html}{thinking_html}{nodes_html}{macro_html}{quiz_html}</div>'
 
 
 def render_chain_lesson(chain: dict | None) -> str:
@@ -1686,11 +1987,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         if static_signal_count
         else render_static_focus(focus_items)
     )
-    static_chain_lesson = render_chain_lesson(data.get("industry_chain"))
-    static_industry = wrap_advanced_section(
-        "展开看完整上下游与利润分配",
-        render_static_industry(data.get("industry_chain")),
-    )
+    static_chain_lesson = render_unified_industry_chain(data.get("industry_chain"))
+    static_industry = ""
     static_deep_reports = render_static_deep_reports(data)
     static_history_followups = render_history_followups(data)
     static_date_switcher = render_header_date_switcher(
@@ -2225,6 +2523,170 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         return `<div class="chain-flow-nodes">${{pills.join('<span class="chain-flow-arrow" aria-hidden="true">→</span>')}}</div>`;
       }};
 
+      const compactPlayerBadge = (text) => {{
+        const raw = String(text || "").trim();
+        if (!raw || /^(?:公开材料未|暂无|尚未核实)/.test(raw)) return "";
+        const cleaned = raw.replace(/（[^）]*背景知识[^）]*）/g, "").replace(/^[\\s，、。]+|[\\s，、。]+$/g, "");
+        if (!cleaned) return "";
+        return cleaned.length > 24 ? `${{cleaned.slice(0, 24)}}…` : cleaned;
+      }};
+
+      const renderThinkingPair = (firstPrinciples, feynmanExplanation) => {{
+        const cards = [];
+        if (!isPlaceholderValue(firstPrinciples)) {{
+          const rows = [];
+          if (firstPrinciples && typeof firstPrinciples === "object" && !Array.isArray(firstPrinciples)) {{
+            const essence = firstPrinciples.core_essence || firstPrinciples.essence || "";
+            const constraint = firstPrinciples.hard_constraint || firstPrinciples.constraint || "";
+            if (!isPlaceholderValue(essence)) {{
+              rows.push(`<div class="thinking-row"><b>底层本质</b><span>${{deepNestedDisplay(essence)}}</span></div>`);
+            }}
+            if (!isPlaceholderValue(constraint)) {{
+              rows.push(`<div class="thinking-row"><b>硬约束</b><span>${{deepNestedDisplay(constraint)}}</span></div>`);
+            }}
+          }} else {{
+            rows.push(`<p class="thinking-prose">${{deepNestedDisplay(firstPrinciples)}}</p>`);
+          }}
+          if (rows.length) {{
+            cards.push(`<article class="thinking-card is-fp"><span class="thinking-badge">第一性原理</span>${{rows.join("")}}</article>`);
+          }}
+        }}
+        if (!isPlaceholderValue(feynmanExplanation)) {{
+          cards.push(`<article class="thinking-card is-feynman"><span class="thinking-badge">费曼白话讲透</span><p class="thinking-prose">${{deepNestedDisplay(feynmanExplanation)}}</p></article>`);
+        }}
+        return cards.length ? `<div class="thinking-grid">${{cards.join("")}}</div>` : "";
+      }};
+
+      const renderUnifiedIndustryChain = (chain) => {{
+        if (!chain || isPlaceholderValue(chain.chain_name || chain.title)) return "";
+        const chainName = chain.chain_name || chain.title;
+        const mode = String(chain.knowledge_mode || "").trim();
+        const modeLabel = mode === "background" ? '<span class="chain-lesson-mode">延伸科普</span>' : "";
+        const bgNote = mode === "background" && !isPlaceholderValue(chain.background_note)
+          ? `<p class="chain-lesson-note">${{esc(chain.background_note)}}</p>`
+          : "";
+        const sourceLink = chain.source_url
+          ? `<a class="chain-hero-source" href="${{esc(chain.source_url)}}" target="_blank" rel="noopener noreferrer">触发新闻：${{esc(chain.source_name || "原文")}} ↗</a>`
+          : "";
+        const trigger = !isPlaceholderValue(chain.trigger_explanation) ? chain.trigger_explanation : chain.news_title;
+        const focus = !isPlaceholderValue(chain.learning_focus)
+          ? chain.learning_focus
+          : (chain.cognitive_takeaway?.insight || "");
+        const stageData = Array.isArray(chain.stages) && chain.stages.length
+          ? chain.stages
+          : (chain.core_nodes || []).map((node) => ({{ stage_name: node.stage, nodes: [node] }}));
+
+        let pillIdx = 0;
+        const flowPills = stageData.map((stage) => {{
+          const node = (stage.nodes || [])[0];
+          if (!node) return "";
+          const stageName = stage.stage_name || stage.stage || "环节";
+          const nodeTitle = node.node_title || node.name || "";
+          if (!nodeTitle) return "";
+          pillIdx += 1;
+          return `<button type="button" class="chain-flow-pill" data-chain-node="chain-node-${{pillIdx}}"><em>${{esc(stageName)}}</em>${{esc(nodeTitle)}}</button>`;
+        }}).filter(Boolean);
+        const flowHTML = flowPills.length
+          ? `<div class="chain-flow-nodes">${{flowPills.join('<span class="chain-flow-arrow" aria-hidden="true">→</span>')}}</div>`
+          : "";
+
+        const heroHTML = `
+          <section class="chain-hero">
+            <div class="chain-hero-top">
+              <div class="chain-hero-badges"><span class="chain-lesson-kicker">今日产业链小课</span>${{modeLabel}}</div>
+              ${{sourceLink}}
+            </div>
+            <h2>${{esc(chainName)}}</h2>
+            ${{bgNote}}
+            ${{!isPlaceholderValue(trigger) ? `<p class="chain-hero-trigger">${{esc(trigger)}}</p>` : ""}}
+            ${{flowHTML}}
+            ${{!isPlaceholderValue(focus) ? `<div class="chain-focus-strip"><span>核心关系</span><p>${{esc(focus)}}</p></div>` : ""}}
+          </section>`;
+
+        const thinkingHTML = renderThinkingPair(chain.first_principles, chain.feynman_explanation);
+
+        let nodeIdx = 0;
+        const nodeCards = stageData.flatMap((stage) => {{
+          const stageName = stage.stage_name || stage.stage || "环节";
+          return (stage.nodes || []).map((node) => {{
+            const title = node.node_title || node.name || "";
+            if (!title) return "";
+            nodeIdx += 1;
+            const plainRaw = String(node.plain_explanation || node.summary || "").trim();
+            const playerBadge = compactPlayerBadge(node.representative_players);
+            const playerHTML = playerBadge ? `<span class="chain-node-player">${{esc(playerBadge)}}</span>` : "";
+            const catalystRaw = String(node.news_catalyst || "");
+            let catalystClass = "is-neutral";
+            let catalystLabel = "事件催化";
+            let catalystText = catalystRaw;
+            if (catalystRaw.includes("【业绩/订单驱动】") || catalystRaw.includes("【实质订单驱动】")) {{
+              catalystClass = "is-order";
+              catalystLabel = catalystRaw.includes("【实质订单驱动】") ? "实质订单驱动" : "业绩/订单驱动";
+              catalystText = catalystRaw.replace(/【(?:业绩\\/订单驱动|实质订单驱动)】/, "").trim();
+            }} else if (catalystRaw.includes("【技术验证/远期催化】")) {{
+              catalystClass = "is-forward";
+              catalystLabel = "技术验证/远期催化";
+              catalystText = catalystRaw.replace("【技术验证/远期催化】", "").trim();
+            }}
+            const rows = [];
+            if (!isPlaceholderValue(node.business_model)) {{
+              rows.push(`<div class="detail-row"><span class="detail-label">盈利模式</span><span class="detail-text">${{esc(node.business_model)}}</span></div>`);
+            }}
+            if (!isPlaceholderValue(node.moat_and_power)) {{
+              rows.push(`<div class="detail-row"><span class="detail-label is-moat">壁垒议价</span><span class="detail-text">${{esc(node.moat_and_power)}}</span></div>`);
+            }}
+            if (!isPlaceholderValue(node.representative_players)) {{
+              rows.push(`<div class="detail-row"><span class="detail-label is-players">核心代表</span><span class="detail-text">${{esc(node.representative_players)}}</span></div>`);
+            }}
+            if (!isPlaceholderValue(catalystText)) {{
+              rows.push(`<div class="detail-row"><span class="detail-label is-catalyst">新闻催化</span><span class="detail-text"><span class="catalyst-badge ${{catalystClass}}">${{catalystLabel}}</span>${{esc(catalystText)}}</span></div>`);
+            }}
+            if (!isPlaceholderValue(node.business_evidence)) {{
+              const evLinks = renderEvidenceLinks(node.evidence_urls || [], String(chain.source_url || ""));
+              rows.push(`<div class="detail-row"><span class="detail-label">业务依据</span><span class="detail-text">${{esc(node.business_evidence)}}${{evLinks}}</span></div>`);
+            }}
+            return `<details class="chain-node" id="chain-node-${{nodeIdx}}"${{nodeIdx === 1 ? " open" : ""}}><summary><div class="chain-node-head"><div class="chain-node-top"><span class="stage-badge">${{String(nodeIdx).padStart(2, "0")}} ${{esc(stageName)}}</span><span class="chain-node-title">${{esc(title)}}</span>${{playerHTML}}</div>${{plainRaw ? `<p class="chain-node-plain">${{esc(plainRaw)}}</p>` : ""}}</div><span class="node-chevron" aria-hidden="true">⌄</span></summary><div class="chain-node-body">${{rows.join("")}}</div></details>`;
+          }});
+        }}).filter(Boolean);
+        const nodesHTML = nodeCards.length
+          ? `<section class="chain-nodes-block"><div class="chain-section-title"><h3>上中下游拆解</h3><span>点击节点展开商业模式与壁垒</span></div>${{nodeCards.join("")}}</section>`
+          : "";
+
+        const macro = chain.macro_overview || {{}};
+        const takeaway = chain.cognitive_takeaway || {{}};
+        const macroRows = [];
+        if (!isPlaceholderValue(macro.profit_pool)) {{
+          const plain = macroPlainText(macro, "profit_pool");
+          macroRows.push(`<div class="chain-macro-row"><span>利润池</span><div class="chain-macro-val"><p>${{esc(macro.profit_pool)}}</p>${{plain ? `<p class="chain-macro-plain">${{esc(plain)}}</p>` : ""}}</div></div>`);
+        }}
+        if (!isPlaceholderValue(macro.key_kpi)) {{
+          const plain = macroPlainText(macro, "key_kpi");
+          macroRows.push(`<div class="chain-macro-row"><span>跟踪指标</span><div class="chain-macro-val"><p>${{esc(macro.key_kpi)}}</p>${{plain ? `<p class="chain-macro-plain">${{esc(plain)}}</p>` : ""}}</div></div>`);
+        }}
+        if (!isPlaceholderValue(macro.expectation_gap)) {{
+          macroRows.push(`<div class="chain-macro-row is-gap"><span>预期差</span><div class="chain-macro-val"><p>${{esc(macro.expectation_gap)}}</p></div></div>`);
+        }}
+        if (!isPlaceholderValue(takeaway.insight)) {{
+          const tagText = esc(takeaway.tag || "#商业规律");
+          macroRows.push(`<div class="chain-macro-row is-rule"><span>商业规律</span><div class="chain-macro-val"><p>${{esc(takeaway.insight)}}</p><div class="chain-rule-foot"><button type="button" class="cognitive-tag" data-cognitive-tag="${{tagText}}" aria-pressed="false">${{tagText}} · 标记本日规律</button></div></div></div>`);
+        }}
+        const macroHTML = macroRows.length ? `<section class="chain-macro">${{macroRows.join("")}}</section>` : "";
+
+        let quizHTML = "";
+        if (!isPlaceholderValue(chain.self_test_question)) {{
+          let ans = chain.self_test_answer;
+          if (isPlaceholderValue(ans)) {{
+            const fb = [focus, macro.profit_pool_plain].filter((v) => !isPlaceholderValue(v));
+            ans = [...new Set(fb.map((v) => String(v).trim()))].join(" ");
+          }}
+          const ansHTML = !isPlaceholderValue(ans)
+            ? `<details class="chain-quiz-answer"><summary>想完 10 秒后，点击对照参考思路</summary><p>${{esc(ans)}}</p></details>`
+            : "";
+          quizHTML = `<section class="chain-quiz"><span class="chain-quiz-kicker">费曼输出自测 · 用自己的话试着答一遍</span><p class="chain-quiz-q">${{esc(chain.self_test_question)}}</p>${{ansHTML}}</section>`;
+        }}
+        return `<div class="chain-hub" aria-label="今日产业链小课">${{heroHTML}}${{thinkingHTML}}${{nodesHTML}}${{macroHTML}}${{quizHTML}}</div>`;
+      }};
+
       const renderChainLesson = (chain) => {{
         if (!chain || isPlaceholderValue(chain.chain_name || chain.title)) return "";
         const trigger = !isPlaceholderValue(chain.trigger_explanation)
@@ -2685,6 +3147,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           const verdictHTML = renderDeepVerdict(report.independent_judgment);
           if (verdictHTML) parts.push(verdictHTML);
 
+          const thinkingHTML = renderThinkingPair(
+            report.first_principles,
+            report.feynman_explanation
+          );
+          if (thinkingHTML) parts.push(thinkingHTML);
+
           const insightRows = [
             ["逻辑", "core_logic", "is-logic"],
             ["预期差", "expectation_gap", "is-gap"],
@@ -2849,11 +3317,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         if (tabDeepEl) tabDeepEl.textContent = String(deepCount);
         document.getElementById("fullCount").textContent = String(total);
         document.getElementById("signalMount").innerHTML = renderTopEvents(data);
-        const chainHTML = renderChainLesson(data.industry_chain) +
-          wrapAdvanced(
-            "展开看完整上下游与利润分配",
-            renderIndustry(data.industry_chain)
-          );
+        const chainHTML = renderUnifiedIndustryChain(data.industry_chain);
         document.getElementById("industryMount").innerHTML = chainHTML;
         const chainTabBtn = document.querySelector('[data-tab-btn="chain"]');
         if (chainTabBtn) chainTabBtn.hidden = !chainHTML.trim();
@@ -3060,6 +3524,15 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           }}
           return;
         }}
+        const chainNodeBtn = e.target.closest("[data-chain-node]");
+        if (chainNodeBtn) {{
+          const target = document.getElementById(chainNodeBtn.dataset.chainNode);
+          if (target) {{
+            target.open = true;
+            target.scrollIntoView({{ behavior: "smooth", block: "nearest" }});
+          }}
+          return;
+        }}
         const spoiler = e.target.closest("[data-spoiler-key]");
         if (spoiler && !spoiler.classList.contains("revealed")) {{
           revealSpoiler(spoiler);
@@ -3086,10 +3559,18 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
       document.addEventListener("toggle", (e) => {{
         const detail = e.target;
-        if (!detail || !detail.classList || !detail.classList.contains("deep-report") || !detail.open) return;
-        document.querySelectorAll("details.deep-report[open]").forEach((other) => {{
-          if (other !== detail) other.open = false;
-        }});
+        if (!detail || !detail.classList || !detail.open) return;
+        if (detail.classList.contains("deep-report")) {{
+          document.querySelectorAll("details.deep-report[open]").forEach((other) => {{
+            if (other !== detail) other.open = false;
+          }});
+        }} else if (detail.classList.contains("chain-node")) {{
+          document.querySelectorAll("details.chain-node[open]").forEach((other) => {{
+            if (other !== detail) other.open = false;
+          }});
+        }} else {{
+          return;
+        }}
         if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
       }}, true);
 
@@ -3240,6 +3721,15 @@ SAMPLE_DATA = {
     ],
     "industry_chain": {
         "chain_name": "AI芯片与算力产业链",
+        "trigger_explanation": "围绕算力需求扩张与供给瓶颈，拆解钱流向产业链哪一环。",
+        "learning_focus": "算力供不应求时，上游芯片与设备最先拿到确定利润。",
+        "first_principles": {
+            "core_essence": "大模型训练本质是把电力与先进制程算力转化为智能能力，谁卡住算力供给谁拿走超额利润。",
+            "hard_constraint": "先进制程光刻设备与高带宽内存产能扩张周期长，短期无法快速翻倍。"
+        },
+        "feynman_explanation": "就像淘金热里大家都在抢着挖金子，不管最后哪家淘到金，都要先买铁锹和铲子；能造顶级铲子的厂商极少，所以卖铲子的人最稳先赚钱。所以真正要看的是上游出货量和订单兑现。",
+        "self_test_question": "如果AI大模型公司大举扩建算力集群，利润最先落在上游芯片还是下游应用？为什么？",
+        "self_test_answer": "最先落在上游芯片与设备商，因为模型公司还没靠应用收回成本前，就必须先付钱买算力硬件。",
         "macro_overview": {
             "nature": "算力需求扩张与供应链约束并存",
             "profit_pool": "超额利润集中于先进芯片、制造设备和高端服务器环节",
