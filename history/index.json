@@ -3,11 +3,10 @@
     {
       "date": "2027-01-02",
       "news_count": 15,
-      "deep_report_count": 3,
+      "deep_report_count": 5,
       "categories": [
         "business_industry",
         "finance",
-        "macro",
         "politics_policy",
         "tech_ai",
         "world"
