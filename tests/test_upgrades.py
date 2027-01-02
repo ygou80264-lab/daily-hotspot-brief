@@ -720,6 +720,92 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         # Chain name appears once, not duplicated across two stacked cards
         self.assertEqual(chain_html.count("人工智能大模型训练与算力基础设施产业链"), 1)
 
+    def test_signal_cards_filter_bar_domain_source_direct_link_and_essence(self):
+        news_items = [
+            {
+                "id": "fin-01",
+                "category_id": "finance",
+                "category_name": "财经与金融",
+                "title": "恒大地产破产",
+                "summary": "法院裁定破产。",
+                "source_name": "联合早报",
+                "source_url": "https://www.zaobao.com.sg/a",
+            },
+            {
+                "id": "fin-02",
+                "category_id": "finance",
+                "category_name": "财经与金融",
+                "title": "碧桂园暂停外债偿还",
+                "summary": "外债暂停偿还。",
+                "source_name": "BBC中文",
+                "source_url": "https://www.bbc.com/b",
+            },
+            {
+                "id": "tech-01",
+                "category_id": "tech_ai",
+                "category_name": "科技与人工智能",
+                "title": "AI法草案征求意见",
+                "summary": "公开征求意见。",
+                "source_name": "德国之声",
+                "source_url": "https://www.dw.com/c",
+            },
+        ]
+        normalized = ai_analysis.normalize_signal_cards(
+            {
+                "top_events": [
+                    {
+                        "event_title": "恒大破产且碧桂园停偿外债",
+                        "signal_tag": "实质落地",
+                        "source_ids": [1, 2],
+                        "delta": "两家头部房企同日进入破产与停偿新阶段。",
+                        "essence": "房企风险处置从展期拖延正式进入出清核销阶段。",
+                        "why_it_happened": "销售与融资持续萎缩导致现金流耗尽。",
+                        "impact": "烂尾楼交付与银行涉房贷款质量同步承压。",
+                        "blindspot": "公开材料未给出具体回收率与清偿方案。",
+                        "watch_next": "观察破产管理人资产处置进度。",
+                    },
+                    {
+                        "event_title": "中国AI法草案公开征求意见",
+                        "signal_tag": "博弈升温",
+                        "source_ids": [3],
+                        "delta": "首次在草案中提出极端失控情形下的关闭销毁机制。",
+                        "essence": "监管从鼓励试水转向为失控风险划法律底线。",
+                        "why_it_happened": "智能体能力扩张引发安全担忧。",
+                        "impact": "AI企业合规与安全评测成本将明显上升。",
+                        "blindspot": "罚款标准与触发门槛尚未公布。",
+                        "watch_next": "关注后续审议稿条款变化。",
+                    },
+                ]
+            },
+            news_items,
+        )
+        self.assertEqual(len(normalized["top_events"]), 2)
+        self.assertEqual(
+            normalized["top_events"][0]["essence"],
+            "房企风险处置从展期拖延正式进入出清核销阶段。",
+        )
+
+        html = generate_brief.render_static_top_events(
+            {
+                "news_items": news_items,
+                "top_events": normalized["top_events"],
+                "deep_reports": [],
+            }
+        )
+        self.assertIn('class="signal-filter-bar"', html)
+        self.assertIn("全部 2", html)
+        self.assertIn("实质落地 1", html)
+        self.assertIn("博弈升温 1", html)
+        self.assertIn('class="signal-card is-landed is-lead"', html)
+        self.assertIn('class="signal-domain">财经金融</span>', html)
+        self.assertIn('class="signal-domain">科技与AI</span>', html)
+        self.assertIn("联合早报 等2源", html)
+        self.assertIn("德国之声 · 单源", html)
+        self.assertIn('class="signal-src-link" href="https://www.zaobao.com.sg/a"', html)
+        self.assertIn("联合早报原文 ↗", html)
+        self.assertIn("一句本质", html)
+        self.assertIn("房企风险处置从展期拖延正式进入出清核销阶段。", html)
+
 
 if __name__ == "__main__":
     unittest.main()
