@@ -609,7 +609,8 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
             }
         )
         self.assertIn("第一性原理", deep_prompt)
-        self.assertIn("费曼学习法", deep_prompt)
+        self.assertIn("通俗解读", deep_prompt)
+        self.assertIn("严禁强行套用", deep_prompt)
         self.assertIn('"first_principles"', deep_prompt)
         self.assertIn('"feynman_explanation"', deep_prompt)
 
@@ -617,7 +618,8 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
             [{"id": "tech-01", "title": "马斯克发布Grok 5 Beta", "summary": "22万张GPU", "source_url": primary}]
         )
         self.assertIn("第一性原理", chain_prompt)
-        self.assertIn("费曼学习法", chain_prompt)
+        self.assertIn("通俗解读", chain_prompt)
+        self.assertIn("严禁强行套用", chain_prompt)
         self.assertIn('"first_principles"', chain_prompt)
         self.assertIn('"feynman_explanation"', chain_prompt)
         self.assertIn('"self_test_answer"', chain_prompt)
@@ -659,8 +661,9 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         deep_html = generate_brief.render_static_deep_reports(
             {"deep_reports": [{**deep_norm, "status": "complete", "title": "Grok 5发布", "source_url": primary, "source_name": "爱范儿"}]}
         )
-        self.assertIn("第一性原理", deep_html)
-        self.assertIn("费曼白话讲透", deep_html)
+        self.assertIn("底层逻辑", deep_html)
+        self.assertIn("通俗解读", deep_html)
+        self.assertNotIn("费曼白话讲透", deep_html)
         self.assertIn("本质是用架构效率替代单纯堆参数", deep_html)
         self.assertIn("涡轮增压", deep_html)
 
@@ -710,9 +713,11 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         chain_with_src = {**chain, "source_name": "爱范儿", "source_url": primary}
         chain_html = generate_brief.render_unified_industry_chain(chain_with_src)
         self.assertIn('class="chain-hub"', chain_html)
-        self.assertIn("第一性原理", chain_html)
-        self.assertIn("费曼白话讲透", chain_html)
-        self.assertIn("费曼输出自测", chain_html)
+        self.assertIn("底层逻辑", chain_html)
+        self.assertIn("通俗解读", chain_html)
+        self.assertIn("延伸思考", chain_html)
+        self.assertNotIn("费曼白话讲透", chain_html)
+        self.assertNotIn("费曼输出自测", chain_html)
         self.assertIn('class="chain-quiz-answer"', chain_html)
         self.assertIn("触发新闻：爱范儿 ↗", chain_html)
         # Single unified card: no nested outer advanced-section drawer
