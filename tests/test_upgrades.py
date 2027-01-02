@@ -594,6 +594,132 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertNotIn("公开材料未给出利率与政策信息", html)
         self.assertIn("技术原理：暂停边界不清", html)
 
+    def test_first_principles_feynman_and_unified_industry_chain(self):
+        import content_schema
+
+        primary = "https://www.ifanr.com/1706080"
+        other = "https://www.dw.com/zh/ai-law"
+        deep_prompt = ai_analysis.build_deep_report_prompt(
+            {
+                "id": "tech-01",
+                "title": "马斯克发布Grok 5 Beta",
+                "source_name": "爱范儿",
+                "source_url": primary,
+                "summary": "使用22万张GPU训练11天。",
+            }
+        )
+        self.assertIn("第一性原理", deep_prompt)
+        self.assertIn("费曼学习法", deep_prompt)
+        self.assertIn('"first_principles"', deep_prompt)
+        self.assertIn('"feynman_explanation"', deep_prompt)
+
+        chain_prompt = ai_analysis.build_industry_chain_prompt(
+            [{"id": "tech-01", "title": "马斯克发布Grok 5 Beta", "summary": "22万张GPU", "source_url": primary}]
+        )
+        self.assertIn("第一性原理", chain_prompt)
+        self.assertIn("费曼学习法", chain_prompt)
+        self.assertIn('"first_principles"', chain_prompt)
+        self.assertIn('"feynman_explanation"', chain_prompt)
+        self.assertIn('"self_test_answer"', chain_prompt)
+
+        # Deep report thinking pair normalization & rendering
+        deep_norm = ai_analysis.normalize_deep_report(
+            {
+                "event_explanation": "事件说明",
+                "background": "背景说明",
+                "core_logic": "核心逻辑",
+                "business_value": "商业影响",
+                "expectation_gap": "预期差",
+                "independent_judgment": "结论清晰。理由：一是成本下降；二是门槛抬高。",
+                "first_principles": {
+                    "core_essence": "本质是用架构效率替代单纯堆参数。",
+                    "hard_constraint": "受限于高质量工程训练数据与算力供给。",
+                },
+                "feynman_explanation": "就像把普通发动机改造成涡轮增压，排量更小反而跑得更省油。所以真正要看的是实测油耗。",
+                "risks": ["自评偏差风险"],
+                "watch_metrics": ["第三方复现分数"],
+                "trends": {
+                    "short_term": {"judgment": "短期吸引试用", "evidence": "五折定价", "uncertainty": "口碑"},
+                    "medium_term": {"judgment": "中期看大参数版", "evidence": "训练中", "uncertainty": "进度"},
+                    "long_term": {"judgment": "长期看工程生态", "evidence": "数据壁垒", "uncertainty": "开源竞争"},
+                },
+                "analysis_sections": [
+                    {"title": "技术原理", "content": "循环式架构。", "evidence_urls": [primary]},
+                    {"title": "商业化路径", "content": "低价API获客。", "evidence_urls": [primary]},
+                ],
+                "claim_evidence": [
+                    {"claim": "1.8万亿参数", "classification": "verified_fact", "evidence_urls": [primary], "explanation": "官方数据"}
+                ],
+                "counter_evidence": [{"claim": "综合分落后", "explanation": "60对65", "evidence_urls": [primary]}],
+                "enterprise_roles": [],
+            },
+            {"id": "tech-01", "source_url": primary, "source_evidence": [], "news_type": "technology"},
+        )
+        self.assertEqual(content_schema.validate_deep_report(deep_norm, {primary}), [])
+        deep_html = generate_brief.render_static_deep_reports(
+            {"deep_reports": [{**deep_norm, "status": "complete", "title": "Grok 5发布", "source_url": primary, "source_name": "爱范儿"}]}
+        )
+        self.assertIn("第一性原理", deep_html)
+        self.assertIn("费曼白话讲透", deep_html)
+        self.assertIn("本质是用架构效率替代单纯堆参数", deep_html)
+        self.assertIn("涡轮增压", deep_html)
+
+        # Industry chain trigger matching prioritizes core_nodes[].evidence_urls over keyword guess
+        all_items = [
+            {"id": "pol-01", "title": "人工智能法草案征求意见", "summary": "AI监管", "source_name": "德国之声", "url": other, "source_url": other},
+            {"id": "tech-01", "title": "马斯克发布Grok 5 Beta", "summary": "22万张GPU训练", "source_name": "爱范儿", "url": primary, "source_url": primary},
+        ]
+        chain = {
+            "chain_name": "人工智能大模型训练与算力基础设施产业链",
+            "trigger_explanation": "Grok 5 动用22万张GPU训练11天。",
+            "learning_focus": "算力供应商比模型公司更容易先赚到钱。",
+            "first_principles": {
+                "core_essence": "算力是训练大模型的不可替代物理原料。",
+                "hard_constraint": "高端GPU制造产能受限。",
+            },
+            "feynman_explanation": "就像淘金先买铁锹，卖铲子的最先稳稳收钱。所以看这条链最关键是看GPU出货。",
+            "self_test_question": "训练万亿参数模型最先付钱给哪一环？",
+            "self_test_answer": "最先付钱给上游GPU芯片供应商，因为没有算力就无法开工训练。",
+            "macro_overview": {
+                "profit_pool": "利润集中在上游芯片。",
+                "profit_pool_plain": "卖铲子最赚钱。",
+                "key_kpi": "GPU出货量",
+                "expectation_gap": "市场只看模型跑分，忽视算力成本。",
+            },
+            "core_nodes": [
+                {
+                    "stage": "上游",
+                    "node_title": "GPU算力芯片",
+                    "summary": "提供训练芯片",
+                    "plain_explanation": "大模型训练的发动机。",
+                    "business_model": "硬件销售",
+                    "moat_and_power": "供应高度集中",
+                    "representative_players": "NVIDIA（英伟达）",
+                    "business_evidence": "使用22万张GPU",
+                    "evidence_urls": [primary],
+                    "news_catalyst": "【实质订单驱动】大规模采购GPU。",
+                }
+            ],
+            "cognitive_takeaway": {"tag": "#卖水人逻辑", "insight": "卡位上游瓶颈更稳赚钱。"},
+        }
+        matched = generate_brief.find_chain_trigger_item(chain, all_items, all_items)
+        self.assertIsNotNone(matched)
+        self.assertEqual(matched["source_name"], "爱范儿")
+        self.assertEqual(content_schema.validate_industry_chain(chain, {primary}), [])
+
+        chain_with_src = {**chain, "source_name": "爱范儿", "source_url": primary}
+        chain_html = generate_brief.render_unified_industry_chain(chain_with_src)
+        self.assertIn('class="chain-hub"', chain_html)
+        self.assertIn("第一性原理", chain_html)
+        self.assertIn("费曼白话讲透", chain_html)
+        self.assertIn("费曼输出自测", chain_html)
+        self.assertIn('class="chain-quiz-answer"', chain_html)
+        self.assertIn("触发新闻：爱范儿 ↗", chain_html)
+        # Single unified card: no nested outer advanced-section drawer
+        self.assertNotIn("展开看完整上下游与利润分配", chain_html)
+        # Chain name appears once, not duplicated across two stacked cards
+        self.assertEqual(chain_html.count("人工智能大模型训练与算力基础设施产业链"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
