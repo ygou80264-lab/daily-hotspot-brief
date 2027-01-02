@@ -296,6 +296,11 @@ def build_news_prompt(item_count: int = 5) -> str:
     “公开材料未给出……”或直接删除无关句子。
 17. 每条含数字或百分比的关键事实，必须写明统计时间或统计区间，并在
     source_name、source_url、time_basis 中保留原始出处；无法确认时写“尚未核实”。
+18. policy_note（<=65字，非政策/监管/宏观/央行类留空 ""）：对政策文件、监管法案、关税、
+    央行货币政策或政府智库分析，一句话点明“谁发布 + 何时生效/推进节点 + 利好或约束谁”，
+    绝不复述通稿标题。
+19. cross_check_note（<=55字，正常无分歧时留空 ""）：若素材中多家来源存在口径差异，
+    或重大事件仅单一来源尚待核实，简要注明分歧点或待核实处。
 
 # Readability
 面向没有相关专业背景的学生写作。专业名词可以保留，但要用一句白话说明它影响谁、
@@ -328,6 +333,8 @@ def build_news_prompt(item_count: int = 5) -> str:
         }}
       ],
       "importance_analysis": "重要性分析",
+      "policy_note": "政策/监管/央行类填发布主体+落地节点+实际方向（<=65字），非政策类留空",
+      "cross_check_note": "多源口径差异或重大单源待核实提示（<=55字），无则留空",
       "impact_scope": "影响范围",
       "outlook": "后续方向",
       "scores": {{
@@ -485,6 +492,8 @@ def generate_structured_news(raw_items, today: str) -> dict:
                 "summary",
                 "background",
                 "importance_analysis",
+                "policy_note",
+                "cross_check_note",
                 "impact_scope",
                 "outlook",
                 "score_rationale",
@@ -905,7 +914,7 @@ def _recent_industry_chain_names(
     files = sorted(
         (
             f for f in path.glob("*.json")
-            if f.name != "index.json" and (not today or f.stem < today)
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.stem) and (not today or f.stem < today)
         ),
         key=lambda f: f.stem,
         reverse=True,
@@ -1183,7 +1192,7 @@ def _recent_deep_report_titles(
     files = sorted(
         (
             f for f in path.glob("*.json")
-            if f.name != "index.json" and (not today or f.stem < today)
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.stem) and (not today or f.stem < today)
         ),
         key=lambda f: f.stem,
         reverse=True,
@@ -1863,6 +1872,79 @@ def normalize_deep_report(report: dict, news_item: dict) -> dict:
     elif "feynman_explanation" in normalized:
         normalized.pop("feynman_explanation", None)
     return _normalize_content_tree(normalized)
+
+
+def generate_period_review(period_key: str, period_summary: dict) -> dict:
+    label = period_summary.get("label", period_key)
+    compact = {
+        "period": label,
+        "start_date": period_summary.get("start_date", ""),
+        "end_date": period_summary.get("end_date", ""),
+        "days_count": period_summary.get("days_count", 0),
+        "domain_distribution": period_summary.get("domain_distribution", [])[:5],
+        "recurring_threads": [
+            {
+                "theme": t.get("theme"),
+                "days": t.get("days_count"),
+                "trajectory": t.get("trajectory", []),
+            }
+            for t in (period_summary.get("recurring_threads") or [])[:5]
+        ],
+        "milestones": [
+            {"date": m.get("date"), "tag": m.get("tag"), "title": m.get("title"), "delta": m.get("delta")}
+            for m in (period_summary.get("milestones") or [])[:10]
+        ],
+    }
+    prompt = f"""你是宏观策略研究员，请基于下面真实归档的【{label}】热点与政策轨迹，提炼一份帮助普通人建立周期感与宏观思维的复盘 JSON。
+严禁编造未出现的事实、数字或政策文件，只基于下面归档记录做结构性提炼。
+
+# 核心要求
+1. macro_thesis（<=65字）：一句话点破这一周期（{label}）真正的主线基调，而非零散新闻罗列。
+2. first_principles_shift（第一性原理周期视角）：
+   - core_essence（<=60字）：跳出每天波动，这个周期背后底层供需、政策或技术范式在发生什么结构变化？
+   - hard_constraint（<=60字）：制约这一主线演化的不可绕开硬约束是什么？
+3. feynman_summary（费曼学习法白话总结，<=130字）：用 1 个生活化类比把这一周期的宏观大势向高中生讲透，零术语，末尾点明“下一阶段最该盯着……”。
+4. watch_horizon：2 至 3 条下一周期最值得跟踪的拐点信号（每条<=45字）。
+
+# 周期归档素材
+{json.dumps(compact, ensure_ascii=False)}
+
+# Output JSON
+{{
+  "macro_thesis": "一句话周期主线总判断（<=65字）",
+  "first_principles_shift": {{
+    "core_essence": "底层结构变化（<=60字）",
+    "hard_constraint": "关键硬约束（<=60字）"
+  }},
+  "feynman_summary": "费曼生活类比讲透本周期大势（<=130字）",
+  "watch_horizon": ["下一周期拐点信号1", "下一周期拐点信号2"]
+}}
+
+仅输出合法 JSON，不要输出 Markdown。"""
+    result = call_deepseek_json(
+        [{"role": "user", "content": prompt}],
+        retries=0,
+        max_tokens=1200,
+    )
+    if not isinstance(result, dict) or not result.get("macro_thesis"):
+        return {}
+    return _normalize_content_tree(
+        {
+            "macro_thesis": _trim_reader_text(result.get("macro_thesis"), 80),
+            "first_principles_shift": _normalize_first_principles(
+                result.get("first_principles_shift")
+            ),
+            "feynman_summary": _normalize_feynman_text(
+                result.get("feynman_summary"),
+                limit=160,
+            ),
+            "watch_horizon": _reader_list(
+                result.get("watch_horizon", []),
+                limit=3,
+                item_limit=55,
+            ),
+        }
+    )
 
 
 def generate_history_followup(previous: dict, current_news: dict) -> dict:

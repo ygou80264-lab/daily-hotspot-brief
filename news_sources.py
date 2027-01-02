@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import urllib.error
 import urllib.request
@@ -21,22 +22,35 @@ from content_schema import CATEGORY_BY_ID, category_priority_bonus
 
 
 FEED_DEFINITIONS = (
+    # 官方一手政策源（中国政府网 JSON + 美联储官方 RSS）
+    ("中国政府网-最新政策", "https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json", "politics_policy"),
+    ("美联储-官方发布", "https://www.federalreserve.gov/feeds/press_all.xml", "finance"),
+    # 国内主流时政财经与即时宏观解读
     ("中国新闻网-时政", "https://www.chinanews.com.cn/rss/china.xml", "politics_policy"),
     ("中国新闻网-财经", "https://www.chinanews.com.cn/rss/finance.xml", "finance"),
     ("中国新闻网-国际", "https://www.chinanews.com.cn/rss/world.xml", "world"),
+    ("华尔街见闻-要闻", "https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=global&limit=10&accept=article", "macro"),
+    ("华尔街见闻-宏观", "https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=macro&limit=8&accept=article", "macro"),
+    # 国际顶级通讯社、深度媒体与政策智库
+    ("路透社-全球", "https://news.google.com/rss/search?q=site:reuters.com+when:2d&hl=en-US&gl=US&ceid=US:en", "world"),
+    ("路透社-政策与经济", "https://news.google.com/rss/search?q=site:reuters.com+(policy+OR+economy+OR+AI+OR+China+OR+Fed+OR+tariff)+when:2d&hl=en-US&gl=US&ceid=US:en", "macro"),
+    ("纽约时报中文", "https://cn.nytimes.com/rss/", "world"),
+    ("布鲁金斯学会", "https://www.brookings.edu/feed/", "politics_policy"),
+    ("CSIS战略研究", "https://www.csis.org/analysis/feed", "politics_policy"),
     ("联合早报-中国", "https://plink.anyfeeder.com/zaobao/realtime/china", "politics_policy"),
     ("联合早报-国际", "https://plink.anyfeeder.com/zaobao/realtime/world", "world"),
+    ("CNBC", "https://www.cnbc.com/id/100727362/device/rss/rss.html", "finance"),
+    ("CNBC-Tech", "https://www.cnbc.com/id/19854910/device/rss/rss.html", "tech_ai"),
+    ("CNBC-Economy", "https://www.cnbc.com/id/20910258/device/rss/rss.html", "macro"),
+    ("BBC中文", "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml", "world"),
+    ("德国之声中文", "https://rss.dw.com/xml/rss-chi-all", "world"),
+    # 科技与产业垂直源
     ("量子位", "https://www.qbitai.com/feed", "tech_ai"),
     ("爱范儿", "https://www.ifanr.com/feed", "business_industry"),
     ("IT之家", "https://www.ithome.com/rss/", "tech_ai"),
     ("TechCrunch", "https://techcrunch.com/feed/", "tech_ai"),
     ("Wired-AI", "https://www.wired.com/feed/tag/ai/latest/rss", "tech_ai"),
     ("Hacker News", "https://hnrss.org/frontpage?count=15", "tech_ai"),
-    ("CNBC", "https://www.cnbc.com/id/100727362/device/rss/rss.html", "finance"),
-    ("CNBC-Tech", "https://www.cnbc.com/id/19854910/device/rss/rss.html", "tech_ai"),
-    ("CNBC-Economy", "https://www.cnbc.com/id/20910258/device/rss/rss.html", "macro"),
-    ("BBC中文", "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml", "world"),
-    ("德国之声中文", "https://rss.dw.com/xml/rss-chi-all", "world"),
 )
 
 OFFICIAL_DOMAINS = (
@@ -50,8 +64,18 @@ OFFICIAL_DOMAINS = (
     "stats.gov.cn",
     "ndrc.gov.cn",
     "miit.gov.cn",
+    "federalreserve.gov",
+    "sec.gov",
+    "whitehouse.gov",
+    "europa.eu",
 )
 MAINSTREAM_DOMAINS = (
+    "reuters.com",
+    "news.google.com",
+    "nytimes.com",
+    "brookings.edu",
+    "csis.org",
+    "wallstreetcn.com",
     "chinanews.com.cn",
     "zaobao.com",
     "caixin.com",
@@ -80,12 +104,56 @@ ROUTINE_NOISE_PATTERNS = (
     re.compile(r"一图读懂|图解|圖解|图集|圖集|图赏|微视频|新思想引领新征程|两岸新发现"),
     re.compile(r"(?:发布会|發布會|新品|新机).*定档|定档\s*\d+\s*月\s*\d+\s*日|又有新机|真机曝光|跑分曝光|开启预售"),
     re.compile(r"塔罗牌|塔羅牌|星座|运势|運勢|寻宝活动|为回忆买单|冷资源.*热动能|冬季花展|doomscrolling|Widget Guy", re.IGNORECASE),
+    re.compile(r"见闻早餐|华尔街见闻早餐|盘前必读|收评[:：]|早盘[:：]|午评[:：]|龙虎榜|涨停复盘"),
 )
 NOISE_OVERRIDE_MARKERS = ("降息", "降准", "历史新高", "历史新低", "暴跌", "暴涨", "崩盘", "突破")
 EVENT_STOP_WORDS = {
     "中国", "美国", "全球", "最新", "报道", "表示", "宣布", "发布",
     "消息", "称将", "今年", "近日", "日前", "今天", "昨日", "回应",
 }
+# Cross-language entity canonicalization for Chinese <-> English cross-source corroboration
+CROSS_LANG_ENTITY_GROUPS = (
+    ("trump", ("trump", "特朗普", "川普")),
+    ("iran", ("iran", "iranian", "伊朗")),
+    ("israel", ("israel", "israeli", "以色列")),
+    ("china", ("china", "chinese", "beijing", "中国", "中方", "北京")),
+    ("usa", ("united states", "u.s.", "us ", "washington", "美国", "美军", "美方", "白宫")),
+    ("fed", ("federal reserve", "powell", "美联储", "鲍威尔")),
+    ("tariff", ("tariff", "tariffs", "关税")),
+    ("airstrike", ("airstrike", "airstrikes", "strike", "strikes", "空袭", "打击")),
+    ("oil", ("oil", "crude", "energy", "opec", "油价", "石油", "原油", "能源")),
+    ("nvidia", ("nvidia", "英伟达", "黄仁勋")),
+    ("openai", ("openai", "chatgpt", "codex")),
+    ("anthropic", ("anthropic", "claude")),
+    ("musk", ("musk", "xai", "grok", "spacex", "马斯克", "擎天柱", "optimus")),
+    ("tesla", ("tesla", "特斯拉")),
+    ("apple", ("apple", "iphone", "苹果")),
+    ("google", ("google", "alphabet", "gemini", "谷歌")),
+    ("microsoft", ("microsoft", "微软")),
+    ("meta", ("meta", "facebook")),
+    ("huawei", ("huawei", "华为")),
+    ("tsmc", ("tsmc", "台积电")),
+    ("evergrande", ("evergrande", "恒大")),
+    ("country_garden", ("country garden", "碧桂园")),
+    ("bankruptcy", ("bankrupt", "bankruptcy", "insolvency", "破产", "清算")),
+    ("ai", ("artificial intelligence", "ai ", " ai", "人工智能", "大模型")),
+    ("chip", ("chip", "chips", "semiconductor", "gpu", "芯片", "半导体", "算力")),
+    ("auto", ("auto", "autos", "car", "cars", "vehicle", "vehicles", "ev ", "汽车", "网联汽车", "联网汽车", "电动车")),
+    ("ban", ("ban", "bans", "prohibit", "sanction", "sanctions", "禁令", "禁止", "制裁", "封杀")),
+    ("law", ("bill", "act", "legislation", "law", "draft", "regulation", "法案", "立法", "草案", "条例", "安全法")),
+    ("congress", ("congress", "senate", "house", "democrat", "democrats", "国会", "众议院", "参议院", "民主党")),
+    ("russia", ("russia", "russian", "putin", "俄罗斯", "俄方", "普京")),
+    ("ukraine", ("ukraine", "ukrainian", "乌克兰")),
+    ("canada", ("canada", "canadian", "加拿大")),
+    ("eu", ("european union", "brussels", "欧盟", "欧洲")),
+    ("japan", ("japan", "japanese", "boj", "日本", "日央行")),
+    ("new_york", ("new york", "raise act", "纽约", "纽约州")),
+    ("cuba", ("cuba", "havana", "古巴")),
+    ("taiwan", ("taiwan", "台湾", "台海")),
+    ("rate", ("interest rate", "rate cut", "rate hike", "利率", "降息", "加息")),
+    ("debt", ("debt", "bond", "treasury", "deficit", "债务", "外债", "美债", "国债", "赤字")),
+    ("robot", ("robot", "robots", "humanoid", "机器人", "人形机器人")),
+)
 
 CATEGORY_KEYWORDS = {
     "politics_policy": ("国务院", "政治局", "政策", "部委", "监管", "人大"),
@@ -505,6 +573,125 @@ def probe_link(url: str, timeout: int = 6) -> dict:
     }
 
 
+def parse_gov_cn_policies(
+    json_text: str | bytes,
+    source_name: str,
+    category_id: str,
+    limit: int = 8,
+    feed_url: str = "",
+) -> list[RawNews]:
+    if isinstance(json_text, bytes):
+        text = json_text.decode("utf-8-sig", errors="ignore")
+    else:
+        text = str(json_text).lstrip("\ufeff")
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(payload, list):
+        return []
+    items: list[RawNews] = []
+    for entry in payload[:limit]:
+        if not isinstance(entry, dict):
+            continue
+        title = strip_html(str(entry.get("TITLE") or ""))
+        link = str(entry.get("URL") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        sub = strip_html(str(entry.get("SUB_TITLE") or ""))
+        summary = sub or title
+        raw_date = str(entry.get("DOCRELPUBTIME") or entry.get("PUBTIME") or "").strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_date):
+            published_at = f"{raw_date}T08:00:00+08:00"
+        else:
+            published_at = _parse_datetime_text(raw_date)
+        tier = source_tier(link)
+        report_type = "official_announcement"
+        items.append(
+            RawNews(
+                title=title,
+                summary=summary[:500],
+                source_name=source_name,
+                source_url=link,
+                category_id=classify_news(title, summary, category_id),
+                published_at=published_at,
+                source_tier=tier,
+                source_score=source_score(link),
+                feed_url=feed_url,
+                report_type=report_type,
+                source_evidence=(
+                    SourceEvidence(
+                        source_name=source_name,
+                        source_url=link,
+                        published_at=published_at,
+                        source_tier=tier,
+                        report_type=report_type,
+                    ),
+                ),
+            )
+        )
+    return items
+
+
+def parse_wallstreetcn_items(
+    json_text: str | bytes,
+    source_name: str,
+    category_id: str,
+    limit: int = 8,
+    feed_url: str = "",
+) -> list[RawNews]:
+    if isinstance(json_text, bytes):
+        text = json_text.decode("utf-8", errors="ignore")
+    else:
+        text = str(json_text)
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        return []
+    raw_items = (payload.get("data") or {}).get("items", []) if isinstance(payload, dict) else []
+    items: list[RawNews] = []
+    for entry in raw_items[:limit]:
+        if not isinstance(entry, dict):
+            continue
+        res = entry.get("resource") if isinstance(entry.get("resource"), dict) else entry
+        title = strip_html(str(res.get("title") or ""))
+        link = str(res.get("uri") or res.get("url") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        summary = strip_html(str(res.get("content_short") or res.get("content_text") or ""))
+        ts = res.get("display_time")
+        if isinstance(ts, (int, float)) and ts > 0:
+            published_at = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+        else:
+            published_at = "发布时间未知"
+        tier = source_tier(link)
+        report_type = classify_report_type(title, summary, link)
+        items.append(
+            RawNews(
+                title=title,
+                summary=(summary or title)[:500],
+                source_name=source_name,
+                source_url=link,
+                category_id=classify_news(title, summary, category_id),
+                published_at=published_at,
+                source_tier=tier,
+                source_score=source_score(link),
+                feed_url=feed_url,
+                report_type=report_type,
+                source_evidence=(
+                    SourceEvidence(
+                        source_name=source_name,
+                        source_url=link,
+                        published_at=published_at,
+                        source_tier=tier,
+                        report_type=report_type,
+                    ),
+                ),
+            )
+        )
+    return items
+
+
 def collect_news(enrich: bool = False, limit_per_feed: int = 8) -> CollectionResult:
     collected: list[RawNews] = []
     failures: list[str] = []
@@ -514,17 +701,34 @@ def collect_news(enrich: bool = False, limit_per_feed: int = 8) -> CollectionRes
         try:
             request = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; DailyIntelligence/1.0)"},
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"},
             )
             with urllib.request.urlopen(request, timeout=12) as response:
-                xml_text = response.read()
-            entries = parse_feed_items(
-                xml_text,
-                source_name,
-                category_hint,
-                limit=limit_per_feed,
-                feed_url=url,
-            )
+                raw_payload = response.read()
+            if "gov.cn" in url and url.endswith(".json"):
+                entries = parse_gov_cn_policies(
+                    raw_payload,
+                    source_name,
+                    category_hint,
+                    limit=limit_per_feed,
+                    feed_url=url,
+                )
+            elif "api-one-wscn.awtmt.com" in url:
+                entries = parse_wallstreetcn_items(
+                    raw_payload,
+                    source_name,
+                    category_hint,
+                    limit=limit_per_feed,
+                    feed_url=url,
+                )
+            else:
+                entries = parse_feed_items(
+                    raw_payload,
+                    source_name,
+                    category_hint,
+                    limit=limit_per_feed,
+                    feed_url=url,
+                )
             if enrich:
                 entries = [
                     RawNews(
@@ -570,6 +774,25 @@ def _event_tokens(value: str) -> set[str]:
     return latin | cjk_grams
 
 
+def canonical_event_entities(value: str) -> set[str]:
+    text = f" {strip_html(value or '').lower()} "
+    found: set[str] = set()
+    for canonical, aliases in CROSS_LANG_ENTITY_GROUPS:
+        for alias in aliases:
+            if alias.isascii():
+                if alias.startswith(" ") or alias.endswith(" "):
+                    if alias in text:
+                        found.add(canonical)
+                        break
+                elif re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", text):
+                    found.add(canonical)
+                    break
+            elif alias in text:
+                found.add(canonical)
+                break
+    return found
+
+
 def is_same_event(first: RawNews, second: RawNews) -> bool:
     if first.source_url == second.source_url:
         return True
@@ -586,6 +809,16 @@ def is_same_event(first: RawNews, second: RawNews) -> bool:
         shared = len(first_tokens & second_tokens)
         overlap = shared / min(len(first_tokens), len(second_tokens))
         if shared >= 4 and overlap >= 0.48:
+            return True
+    # Cross-language entity match (e.g. CNBC English + Zaobao/WSCN Chinese covering same event)
+    e1 = canonical_event_entities(f"{first.title} {first.summary[:120]}")
+    e2 = canonical_event_entities(f"{second.title} {second.summary[:120]}")
+    shared_entities = e1 & e2
+    broad_only = {"china", "usa", "ai", "law", "rate"}
+    specific_shared = shared_entities - broad_only
+    if len(shared_entities) >= 3 and len(specific_shared) >= 1:
+        # Ensure strong topical overlap, not just two generic China/US articles
+        if len(shared_entities) >= 4 or (len(shared_entities) / max(1, min(len(e1), len(e2))) >= 0.6):
             return True
     return False
 
@@ -666,16 +899,29 @@ def filter_recent_news(
     if current.tzinfo is None:
         current = current.replace(tzinfo=timezone.utc)
     cutoff = current - timedelta(hours=hours)
+    official_cutoff = current - timedelta(hours=max(hours, 96))
     recent = []
     for item in items:
         published = parse_published_at(item.published_at)
-        if published is not None and cutoff <= published <= current + timedelta(hours=2):
+        item_cutoff = official_cutoff if item.source_tier == "official" else cutoff
+        if published is not None and item_cutoff <= published <= current + timedelta(hours=2):
             recent.append(item)
     return recent
 
 
+def _corroboration_family_count(item: RawNews) -> int:
+    refs = _item_evidence(item)
+    return len({source_family(ref.source_name) for ref in refs})
+
+
 def _rank_score(item: RawNews) -> int:
-    return item.source_score + category_priority_bonus(item.category_id)
+    score = item.source_score + category_priority_bonus(item.category_id)
+    if item.source_tier == "official":
+        score += 10
+    families = _corroboration_family_count(item)
+    if families >= 2:
+        score += min(24, 12 + (families - 2) * 6)
+    return score
 
 
 def rank_news(

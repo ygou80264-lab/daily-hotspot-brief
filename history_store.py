@@ -52,7 +52,7 @@ def rebuild_history_index(history_dir: Path) -> dict:
     history_dir.mkdir(parents=True, exist_ok=True)
     index = {"dates": []}
     for path in sorted(history_dir.glob("*.json"), reverse=True):
-        if path.name == "index.json":
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", path.stem):
             continue
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -84,7 +84,7 @@ def find_related_previous_news(
     grams = _bigrams(normalized)
     candidates: list[tuple[float, dict]] = []
     for path in history_dir.glob("*.json"):
-        if path.name == "index.json":
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", path.stem):
             continue
         try:
             data = json.loads(path.read_text(encoding="utf-8"))

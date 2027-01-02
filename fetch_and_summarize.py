@@ -14,6 +14,7 @@ from pathlib import Path
 import ai_analysis
 import history_store
 import news_sources
+import period_digest
 from content_schema import (
     ANALYSIS_FRAMEWORKS,
     CATEGORIES,
@@ -361,6 +362,20 @@ def run_pipeline(
         raise RuntimeError("; ".join(errors[:20]))
 
     history_store.save_daily_history(history_dir, data["date"], data)
+    try:
+        period_digest.maybe_refresh_period_reviews(
+            history_dir,
+            today_str=data["date"],
+            generate_fn=ai_analysis.generate_period_review,
+            current_brief=data,
+        )
+    except Exception as exc:
+        print(f"[WARN] period reviews refresh skipped: {exc}")
+    data["period_digests"] = period_digest.build_period_digests(
+        history_dir,
+        anchor_date=data["date"],
+        current_brief=data,
+    )
     output.write_text(
         json.dumps(data, ensure_ascii=False, indent=2),
         encoding="utf-8",

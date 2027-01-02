@@ -19,6 +19,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from content_schema import CATEGORIES
+import period_digest
 
 HISTORY_RECENT_LIMIT = 7
 
@@ -57,7 +58,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v19";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v20";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -2053,6 +2054,165 @@ def render_static_industry(chain: dict | None) -> str:
       </section>"""
 
 
+def render_period_digests(data: dict, *, history_prefix: str = "./history/") -> str:
+    digests = data.get("period_digests")
+    if not isinstance(digests, dict):
+        return ""
+    periods = [
+        p for p in (digests.get("periods") or [])
+        if isinstance(p, dict) and int(p.get("days_count") or 0) > 0
+    ]
+    if not periods:
+        return ""
+
+    switcher_btns = []
+    panels = []
+    for idx, p in enumerate(periods):
+        key = str(p.get("key", f"p{idx}"))
+        label = str(p.get("label", key))
+        range_label = str(p.get("range_label", ""))
+        active = idx == 0
+        switcher_btns.append(
+            f'<button type="button" class="period-btn{" is-active" if active else ""}" '
+            f'data-period-btn="{escape(key, quote=True)}" aria-pressed="{"true" if active else "false"}">'
+            f'<strong>{escape(label, quote=True)}</strong><span>{escape(range_label, quote=True)}</span></button>'
+        )
+
+        coverage_note = str(p.get("coverage_note") or "").strip()
+        coverage_html = (
+            f'<p class="period-coverage-note">{escape(coverage_note, quote=True)}</p>'
+            if coverage_note else ""
+        )
+        ai_rev = p.get("ai_review") if isinstance(p.get("ai_review"), dict) else {}
+        ai_blocks = []
+        if not _is_placeholder_content(ai_rev.get("macro_thesis")):
+            ai_blocks.append(
+                '<div class="period-thesis">'
+                '<span class="period-thesis-label">周期主线总判</span>'
+                f'<p>{escape(str(ai_rev.get("macro_thesis")), quote=True)}</p>'
+                '</div>'
+            )
+        tp = _render_thinking_pair(
+            ai_rev.get("first_principles_shift"),
+            ai_rev.get("feynman_summary"),
+        )
+        if tp:
+            ai_blocks.append(tp)
+        watch_list = [w for w in (ai_rev.get("watch_horizon") or []) if not _is_placeholder_content(w)]
+        if watch_list:
+            ai_blocks.append(
+                '<div class="period-watch"><h4>下一周期拐点观察</h4>'
+                f'<ul class="analysis-list">{"".join(f"<li>{escape(str(w), quote=True)}</li>" for w in watch_list)}</ul>'
+                '</div>'
+            )
+
+        bars_html = "".join(
+            f'<div class="period-bar-row"><span>{escape(str(d.get("name", "")), quote=True)}</span>'
+            f'<div class="period-bar-track"><div class="period-bar-fill" style="width:{min(100, max(4, int(d.get("pct") or 0)))}%"></div></div>'
+            f'<em>{int(d.get("pct") or 0)}%</em></div>'
+            for d in (p.get("domain_distribution") or [])[:6]
+        )
+        hero_html = (
+            '<section class="period-hero">'
+            '<div class="period-hero-head">'
+            f'<h2>{escape(label, quote=True)} · 宏观脉络</h2>'
+            f'<span class="period-range-pill">{escape(str(p.get("start_date", "")), quote=True)} ~ {escape(str(p.get("end_date", "")), quote=True)} · {int(p.get("days_count") or 0)} 期</span>'
+            '</div>'
+            f'{coverage_html}'
+            '<div class="period-stats">'
+            f'<div class="period-stat"><b>{int(p.get("total_news") or 0)}</b><span>归档快讯</span></div>'
+            f'<div class="period-stat"><b>{int(p.get("total_deep") or 0)}</b><span>深度拆解</span></div>'
+            f'<div class="period-stat"><b>{int(p.get("policy_count") or 0)}</b><span>政策与官方</span></div>'
+            f'<div class="period-stat"><b>{int(p.get("multi_source_count") or 0)}</b><span>多源证实</span></div>'
+            '</div>'
+            f'{"".join(ai_blocks)}'
+            f'{f"<div class=period-bars>{bars_html}</div>" if bars_html else ""}'
+            '</section>'
+        )
+
+        thread_cards = []
+        for t in (p.get("recurring_threads") or []):
+            steps = "".join(
+                f'<div class="period-traj-step">'
+                f'<a href="{escape(history_prefix, quote=True)}{escape(str(st.get("date", "")), quote=True)}.html">{escape(_short_history_label(str(st.get("date", ""))), quote=True)}</a>'
+                f'<span>{escape(str(st.get("title", "")), quote=True)}</span></div>'
+                for st in (t.get("trajectory") or [])
+            )
+            thread_cards.append(
+                '<article class="period-thread">'
+                '<div class="period-thread-top">'
+                f'<strong>{escape(str(t.get("theme", "")), quote=True)}</strong>'
+                f'<span class="period-thread-meta">跨 {int(t.get("days_count") or 0)} 天 · {int(t.get("item_count") or 0)} 条</span>'
+                '</div>'
+                f'<div class="period-trajectory">{steps}</div>'
+                '</article>'
+            )
+        threads_html = (
+            '<section class="period-block">'
+            '<div class="period-block-head"><h3>持续发酵主线</h3><span>把点状新闻串成演变轨迹</span></div>'
+            f'<div class="period-thread-list">{"".join(thread_cards)}</div>'
+            '</section>'
+            if thread_cards else ""
+        )
+
+        ms_cards = []
+        for m in (p.get("milestones") or []):
+            d_str = str(m.get("date", ""))
+            tag_cls = " is-policy" if m.get("is_policy") else ""
+            delta_html = f'<p>{escape(str(m.get("delta", "")), quote=True)}</p>' if m.get("delta") else ""
+            ms_cards.append(
+                '<article class="period-milestone">'
+                f'<a class="period-ms-date" href="{escape(history_prefix, quote=True)}{escape(d_str, quote=True)}.html">{escape(_short_history_label(d_str), quote=True)}</a>'
+                '<div class="period-ms-body">'
+                f'<div class="period-ms-head"><span class="period-ms-tag{tag_cls}">{escape(str(m.get("tag", "")), quote=True)}</span>'
+                f'<strong>{escape(str(m.get("title", "")), quote=True)}</strong></div>'
+                f'{delta_html}'
+                '</div></article>'
+            )
+        milestones_html = (
+            '<section class="period-block">'
+            '<div class="period-block-head"><h3>重大政策与实质落地大事记</h3><span>点击日期回看当日简报</span></div>'
+            f'<div class="period-milestone-list">{"".join(ms_cards)}</div>'
+            '</section>'
+            if ms_cards else ""
+        )
+
+        chain_cards = []
+        for c in (p.get("industry_chains") or []):
+            d_str = str(c.get("date", ""))
+            focus_html = f'<p>{escape(str(c.get("learning_focus", "")), quote=True)}</p>' if c.get("learning_focus") else ""
+            chain_cards.append(
+                '<article class="period-chain-card">'
+                '<div class="period-chain-top">'
+                f'<a href="{escape(history_prefix, quote=True)}{escape(d_str, quote=True)}.html">{escape(_short_history_label(d_str), quote=True)}</a>'
+                f'<span>{escape(str(c.get("tag", "#商业规律")), quote=True)}</span>'
+                '</div>'
+                f'<strong>{escape(str(c.get("chain_name", "")), quote=True)}</strong>'
+                f'{focus_html}'
+                '</article>'
+            )
+        chains_html = (
+            '<section class="period-block">'
+            '<div class="period-block-head"><h3>本周期产业链知识沉淀</h3><span>累计已学产业图谱</span></div>'
+            f'<div class="period-chain-grid">{"".join(chain_cards)}</div>'
+            '</section>'
+            if chain_cards else ""
+        )
+
+        panels.append(
+            f'<div class="period-panel" data-period-panel="{escape(key, quote=True)}"{"" if active else " hidden"}>'
+            f'<div class="period-view">{hero_html}{threads_html}{milestones_html}{chains_html}</div>'
+            '</div>'
+        )
+
+    return (
+        '<div class="period-hub" aria-label="宏观周期复盘">'
+        f'<div class="period-switcher" role="group" aria-label="切换周期视角">{"".join(switcher_btns)}</div>'
+        f'{"".join(panels)}'
+        '</div>'
+    )
+
+
 def render_html(data: dict, json_url: str = "./latest.json") -> str:
     initial_json = json.dumps(data, ensure_ascii=False).replace("</script>", "<\\/script>")
     json_url_js = json.dumps(json_url, ensure_ascii=False)
@@ -2073,6 +2233,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     )
     static_chain_lesson = render_unified_industry_chain(data.get("industry_chain"))
     static_industry = ""
+    static_period_digests = render_period_digests(data, history_prefix=history_prefix)
     static_deep_reports = render_static_deep_reports(data)
     static_history_followups = render_history_followups(data)
     static_date_switcher = render_header_date_switcher(
@@ -2082,11 +2243,12 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     )
     deep_count = len(data.get("deep_reports", []))
     has_chain = bool(static_chain_lesson or static_industry)
+    has_period = bool(static_period_digests)
     category_buttons = "".join(
         f'<button type="button" class="category-filter" '
-        f'data-category-filter="{escape(item["id"], quote=True)}" '
-        f'aria-pressed="false">{escape(item["name"], quote=True)}</button>'
-        for item in CATEGORIES
+        f'data-category-filter="{escape(sec["id"], quote=True)}" '
+        f'aria-pressed="false">{escape(SHORT_CATEGORY_LABELS.get(sec["id"], sec["name"]), quote=True)} {len(sec.get("items", []))}</button>'
+        for sec in sections if sec.get("items")
     )
     page_date = str(data.get("date", ""))
     page_title = f"{page_date} 每日热点简报"
@@ -2169,7 +2331,8 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
     <nav class="tab-bar" id="tabBar" role="tablist" aria-label="简报板块">
       <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="signals">今日信号<span class="tab-count" id="tabCountSignals">{static_signal_count or len(focus_items)}</span></button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="deep">深度拆解<span class="tab-count" id="tabCountDeep">{deep_count}</span></button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="chain"{"" if has_chain else " hidden"}>产业链小课</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="chain"{"" if has_chain else " hidden"}>产业链</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="macro"{"" if has_period else " hidden"}>宏观周期</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="all">全部快讯<span class="tab-count" id="fullCount">{total_items}</span></button>
     </nav>
 
@@ -2185,6 +2348,10 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 
     <section class="tab-panel" data-tab-panel="chain" hidden>
       <div id="industryMount">{static_chain_lesson}{static_industry}</div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="macro" hidden>
+      <div id="periodMount">{static_period_digests}</div>
     </section>
 
     <section class="tab-panel" data-tab-panel="all" hidden>
@@ -3405,6 +3572,82 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         mount.innerHTML = `<select class="history-select" data-history-select aria-label="切换历史简报日期（共 ${{allDates.length}} 期）">${{optionsHTML}}</select>${{backHTML}}`;
       }}
 
+      const shortDateLabel = (d) => (String(d || "").length === 10 && String(d)[4] === "-") ? String(d).slice(5) : String(d || "");
+
+      function renderPeriodDigests(data) {{
+        const periods = (data.period_digests?.periods || []).filter((p) => p && Number(p.days_count || 0) > 0);
+        if (!periods.length) return "";
+        const btns = periods.map((p, idx) => {{
+          const active = idx === 0;
+          return `<button type="button" class="period-btn${{active ? " is-active" : ""}}" data-period-btn="${{esc(p.key)}}" aria-pressed="${{active}}"><strong>${{esc(p.label)}}</strong><span>${{esc(p.range_label || "")}}</span></button>`;
+        }}).join("");
+
+        const panels = periods.map((p, idx) => {{
+          const active = idx === 0;
+          const covHTML = p.coverage_note ? `<p class="period-coverage-note">${{esc(p.coverage_note)}}</p>` : "";
+          const ai = p.ai_review || {{}};
+          const aiBlocks = [];
+          if (!isPlaceholderValue(ai.macro_thesis)) {{
+            aiBlocks.push(`<div class="period-thesis"><span class="period-thesis-label">周期主线总判</span><p>${{esc(ai.macro_thesis)}}</p></div>`);
+          }}
+          const tp = renderThinkingPair(ai.first_principles_shift, ai.feynman_summary);
+          if (tp) aiBlocks.push(tp);
+          const watch = (ai.watch_horizon || []).filter((w) => !isPlaceholderValue(w));
+          if (watch.length) {{
+            aiBlocks.push(`<div class="period-watch"><h4>下一周期拐点观察</h4><ul class="analysis-list">${{watch.map((w) => `<li>${{esc(w)}}</li>`).join("")}}</ul></div>`);
+          }}
+          const bars = (p.domain_distribution || []).slice(0, 6).map((d) => {{
+            const pct = Math.min(100, Math.max(4, Number(d.pct || 0)));
+            return `<div class="period-bar-row"><span>${{esc(d.name)}}</span><div class="period-bar-track"><div class="period-bar-fill" style="width:${{pct}}%"></div></div><em>${{Number(d.pct || 0)}}%</em></div>`;
+          }}).join("");
+          const heroHTML = `
+            <section class="period-hero">
+              <div class="period-hero-head">
+                <h2>${{esc(p.label)}} · 宏观脉络</h2>
+                <span class="period-range-pill">${{esc(p.start_date)}} ~ ${{esc(p.end_date)}} · ${{Number(p.days_count || 0)}} 期</span>
+              </div>
+              ${{covHTML}}
+              <div class="period-stats">
+                <div class="period-stat"><b>${{Number(p.total_news || 0)}}</b><span>归档快讯</span></div>
+                <div class="period-stat"><b>${{Number(p.total_deep || 0)}}</b><span>深度拆解</span></div>
+                <div class="period-stat"><b>${{Number(p.policy_count || 0)}}</b><span>政策与官方</span></div>
+                <div class="period-stat"><b>${{Number(p.multi_source_count || 0)}}</b><span>多源证实</span></div>
+              </div>
+              ${{aiBlocks.join("")}}
+              ${{bars ? `<div class="period-bars">${{bars}}</div>` : ""}}
+            </section>`;
+
+          const threads = (p.recurring_threads || []).map((t) => {{
+            const steps = (t.trajectory || []).map((st) =>
+              `<div class="period-traj-step"><a href="${{HISTORY_PREFIX}}${{esc(st.date)}}.html">${{esc(shortDateLabel(st.date))}}</a><span>${{esc(st.title)}}</span></div>`
+            ).join("");
+            return `<article class="period-thread"><div class="period-thread-top"><strong>${{esc(t.theme)}}</strong><span class="period-thread-meta">跨 ${{Number(t.days_count || 0)}} 天 · ${{Number(t.item_count || 0)}} 条</span></div><div class="period-trajectory">${{steps}}</div></article>`;
+          }}).join("");
+          const threadsHTML = threads
+            ? `<section class="period-block"><div class="period-block-head"><h3>持续发酵主线</h3><span>把点状新闻串成演变轨迹</span></div><div class="period-thread-list">${{threads}}</div></section>`
+            : "";
+
+          const ms = (p.milestones || []).map((m) => {{
+            const tagCls = m.is_policy ? " is-policy" : "";
+            return `<article class="period-milestone"><a class="period-ms-date" href="${{HISTORY_PREFIX}}${{esc(m.date)}}.html">${{esc(shortDateLabel(m.date))}}</a><div class="period-ms-body"><div class="period-ms-head"><span class="period-ms-tag${{tagCls}}">${{esc(m.tag)}}</span><strong>${{esc(m.title)}}</strong></div>${{m.delta ? `<p>${{esc(m.delta)}}</p>` : ""}}</div></article>`;
+          }}).join("");
+          const msHTML = ms
+            ? `<section class="period-block"><div class="period-block-head"><h3>重大政策与实质落地大事记</h3><span>点击日期回看当日简报</span></div><div class="period-milestone-list">${{ms}}</div></section>`
+            : "";
+
+          const chains = (p.industry_chains || []).map((c) =>
+            `<article class="period-chain-card"><div class="period-chain-top"><a href="${{HISTORY_PREFIX}}${{esc(c.date)}}.html">${{esc(shortDateLabel(c.date))}}</a><span>${{esc(c.tag || "#商业规律")}}</span></div><strong>${{esc(c.chain_name)}}</strong>${{c.learning_focus ? `<p>${{esc(c.learning_focus)}}</p>` : ""}}</article>`
+          ).join("");
+          const chainsHTML = chains
+            ? `<section class="period-block"><div class="period-block-head"><h3>本周期产业链知识沉淀</h3><span>累计已学产业图谱</span></div><div class="period-chain-grid">${{chains}}</div></section>`
+            : "";
+
+          return `<div class="period-panel" data-period-panel="${{esc(p.key)}}"${{active ? "" : " hidden"}}><div class="period-view">${{heroHTML}}${{threadsHTML}}${{msHTML}}${{chainsHTML}}</div></div>`;
+        }}).join("");
+
+        return `<div class="period-hub" aria-label="宏观周期复盘"><div class="period-switcher" role="group" aria-label="切换周期视角">${{btns}}</div>${{panels}}</div>`;
+      }}
+
       function renderFollowupsOnly(data) {{
         const followups = data.history_followups || [];
         return followups.length ? `
@@ -3460,6 +3703,11 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         document.getElementById("industryMount").innerHTML = chainHTML;
         const chainTabBtn = document.querySelector('[data-tab-btn="chain"]');
         if (chainTabBtn) chainTabBtn.hidden = !chainHTML.trim();
+        const periodHTML = renderPeriodDigests(data);
+        const periodMount = document.getElementById("periodMount");
+        if (periodMount) periodMount.innerHTML = periodHTML;
+        const periodTabBtn = document.querySelector('[data-tab-btn="macro"]');
+        if (periodTabBtn) periodTabBtn.hidden = !periodHTML.trim();
         document.getElementById("deepReportsMount").innerHTML = renderDeepReports(data);
         document.getElementById("historyFollowupsMount").innerHTML = renderFollowupsOnly(data);
         renderDateSwitcher(data);
@@ -3484,13 +3732,26 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             </div>
           </section>` : "");
 
-        document.getElementById("navMount").innerHTML =
-          `<button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部</button>` +
-          CATEGORY_DEFINITIONS
-            .map((category) => `<button type="button" class="category-filter" data-category-filter="${{esc(category.id)}}" aria-pressed="false">${{esc(category.name)}}</button>`)
-            .join("");
+        const isMultiItem = (it) =>
+          it.verification_status === "multi_source" || Number(it.corroboration_count || 0) >= 2 || (it.source_evidence || []).length >= 2;
+        const isPolicyItem = (it) =>
+          it.news_type === "policy" || it.category_id === "politics_policy" || it.source_tier === "official" || !isPlaceholderValue(it.policy_note);
+        const multiTotal = allItems.filter(isMultiItem).length;
+        const policyTotal = allItems.filter(isPolicyItem).length;
 
-        document.getElementById("mainMount").innerHTML = sections.map((s) => `
+        const nonEmptySecBtns = sections
+          .filter((s) => (s.items || []).length > 0)
+          .map((s) => `<button type="button" class="category-filter" data-category-filter="${{esc(s.id)}}" aria-pressed="false">${{esc(SHORT_CATEGORY_LABELS[s.id] || s.name)}} ${{(s.items || []).length}}</button>`)
+          .join("");
+        const smartBtns = [
+          `<button type="button" class="category-filter active" data-category-filter="all" aria-pressed="true">全部 ${{total}}</button>`,
+          multiTotal ? `<button type="button" class="category-filter is-smart-multi" data-category-filter="multi" aria-pressed="false">多源证实 ${{multiTotal}}</button>` : "",
+          policyTotal ? `<button type="button" class="category-filter is-smart-policy" data-category-filter="policy" aria-pressed="false">政策与官方 ${{policyTotal}}</button>` : ""
+        ].filter(Boolean).join("");
+        document.getElementById("navMount").innerHTML =
+          smartBtns + (nonEmptySecBtns ? `<span class="cat-nav-sep" aria-hidden="true"></span>${{nonEmptySecBtns}}` : "");
+
+        document.getElementById("mainMount").innerHTML = sections.filter((s) => (s.items || []).length > 0).map((s) => `
           <section class="news-section" id="sec-${{esc(s.id)}}">
             <div class="sec-head">
               <h2>${{esc(s.name)}}</h2>
@@ -3498,33 +3759,76 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             </div>
             ${{(s.items || []).map((it, idx) => {{
               const isHigh = it.importance === "high";
+              const isOfficial = it.source_tier === "official";
+              const isMulti = isMultiItem(it);
+              const isPolicy = isPolicyItem(it);
+              const evCount = Math.max(Number(it.corroboration_count || 0), (it.source_evidence || []).length, 1);
+              let credBadge = `<span class="cred-badge">${{it.source_tier === "mainstream" ? "权威源" : "单源"}}</span>`;
+              if (isOfficial) {{
+                credBadge = `<span class="cred-badge is-official">官方发布</span>`;
+              }} else if (isMulti) {{
+                credBadge = `<span class="cred-badge is-multi">多源证实 · ${{evCount}}源</span>`;
+              }} else if (it.verification_status === "needs_cross_check") {{
+                credBadge = `<span class="cred-badge is-check">单源待核实</span>`;
+              }}
+
+              const hasPolicyNote = !isPlaceholderValue(it.policy_note);
+              const hasImpact = it.impact && !isPlaceholderValue(it.impact);
+              let policyStrip = "";
+              let showStandardImpact = hasImpact;
+              if (hasPolicyNote) {{
+                policyStrip = `<div class="news-policy-strip"><b>政策解读</b><span>${{esc(it.policy_note)}}</span></div>`;
+              }} else if (isPolicy && hasImpact) {{
+                policyStrip = `<div class="news-policy-strip"><b>政策影响</b><span>${{esc(it.impact)}}</span></div>`;
+                showStandardImpact = false;
+              }}
+              const crossStrip = !isPlaceholderValue(it.cross_check_note)
+                ? `<div class="news-cross-strip"><b>口径提示</b><span>${{esc(it.cross_check_note)}}</span></div>`
+                : "";
+
+              const directLinks = [];
+              const seenDirect = new Set();
+              const addDirect = (name, url) => {{
+                const norm = normUrl(url);
+                if (!norm || seenDirect.has(norm) || directLinks.length >= 3) return;
+                seenDirect.add(norm);
+                directLinks.push(`<a href="${{esc(url)}}" data-mark-read="${{esc(it.id)}}" rel="noopener noreferrer" target="_blank">${{esc(name || "原文")}} ↗</a>`);
+              }};
+              addDirect(it.source_name, it.url || it.source_url || "");
+              (it.source_evidence || []).forEach((ref) => {{
+                if (ref && ref.source_url) addDirect(ref.source_name || "互证源", ref.source_url);
+              }});
+
               return `
-                <article class="news-card ${{isHigh ? "is-high" : ""}}" id="${{esc(it.id)}}" data-id="${{esc(it.id)}}">
+                <article class="news-card ${{isOfficial ? "is-official" : (isHigh ? "is-high" : "")}}" id="${{esc(it.id)}}" data-id="${{esc(it.id)}}" data-is-multi="${{isMulti}}" data-is-policy="${{isPolicy}}">
                   <div class="card-head">
                     <span class="idx">${{String(idx + 1).padStart(2, "0")}}</span>
                     <h3>${{esc(it.title)}}${{isHigh ? '<span class="badge-high">焦点</span>' : ""}}</h3>
                     <button type="button" class="read-btn" data-toggle-read="${{esc(it.id)}}">未读</button>
                   </div>
-                  <p class="news-meta">${{esc(it.news_type_label || it.category_name || s.name)}} · ${{esc(it.published_at_label || it.published_at || "发布时间未知")}} · ${{esc(it.source_name || "原文")}}</p>
+                  <div class="news-meta">
+                    ${{credBadge}}
+                    <span>${{esc(it.source_name || "原文")}}</span>
+                    <span>·</span>
+                    <span>${{esc(it.published_at_label || it.published_at || "发布时间未知")}}</span>
+                  </div>
                   <p class="summary">${{esc(it.summary)}}</p>
-                  ${{renderKeyFacts(it)}}
-                  ${{it.impact && !isPlaceholderValue(it.impact) ? `<p class="impact"><strong>为什么值得看：</strong>${{esc(it.impact)}}</p>` : ""}}
-                  <details class="card-meta-more">
-                    <summary>来源核验、背景与评分</summary>
-                    <div class="card-meta-more-body">
-                      <div class="source-proofs"><span>${{esc(SOURCE_TYPE_LABELS[it.source_type] || SOURCE_TYPE_LABELS.unknown)}}</span><span>${{esc(sourceProofLabel(it))}}</span></div>
-                      ${{sourceEvidenceLinks(it)}}
-                      ${{it.background ? `<p class="news-background"><b>背景</b> ${{esc(it.background)}}</p>` : ""}}
-                      ${{it.scores ? `<div class="score-grid">${{Object.entries(SCORE_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}
-                      ${{it.quality_scores ? `<div class="score-grid quality-grid">${{Object.entries(QUALITY_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.quality_scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}
-                      ${{it.score_rationale ? `<p class="score-rationale"><b>评分依据</b> ${{esc(it.score_rationale)}}</p>` : ""}}
-                      ${{it.content_labels ? `<div class="content-labels">${{Object.entries(CONTENT_LABELS).map(([key, label]) => `<span>${{label}} ${{(it.content_labels[key] || []).length}}</span>`).join("")}}</div>` : ""}}
-                    </div>
-                  </details>
-                  <div class="card-foot">
-                    <a class="src-link" href="${{esc(it.url || it.source_url || "")}}" data-mark-read="${{esc(it.id)}}" rel="noopener noreferrer" target="_blank">
-                      查看${{esc(it.source_name)}}原文 ↗
-                    </a>
+                  ${{policyStrip}}
+                  ${{crossStrip}}
+                  ${{showStandardImpact ? `<p class="impact"><strong>为什么值得看：</strong>${{esc(it.impact)}}</p>` : ""}}
+                  <div class="card-foot-bar">
+                    <details class="card-meta-more">
+                      <summary>核验、数字与背景</summary>
+                      <div class="card-meta-more-body">
+                        ${{renderKeyFacts(it)}}
+                        <div class="source-proofs"><span>${{esc(SOURCE_TYPE_LABELS[it.source_type] || SOURCE_TYPE_LABELS.unknown)}}</span><span>${{esc(sourceProofLabel(it))}}</span></div>
+                        ${{sourceEvidenceLinks(it)}}
+                        ${{it.background ? `<p class="news-background"><b>背景</b> ${{esc(it.background)}}</p>` : ""}}
+                        ${{it.scores ? `<div class="score-grid">${{Object.entries(SCORE_LABELS).map(([key, label]) => `<span>${{label}} <b>${{Number(it.scores[key] || 0)}}/10</b></span>`).join("")}}</div>` : ""}}
+                        ${{it.score_rationale ? `<p class="score-rationale"><b>评分依据</b> ${{esc(it.score_rationale)}}</p>` : ""}}
+                      </div>
+                    </details>
+                    <div class="card-direct-links">${{directLinks.join("")}}</div>
                   </div>
                 </article>`;
             }}).join("")}}
@@ -3644,6 +3948,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
           return;
         }}
+        const periodBtn = e.target.closest("[data-period-btn]");
+        if (periodBtn) {{
+          const targetKey = periodBtn.dataset.periodBtn;
+          document.querySelectorAll("[data-period-btn]").forEach((btn) => {{
+            const active = btn === periodBtn;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          }});
+          document.querySelectorAll("[data-period-panel]").forEach((panel) => {{
+            panel.hidden = panel.dataset.periodPanel !== targetKey;
+          }});
+          if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
+          return;
+        }}
         const categoryButton = e.target.closest("[data-category-filter]");
         if (categoryButton) {{
           const selected = categoryButton.dataset.categoryFilter;
@@ -3653,8 +3971,22 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
             button.setAttribute("aria-pressed", String(active));
           }});
           document.querySelectorAll(".news-section").forEach((section) => {{
-            section.hidden = selected !== "all" && section.id !== `sec-${{selected}}`;
+            const cards = [...section.querySelectorAll(".news-card")];
+            if (selected === "multi" || selected === "policy") {{
+              const attr = selected === "multi" ? "isMulti" : "isPolicy";
+              let visibleCount = 0;
+              cards.forEach((card) => {{
+                const show = card.dataset[attr] === "true";
+                card.hidden = !show;
+                if (show) visibleCount += 1;
+              }});
+              section.hidden = visibleCount === 0;
+            }} else {{
+              cards.forEach((card) => {{ card.hidden = false; }});
+              section.hidden = selected !== "all" && section.id !== `sec-${{selected}}`;
+            }}
           }});
+          if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
           return;
         }}
         const historyButton = e.target.closest("[data-history-date]");
@@ -3847,17 +4179,24 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
 </html>"""
 
 
-def write_history_pages(history_dir: Path, output_dir: Path) -> dict:
+def write_history_pages(
+    history_dir: Path,
+    output_dir: Path,
+    *,
+    shared_period_digests: dict | None = None,
+) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     index_path = history_dir / "index.json"
     index = {"dates": []}
     if index_path.exists():
         index = json.loads(index_path.read_text(encoding="utf-8"))
     for path in history_dir.glob("*.json"):
-        if path.name == "index.json":
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", path.stem):
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
         data["history_index"] = index
+        if shared_period_digests:
+            data["period_digests"] = shared_period_digests
         (output_dir / f"{path.stem}.html").write_text(
             render_html(data, json_url="../latest.json"),
             encoding="utf-8",
@@ -3948,7 +4287,7 @@ def find_latest_history_file(history_dir: Path) -> Path:
         (
             path
             for path in history_dir.glob("*.json")
-            if path.name != "index.json"
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", path.stem)
         ),
         key=lambda path: path.stem,
         reverse=True,
@@ -3988,12 +4327,19 @@ def main():
         verify_https=args.verify_https,
         preserve_timestamps=preserve_timestamps,
     )
+    period_digests = None
     if history_dir.exists():
         index_path = history_dir / "index.json"
         if index_path.exists():
             cleaned["history_index"] = json.loads(
                 index_path.read_text(encoding="utf-8")
             )
+        period_digests = period_digest.build_period_digests(
+            history_dir,
+            anchor_date=str(cleaned.get("date", "")),
+            current_brief=cleaned,
+        )
+        cleaned["period_digests"] = period_digests
 
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
@@ -4006,7 +4352,11 @@ def main():
         else Path(args.output).parent / "history"
     )
     if history_dir.exists():
-        write_history_pages(history_dir, history_output)
+        write_history_pages(
+            history_dir,
+            history_output,
+            shared_period_digests=period_digests,
+        )
 
     print(f"[{cleaned['updated_at']}] 已生成 {args.output} & {args.json_out}")
     for w in warnings:
