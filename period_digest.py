@@ -359,7 +359,7 @@ def _aggregate_window(
                     "tag": tag_txt,
                 }
 
-    # Domain distribution top 6
+    # Domain distribution top 4 (fixed cap so long horizons never bloat)
     total_domain = sum(domain_counts.values()) or 1
     domain_dist = [
         {
@@ -372,7 +372,7 @@ def _aggregate_window(
             domain_counts.items(),
             key=lambda kv: kv[1],
             reverse=True,
-        )[:6]
+        )[:4]
     ]
 
     # Recurring multi-day macro threads
@@ -413,8 +413,8 @@ def _aggregate_window(
         )
     threads.sort(key=lambda t: (t["days_count"], t["item_count"]), reverse=True)
 
-    # Deduplicated milestone timeline distributed across dates so long horizons show true progression
-    milestone_limit = {"week": 6, "month": 8, "quarter": 10, "year": 12}.get(key, 8)
+    # Deduplicated milestone timeline with strict fixed caps so height never grows with time
+    milestone_limit = {"week": 5, "month": 6, "quarter": 8, "year": 8}.get(key, 6)
     per_day_cap = 2 if key == "week" else 1
     raw_milestones.sort(key=lambda m: (m["priority"], m["date"]), reverse=True)
     dedup_milestones: list[dict] = []
@@ -431,13 +431,14 @@ def _aggregate_window(
             date_counts[m["date"]] = date_counts.get(m["date"], 0) + 1
     dedup_milestones.sort(key=lambda m: m["date"], reverse=True)
 
-    # Deduplicated industry chains (latest first)
-    chain_limit = {"week": 6, "month": 10, "quarter": 12, "year": 15}.get(key, 8)
+    # Deduplicated industry chains strictly capped (full archive stays accessible via header date switcher)
+    chain_limit = {"week": 5, "month": 6, "quarter": 8, "year": 8}.get(key, 6)
     chains_list = sorted(
         chains_by_name.values(),
         key=lambda c: c["date"],
         reverse=True,
     )[:chain_limit]
+    total_unique_chains = len(chains_by_name)
 
     expected_days = {"week": 7, "month": 30, "quarter": 90, "year": 365}.get(key, 7)
     days_count = len(window_records)
@@ -459,8 +460,9 @@ def _aggregate_window(
         "total_deep": total_deep,
         "multi_source_count": multi_source_count,
         "policy_count": policy_count,
+        "total_unique_chains": total_unique_chains,
         "domain_distribution": domain_dist,
-        "recurring_threads": threads[:5],
+        "recurring_threads": threads[:3],
         "milestones": dedup_milestones,
         "industry_chains": chains_list,
         "ai_review": ai_review or {},

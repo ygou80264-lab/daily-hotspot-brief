@@ -58,7 +58,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v20";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v21";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -2110,7 +2110,7 @@ def render_period_digests(data: dict, *, history_prefix: str = "./history/") -> 
             f'<div class="period-bar-row"><span>{escape(str(d.get("name", "")), quote=True)}</span>'
             f'<div class="period-bar-track"><div class="period-bar-fill" style="width:{min(100, max(4, int(d.get("pct") or 0)))}%"></div></div>'
             f'<em>{int(d.get("pct") or 0)}%</em></div>'
-            for d in (p.get("domain_distribution") or [])[:6]
+            for d in (p.get("domain_distribution") or [])[:4]
         )
         hero_html = (
             '<section class="period-hero">'
@@ -2131,12 +2131,20 @@ def render_period_digests(data: dict, *, history_prefix: str = "./history/") -> 
         )
 
         thread_cards = []
-        for t in (p.get("recurring_threads") or []):
+        for t in (p.get("recurring_threads") or [])[:3]:
+            traj = t.get("trajectory") or []
             steps = "".join(
                 f'<div class="period-traj-step">'
                 f'<a href="{escape(history_prefix, quote=True)}{escape(str(st.get("date", "")), quote=True)}.html">{escape(_short_history_label(str(st.get("date", ""))), quote=True)}</a>'
                 f'<span>{escape(str(st.get("title", "")), quote=True)}</span></div>'
-                for st in (t.get("trajectory") or [])
+                for st in traj
+            )
+            latest_date = str(t.get("latest_date") or "")
+            latest_title = str(t.get("latest_title") or "")
+            traj_drawer = (
+                f'<details class="period-thread-more"><summary>演变轨迹（{len(traj)} 个节点）</summary>'
+                f'<div class="period-trajectory">{steps}</div></details>'
+                if len(traj) >= 2 else ""
             )
             thread_cards.append(
                 '<article class="period-thread">'
@@ -2144,58 +2152,59 @@ def render_period_digests(data: dict, *, history_prefix: str = "./history/") -> 
                 f'<strong>{escape(str(t.get("theme", "")), quote=True)}</strong>'
                 f'<span class="period-thread-meta">跨 {int(t.get("days_count") or 0)} 天 · {int(t.get("item_count") or 0)} 条</span>'
                 '</div>'
-                f'<div class="period-trajectory">{steps}</div>'
+                f'<div class="period-thread-latest"><a href="{escape(history_prefix, quote=True)}{escape(latest_date, quote=True)}.html">{escape(_short_history_label(latest_date), quote=True)}</a><span>{escape(latest_title, quote=True)}</span></div>'
+                f'{traj_drawer}'
                 '</article>'
             )
         threads_html = (
             '<section class="period-block">'
-            '<div class="period-block-head"><h3>持续发酵主线</h3><span>把点状新闻串成演变轨迹</span></div>'
+            '<div class="period-block-head"><h3>核心发酵主线（Top 3）</h3><span>点击节点看跨日演变</span></div>'
             f'<div class="period-thread-list">{"".join(thread_cards)}</div>'
             '</section>'
             if thread_cards else ""
         )
 
+        ms_items = p.get("milestones") or []
         ms_cards = []
-        for m in (p.get("milestones") or []):
+        for m in ms_items:
             d_str = str(m.get("date", ""))
             tag_cls = " is-policy" if m.get("is_policy") else ""
-            delta_html = f'<p>{escape(str(m.get("delta", "")), quote=True)}</p>' if m.get("delta") else ""
             ms_cards.append(
-                '<article class="period-milestone">'
+                '<article class="period-ms-compact">'
                 f'<a class="period-ms-date" href="{escape(history_prefix, quote=True)}{escape(d_str, quote=True)}.html">{escape(_short_history_label(d_str), quote=True)}</a>'
-                '<div class="period-ms-body">'
-                f'<div class="period-ms-head"><span class="period-ms-tag{tag_cls}">{escape(str(m.get("tag", "")), quote=True)}</span>'
-                f'<strong>{escape(str(m.get("title", "")), quote=True)}</strong></div>'
-                f'{delta_html}'
-                '</div></article>'
+                f'<span class="period-ms-tag{tag_cls}">{escape(str(m.get("tag", "")), quote=True)}</span>'
+                f'<span class="period-ms-title">{escape(str(m.get("title", "")), quote=True)}</span>'
+                '</article>'
             )
         milestones_html = (
-            '<section class="period-block">'
-            '<div class="period-block-head"><h3>重大政策与实质落地大事记</h3><span>点击日期回看当日简报</span></div>'
-            f'<div class="period-milestone-list">{"".join(ms_cards)}</div>'
-            '</section>'
+            '<details class="period-drawer">'
+            f'<summary><span>重大政策与实质落地大事记</span><small>精选 {len(ms_cards)} 条</small></summary>'
+            f'<div class="period-drawer-body"><div class="period-milestone-list">{"".join(ms_cards)}</div></div>'
+            '</details>'
             if ms_cards else ""
         )
 
+        chain_items = p.get("industry_chains") or []
+        total_chains = max(len(chain_items), int(p.get("total_unique_chains") or 0))
         chain_cards = []
-        for c in (p.get("industry_chains") or []):
+        for c in chain_items:
             d_str = str(c.get("date", ""))
-            focus_html = f'<p>{escape(str(c.get("learning_focus", "")), quote=True)}</p>' if c.get("learning_focus") else ""
             chain_cards.append(
-                '<article class="period-chain-card">'
-                '<div class="period-chain-top">'
+                '<article class="period-chain-row">'
                 f'<a href="{escape(history_prefix, quote=True)}{escape(d_str, quote=True)}.html">{escape(_short_history_label(d_str), quote=True)}</a>'
-                f'<span>{escape(str(c.get("tag", "#商业规律")), quote=True)}</span>'
-                '</div>'
                 f'<strong>{escape(str(c.get("chain_name", "")), quote=True)}</strong>'
-                f'{focus_html}'
+                f'<span>{escape(str(c.get("tag", "#商业规律")), quote=True)}</span>'
                 '</article>'
             )
+        chain_count_label = (
+            f"近期 {len(chain_cards)} / 累计 {total_chains} 条"
+            if total_chains > len(chain_cards) else f"共 {len(chain_cards)} 条"
+        )
         chains_html = (
-            '<section class="period-block">'
-            '<div class="period-block-head"><h3>本周期产业链知识沉淀</h3><span>累计已学产业图谱</span></div>'
-            f'<div class="period-chain-grid">{"".join(chain_cards)}</div>'
-            '</section>'
+            '<details class="period-drawer">'
+            f'<summary><span>本周期产业链知识沉淀</span><small>{chain_count_label}</small></summary>'
+            f'<div class="period-drawer-body"><div class="period-chain-list">{"".join(chain_cards)}</div></div>'
+            '</details>'
             if chain_cards else ""
         )
 
@@ -3596,7 +3605,7 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           if (watch.length) {{
             aiBlocks.push(`<div class="period-watch"><h4>下一周期拐点观察</h4><ul class="analysis-list">${{watch.map((w) => `<li>${{esc(w)}}</li>`).join("")}}</ul></div>`);
           }}
-          const bars = (p.domain_distribution || []).slice(0, 6).map((d) => {{
+          const bars = (p.domain_distribution || []).slice(0, 4).map((d) => {{
             const pct = Math.min(100, Math.max(4, Number(d.pct || 0)));
             return `<div class="period-bar-row"><span>${{esc(d.name)}}</span><div class="period-bar-track"><div class="period-bar-fill" style="width:${{pct}}%"></div></div><em>${{Number(d.pct || 0)}}%</em></div>`;
           }}).join("");
@@ -3617,29 +3626,39 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
               ${{bars ? `<div class="period-bars">${{bars}}</div>` : ""}}
             </section>`;
 
-          const threads = (p.recurring_threads || []).map((t) => {{
-            const steps = (t.trajectory || []).map((st) =>
+          const threads = (p.recurring_threads || []).slice(0, 3).map((t) => {{
+            const traj = t.trajectory || [];
+            const steps = traj.map((st) =>
               `<div class="period-traj-step"><a href="${{HISTORY_PREFIX}}${{esc(st.date)}}.html">${{esc(shortDateLabel(st.date))}}</a><span>${{esc(st.title)}}</span></div>`
             ).join("");
-            return `<article class="period-thread"><div class="period-thread-top"><strong>${{esc(t.theme)}}</strong><span class="period-thread-meta">跨 ${{Number(t.days_count || 0)}} 天 · ${{Number(t.item_count || 0)}} 条</span></div><div class="period-trajectory">${{steps}}</div></article>`;
+            const trajDrawer = traj.length >= 2
+              ? `<details class="period-thread-more"><summary>演变轨迹（${{traj.length}} 个节点）</summary><div class="period-trajectory">${{steps}}</div></details>`
+              : "";
+            return `<article class="period-thread"><div class="period-thread-top"><strong>${{esc(t.theme)}}</strong><span class="period-thread-meta">跨 ${{Number(t.days_count || 0)}} 天 · ${{Number(t.item_count || 0)}} 条</span></div><div class="period-thread-latest"><a href="${{HISTORY_PREFIX}}${{esc(t.latest_date || "")}}.html">${{esc(shortDateLabel(t.latest_date || ""))}}</a><span>${{esc(t.latest_title || "")}}</span></div>${{trajDrawer}}</article>`;
           }}).join("");
           const threadsHTML = threads
-            ? `<section class="period-block"><div class="period-block-head"><h3>持续发酵主线</h3><span>把点状新闻串成演变轨迹</span></div><div class="period-thread-list">${{threads}}</div></section>`
+            ? `<section class="period-block"><div class="period-block-head"><h3>核心发酵主线（Top 3）</h3><span>点击节点看跨日演变</span></div><div class="period-thread-list">${{threads}}</div></section>`
             : "";
 
-          const ms = (p.milestones || []).map((m) => {{
+          const msList = p.milestones || [];
+          const ms = msList.map((m) => {{
             const tagCls = m.is_policy ? " is-policy" : "";
-            return `<article class="period-milestone"><a class="period-ms-date" href="${{HISTORY_PREFIX}}${{esc(m.date)}}.html">${{esc(shortDateLabel(m.date))}}</a><div class="period-ms-body"><div class="period-ms-head"><span class="period-ms-tag${{tagCls}}">${{esc(m.tag)}}</span><strong>${{esc(m.title)}}</strong></div>${{m.delta ? `<p>${{esc(m.delta)}}</p>` : ""}}</div></article>`;
+            return `<article class="period-ms-compact"><a class="period-ms-date" href="${{HISTORY_PREFIX}}${{esc(m.date)}}.html">${{esc(shortDateLabel(m.date))}}</a><span class="period-ms-tag${{tagCls}}">${{esc(m.tag)}}</span><span class="period-ms-title">${{esc(m.title)}}</span></article>`;
           }}).join("");
           const msHTML = ms
-            ? `<section class="period-block"><div class="period-block-head"><h3>重大政策与实质落地大事记</h3><span>点击日期回看当日简报</span></div><div class="period-milestone-list">${{ms}}</div></section>`
+            ? `<details class="period-drawer"><summary><span>重大政策与实质落地大事记</span><small>精选 ${{msList.length}} 条</small></summary><div class="period-drawer-body"><div class="period-milestone-list">${{ms}}</div></div></details>`
             : "";
 
-          const chains = (p.industry_chains || []).map((c) =>
-            `<article class="period-chain-card"><div class="period-chain-top"><a href="${{HISTORY_PREFIX}}${{esc(c.date)}}.html">${{esc(shortDateLabel(c.date))}}</a><span>${{esc(c.tag || "#商业规律")}}</span></div><strong>${{esc(c.chain_name)}}</strong>${{c.learning_focus ? `<p>${{esc(c.learning_focus)}}</p>` : ""}}</article>`
+          const chainList = p.industry_chains || [];
+          const totalChains = Math.max(chainList.length, Number(p.total_unique_chains || 0));
+          const chainCountLabel = totalChains > chainList.length
+            ? `近期 ${{chainList.length}} / 累计 ${{totalChains}} 条`
+            : `共 ${{chainList.length}} 条`;
+          const chains = chainList.map((c) =>
+            `<article class="period-chain-row"><a href="${{HISTORY_PREFIX}}${{esc(c.date)}}.html">${{esc(shortDateLabel(c.date))}}</a><strong>${{esc(c.chain_name)}}</strong><span>${{esc(c.tag || "#商业规律")}}</span></article>`
           ).join("");
           const chainsHTML = chains
-            ? `<section class="period-block"><div class="period-block-head"><h3>本周期产业链知识沉淀</h3><span>累计已学产业图谱</span></div><div class="period-chain-grid">${{chains}}</div></section>`
+            ? `<details class="period-drawer"><summary><span>本周期产业链知识沉淀</span><small>${{chainCountLabel}}</small></summary><div class="period-drawer-body"><div class="period-chain-list">${{chains}}</div></div></details>`
             : "";
 
           return `<div class="period-panel" data-period-panel="${{esc(p.key)}}"${{active ? "" : " hidden"}}><div class="period-view">${{heroHTML}}${{threadsHTML}}${{msHTML}}${{chainsHTML}}</div></div>`;
