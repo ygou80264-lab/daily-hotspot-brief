@@ -529,6 +529,71 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertIn("反例（禁止）", news_prompt)
         self.assertIn("正例（要求）", news_prompt)
 
+    def test_deep_report_structured_verdict_progressive_disclosure_and_filler_filter(self):
+        import content_schema
+
+        primary = "https://www.ithome.com/1/050/858.htm"
+        raw_report = {
+            "event_explanation": "据报道，美候任众议长呼吁暂停先进AI研发。",
+            "background": "过去一年AI安全事件频发。",
+            "core_logic": "安全议程抬头，但科技巨头巨额资本开支形成反向制约。",
+            "expectation_gap": "市场误以为短期就能立法落地，实际尚无草案。",
+            "business_value": "短期主要拉长合规审查周期。",
+            "independent_judgment": (
+                "表态是监管转向信号，但距落地尚远。"
+                "理由：一是暂停范围与法律工具未明确；二是巨额AI投资形成反向约束；三是民主党接管国会只是议程起点。"
+            ),
+            "risks": ["监管推进拉长研发周期"],
+            "watch_metrics": ["国会是否提出安全法案"],
+            "trends": {
+                "short_term": {"judgment": "短期停留在表态阶段", "evidence": "尚无法案", "uncertainty": "是否举行听证"},
+                "medium_term": {"judgment": "中期合规审查趋严", "evidence": "安全事件增多", "uncertainty": "两党博弈结果"},
+                "long_term": {"judgment": "安全约束常态化", "evidence": "行业体量扩大", "uncertainty": "国际竞争压力"},
+            },
+            "analysis_sections": [
+                {"title": "技术原理：暂停边界不清", "content": "缺乏先进模型判定标准，难以一刀切。", "evidence_urls": [primary]},
+                {"title": "宏观驱动：公开材料未给出利率与政策信息", "content": "公开材料未给出具体利率与政策变化。", "evidence_urls": [primary]},
+                {"title": "商业化路径：资本与监管拉扯", "content": "巨头已投入巨额算力基础设施。", "evidence_urls": [primary]},
+            ],
+            "claim_evidence": [
+                {"claim": "杰弗里斯呼吁暂停先进AI研发", "classification": "verified_fact", "evidence_urls": [primary], "explanation": "单一来源报道"}
+            ],
+            "counter_evidence": [
+                {"claim": "可能仅是政治表态", "explanation": "尚无草案", "evidence_urls": [primary]}
+            ],
+            "enterprise_roles": [],
+        }
+        news_item = {"id": "tech-01", "source_url": primary, "source_evidence": [], "news_type": "policy"}
+        normalized = ai_analysis.normalize_deep_report(raw_report, news_item)
+        # Filler section dropped, 2 substantive sections kept and validated cleanly
+        self.assertEqual(len(normalized["analysis_sections"]), 2)
+        self.assertTrue(all("公开材料未给出利率" not in s["title"] for s in normalized["analysis_sections"]))
+        self.assertEqual(content_schema.validate_deep_report(normalized, {primary}), [])
+
+        html = generate_brief.render_static_deep_reports(
+            {
+                "deep_reports": [
+                    {
+                        **raw_report,
+                        "status": "complete",
+                        "title": "美国候任众议长呼吁暂停先进AI模型研发",
+                        "source_name": "IT之家",
+                        "source_url": primary,
+                        "news_type_label": "政策新闻",
+                    }
+                ]
+            }
+        )
+        self.assertIn('class="deep-verdict-lead">表态是监管转向信号，但距落地尚远。</p>', html)
+        self.assertIn('class="deep-verdict-reasons"', html)
+        self.assertIn("<li>暂停范围与法律工具未明确</li>", html)
+        self.assertIn('class="deep-insights"', html)
+        self.assertIn('class="deep-more"', html)
+        self.assertIn('class="trend-judgment"', html)
+        # Filler section automatically skipped on render even for historical raw JSON
+        self.assertNotIn("公开材料未给出利率与政策信息", html)
+        self.assertIn("技术原理：暂停边界不清", html)
+
 
 if __name__ == "__main__":
     unittest.main()
