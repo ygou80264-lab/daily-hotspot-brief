@@ -1114,6 +1114,20 @@ class TopicPriorityAndWorkflowTests(unittest.TestCase):
         self.assertIn("policy_breakdown", pol_prompt)
         self.assertIn("政策专解专属字段", pol_prompt)
 
+        # Schema validator allows 5 (3+2) deep reports without raising an error
+        import content_schema
+
+        payload_errors = content_schema.validate_brief(
+            {
+                "news_items": [],
+                "industry_chain": {},
+                "deep_reports": [{"status": "failed"} for _ in range(5)],
+            }
+        )
+        self.assertFalse(
+            any("deep_reports must contain at most" in err for err in payload_errors)
+        )
+
         # Render UI filter bar + scope pills + policy_breakdown card
         rendered = generate_brief.render_static_deep_reports(
             {
