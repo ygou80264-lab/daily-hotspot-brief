@@ -173,6 +173,14 @@ body {
   color: var(--text);
   font: var(--fs-body)/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+button,
+a,
+summary,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .read-progress-bar {
@@ -1979,8 +1987,11 @@ nav.cat-nav {
   align-items: center;
   gap: 6px;
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   border-bottom: 1px solid var(--border);
 }
+nav.cat-nav::-webkit-scrollbar { display: none; }
 nav.cat-nav a,
 .category-filter {
   display: inline-flex;
@@ -2806,19 +2817,109 @@ footer a { color: var(--accent); text-decoration: none; }
 @media (max-width: 600px) {
   .trend-grid { grid-template-columns: 1fr; }
   .thinking-grid { grid-template-columns: 1fr; }
+  .deep-two-col { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 520px) {
-  .wrap { padding: 14px 12px 32px; }
-  .masthead-brand h1 { font-size: 19px; }
-  .tab-btn { font-size: 11.5px; gap: 2px; padding: 0 3px; }
-  .tab-count { min-width: 14px; font-size: 10px; padding: 0 3px; }
-  .period-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .wrap { padding: 12px 12px calc(34px + env(safe-area-inset-bottom)); }
+  header { margin-bottom: 11px; padding-bottom: 10px; }
+  .masthead-top { gap: 6px; flex-wrap: nowrap; }
+  .masthead-brand { gap: 7px; flex-wrap: nowrap; min-width: 0; }
+  .masthead-brand h1 { font-size: 19px; flex-shrink: 0; }
+  .history-select {
+    height: 26px;
+    padding: 0 7px;
+    font-size: 12px;
+    max-width: 112px;
+  }
+  .toolbar { gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
+  .tool-btn { padding: 3px 7px; font-size: 11.5px; }
+  .eyebrow { margin-top: 6px; font-size: 11.5px; }
+
+  /* 5-Tab bar: hide redundant counts on narrow phones so all 5 labels breathe */
+  .tab-bar { gap: 3px; padding: 3px; margin-bottom: 11px; border-radius: 11px; }
+  .tab-btn { font-size: 12.5px; gap: 0; height: 34px; padding: 0 2px; border-radius: 8px; }
+  .tab-count { display: none; }
+  nav.cat-nav { top: 44px; padding: 6px 0; }
+
+  /* Signal cards: consistent 1-line header + full-width inline prose */
+  .signal-filter-bar { margin-bottom: 9px; }
   .signal-filter-hint { display: none; }
-  .signal-card { padding: 12px 13px; }
-  .signal-field { grid-template-columns: 42px minmax(0, 1fr); gap: 7px; }
-  .deep-insight-row { grid-template-columns: 44px minmax(0, 1fr); gap: 7px; }
-  .chain-lesson { padding: 14px 15px; }
-  .deep-report summary { padding: 12px 14px; }
-  .deep-report-body { padding: 0 14px 14px; }
+  .signal-card { padding: 13px 13px 11px; border-radius: 12px; }
+  .signal-card-head { flex-wrap: nowrap; gap: 6px; margin-bottom: 7px; }
+  .signal-head-left { flex-wrap: nowrap; gap: 5px; overflow: hidden; }
+  .signal-src-meta { display: none; }
+  .signal-head-right { gap: 5px; }
+  .signal-card h3 { font-size: 16px; line-height: 1.44; margin-bottom: 9px; }
+  .signal-fields { gap: 7px; }
+  .signal-field { display: block; line-height: 1.62; }
+  .signal-field > span {
+    display: inline-block;
+    padding: 0 6px;
+    margin-right: 6px;
+    vertical-align: 1px;
+    line-height: 1.55;
+  }
+  .signal-field p { display: inline; font-size: 14px; line-height: 1.62; }
+  .signal-card-foot { margin-top: 9px; padding-top: 8px; gap: 7px; }
+  .signal-detail { flex: 1 0 100%; }
+  .signal-detail-row { display: block; line-height: 1.6; }
+  .signal-detail-row > b { display: inline; margin-right: 6px; }
+  .signal-actions { width: 100%; justify-content: space-between; gap: 6px; }
+  .signal-src-link,
+  .signal-deep-jump { height: 28px; padding: 0 11px; font-size: 12px; }
+
+  /* Deep reports: full-width inline insight rows & comfortable padding */
+  .deep-report summary { padding: 12px 13px; }
+  .deep-report-body { padding: 0 13px 14px; }
+  .deep-insight-row { display: block; line-height: 1.62; }
+  .deep-insight-row > span {
+    display: inline-block;
+    padding: 0 6px;
+    margin-right: 6px;
+    vertical-align: 1px;
+    line-height: 1.55;
+  }
+  .deep-insight-row p { display: inline; font-size: 14px; line-height: 1.62; }
+
+  /* Industry chain: vertical stack with downward arrows & full-width rows */
+  .chain-lesson { padding: 14px 13px; }
+  .chain-hero { padding: 14px 13px; }
+  .chain-flow-nodes { flex-direction: column; align-items: stretch; gap: 4px; }
+  .chain-flow-pill { justify-content: flex-start; width: 100%; padding: 6px 10px; }
+  .chain-flow-arrow { align-self: center; transform: rotate(90deg); line-height: 1; font-size: 12px; }
+  .chain-macro { padding: 13px; }
+  .chain-macro-row { display: block; line-height: 1.6; }
+  .chain-macro-row > span { display: inline-flex; padding: 1px 7px; margin: 0 0 5px; }
+  .detail-row { display: block; line-height: 1.62; }
+  .detail-label { display: inline-block; margin-right: 6px; }
+
+  /* Macro period: crisp 2x2 stats, clean switcher & aligned drawer rows */
+  .period-switcher { gap: 5px; }
+  .period-btn { padding: 6px 4px; }
+  .period-btn strong { font-size: 12px; }
+  .period-btn span { font-size: 10px; }
+  .period-hero,
+  .period-block { padding: 13px; }
+  .period-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .period-ms-compact { align-items: flex-start; }
+  .period-chain-row { flex-wrap: wrap; gap: 4px 8px; }
+
+  /* All news: drop desktop 22px left indent to reclaim width on narrow phones */
+  .news-card { padding: 12px 13px; }
+  .news-meta { margin-left: 0; gap: 4px 6px; }
+  .summary { margin-left: 0; font-size: 14px; line-height: 1.62; }
+  .impact { margin-left: 0; }
+  .card-foot-bar { margin-left: 0; }
+  .news-policy-strip,
+  .news-cross-strip { display: block; margin-left: 0; line-height: 1.58; }
+  .news-policy-strip > b,
+  .news-cross-strip > b { display: inline; margin-right: 6px; }
+}
+
+@media (max-width: 380px) {
+  .masthead-brand h1 { font-size: 17.5px; }
+  .history-select { font-size: 11.5px; padding: 0 6px; max-width: 102px; }
+  .tool-btn { padding: 2px 6px; font-size: 11px; }
+  .tab-btn { font-size: 11.8px; }
 }
