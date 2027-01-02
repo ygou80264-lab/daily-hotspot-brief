@@ -750,6 +750,9 @@ def normalize_signal_cards(result: dict, news_items: list[dict]) -> dict:
             "blindspot": _short_signal_text(raw.get("blindspot"), 80),
             "watch_next": _short_signal_text(raw.get("watch_next"), 60),
         }
+        essence = _short_signal_text(raw.get("essence"), 55)
+        if essence and not _signal_missing(essence):
+            event["essence"] = essence
         if not all(
             not _signal_missing(event[key])
             for key in (
@@ -804,17 +807,19 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 2. 优先聚焦四大核心领域（AI与前沿科技、宏观经济与金融投资、商业产业与能源、国际局势与重大政策），
    按全球经济、科技产业链、资本市场与重大政策的实际影响力精选 Top 5；
    外围社会/民生类新闻仅在具备系统性重大影响时入选。
-3. 为每个事件生成 event_title、signal_tag、source_ids、delta、why_it_happened、
+3. 为每个事件生成 event_title、signal_tag、source_ids、delta、essence、why_it_happened、
    impact、blindspot、watch_next。
 
-# Signal tags
-- 实质落地：已生效政策、财报、指数纳入、真金白银交易。
-- 博弈升温：听证会、法案推进、高层对抗，方向突变但未落地。
-- 情绪嘴炮：单纯表态、传闻、口水战。
+# Signal tags（严格区分，禁止泛滥标“实质落地”）
+- 实质落地：仅限已正式生效的法律/政策、法院裁定、正式财报/官方统计数据、或多源交叉证实的真金白银交易与既成行动；
+  **单一来源未经交叉核实的单方宣称、口头警告或草案征求意见严禁标为“实质落地”**。
+- 博弈升温：法案草案征求意见、听证会、单方宣称重大行动（尚待独立核实）、高层强硬对抗。
+- 情绪嘴炮：单纯表态、传闻、无执行机制的口水战。
 
 # Field limits
 - event_title：12至22字的完整简体中文标题，必须写出完整主体与动作，严禁在词语中间截断。
-- delta：70字内，只写今天相比昨天新增的实质变量，禁止背景科普。
+- delta：70字内，严禁把 event_title 换语序复述一遍！必须直接补充标题未展开的生效时间、具体数字、核心条款或今天相比昨天新增的实质变量。
+- essence：45字内，第一性原理一句话点透：剥离表象后，这件事背后真正的利益账本、供需或规则本质是什么（零术语，不复述 delta）。
 - why_it_happened：60字内，用白话说明为什么会发生，不重复 delta。
 - impact：76字内，用一句白话说明“和普通人有什么关系”；必须点出具体受影响群体、
   消费/工作场景或成本变化，若属间接影响须明确写出传导路径（无直接影响则写“暂无直接影响”），
@@ -823,7 +828,7 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
 - watch_next：60字内，只写1至2个具体、可验证的后续节点。
 
 # Writing rules
-- 四个字段严禁互相复述同一句话，全文遵守零重复原则。
+- 所有字段严禁互相复述同一句话，全文遵守零重复原则。
 - 禁止“标志着”“综上所述”“双刃剑”“尚无法量化但可能”等套话。
 - 严格基于素材，证据不足就明确写缺失，不脑补。
 - 证据缺失统一写“公开材料未给出……”，禁止写“素材未提供”“本次素材未提供”
@@ -842,7 +847,8 @@ def generate_signal_cards(news_items: list[dict]) -> dict:
       "event_title": "完整简体中文事件标题",
       "signal_tag": "实质落地",
       "source_ids": [1, 4],
-      "delta": "今天新增的实质变量",
+      "delta": "不复述标题的新增时间/数字/实质变量",
+      "essence": "一句话第一性本质点透（<=45字）",
       "why_it_happened": "为什么会发生",
       "impact": "具体受影响群体、场景或成本变化",
       "blindspot": "猫腻或盲区",

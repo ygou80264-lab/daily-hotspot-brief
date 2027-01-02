@@ -57,7 +57,7 @@ PWA_MANIFEST = {
     ],
 }
 
-SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v18";
+SERVICE_WORKER = """const CACHE_NAME = "daily-brief-v19";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -418,6 +418,21 @@ def _match_deep_report_index(
     return 0
 
 
+SHORT_CATEGORY_LABELS = {
+    "politics_policy": "政策法规",
+    "world": "国际局势",
+    "macro": "宏观经济",
+    "finance": "财经金融",
+    "tech_ai": "科技与AI",
+    "business_industry": "商业产业",
+    "energy": "能源",
+    "space_defense": "航天国防",
+    "society": "社会民生",
+    "health_education": "医疗教育",
+    "environment": "环境自然",
+}
+
+
 def render_static_top_events(data: dict) -> str:
     events = data.get("top_events", [])
     if not isinstance(events, list) or not events:
@@ -429,14 +444,41 @@ def render_static_top_events(data: dict) -> str:
         "博弈升温": "is-rising",
         "情绪嘴炮": "is-talk",
     }
+    valid_events = [
+        ev for ev in events[:5]
+        if isinstance(ev, dict)
+        and not _is_placeholder_content(ev.get("event_title"))
+        and str(ev.get("signal_tag", "")) in tag_classes
+    ]
+    if not valid_events:
+        return ""
+
+    tag_counts = {tag: 0 for tag in tag_classes}
+    for ev in valid_events:
+        tag_counts[str(ev.get("signal_tag", ""))] += 1
+
+    filter_btns = [
+        f'<button type="button" class="signal-filter-btn is-active" data-signal-filter="all" aria-pressed="true">全部 {len(valid_events)}</button>'
+    ]
+    for tag, cls in tag_classes.items():
+        if tag_counts[tag] > 0:
+            filter_btns.append(
+                f'<button type="button" class="signal-filter-btn {cls}" data-signal-filter="{escape(tag, quote=True)}" aria-pressed="false">'
+                f'<span class="signal-filter-dot" aria-hidden="true"></span>{escape(tag, quote=True)} {tag_counts[tag]}</button>'
+            )
+    filter_bar = (
+        '<div class="signal-filter-bar">'
+        f'<div class="signal-filters" role="group" aria-label="按信号级别筛选">{"".join(filter_btns)}</div>'
+        '<span class="signal-filter-hint">默认展示变化与影响</span>'
+        '</div>'
+        if len(valid_events) >= 2 else ""
+    )
+
     cards = []
-    for index, event in enumerate(events[:5], start=1):
-        if not isinstance(event, dict):
-            continue
+    for index, event in enumerate(valid_events, start=1):
         title = event.get("event_title")
         tag = str(event.get("signal_tag", ""))
-        if _is_placeholder_content(title) or tag not in tag_classes:
-            continue
+        matched_sources = []
         source_links = []
         for source_id in event.get("source_ids", []):
             try:
@@ -446,55 +488,96 @@ def render_static_top_events(data: dict) -> str:
             if not 0 <= source_index < len(all_items):
                 continue
             source = all_items[source_index]
+            matched_sources.append(source)
             source_url = source.get("source_url") or source.get("url") or ""
             source_name = source.get("source_name", "原文")
             source_links.append(
                 f'<a href="{escape(str(source_url), quote=True)}" target="_blank" '
                 f'rel="noopener noreferrer">#{source_index + 1} '
-                f'{escape(str(source_name), quote=True)}</a>'
+                f'{escape(str(source_name), quote=True)} ↗</a>'
                 if source_url else
                 f'<span>#{source_index + 1} {escape(str(source_name), quote=True)}</span>'
             )
+
+        primary_src = matched_sources[0] if matched_sources else None
+        domain_label = ""
+        if primary_src:
+            cat_id = str(primary_src.get("category_id", ""))
+            domain_label = SHORT_CATEGORY_LABELS.get(cat_id) or str(primary_src.get("category_name", "")).strip()
+        domain_html = (
+            f'<span class="signal-domain">{escape(domain_label, quote=True)}</span>'
+            if domain_label else ""
+        )
+        src_count = len(matched_sources)
+        corrob = max(
+            src_count,
+            int(primary_src.get("corroboration_count") or 0) if primary_src else 0,
+        )
+        src_meta_html = ""
+        primary_link_html = ""
+        if primary_src:
+            p_name = str(primary_src.get("source_name", "原文")).strip()
+            p_url = str(primary_src.get("source_url") or primary_src.get("url") or "").strip()
+            if corrob >= 2:
+                src_meta_html = f'<span class="signal-src-meta is-multi">{escape(p_name, quote=True)} 等{corrob}源</span>'
+            else:
+                src_meta_html = f'<span class="signal-src-meta">{escape(p_name, quote=True)} · 单源</span>'
+            if p_url:
+                primary_link_html = (
+                    f'<a class="signal-src-link" href="{escape(p_url, quote=True)}" '
+                    f'target="_blank" rel="noopener noreferrer">{escape(p_name, quote=True)}原文 ↗</a>'
+                )
+
         primary_fields = (
-            ("变化", "delta"),
-            ("影响", "impact"),
+            ("变化", "delta", "is-delta"),
+            ("影响", "impact", "is-impact"),
         )
         field_html = "".join(
-            f'<div class="signal-field"><span>{label}</span>'
+            f'<div class="signal-field {cls}"><span>{label}</span>'
             f'<p>{escape(str(event.get(key, "")), quote=True)}</p></div>'
-            for label, key in primary_fields
+            for label, key, cls in primary_fields
             if not _is_placeholder_content(event.get(key))
         )
-        extra_details = "".join(
-            f'<p><b>{label}</b>{escape(str(event.get(key)), quote=True)}</p>'
-            for label, key in (
-                ("底层原因", "why_it_happened"),
-                ("后续观察", "watch_next"),
-                ("报道盲区", "blindspot"),
+        extra_rows = "".join(
+            f'<div class="signal-detail-row {cls}"><b>{label}</b>'
+            f'<span>{escape(str(event.get(key)), quote=True)}</span></div>'
+            for label, key, cls in (
+                ("一句本质", "essence", "is-essence"),
+                ("底层原因", "why_it_happened", ""),
+                ("后续观察", "watch_next", ""),
+                ("报道盲区", "blindspot", "is-blindspot"),
             )
             if not _is_placeholder_content(event.get(key))
+        )
+        extra_sources_html = (
+            f'<div class="signal-sources">{"".join(source_links)}</div>'
+            if len(source_links) > 1 or not primary_link_html else ""
         )
         deep_idx = _match_deep_report_index(event, all_items, deep_reports)
         jump_btn = (
             f'<button type="button" class="signal-deep-jump" data-jump-deep="deep-report-{deep_idx}">看深度拆解 →</button>'
             if deep_idx else ""
         )
+        lead_cls = " is-lead" if index == 1 else ""
         cards.append(
             f"""
-            <article class="signal-card {tag_classes[tag]}">
+            <article class="signal-card {tag_classes[tag]}{lead_cls}" data-signal-tag="{escape(tag, quote=True)}">
               <div class="signal-card-head">
-                <span class="signal-index">{index:02d}</span>
+                <div class="signal-head-left">
+                  <span class="signal-index">{index:02d}</span>
+                  {domain_html}
+                  {src_meta_html}
+                </div>
                 <span class="signal-tag">{escape(tag, quote=True)}</span>
               </div>
               <h3>{escape(str(title), quote=True)}</h3>
               <div class="signal-fields">{field_html}</div>
               <div class="signal-card-foot">
                 <details class="signal-detail">
-                  <summary>原因、观察与来源</summary>
-                  {extra_details}
-                  <div class="signal-sources">{''.join(source_links)}</div>
+                  <summary>拆解、观察与盲区</summary>
+                  <div class="signal-detail-body">{extra_rows}{extra_sources_html}</div>
                 </details>
-                {jump_btn}
+                <div class="signal-actions">{primary_link_html}{jump_btn}</div>
               </div>
             </article>"""
         )
@@ -502,6 +585,7 @@ def render_static_top_events(data: dict) -> str:
         return ""
     return f"""
       <section class="signal-section" aria-label="今日 Top 5 信号">
+        {filter_bar}
         <div class="signal-grid">{''.join(cards)}</div>
       </section>"""
 
@@ -3042,6 +3126,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         return 0;
       }};
 
+      const SHORT_CATEGORY_LABELS = {{
+        politics_policy: "政策法规",
+        world: "国际局势",
+        macro: "宏观经济",
+        finance: "财经金融",
+        tech_ai: "科技与AI",
+        business_industry: "商业产业",
+        energy: "能源",
+        space_defense: "航天国防",
+        society: "社会民生",
+        health_education: "医疗教育",
+        environment: "环境自然"
+      }};
+
       const renderTopEvents = (data) => {{
         const events = Array.isArray(data.top_events) ? data.top_events.slice(0, 5) : [];
         if (!events.length) return "";
@@ -3050,42 +3148,83 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
           : (data.sections || []).flatMap((section) => section.items || []);
         const deepReports = data.deep_reports || [];
         const tagClasses = {{"实质落地": "is-landed", "博弈升温": "is-rising", "情绪嘴炮": "is-talk"}};
-        const fields = [
-          ["变化", "delta"],
-          ["影响", "impact"]
+        const validEvents = events.filter((ev) => ev && ev.event_title && tagClasses[String(ev.signal_tag || "")]);
+        if (!validEvents.length) return "";
+
+        const tagCounts = {{"实质落地": 0, "博弈升温": 0, "情绪嘴炮": 0}};
+        validEvents.forEach((ev) => {{ tagCounts[String(ev.signal_tag)] += 1; }});
+        const filterBtns = [
+          `<button type="button" class="signal-filter-btn is-active" data-signal-filter="all" aria-pressed="true">全部 ${{validEvents.length}}</button>`,
+          ...Object.entries(tagClasses)
+            .filter(([tag]) => tagCounts[tag] > 0)
+            .map(([tag, cls]) => `<button type="button" class="signal-filter-btn ${{cls}}" data-signal-filter="${{esc(tag)}}" aria-pressed="false"><span class="signal-filter-dot" aria-hidden="true"></span>${{esc(tag)}} ${{tagCounts[tag]}}</button>`)
         ];
-        const cards = events.map((event, index) => {{
+        const filterBar = validEvents.length >= 2
+          ? `<div class="signal-filter-bar"><div class="signal-filters" role="group" aria-label="按信号级别筛选">${{filterBtns.join("")}}</div><span class="signal-filter-hint">默认展示变化与影响</span></div>`
+          : "";
+
+        const fields = [
+          ["变化", "delta", "is-delta"],
+          ["影响", "impact", "is-impact"]
+        ];
+        const cards = validEvents.map((event, index) => {{
           const tag = String(event.signal_tag || "");
-          if (!event.event_title || !tagClasses[tag]) return "";
+          const matchedSources = [];
           const sourceLinks = (event.source_ids || []).map((sourceId) => {{
             const source = allItems[Number(sourceId) - 1];
             if (!source) return "";
+            matchedSources.push(source);
             const url = source.source_url || source.url || "";
-            const label = `#${{sourceId}} ${{source.source_name || "原文"}}`;
+            const label = `#${{sourceId}} ${{source.source_name || "原文"}} ↗`;
             return url
               ? `<a href="${{esc(url)}}" target="_blank" rel="noopener noreferrer">${{esc(label)}}</a>`
-              : `<span>${{esc(label)}}</span>`;
-          }}).join("");
-          const fieldHTML = fields.map(([label, key]) =>
+              : `<span>#${{sourceId}} ${{esc(source.source_name || "原文")}}</span>`;
+          }}).filter(Boolean);
+
+          const primarySrc = matchedSources[0] || null;
+          const domainLabel = primarySrc
+            ? (SHORT_CATEGORY_LABELS[primarySrc.category_id] || String(primarySrc.category_name || "").trim())
+            : "";
+          const domainHTML = domainLabel ? `<span class="signal-domain">${{esc(domainLabel)}}</span>` : "";
+          const corrob = Math.max(matchedSources.length, Number(primarySrc?.corroboration_count || 0));
+          let srcMetaHTML = "";
+          let primaryLinkHTML = "";
+          if (primarySrc) {{
+            const pName = String(primarySrc.source_name || "原文").trim();
+            const pUrl = String(primarySrc.source_url || primarySrc.url || "").trim();
+            srcMetaHTML = corrob >= 2
+              ? `<span class="signal-src-meta is-multi">${{esc(pName)}} 等${{corrob}}源</span>`
+              : `<span class="signal-src-meta">${{esc(pName)}} · 单源</span>`;
+            if (pUrl) {{
+              primaryLinkHTML = `<a class="signal-src-link" href="${{esc(pUrl)}}" target="_blank" rel="noopener noreferrer">${{esc(pName)}}原文 ↗</a>`;
+            }}
+          }}
+
+          const fieldHTML = fields.map(([label, key, cls]) =>
             isPlaceholderValue(event[key]) ? "" :
-              `<div class="signal-field"><span>${{label}}</span><p>${{esc(event[key])}}</p></div>`
+              `<div class="signal-field ${{cls}}"><span>${{label}}</span><p>${{esc(event[key])}}</p></div>`
           ).join("");
-          const extraDetails = [
-            ["底层原因", "why_it_happened"],
-            ["后续观察", "watch_next"],
-            ["报道盲区", "blindspot"]
+          const extraRows = [
+            ["一句本质", "essence", "is-essence"],
+            ["底层原因", "why_it_happened", ""],
+            ["后续观察", "watch_next", ""],
+            ["报道盲区", "blindspot", "is-blindspot"]
           ]
             .filter(([, key]) => !isPlaceholderValue(event[key]))
-            .map(([label, key]) => `<p><b>${{label}}</b>${{esc(event[key])}}</p>`)
+            .map(([label, key, cls]) => `<div class="signal-detail-row ${{cls}}"><b>${{label}}</b><span>${{esc(event[key])}}</span></div>`)
             .join("");
+          const extraSourcesHTML = (sourceLinks.length > 1 || !primaryLinkHTML) && sourceLinks.length
+            ? `<div class="signal-sources">${{sourceLinks.join("")}}</div>`
+            : "";
           const deepIdx = matchDeepReportIndex(event, allItems, deepReports);
           const jumpBtn = deepIdx
             ? `<button type="button" class="signal-deep-jump" data-jump-deep="deep-report-${{deepIdx}}">看深度拆解 →</button>`
             : "";
-          return `<article class="signal-card ${{tagClasses[tag]}}"><div class="signal-card-head"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span><span class="signal-tag">${{esc(tag)}}</span></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><div class="signal-card-foot"><details class="signal-detail"><summary>原因、观察与来源</summary>${{extraDetails}}<div class="signal-sources">${{sourceLinks}}</div></details>${{jumpBtn}}</div></article>`;
+          const leadCls = index === 0 ? " is-lead" : "";
+          return `<article class="signal-card ${{tagClasses[tag]}}${{leadCls}}" data-signal-tag="${{esc(tag)}}"><div class="signal-card-head"><div class="signal-head-left"><span class="signal-index">${{String(index + 1).padStart(2, "0")}}</span>${{domainHTML}}${{srcMetaHTML}}</div><span class="signal-tag">${{esc(tag)}}</span></div><h3>${{esc(event.event_title)}}</h3><div class="signal-fields">${{fieldHTML}}</div><div class="signal-card-foot"><details class="signal-detail"><summary>拆解、观察与盲区</summary><div class="signal-detail-body">${{extraRows}}${{extraSourcesHTML}}</div></details><div class="signal-actions">${{primaryLinkHTML}}${{jumpBtn}}</div></div></article>`;
         }}).join("");
         if (!cards) return "";
-        return `<section class="signal-section" aria-label="今日 Top 5 信号"><div class="signal-grid">${{cards}}</div></section>`;
+        return `<section class="signal-section" aria-label="今日 Top 5 信号">${{filterBar}}<div class="signal-grid">${{cards}}</div></section>`;
       }};
 
       const wrapAdvanced = (title, body) => body
@@ -3489,6 +3628,20 @@ def render_html(data: dict, json_url: str = "./latest.json") -> str:
         const tabBtn = e.target.closest("[data-tab-btn]");
         if (tabBtn) {{
           activateTab(tabBtn.dataset.tabBtn);
+          return;
+        }}
+        const signalFilterBtn = e.target.closest("[data-signal-filter]");
+        if (signalFilterBtn) {{
+          const selected = signalFilterBtn.dataset.signalFilter;
+          document.querySelectorAll("[data-signal-filter]").forEach((btn) => {{
+            const active = btn === signalFilterBtn;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          }});
+          document.querySelectorAll(".signal-card[data-signal-tag]").forEach((card) => {{
+            card.hidden = selected !== "all" && card.dataset.signalTag !== selected;
+          }});
+          if (typeof syncScrollUI === "function") setTimeout(syncScrollUI, 50);
           return;
         }}
         const categoryButton = e.target.closest("[data-category-filter]");
